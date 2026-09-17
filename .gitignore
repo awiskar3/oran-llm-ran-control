@@ -1,0 +1,25 @@
+# ns-3 build/cache
+cmake-cache/
+build/
+*.o
+*.a
+*.so
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# Experiment outputs
+results/raw/
+*.log
+
+# Large generated files
+*.pcap
