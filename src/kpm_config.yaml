@@ -1,0 +1,64 @@
+# kpm_config.yaml
+#
+# Tells build_kpm_dataset.py how to read your 5G-LENA trace files and turn
+# them into periodic, per-UE KPM-style records.
+#
+# HOW TO FILL THIS IN:
+#   1. Run a simulation with traces enabled (see setup guide).
+#   2. `head -5` each *.txt file it produces to see the real column names.
+#   3. For each file you care about, add an entry below: the filename
+#      pattern, which column is the timestamp, which column identifies the
+#      UE (imsi/rnti), and which columns you want as KPM metrics (with a
+#      friendly output name and how to aggregate them per time window).
+#
+# window_sec: the KPM reporting interval to bin into (e.g. real E2SM-KPM
+# reports are commonly every 1s; ns-3 traces are much finer-grained, so we
+# aggregate them up to this interval).
+
+window_sec: 1.0
+
+# UE/cell identifier columns — used to group rows before aggregating.
+# Most 5G-LENA trace files include an IMSI and/or RNTI and a CellId column.
+ue_id_column_candidates: ["IMSI", "imsi", "Imsi"]
+cell_id_column_candidates: ["CellId", "cellId", "CellID"]
+time_column_candidates: ["Time", "time", "Time(s)"]
+
+# One entry per trace file type you want to fold into the dataset.
+# "pattern" is matched against filenames (case-insensitive substring match)
+# found under each data/<label>/<run_id>/ folder.
+sources:
+
+  - name: phy_sinr_mcs
+    pattern: "RxPacketTrace"
+    metrics:
+      # column_in_file: [output_metric_name, agg_function]
+      # agg_function: mean | max | min | sum
+      sinr:  {output: sinr_db,      agg: mean}
+      Sinr:  {output: sinr_db,      agg: mean}
+      mcs:   {output: mcs,          agg: mean}
+      MCS:   {output: mcs,          agg: mean}
+      tbSize: {output: tb_bytes,    agg: sum}
+
+  - name: mac_scheduling_dl
+    pattern: "DlMacStats"
+    metrics:
+      mcsTb1: {output: dl_mcs, agg: mean}
+      sizeTb1: {output: dl_sched_bytes, agg: sum}
+
+  - name: mac_scheduling_ul
+    pattern: "UlMacStats"
+    metrics:
+      mcsTb1: {output: ul_mcs, agg: mean}
+      sizeTb1: {output: ul_sched_bytes, agg: sum}
+
+  - name: pdcp_dl
+    pattern: "DlPdcpStats"
+    metrics:
+      packetSize: {output: dl_pdcp_bytes, agg: sum}
+      delay:      {output: dl_pdcp_delay_ms, agg: mean}
+
+  - name: pdcp_ul
+    pattern: "UlPdcpStats"
+    metrics:
+      packetSize: {output: ul_pdcp_bytes, agg: sum}
+      delay:      {output: ul_pdcp_delay_ms, agg: mean}

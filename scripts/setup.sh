@@ -1,41 +1,106 @@
 #!/usr/bin/env bash
-
-set -e
+#
+# O-RAN LLM RAN Control: Environment Setup (Ubuntu)
+#
+# Tested target: Ubuntu 22.04 / 24.04
+#
+# This script:
+#   1. Installs the system packages ns-3 and 5G-LENA need to build
+#   2. Clones ns-3-dev and checks out ns-3.48
+#   3. Clones the 5G-LENA "nr" module into contrib/nr and checks out 5g-lena-v5.1.y
+#   4. Configures and builds ns-3 with examples and tests enabled
+#   5. Runs the cttc-nr-demo example to confirm the build works
+#
+set -euo pipefail
 
 PROJECTS_DIR="$HOME/projects"
 NS3_DIR="$PROJECTS_DIR/ns-3-dev"
 
 echo "=== O-RAN LLM RAN Control: Environment Setup ==="
 
+# ---------------------------------------------------------------------------
+# 1. System dependencies
+# ---------------------------------------------------------------------------
+echo ""
+echo "=== Installing system dependencies (requires sudo) ==="
+
+sudo apt-get update
+
+sudo apt-get install -y \
+    git \
+    cmake \
+    ninja-build \
+    build-essential \
+    g++ \
+    python3 \
+    python3-dev \
+    python3-pip \
+    python3-setuptools \
+    pkg-config \
+    sqlite3 \
+    libsqlite3-dev \
+    libeigen3-dev \
+    libxml2 \
+    libxml2-dev \
+    libgtk-3-dev \
+    libgsl-dev \
+    gsl-bin \
+    tcpdump \
+    gdb \
+    valgrind \
+    ccache \
+    curl \
+    unzip
+
+# ---------------------------------------------------------------------------
+# 2. Clone ns-3
+# ---------------------------------------------------------------------------
 mkdir -p "$PROJECTS_DIR"
 cd "$PROJECTS_DIR"
 
-# Clone ns-3
 if [ ! -d "$NS3_DIR" ]; then
+    echo ""
+    echo "=== Cloning ns-3-dev ==="
     git clone https://gitlab.com/nsnam/ns-3-dev.git
 fi
 
 cd "$NS3_DIR"
+git fetch --all --tags
 git checkout ns-3.48
 
-# Clone 5G-LENA
+# ---------------------------------------------------------------------------
+# 3. Clone 5G-LENA
+# ---------------------------------------------------------------------------
 if [ ! -d "contrib/nr" ]; then
+    echo ""
+    echo "=== Cloning 5G-LENA (nr module) ==="
     git clone https://gitlab.com/cttc-lena/nr.git contrib/nr
 fi
 
 cd contrib/nr
+git fetch --all --tags
 git checkout 5g-lena-v5.1.y
 
 cd "$NS3_DIR"
 
-# Configure and build
+# ---------------------------------------------------------------------------
+# 4. Configure and build
+# ---------------------------------------------------------------------------
+echo ""
+echo "=== Configuring ns-3 ==="
 ./ns3 configure --enable-examples --enable-tests
+
+echo ""
+echo "=== Building ns-3 (this can take a while) ==="
 ./ns3 build
 
-# Test 5G-LENA
+# ---------------------------------------------------------------------------
+# 5. Smoke test 5G-LENA
+# ---------------------------------------------------------------------------
 echo ""
-echo "=== Running 5G-LENA test ==="
+echo "=== Running 5G-LENA test (cttc-nr-demo) ==="
 ./ns3 run "cttc-nr-demo"
 
 echo ""
 echo "=== Setup completed successfully ==="
+echo "ns-3 tree: $NS3_DIR"

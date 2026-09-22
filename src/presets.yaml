@@ -1,0 +1,65 @@
+# presets.yaml
+#
+# Each top-level key is a LABEL used to tag the generated data.
+# "params" are passed straight through as ns-3 CommandLine args, i.e.
+#   ./ns3 run "cttc-nr-demo --key1=val1 --key2=val2 ..."
+#
+# IMPORTANT: the param names below (numUes, bandwidth, ueSpeed, txPower, ...)
+# are PLACEHOLDERS. Run:
+#   ./ns3 run "cttc-nr-demo --PrintHelp"
+# and replace them with the exact flags that scenario actually exposes for
+# your 5G-LENA version (5g-lena-v5.1.y).
+#
+# example: <ns3 executable name to run>
+# repeat:  how many times to repeat this preset (different RNG seeds),
+#          useful if you want statistical variation within the same label
+
+example: cttc-nr-demo
+repeats: 3
+
+presets:
+
+  good_signal:
+    description: "Strong SINR, light load — near the gNB, few UEs"
+    params:
+      numUes: 4
+      bandwidth: 100e6
+      txPower: 43
+      ueSpeed: 0
+      interSiteDistance: 200
+
+  congested_cell:
+    description: "Many UEs sharing the same cell, moderate SINR"
+    params:
+      numUes: 40
+      bandwidth: 40e6
+      txPower: 40
+      ueSpeed: 0
+      interSiteDistance: 200
+
+  cell_edge:
+    description: "UEs far from gNB, low SINR, low throughput"
+    params:
+      numUes: 8
+      bandwidth: 40e6
+      txPower: 30
+      ueSpeed: 0
+      interSiteDistance: 800
+
+  high_mobility:
+    description: "Fast-moving UEs, frequent handover conditions"
+    params:
+      numUes: 10
+      bandwidth: 60e6
+      txPower: 40
+      ueSpeed: 20        # m/s
+      interSiteDistance: 300
+
+  interference_heavy:
+    description: "Multiple close sites, high inter-cell interference"
+    params:
+      numUes: 20
+      bandwidth: 40e6
+      txPower: 43
+      ueSpeed: 3
+      interSiteDistance: 100
