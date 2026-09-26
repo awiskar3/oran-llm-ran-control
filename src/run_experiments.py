@@ -61,8 +61,9 @@ def run_once(ns3_dir, example, label, description, params, run_index,
     run_id = f"{timestamp}_run{run_index}"
     out_dir = os.path.join("data", label, run_id)
     os.makedirs(out_dir, exist_ok=True)
-
-    cmd_str = build_command(example, params)
+    run_params = dict(params)
+    run_params["RngRun"] = run_index
+    cmd_str = build_command(example, run_params)
     full_cmd = ["./ns3", "run", cmd_str]
 
     print(f"\n=== [{label}] run {run_index} ===")
@@ -72,7 +73,8 @@ def run_once(ns3_dir, example, label, description, params, run_index,
         "label": label,
         "description": description,
         "example": example,
-        "params": params,
+        "params": run_params,
+        "rng_run": run_index,
         "run_index": run_index,
         "timestamp": timestamp,
         "command": cmd_str,

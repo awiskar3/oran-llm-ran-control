@@ -23,3 +23,5 @@ results/raw/
 
 # Large generated files
 *.pcap
+# Experiment outputs
+data/

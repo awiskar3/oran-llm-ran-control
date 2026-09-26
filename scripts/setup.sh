@@ -13,6 +13,8 @@
 #
 set -euo pipefail
 
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
 PROJECTS_DIR="$HOME/projects"
 NS3_DIR="$PROJECTS_DIR/ns-3-dev"
 
@@ -80,6 +82,15 @@ fi
 cd contrib/nr
 git fetch --all --tags
 git checkout 5g-lena-v5.1.y
+
+echo ""
+echo "=== Applying project 5G-LENA patch ==="
+
+PATCH_FILE="$REPO_DIR/patches/5g-lena-custom-cttc-nr-demo.patch"
+
+git apply --check "$PATCH_FILE"
+git apply "$PATCH_FILE"
+
 
 cd "$NS3_DIR"
 
