@@ -25,7 +25,9 @@ import argparse
 import datetime
 import glob
 import json
+import multiprocessing as mp
 import os
+import queue
 import shutil
 import subprocess
 import sys
@@ -56,17 +58,23 @@ def collect_new_files(ns3_dir: str, patterns, since_ts: float):
 
 
 def run_once(ns3_dir, example, label, description, params, run_index,
-             output_files_patterns, dry_run=False):
+             output_files_patterns, dry_run=False, worker_id=None):
     timestamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_id = f"{timestamp}_run{run_index}"
     out_dir = os.path.join("data", label, run_id)
     os.makedirs(out_dir, exist_ok=True)
     run_params = dict(params)
     run_params["RngRun"] = run_index
+    # cttc-nr-demo (and similar ns-3 examples) write their per-flow KPI
+    # stats to outputDir/simTag; point that straight at this run's folder
+    # so the data lands in data/<label>/<run_id>/ instead of ns3_dir.
+    run_params.setdefault("outputDir", os.path.abspath(out_dir))
+    run_params.setdefault("simTag", "kpis")
     cmd_str = build_command(example, run_params)
     full_cmd = ["./ns3", "run", cmd_str]
 
-    print(f"\n=== [{label}] run {run_index} ===")
+    tag = f"worker {worker_id}" if worker_id is not None else "main"
+    print(f"\n=== [{tag}] [{label}] run {run_index} ===")
     print(f"    {cmd_str}")
 
     metadata = {
@@ -117,9 +125,21 @@ def run_once(ns3_dir, example, label, description, params, run_index,
     print(f"    -> {status}, {metadata['duration_sec']}s, saved to {out_dir}")
 
 
+def consume(worker_id, job_queue, ns3_dir, output_patterns, dry_run):
+    """Pull jobs off the queue until it's empty, then exit."""
+    while True:
+        try:
+            example, label, description, params, run_index = job_queue.get_nowait()
+        except queue.Empty:
+            print(f"[worker {worker_id}] queue empty, terminating")
+            return
+        run_once(ns3_dir, example, label, description, params, run_index,
+                  output_patterns, dry_run=dry_run, worker_id=worker_id)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="config/presets.yaml")
+    parser.add_argument("--config", default="src/presets.yaml")
     parser.add_argument("--ns3-dir", default=os.path.expanduser("~/projects/ns-3-dev"))
     parser.add_argument("--only", default=None,
                          help="Comma-separated list of preset labels to run (default: all)")
@@ -128,6 +148,8 @@ def main():
                               "after each run, e.g. '*.xml,*.pcap'")
     parser.add_argument("--dry-run", action="store_true",
                          help="Print what would run without invoking ns-3")
+    parser.add_argument("--workers", type=int, default=4,
+                         help="Number of concurrent worker processes")
     args = parser.parse_args()
 
     with open(args.config) as f:
@@ -143,14 +165,32 @@ def main():
     if not os.path.isdir(args.ns3_dir):
         sys.exit(f"ns-3 directory not found: {args.ns3_dir}")
 
+    # Producer: fill the queue completely before any worker starts.
+    job_queue = mp.Queue()
+    job_count = 0
     for label, spec in presets.items():
         if only and label not in only:
             continue
         description = spec.get("description", "")
         params = spec.get("params", {})
         for i in range(1, repeats + 1):
-            run_once(args.ns3_dir, example, label, description, params, i,
-                      output_patterns, dry_run=args.dry_run)
+            job_queue.put((example, label, description, params, i))
+            job_count += 1
+
+    if job_count == 0:
+        sys.exit("No matching presets to run (check --only against config presets)")
+
+    print(f"Queued {job_count} run(s) across {args.workers} worker(s)")
+
+    # Consumers: each pulls from the queue until it's empty, then terminates.
+    workers = [
+        mp.Process(target=consume, args=(wid, job_queue, args.ns3_dir, output_patterns, args.dry_run))
+        for wid in range(args.workers)
+    ]
+    for p in workers:
+        p.start()
+    for p in workers:
+        p.join()
 
     print("\nAll runs complete. Results are under ./data/<label>/<run_id>/")
 

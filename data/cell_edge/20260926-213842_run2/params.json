@@ -1,0 +1,22 @@
+{
+  "label": "cell_edge",
+  "description": "Larger cell spacing with lower transmit power",
+  "example": "cttc-nr-demo",
+  "params": {
+    "gNbNum": 1,
+    "ueNumPergNb": 8,
+    "bandwidthBand1": "40e6",
+    "totalTxPower": 30,
+    "ueSpeed": 0,
+    "interSiteDistance": 800,
+    "RngRun": 2,
+    "outputDir": "/home/adhyadesh/Documents/oran-llm-ran-control/data/cell_edge/20260926-213842_run2",
+    "simTag": "kpis"
+  },
+  "rng_run": 2,
+  "run_index": 2,
+  "timestamp": "20260926-213842",
+  "command": "cttc-nr-demo --gNbNum=1 --ueNumPergNb=8 --bandwidthBand1=40e6 --totalTxPower=30 --ueSpeed=0 --interSiteDistance=800 --RngRun=2 --outputDir=/home/adhyadesh/Documents/oran-llm-ran-control/data/cell_edge/20260926-213842_run2 --simTag=kpis",
+  "returncode": 0,
+  "duration_sec": 32.42
+}

@@ -1,0 +1,22 @@
+{
+  "label": "high_mobility",
+  "description": "Moving UEs",
+  "example": "cttc-nr-demo",
+  "params": {
+    "gNbNum": 1,
+    "ueNumPergNb": 10,
+    "bandwidthBand1": "60e6",
+    "totalTxPower": 40,
+    "ueSpeed": 20,
+    "interSiteDistance": 300,
+    "RngRun": 3,
+    "outputDir": "/home/adhyadesh/Documents/oran-llm-ran-control/data/high_mobility/20260926-214131_run3",
+    "simTag": "kpis"
+  },
+  "rng_run": 3,
+  "run_index": 3,
+  "timestamp": "20260926-214131",
+  "command": "cttc-nr-demo --gNbNum=1 --ueNumPergNb=10 --bandwidthBand1=60e6 --totalTxPower=40 --ueSpeed=20 --interSiteDistance=300 --RngRun=3 --outputDir=/home/adhyadesh/Documents/oran-llm-ran-control/data/high_mobility/20260926-214131_run3 --simTag=kpis",
+  "returncode": 0,
+  "duration_sec": 52.95
+}
