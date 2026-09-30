@@ -97,7 +97,7 @@ def merge_sources(frames):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="config/kpm_config.yaml")
+    parser.add_argument("--config", default="src/kpm_config.yaml")
     parser.add_argument("--data-dir", default="data")
     parser.add_argument("--out", default="data/kpm_dataset.csv")
     args = parser.parse_args()

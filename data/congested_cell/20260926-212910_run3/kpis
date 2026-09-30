@@ -1,0 +1,364 @@
+Flow 1 (1.0.0.2:49153 -> 7.0.0.2:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.907234 ms
+  Mean jitter:  0.094348 ms
+  Rx Packets: 4340
+Flow 2 (1.0.0.2:49154 -> 7.0.0.3:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.933756 ms
+  Mean jitter:  0.091293 ms
+  Rx Packets: 4340
+Flow 3 (1.0.0.2:49155 -> 7.0.0.4:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.936091 ms
+  Mean jitter:  0.095441 ms
+  Rx Packets: 4340
+Flow 4 (1.0.0.2:49156 -> 7.0.0.5:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555776
+  Throughput: 7.410347 Mbps
+  Mean delay:  7.914726 ms
+  Mean jitter:  0.092275 ms
+  Rx Packets: 4342
+Flow 5 (1.0.0.2:49157 -> 7.0.0.6:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555904
+  Throughput: 7.412053 Mbps
+  Mean delay:  7.921753 ms
+  Mean jitter:  0.094209 ms
+  Rx Packets: 4343
+Flow 6 (1.0.0.2:49158 -> 7.0.0.7:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555392
+  Throughput: 7.405227 Mbps
+  Mean delay:  7.940877 ms
+  Mean jitter:  0.091754 ms
+  Rx Packets: 4339
+Flow 7 (1.0.0.2:49159 -> 7.0.0.8:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555904
+  Throughput: 7.412053 Mbps
+  Mean delay:  7.932012 ms
+  Mean jitter:  0.091227 ms
+  Rx Packets: 4343
+Flow 8 (1.0.0.2:49160 -> 7.0.0.9:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555776
+  Throughput: 7.410347 Mbps
+  Mean delay:  7.922607 ms
+  Mean jitter:  0.092225 ms
+  Rx Packets: 4342
+Flow 9 (1.0.0.2:49161 -> 7.0.0.10:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555776
+  Throughput: 7.410347 Mbps
+  Mean delay:  7.909239 ms
+  Mean jitter:  0.094068 ms
+  Rx Packets: 4342
+Flow 10 (1.0.0.2:49162 -> 7.0.0.11:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.904641 ms
+  Mean jitter:  0.094340 ms
+  Rx Packets: 4340
+Flow 11 (1.0.0.2:49163 -> 7.0.0.12:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555264
+  Throughput: 7.403520 Mbps
+  Mean delay:  7.923702 ms
+  Mean jitter:  0.090557 ms
+  Rx Packets: 4338
+Flow 12 (1.0.0.2:49164 -> 7.0.0.13:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   619520
+  Throughput: 8.260267 Mbps
+  Mean delay:  7.556709 ms
+  Mean jitter:  0.190694 ms
+  Rx Packets: 4840
+Flow 13 (1.0.0.2:49165 -> 7.0.0.14:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555776
+  Throughput: 7.410347 Mbps
+  Mean delay:  7.904096 ms
+  Mean jitter:  0.093947 ms
+  Rx Packets: 4342
+Flow 14 (1.0.0.2:49166 -> 7.0.0.15:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   619776
+  Throughput: 8.263680 Mbps
+  Mean delay:  7.531125 ms
+  Mean jitter:  0.189917 ms
+  Rx Packets: 4842
+Flow 15 (1.0.0.2:49167 -> 7.0.0.16:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555904
+  Throughput: 7.412053 Mbps
+  Mean delay:  7.901606 ms
+  Mean jitter:  0.092760 ms
+  Rx Packets: 4343
+Flow 16 (1.0.0.2:49168 -> 7.0.0.17:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.915413 ms
+  Mean jitter:  0.093014 ms
+  Rx Packets: 4340
+Flow 17 (1.0.0.2:49169 -> 7.0.0.18:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.901051 ms
+  Mean jitter:  0.092122 ms
+  Rx Packets: 4340
+Flow 18 (1.0.0.2:49170 -> 7.0.0.19:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555392
+  Throughput: 7.405227 Mbps
+  Mean delay:  7.917778 ms
+  Mean jitter:  0.091001 ms
+  Rx Packets: 4339
+Flow 19 (1.0.0.2:49171 -> 7.0.0.20:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555776
+  Throughput: 7.410347 Mbps
+  Mean delay:  7.911204 ms
+  Mean jitter:  0.090430 ms
+  Rx Packets: 4342
+Flow 20 (1.0.0.2:49172 -> 7.0.0.21:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   555520
+  Throughput: 7.406933 Mbps
+  Mean delay:  7.887835 ms
+  Mean jitter:  0.092316 ms
+  Rx Packets: 4340
+Flow 21 (1.0.0.2:49173 -> 7.0.0.22:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.493472 ms
+  Mean jitter:  1.097705 ms
+  Rx Packets: 498
+Flow 22 (1.0.0.2:49174 -> 7.0.0.23:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.924947 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 23 (1.0.0.2:49175 -> 7.0.0.24:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.503548 ms
+  Mean jitter:  1.097705 ms
+  Rx Packets: 498
+Flow 24 (1.0.0.2:49176 -> 7.0.0.25:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.917597 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 25 (1.0.0.2:49177 -> 7.0.0.26:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.887010 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 26 (1.0.0.2:49178 -> 7.0.0.27:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.924302 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 27 (1.0.0.2:49179 -> 7.0.0.28:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.893285 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 28 (1.0.0.2:49180 -> 7.0.0.29:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.521226 ms
+  Mean jitter:  1.097705 ms
+  Rx Packets: 498
+Flow 29 (1.0.0.2:49181 -> 7.0.0.30:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.573434 ms
+  Mean jitter:  1.096880 ms
+  Rx Packets: 498
+Flow 30 (1.0.0.2:49182 -> 7.0.0.31:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.517748 ms
+  Mean jitter:  1.097669 ms
+  Rx Packets: 498
+Flow 31 (1.0.0.2:49183 -> 7.0.0.32:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.573040 ms
+  Mean jitter:  1.096845 ms
+  Rx Packets: 498
+Flow 32 (1.0.0.2:49184 -> 7.0.0.33:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  277.089535 ms
+  Mean jitter:  1.096916 ms
+  Rx Packets: 498
+Flow 33 (1.0.0.2:49185 -> 7.0.0.34:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  277.035820 ms
+  Mean jitter:  1.096916 ms
+  Rx Packets: 498
+Flow 34 (1.0.0.2:49186 -> 7.0.0.35:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  277.096455 ms
+  Mean jitter:  1.096916 ms
+  Rx Packets: 498
+Flow 35 (1.0.0.2:49187 -> 7.0.0.36:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.890703 ms
+  Mean jitter:  1.096988 ms
+  Rx Packets: 498
+Flow 36 (1.0.0.2:49188 -> 7.0.0.37:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  277.104488 ms
+  Mean jitter:  1.096916 ms
+  Rx Packets: 498
+Flow 37 (1.0.0.2:49189 -> 7.0.0.38:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.669211 ms
+  Mean jitter:  1.097490 ms
+  Rx Packets: 498
+Flow 38 (1.0.0.2:49190 -> 7.0.0.39:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.672689 ms
+  Mean jitter:  1.097490 ms
+  Rx Packets: 498
+Flow 39 (1.0.0.2:49191 -> 7.0.0.40:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.700300 ms
+  Mean jitter:  1.097490 ms
+  Rx Packets: 498
+Flow 40 (1.0.0.2:49192 -> 7.0.0.41:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   637440
+  Throughput: 8.499200 Mbps
+  Mean delay:  276.664729 ms
+  Mean jitter:  1.097490 ms
+  Rx Packets: 498
+
+
+  Mean flow throughput: 7.996459
+  Mean flow delay: 142.330675

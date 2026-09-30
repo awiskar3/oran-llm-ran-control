@@ -1,0 +1,22 @@
+{
+  "label": "interference_heavy",
+  "description": "Multiple close gNBs with high inter-cell interference",
+  "example": "cttc-nr-demo",
+  "params": {
+    "gNbNum": 3,
+    "ueNumPergNb": 20,
+    "bandwidthBand1": "40e6",
+    "totalTxPower": 43,
+    "ueSpeed": 3,
+    "interSiteDistance": 100,
+    "RngRun": 1,
+    "outputDir": "/home/adhyadesh/Documents/oran-llm-ran-control/data/interference_heavy/20260926-214224_run1",
+    "simTag": "kpis"
+  },
+  "rng_run": 1,
+  "run_index": 1,
+  "timestamp": "20260926-214224",
+  "command": "cttc-nr-demo --gNbNum=3 --ueNumPergNb=20 --bandwidthBand1=40e6 --totalTxPower=43 --ueSpeed=3 --interSiteDistance=100 --RngRun=1 --outputDir=/home/adhyadesh/Documents/oran-llm-ran-control/data/interference_heavy/20260926-214224_run1 --simTag=kpis",
+  "returncode": 0,
+  "duration_sec": 2518.51
+}

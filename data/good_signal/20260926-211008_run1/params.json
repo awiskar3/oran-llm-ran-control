@@ -1,0 +1,22 @@
+{
+  "label": "good_signal",
+  "description": "Strong signal, light load \u2014 few UEs near a gNB",
+  "example": "cttc-nr-demo",
+  "params": {
+    "gNbNum": 1,
+    "ueNumPergNb": 4,
+    "bandwidthBand1": "100e6",
+    "totalTxPower": 43,
+    "ueSpeed": 0,
+    "interSiteDistance": 200,
+    "RngRun": 1,
+    "outputDir": "/home/adhyadesh/Documents/oran-llm-ran-control/data/good_signal/20260926-211008_run1",
+    "simTag": "kpis"
+  },
+  "rng_run": 1,
+  "run_index": 1,
+  "timestamp": "20260926-211008",
+  "command": "cttc-nr-demo --gNbNum=1 --ueNumPergNb=4 --bandwidthBand1=100e6 --totalTxPower=43 --ueSpeed=0 --interSiteDistance=200 --RngRun=1 --outputDir=/home/adhyadesh/Documents/oran-llm-ran-control/data/good_signal/20260926-211008_run1 --simTag=kpis",
+  "returncode": 0,
+  "duration_sec": 14.43
+}

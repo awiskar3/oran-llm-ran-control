@@ -1,0 +1,76 @@
+Flow 1 (1.0.0.2:49153 -> 7.0.0.2:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   766720
+  Throughput: 10.222933 Mbps
+  Mean delay:  0.921936 ms
+  Mean jitter:  0.119928 ms
+  Rx Packets: 5990
+Flow 2 (1.0.0.2:49154 -> 7.0.0.3:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   767744
+  Throughput: 10.236587 Mbps
+  Mean delay:  0.285023 ms
+  Mean jitter:  0.030039 ms
+  Rx Packets: 5998
+Flow 3 (1.0.0.2:49155 -> 7.0.0.4:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   766720
+  Throughput: 10.222933 Mbps
+  Mean delay:  0.983437 ms
+  Mean jitter:  0.119925 ms
+  Rx Packets: 5990
+Flow 4 (1.0.0.2:49156 -> 7.0.0.5:1234) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   768000
+  TxOffered:  10.240000 Mbps
+  Rx Bytes:   767744
+  Throughput: 10.236587 Mbps
+  Mean delay:  0.276083 ms
+  Mean jitter:  0.030036 ms
+  Rx Packets: 5998
+Flow 5 (1.0.0.2:49157 -> 7.0.0.6:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   2924800
+  Throughput: 38.997333 Mbps
+  Mean delay:  110.785725 ms
+  Mean jitter:  0.294556 ms
+  Rx Packets: 2285
+Flow 6 (1.0.0.2:49158 -> 7.0.0.7:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   2923520
+  Throughput: 38.980267 Mbps
+  Mean delay:  110.826436 ms
+  Mean jitter:  0.293065 ms
+  Rx Packets: 2284
+Flow 7 (1.0.0.2:49159 -> 7.0.0.8:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   2924800
+  Throughput: 38.997333 Mbps
+  Mean delay:  110.695759 ms
+  Mean jitter:  0.291377 ms
+  Rx Packets: 2285
+Flow 8 (1.0.0.2:49160 -> 7.0.0.9:1235) proto UDP
+  Tx Packets: 6000
+  Tx Bytes:   7680000
+  TxOffered:  102.400000 Mbps
+  Rx Bytes:   2924800
+  Throughput: 38.997333 Mbps
+  Mean delay:  110.728145 ms
+  Mean jitter:  0.292829 ms
+  Rx Packets: 2285
+
+
+  Mean flow throughput: 24.611413
+  Mean flow delay: 55.687818
