@@ -1,6 +1,6 @@
 # Level 2 planning: decision making (knob control)
 
-Date: 2026-09-30. Status: planned, nothing implemented yet.
+Date: 2026-09-30. Status: M0, M1 code and M2 done; the 60-task dataset is being generated.
 
 ## Guiding decision
 
@@ -152,3 +152,13 @@ Full tables are in `m0_probe.md`. Setup: 8 degraded L1 scenarios, 155 simulation
   - `normal`, `coverage` and `interference` could draw 50 + 80 = 130 MHz, which is over budget. They now draw bw2 within budget.
   - `coverage` power could go down to 18 dBm, below the 20 dBm knob minimum. It's now 20–26 dBm.
 - **Target:** 15 tasks per environment type, 60 in all.
+
+## M2 design as implemented
+
+- **Prompt:** L1-style KPM report, current knobs (bandwidths in MHz, offsets as a per-cell list, Cell 1 first), knob schema from `KNOBS`, the 120 MHz budget and the PRB rule with its formula, the intent text. The model answers with a JSON object of only the knobs it changes (`max_tokens` 256).
+- **Parsing is lenient on format, strict on values:** the first balanced JSON object in the reply; bandwidths in MHz or Hz; unit suffixes like "100 MHz" are stripped; offsets as a list, a comma string or a `{cell: dB}` map; scheduler names are case-insensitive. The merged knobs must then pass `sim.validate_knobs`.
+- **Invalid answers are not applied.** The network keeps its current knobs, so the task counts as a failure with gain 0. A proposal whose simulation crashes counts as the worst metric value.
+- **Two phases:** all LLM answers first (appended to `results/level2/<model>.jsonl`), then all valid proposals simulated with `run_many`, and the rows are rewritten with scores. Both phases resume.
+- **Gain** is floored at −1 so one catastrophic answer can't dominate the mean.
+- **Baselines in the report:** no-op; a random oracle candidate (expected success = `frac_meet`, expected gain = mean candidate gain); oracle best; oracle minimal. Plus success by environment type and by intent family, and McNemar against each model's base.
+- **Checked** on the 4 smoke tasks with fake answers: the oracle-minimal knobs, written as LLM JSON, re-simulate to 4/4 success; empty, garbage and over-budget answers are handled.

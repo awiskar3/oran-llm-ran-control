@@ -6,7 +6,7 @@ How mature are LLMs, both O-RAN-specialized and general-purpose, at O-RAN? We ev
 |---|---|---|---|
 | **L0: Knowledge** | Does the model know O-RAN specs? | ORANBench (1,500 MCQs from ORAN-Bench-13K, arXiv 2407.06245) | accuracy per difficulty |
 | **L1: Interpretation** | Given a KPM report from a 5G RAN, can it diagnose the network state? | ns-3 / 5G-LENA scenarios with a known root cause | accuracy, macro-F1, confusion matrix |
-| **L2: Decision making** | Given KPMs, an intent and control knobs, can it choose knob values that make the network meet the intent? | closed loop: LLM proposes knobs, ns-3 re-simulates | validity, intent success, knob precision |
+| **L2: Decision making** | Given KPMs, an intent and control knobs, can it choose knob values that make the network meet the intent? | simulated tasks: the LLM proposes knobs once, ns-3 re-simulates (v1) | intent success, valid-answer rate, normalised gain vs. an oracle |
 
 ## Layout
 
@@ -14,15 +14,50 @@ How mature are LLMs, both O-RAN-specialized and general-purpose, at O-RAN? We ev
 configs/models.yaml         model registry: ORANSight-2.0 / Tele-LLM fine-tunes paired with their base models
 sim/oran-kpm-scenario.cc    ns-3 program (derived from cttc-nr-demo) that emits per-UE E2SM-KPM-like JSON
 src/oranllm/sim.py          simulator wrapper, knob definitions, result cache
-src/oranllm/scenarios.py    randomised generators for the L1 root-cause classes
+src/oranllm/scenarios.py    randomised generators for the root-cause classes (L1 labels, L2 environments)
 src/oranllm/kpm.py          KPM summaries, symptom checks, LLM-facing report text
 src/oranllm/llm.py          llama.cpp server manager + chat client
+src/oranllm/intents.py      L2 intents: spec, text, metric, check, normalised gain
 src/oranllm/stats.py        Wilson CI, exact McNemar
 src/level0_eval.py          L0: ORANBench MCQ evaluation
 src/level1_generate.py      L1: builds data/level1/scenarios.jsonl (simulate, verify symptoms)
 src/level1_eval.py          L1: KPM-diagnosis evaluation + decision-tree/majority baselines
+src/level2_probe.py         L2 M0: simulator feasibility probe for knob control
+src/level2_generate.py      L2 M1: builds data/level2/tasks.jsonl (no-op sim, oracle, intent choice)
+src/level2_eval.py          L2 M2: knob-control evaluation (LLM answers, re-simulation, baselines, McNemar)
+reports/level2planning/     L2 plan, decisions log, M0 probe results
 scripts/setup.sh            ns-3 + 5G-LENA + scenario + llama.cpp + weights
 ```
+
+## Milestones
+
+Each milestone is one commit on `main`.
+
+### Level 1: interpretation
+
+| Milestone | What it covers | Status |
+|---|---|---|
+| L1-M1: Simulator and harness | KPM scenario program, simulator wrapper with cache, llama.cpp harness | Done (`18a9d9a`) |
+| L1-M2: Evaluator | Prompt, label parsing, direct and CoT modes, report with baselines and McNemar | Done (`9edef49`) |
+| L1-M3: Dataset | 200 scenarios, 40 per class, kept only when the root cause is visible in the KPIs | Done (`cbcd850`) |
+| L1-M4: Leak removal | Every class uses 2 or 3 cells, split 50/50; the cell-count baseline drops to 0.155 | Done (`42614b3`) |
+| L1-M5: Regenerate dataset | Rebuild with strongest-cell attachment (the current data predates it) | To do |
+| L1-M6: Model runs | All model pairs, direct and CoT | To do (GPU machine) |
+
+Baselines on the current dataset: decision tree 0.985, majority class 0.200, cell count only 0.155.
+
+### Level 2: decision making (v1)
+
+v1 is kept simple: one answer per task, feasible single-condition intents, and the model and simulator on the same machine. Plan and decisions: `reports/level2planning/plan.md`.
+
+| Milestone | What it covers | Status |
+|---|---|---|
+| L2 planning | v1 scope and decisions log | Done (`f62c9e8`) |
+| L2-M0: Feasibility probe | Strongest-cell attachment; checks that knob changes leave the environment fixed, runs are deterministic, every knob moves the KPIs; timing | Done (`97ef294`) |
+| L2-M1: Dataset | Intents, knob validator, generator (about 22 one-knob + 30 random oracle configs per task) | Code done (`63c8b73`); dataset (60 tasks, ~13 h) not generated |
+| L2-M2: Evaluator | `src/level2_eval.py`: prompt, JSON parsing, validation, re-simulation, scoring, no-op/random/oracle baselines | Done; checked on 4 smoke tasks |
+| L2-M3: Model runs | All model pairs on the 60 tasks | To do (GPU machine) |
+| L2 v2+ | Feedback loop, impossible intents, multi-condition intents, energy intent, CoT, extra metrics | Later, one at a time |
 
 ## Setup
 
@@ -45,6 +80,16 @@ Note that in `cttc-nr-demo` every UE is dropped inside a 3 m × 3 m square next 
 .venv/bin/python src/level1_eval.py --show-prompt       # inspect the prompt
 .venv/bin/python src/level1_eval.py --models qwen2.5-7b,qwen2.5-7b-oransight [--cot]
 .venv/bin/python src/level1_eval.py --report            # -> results/level1/summary.md
+```
+
+```bash
+# Level 2: build the dataset (slow, resumable; simulations are cached in data/sim_cache/)
+.venv/bin/python src/level2_generate.py --per-env 15
+
+# Level 2: evaluate (the LLM answers every task first, then all proposals are re-simulated in parallel)
+.venv/bin/python src/level2_eval.py --show-prompt
+.venv/bin/python src/level2_eval.py --models qwen2.5-7b,qwen2.5-7b-oransight
+.venv/bin/python src/level2_eval.py --report           # -> results/level2/summary.md
 ```
 
 Results are appended per question/sample to `results/level<N>/<model>.jsonl`, so an interrupted run resumes where it stopped.
