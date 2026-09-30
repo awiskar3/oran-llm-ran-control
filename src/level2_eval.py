@@ -4,7 +4,8 @@
 Each task in data/level2/tasks.jsonl is a degraded ns-3/5G-LENA environment,
 its current knob settings, the per-UE KPM report they produce, and one
 single-constraint intent that the current settings fail and at least one
-oracle configuration meets (see level2_generate.py).
+oracle configuration meets without harming the other slice, both by more
+than the environment's measured noise band (see level2_generate.py).
 
 The LLM sees the KPM report, the current knobs, the knob schema and the
 intent, and answers with a JSON object holding only the knobs it changes.
@@ -13,8 +14,13 @@ in the same environment (same RngRun, UEs and traffic); the intent is then
 checked on the new report.
 
 Metrics per model:
-  * success: intent met after re-simulation (Wilson 95% CI; exact McNemar
-    against the base model declared in configs/models.yaml)
+  * success: intent met after re-simulation AND no harm, i.e. no guarded
+    slice lost more than intents.NO_HARM_DROP of its delivered ratio vs. the
+    no-op (Wilson 95% CI; exact McNemar against the base model declared in
+    configs/models.yaml). The prompt states the no-harm rule.
+  * met:     intent met, ignoring harm; harmed = met but not success.
+  * robust:  success with the threshold tightened by the task's noise margin,
+    i.e. not a pass that a 1-2 ms traffic-timing shift could undo.
   * valid:   the answer parses and passes sim.validate_knobs. An invalid
     answer is not applied, so the network keeps its current knobs (a failure
     with gain 0).
@@ -72,6 +78,7 @@ Constraints:
   Narrow carriers therefore need a low numerology.
 
 Operator intent: {intent}
+Side constraint: {guard}
 
 Choose new settings so that the network meets the intent.
 Respond with only a JSON object containing the knobs you change and their new values,
@@ -124,7 +131,7 @@ def build_prompt(task):
         report=kpm.to_text(task["noop"]["report"]),
         current="\n".join(f"- {k}: {json.dumps(v)}" for k, v in cur.items()),
         schema=schema_text(n), budget=sim.MAX_TOTAL_BANDWIDTH / 1e6, min_prbs=sim.MIN_PRBS,
-        intent=task["intent"]["text"], example=EXAMPLE)
+        intent=task["intent"]["text"], guard=intents.guard_text(task["intent"]), example=EXAMPLE)
 
 
 # --- answer parsing ------------------------------------------------------------
@@ -258,8 +265,14 @@ def score_row(row, task, report=None):
     else:
         v = intents.value(it, report)
         row["summary"] = kpm.summary(report)
+        row["harm"] = intents.harm(it, report, task["noop"]["report"])
     row["value"] = v
-    row["success"] = bool(row["valid"] and intents.meets(it, v))
+    row["met"] = bool(row["valid"] and intents.meets(it, v))
+    # a crashed simulation is already a failure, so harm only needs checking on real reports
+    row["success"] = row["met"] and not row.get("harm")
+    margin = task.get("noise", {}).get("margin")
+    row["robust"] = bool(row["success"] and report is not None and "error" not in report and margin is not None
+                         and intents.robust_meets(it, report, margin))
     row["gain"] = max(GAIN_FLOOR, intents.gain(it, v, v_noop, v_best))
     row["n_changed"] = n_changed(row["knobs"], task["knobs"]) if row["valid"] else 0
     return row
@@ -291,37 +304,38 @@ def score(df):
     k, n = int(df.success.sum()), len(df)
     lo, hi = wilson(k, n)
     return {"n": n, "success": k / n if n else math.nan, "ci95": f"[{lo:.3f}, {hi:.3f}]",
+            "met": df.met.mean(), "harmed": (df.met & ~df.success).mean(), "robust": df.robust.mean(),
             "valid": df.valid.mean(), "gain": df.gain.mean(),
             "knobs_changed": df.n_changed[df.valid].mean() if df.valid.any() else math.nan}
 
 
 def baselines(tasks):
     rows = []
-    noop = pd.DataFrame([{"success": False, "valid": True, "gain": 0.0, "n_changed": 0}
-                         for _ in tasks])
+    noop = pd.DataFrame([{"success": False, "met": False, "robust": False, "valid": True,
+                          "gain": 0.0, "n_changed": 0} for _ in tasks])
     rows.append({"model": "no-op (keep current knobs)", "family": "baseline", **score(noop)})
 
-    # expected success/gain of one uniformly random oracle candidate per task
-    succ, gain, ch = [], [], []
-    for t in tasks:
-        ok = [c for c in t["candidates"] if not c.get("error")]
-        it, vn, vb = t["intent"], t["noop"]["value"], t["oracle"]["best_value"]
-        succ.append(t["oracle"]["n_meet"] / t["oracle"]["n_configs"])
-        gain.append(sum(max(GAIN_FLOOR, intents.gain(it, c["value"], vn, vb)) for c in ok)
-                    / t["oracle"]["n_configs"])
-        ch.append(sum(n_changed(c["knobs"], t["knobs"]) for c in t["candidates"]) / len(t["candidates"]))
+    def cand_row(t, c):
+        if c.get("error"):
+            return {"success": False, "met": False, "robust": False, "valid": True,
+                    "gain": GAIN_FLOOR, "n_changed": n_changed(c["knobs"], t["knobs"])}
+        return {"success": c.get("success", c["meets"]), "met": c["meets"], "robust": c.get("robust", False),
+                "valid": True, "n_changed": n_changed(c["knobs"], t["knobs"]),
+                "gain": max(GAIN_FLOOR, intents.gain(t["intent"], c["value"], t["noop"]["value"],
+                                                     t["oracle"]["best_value"]))}
+
+    # expected scores of one uniformly random oracle candidate per task
+    per_task = [pd.DataFrame([cand_row(t, c) for c in t["candidates"]]).astype(float).mean() for t in tasks]
+    exp = pd.DataFrame(per_task).mean()
     n = len(tasks)
-    lo, hi = wilson(round(sum(succ)), n)
+    lo, hi = wilson(round(exp.success * n), n)
     rows.append({"model": "random oracle candidate (expected)", "family": "baseline", "n": n,
-                 "success": sum(succ) / n, "ci95": f"~[{lo:.3f}, {hi:.3f}]", "valid": 1.0,
-                 "gain": sum(gain) / n, "knobs_changed": sum(ch) / n})
-    for name, kkey in (("oracle best", "best_knobs"), ("oracle minimal", "minimal_knobs")):
-        df = pd.DataFrame([{
-            "success": True, "valid": True,
-            "gain": 1.0 if kkey == "best_knobs" else max(GAIN_FLOOR, intents.gain(
-                t["intent"], next(c["value"] for c in t["candidates"] if c["knobs"] == t["oracle"][kkey]),
-                t["noop"]["value"], t["oracle"]["best_value"])),
-            "n_changed": n_changed(t["oracle"][kkey], t["knobs"])} for t in tasks])
+                 "success": exp.success, "ci95": f"~[{lo:.3f}, {hi:.3f}]", "met": exp.met,
+                 "harmed": exp.met - exp.success, "robust": exp.robust, "valid": 1.0,
+                 "gain": exp.gain, "knobs_changed": exp.n_changed})
+    for name, kkey in (("oracle best (intent metric)", "best_knobs"), ("oracle minimal", "minimal_knobs")):
+        df = pd.DataFrame([cand_row(t, next(c for c in t["candidates"] if c["knobs"] == t["oracle"][kkey]))
+                           for t in tasks])
         rows.append({"model": name, "family": "baseline", **score(df)})
     return rows
 
@@ -347,8 +361,8 @@ def report(tasks, registry):
             print(f"{tag}: not scored yet - rerun with --models {tag}")
             continue
         df = df[df.id.isin(ids) & df.success.notna()].drop_duplicates("id").set_index("id")
-        df["success"] = df.success.astype(bool)
-        df["valid"] = df.valid.astype(bool)
+        for c in ("success", "met", "robust", "valid"):
+            df[c] = df[c].astype(bool)
         runs[tag] = df
         rows.append({"model": tag, "family": registry.get(tag, {}).get("family", "?"),
                      **score(df), "sec_per_task": df.latency_s.mean()})
@@ -372,9 +386,12 @@ def report(tasks, registry):
     fams = pd.Series([t["intent"]["family"] for t in tasks]).value_counts().to_dict()
     md = ["# Level 2 — knob control results (v1: single shot, single constraint)", "",
           f"{len(tasks)} tasks; environments {envs}; intents {fams}.",
-          "success = intent met after re-simulation; valid = answer parses and passes the knob "
-          f"validator (invalid answers are not applied); gain = normalised gain vs. the oracle best, "
-          f"floored at {GAIN_FLOOR:g}; knobs_changed = mean over valid answers.", "",
+          "success = intent met after re-simulation and no other slice lost more than "
+          f"{round(100 * intents.NO_HARM_DROP)} points of delivered traffic; met = intent met, ignoring harm; "
+          "harmed = met but not success; robust = success that also clears the threshold by the task's "
+          "noise margin; valid = answer parses and passes the knob validator (invalid answers are not "
+          f"applied); gain = normalised gain vs. the oracle best, floored at {GAIN_FLOOR:g}; "
+          "knobs_changed = mean over valid answers.", "",
           table.to_markdown(index=False, floatfmt=".3f"), ""]
     if not pairs.empty:
         md += ["## Fine-tuned vs. base (paired, exact McNemar on success)", "",

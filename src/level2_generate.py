@@ -5,8 +5,12 @@ For each degraded environment type (the L1 root-cause samplers):
   1. sample an environment and simulate it with its current knobs (the no-op);
   2. run the oracle: a one-knob-at-a-time sweep plus --n-random random
      multi-knob changes, all within the valid knob space;
-  3. pick one single-constraint intent (family + threshold level from
-     oranllm.intents) that the no-op fails and at least one oracle config meets.
+  3. measure the noise band: re-run the unchanged network with the traffic start
+     shifted by a few ms (intents.NOISE_SHIFTS_MS);
+  4. pick one single-constraint intent (family + threshold level from
+     oranllm.intents) that the no-op fails by more than the noise band, and that
+     at least one oracle config meets by more than the noise band without
+     harming the other slice (intents.harm).
 Environments where no such intent exists are rejected.
 
 Output: data/level2/tasks.jsonl, appended one task at a time (the run resumes;
@@ -125,15 +129,24 @@ def n_changed(a, b):
     return sum(a[k] != b[k] for k in sim.KNOBS)
 
 
-def choose_intent(task_id, env_type, starved, noop_report, cand):
-    """Pick (intent, stats) the no-op fails and some candidate meets, or None."""
+def shift_start(env, ms):
+    t = int(str(env["appStartTime"]).removesuffix("ms"))
+    return {**env, "appStartTime": f"{t + ms}ms"}
+
+
+def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
+    """Pick an intent the no-op robustly fails and some candidate robustly meets
+    without harm, or None."""
     options = {}
     for fam in intents.families_for(env_type, starved):
+        m = intents.noise(fam, noop_report, probes)
         for x in intents.FAMILIES[fam]["levels"]:
             it = intents.make(fam, x)
-            if intents.meets(it, intents.value(it, noop_report)):
+            if not intents.robust_fails(it, noop_report, m) or any(
+                    intents.meets(it, intents.value(it, p)) for p in probes):
                 continue
-            if any(c["report"] and intents.meets(it, intents.value(it, c["report"])) for c in cand):
+            if any(c["report"] and intents.robust_meets(it, c["report"], m)
+                   and not intents.harm(it, c["report"], noop_report) for c in cand):
                 options.setdefault(fam, []).append(x)
     if not options:
         return None
@@ -142,11 +155,15 @@ def choose_intent(task_id, env_type, starved, noop_report, cand):
     return intents.make(fam, rng.choice(options[fam]))
 
 
-def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports):
+def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports, probes):
     cand = [{"knobs": k, "report": None if "error" in r else r} for k, r in zip(cand_knobs, cand_reports)]
-    it = choose_intent(task_id, env_type, starved, noop, cand)
+    probes = [p for p in probes if "error" not in p]
+    if len(probes) < len(intents.NOISE_SHIFTS_MS):
+        return None
+    it = choose_intent(task_id, env_type, starved, noop, cand, probes)
     if it is None:
         return None
+    margin = intents.noise(it["family"], noop, probes)
     v_noop = intents.value(it, noop)
     better_low = intents.FAMILIES[it["family"]]["better"] == "lower"
     rows = []
@@ -155,20 +172,26 @@ def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, ca
             rows.append({"knobs": c["knobs"], "error": True})
             continue
         v = intents.value(it, c["report"])
-        rows.append({"knobs": c["knobs"], "value": v, "meets": intents.meets(it, v),
+        harm = intents.harm(it, c["report"], noop)
+        rows.append({"knobs": c["knobs"], "value": v, "meets": intents.meets(it, v), "harm": harm,
+                     "success": intents.meets(it, v) and not harm,
+                     "robust": intents.robust_meets(it, c["report"], margin) and not harm,
                      "summary": kpm.summary(c["report"])})
     ok = [r for r in rows if not r.get("error")]
     best = (min if better_low else max)(ok, key=lambda r: r["value"])
-    meeting = [r for r in ok if r["meets"]]
-    minimal = min(meeting, key=lambda r: (n_changed(r["knobs"], base),
+    meeting = [r for r in ok if r["success"]]
+    minimal = min((r for r in ok if r["robust"]), key=lambda r: (n_changed(r["knobs"], base),
                                           r["value"] if better_low else -r["value"]))
     return {
         "id": task_id, "env_type": env_type, "seed": seed, "starved_slice": starved,
         "env": env, "knobs": base,
         "intent": {**it, "text": intents.text(it)},
         "noop": {"value": v_noop, "summary": kpm.summary(noop), "report": noop},
+        "noise": {"margin": margin, "shifts_ms": intents.NOISE_SHIFTS_MS,
+                  "probe_values": [intents.value(it, p) for p in probes]},
         "oracle": {"n_configs": len(rows), "n_errors": len(rows) - len(ok),
                    "n_meet": len(meeting), "frac_meet": len(meeting) / len(rows),
+                   "n_robust": sum(r["robust"] for r in ok),
                    "best_value": best["value"], "best_knobs": best["knobs"],
                    "minimal_knobs": minimal["knobs"],
                    "minimal_n_changed": n_changed(minimal["knobs"], base)},
@@ -229,24 +252,29 @@ def main():
                 else:
                     reject(rejected_path, tid, "no-op error" if "error" in r else "already healthy")
 
-            # 2. oracle for the surviving environments, all in one parallel batch
+            # 2. noise probes and oracle for the surviving environments, in one parallel batch
             jobs = []
             for (tid, _, _, env, knobs), _ in live:
                 cands = oracle_candidates(tid, knobs, env["gNbNum"], args.n_random)
                 jobs.append(cands)
             flat = [{**live[i][0][3], **k} for i, cands in enumerate(jobs) for k in cands]
+            n_oracle = len(flat)
+            flat += [{**shift_start(env, ms), **knobs} for (_, _, _, env, knobs), _ in live
+                     for ms in intents.NOISE_SHIFTS_MS]
             print(f"[{time.time() - t0:.0f}s] {env_type}: {len(live)}/{len(batch)} envs degraded, "
-                  f"{len(flat)} oracle sims", flush=True)
+                  f"{n_oracle} oracle + {len(flat) - n_oracle} noise sims", flush=True)
             reports = sim.run_many(flat, workers=args.workers)
+            n_sh = len(intents.NOISE_SHIFTS_MS)
+            probe_reps = [reports[n_oracle + i * n_sh:n_oracle + (i + 1) * n_sh] for i in range(len(live))]
 
             # 3. choose intents and write tasks
             pos = 0
-            for ((tid, s, starved, env, knobs), noop), cands in zip(live, jobs):
+            for ((tid, s, starved, env, knobs), noop), cands, probes in zip(live, jobs, probe_reps):
                 reps = reports[pos:pos + len(cands)]
                 pos += len(cands)
                 if have.get(env_type, 0) >= args.per_env:
                     break
-                task = build_task(tid, env_type, s, starved, env, knobs, noop, cands, reps)
+                task = build_task(tid, env_type, s, starved, env, knobs, noop, cands, reps, probes)
                 if task is None:
                     reject(rejected_path, tid, "no feasible intent")
                     continue
@@ -255,7 +283,8 @@ def main():
                 have[env_type] = have.get(env_type, 0) + 1
                 o = task["oracle"]
                 print(f"  {tid}: {task['intent']['text']}  no-op={task['noop']['value']:.3g} "
-                      f"best={o['best_value']:.3g}  meet {o['n_meet']}/{o['n_configs']}", flush=True)
+                      f"best={o['best_value']:.3g}  margin={task['noise']['margin']:.3g}  "
+                      f"meet {o['n_meet']}/{o['n_configs']}", flush=True)
         print(f"{env_type}: {have.get(env_type, 0)} tasks", flush=True)
     print(f"done in {time.time() - t0:.0f}s: {have}")
 
