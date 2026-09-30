@@ -1,6 +1,6 @@
 # Level 2 planning: decision making (knob control)
 
-Date: 2026-09-30. Status: M0, M1 code and M2 done; the 60-task dataset is being generated.
+Date: 2026-09-30. Status: M0, M1 code, M2 and the correctness check (no-harm + noise band) done; the 60-task dataset is being generated.
 
 ## Guiding decision
 
@@ -162,3 +162,27 @@ Full tables are in `m0_probe.md`. Setup: 8 degraded L1 scenarios, 155 simulation
 - **Gain** is floored at −1 so one catastrophic answer can't dominate the mean.
 - **Baselines in the report:** no-op; a random oracle candidate (expected success = `frac_meet`, expected gain = mean candidate gain); oracle best; oracle minimal. Plus success by environment type and by intent family, and McNemar against each model's base.
 - **Checked** on the 4 smoke tasks with fake answers: the oracle-minimal knobs, written as LLM JSON, re-simulate to 4/4 success; empty, garbage and over-budget answers are handled.
+
+## Checking whether a proposal is correct (decided 2026-09-30)
+
+Checking a proposal means re-simulating it and testing the intent. That's exact, because the simulator is deterministic. The 4 smoke tasks showed two ways a "pass" could still be wrong, and the user chose two fixes, A and B. Multi-seed checks (C) and right-knob-family checks (D) wait for v2.
+
+**A. No-harm guard.**
+- A proposal succeeds only if the intent is met **and** no guarded slice loses more than 5 points of its delivered/offered ratio compared with the no-op.
+- Guarded slices: eMBB for `urllc_delay`, URLLC for `embb_delivery`, both for `sinr_coverage`.
+- The prompt states the rule as a side constraint.
+- The report still shows `met` (the intent alone) and `harmed` (met but not success).
+- The generator only keeps intent levels that some oracle config meets without harm, so strict success is always achievable.
+
+**B. Noise band.**
+- *What prompted it.* In the M0 and smoke data, changing only the *other* carrier's numerology moved the untouched slice a lot, e.g. eMBB delivery 0.63 → 0.32 or → 0.81 when only the URLLC carrier changed.
+- *Is that noise?* To find out, the no-op was re-run with the traffic start shifted by −1, +1 and +2 ms. That changes nothing about the network, only the timing. Delivery moved by ≤ 0.02 and delay by ≤ 5 % (slice_imbalance-1, coverage-1).
+- *Conclusion.* The cross-carrier effects are **real coupling** in 5G-LENA, not noise. Both UE types have both carriers configured, so a plausible (unverified) cause is shared control signalling. A single re-simulation is therefore a meaningful check.
+- *Measuring noise per task.* The generator re-runs each environment's no-op at those 3 start-time shifts and takes the noise margin from the spread. The unit depends on the family: relative for delay, absolute for delivery, and dB of the 90th-percentile-UE SINR for coverage. There is a floor of 2 % / 0.01 / 0.5 dB.
+- *Filtering intents.* An intent level is kept only if:
+  - the no-op fails it even with the threshold loosened by the margin, and so do all 3 probes;
+  - some oracle config meets it without harm even with the threshold tightened by the margin.
+- *What it costs.* 3 extra simulations per environment.
+- *What's stored.* `noise.margin` and the probe values go into each task. `oracle.minimal_knobs` is now the minimal *robust* fix.
+- *Evaluation.* The model is scored at the plain threshold. The report adds a `robust` column: the share of successes that also clear the threshold by the margin.
+- *Example.* On slice_imbalance-1 (eMBB ≥ 80 %, margin 0.01), 2 of the 4 oracle passes (0.805, 0.808) fall inside the band. The minimal robust fix is `numerologyBwp2=0`.
