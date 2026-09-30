@@ -15,6 +15,8 @@ Reference points (no LLM):
   * majority class (= chance, 0.20 with balanced classes)
   * decision tree on per-slice KPM aggregates, stratified 5-fold CV,
     i.e. how separable the classes are from the same data the LLM sees.
+  * decision tree on the cell count only: a leakage check that should stay
+    at chance, since every class has half 2-cell and half 3-cell scenarios.
 
     python src/level1_eval.py --show-prompt                 # print one prompt, no model
     python src/level1_eval.py --models qwen2.5-7b,qwen2.5-7b-oransight
@@ -130,10 +132,10 @@ FEATURES = ["n_cells", "rsrp", "sinr", "mcs", "bler", "nbr_gap",
             "embb_thr_ratio", "embb_loss", "embb_delay"]
 
 
-def tree_baseline(samples):
+def tree_baseline(samples, features=FEATURES):
     from sklearn.model_selection import StratifiedKFold, cross_val_predict
     from sklearn.tree import DecisionTreeClassifier
-    X = pd.DataFrame([s["summary"] for s in samples]).reindex(columns=FEATURES)
+    X = pd.DataFrame([s["summary"] for s in samples]).reindex(columns=features)
     X = X.fillna({"nbr_gap": 99}).fillna(-1)   # no neighbour => large gap; no data => -1
     y = [s["label"] for s in samples]
     cv = StratifiedKFold(5, shuffle=True, random_state=0)
@@ -161,6 +163,9 @@ def report(samples, registry):
     rows, runs = [], {}
     base = tree_baseline(samples)
     rows.append({"model": "decision-tree (5-fold CV)", "family": "baseline", **score(base)})
+    cells_only = tree_baseline(samples, ["n_cells"])
+    rows.append({"model": "cell-count only (leakage check)", "family": "baseline",
+                 **score(cells_only)})
     rows.append({"model": "majority class", "family": "baseline",
                  **score(base.assign(pred=base.label.mode()[0],
                                      correct=base.label == base.label.mode()[0]))})
