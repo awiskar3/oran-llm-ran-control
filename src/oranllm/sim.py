@@ -70,8 +70,18 @@ def _canon(params):
     return out
 
 
+def _sim_version():
+    """Hash of the simulator source, so editing it invalidates cached results."""
+    with open(os.path.join(REPO, "sim", "oran-kpm-scenario.cc"), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
+SIM_VERSION = _sim_version()
+
+
 def key(params):
-    return hashlib.sha1(json.dumps(_canon(params), sort_keys=True).encode()).hexdigest()[:16]
+    blob = json.dumps(_canon(params), sort_keys=True) + SIM_VERSION
+    return hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
 def run(params, timeout=1800, use_cache=True):
