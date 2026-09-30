@@ -34,11 +34,15 @@ KNOBS = {
                        "desc": "5G NR numerology (subcarrier spacing 15*2^mu kHz) of the URLLC carrier"},
     "numerologyBwp2": {"type": "int", "choices": [0, 1, 2, 3, 4],
                        "desc": "5G NR numerology of the eMBB carrier"},
-    "scheduler":      {"type": "str", "choices": ["RR", "PF", "MR", "Qos"],
-                       "desc": "MAC scheduler: RR round robin, PF proportional fair, MR max-rate, Qos QoS-aware"},
+    # "Qos" is left out: 5G-LENA's OFDMA QoS scheduler crashes in most scenarios (Level 2 M0).
+    "scheduler":      {"type": "str", "choices": ["RR", "PF", "MR"],
+                       "desc": "MAC scheduler: RR round robin, PF proportional fair, MR max-rate"},
 }
 # Combined spectrum budget: the operator owns at most this much across both carriers.
 MAX_TOTAL_BANDWIDTH = 120e6
+
+# A carrier with fewer PRBs than this never schedules anything.
+MIN_PRBS = 8
 
 DEFAULT_KNOBS = {
     "totalTxPower": 35,
@@ -49,6 +53,63 @@ DEFAULT_KNOBS = {
     "numerologyBwp2": 2,
     "scheduler": "RR",
 }
+
+
+def prbs(bandwidth, numerology):
+    """Number of PRBs on a carrier: BW / (12 subcarriers * 15 kHz * 2^mu)."""
+    return bandwidth / (12 * 15e3 * 2 ** numerology)
+
+
+def parse_offsets(value, n_cells):
+    """cellPowerOffsets as a list of n_cells floats ('' or missing entries = 0 dB)."""
+    if isinstance(value, (list, tuple)):
+        vals = [float(v) for v in value]
+    else:
+        vals = [float(t) for t in str(value).split(",") if t.strip() != ""]
+    return vals + [0.0] * (n_cells - len(vals))
+
+
+def format_offsets(vals):
+    """Canonical string form; all-zero offsets become '' so they share a cache entry."""
+    if all(v == 0 for v in vals):
+        return ""
+    return ",".join(f"{v:g}" for v in vals)
+
+
+def validate_knobs(knobs, n_cells):
+    """Check a full knob setting. Returns a list of problems (empty = valid)."""
+    errs = []
+    for k in KNOBS:
+        if k not in knobs:
+            errs.append(f"missing {k}")
+    for k, v in knobs.items():
+        spec = KNOBS.get(k)
+        if spec is None:
+            errs.append(f"unknown knob {k}")
+        elif k == "cellPowerOffsets":
+            try:
+                vals = parse_offsets(v, n_cells)
+            except (TypeError, ValueError):
+                errs.append(f"{k}: not a list of numbers: {v!r}")
+                continue
+            if len(vals) != n_cells:
+                errs.append(f"{k}: {len(vals)} values for {n_cells} cells")
+            if any(not spec["min"] <= x <= spec["max"] for x in vals):
+                errs.append(f"{k}: values must be in [{spec['min']}, {spec['max']}] dB")
+        elif "choices" in spec:
+            if v not in spec["choices"]:
+                errs.append(f"{k}={v!r} not in {spec['choices']}")
+        elif not isinstance(v, (int, float)) or not spec["min"] <= v <= spec["max"]:
+            errs.append(f"{k}={v!r} outside [{spec['min']}, {spec['max']}]")
+    if errs:
+        return errs
+    if knobs["bandwidthBand1"] + knobs["bandwidthBand2"] > MAX_TOTAL_BANDWIDTH:
+        errs.append(f"total bandwidth exceeds {MAX_TOTAL_BANDWIDTH / 1e6:.0f} MHz")
+    for b in ("1", "2"):
+        n = prbs(knobs["bandwidthBand" + b], knobs["numerologyBwp" + b])
+        if n < MIN_PRBS:
+            errs.append(f"carrier {b} has {n:.1f} PRBs (< {MIN_PRBS})")
+    return errs
 
 
 def binary():
