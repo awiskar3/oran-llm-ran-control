@@ -38,34 +38,38 @@ def _u(rng, a, b, nd=0):
 
 def sample(label, seed):
     rng = random.Random(f"{label}-{seed}")
+    # Every class uses 2 or 3 cells so the number of cells in the report carries
+    # no information about the label; only the inter-site distance differs.
+    n_cells = rng.choice([2, 3])
     p = dict(DEFAULT_KNOBS)
     p.update({"RngRun": seed, "ueSpeed": rng.choice([0, 0, 1.5, 3]),
               "simTime": "800ms", "appStartTime": "300ms",
               "packetSizeUll": 100, "packetSizeBe": 1252})
 
     if label == "normal":
-        p.update(gNbNum=rng.choice([1, 1, 2]), interSiteDistance=_u(rng, 400, 600),
+        p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 150, 300),
                  ueNumPergNb=_u(rng, 2, 6), ueDistance=_u(rng, 5, 25), ueAreaSize=_u(rng, 10, 30),
                  lambdaUll=_u(rng, 500, 2000), lambdaBe=_u(rng, 300, 1500),
                  totalTxPower=_u(rng, 35, 43),
                  bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
     elif label == "congestion":
         bw1, bw2 = rng.choice([10e6, 20e6]), rng.choice([10e6, 20e6])
-        p.update(gNbNum=1, interSiteDistance=500,
-                 ueNumPergNb=_u(rng, 10, 16), ueDistance=_u(rng, 5, 20), ueAreaSize=_u(rng, 10, 25),
+        p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 150, 300),
+                 ueNumPergNb=_u(rng, 8, 14), ueDistance=_u(rng, 5, 20), ueAreaSize=_u(rng, 10, 25),
                  lambdaUll=_u(rng, 12000, 25000), lambdaBe=_u(rng, 3000, 6000),
                  totalTxPower=_u(rng, 35, 43),
                  bandwidthBand1=bw1, bandwidthBand2=bw2,
                  numerologyBwp1=2 if bw1 >= 20e6 else 1, numerologyBwp2=1)
     elif label == "coverage":
-        p.update(gNbNum=1, interSiteDistance=500,
+        # Sites far enough apart that far UEs still attach to their own cell.
+        p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 450, 600),
                  ueNumPergNb=_u(rng, 2, 6), ueDistance=_u(rng, 140, 190), ueAreaSize=_u(rng, 20, 50),
                  lambdaUll=_u(rng, 500, 2000), lambdaBe=_u(rng, 300, 1500),
                  totalTxPower=_u(rng, 18, 26),
                  bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
     elif label == "interference":
         isd = _u(rng, 30, 60)
-        p.update(gNbNum=3, interSiteDistance=isd,
+        p.update(gNbNum=n_cells, interSiteDistance=isd,
                  ueNumPergNb=_u(rng, 3, 5), ueDistance=round(isd * rng.uniform(0.4, 0.5)),
                  ueAreaSize=max(3, round(isd * 0.1)),
                  lambdaUll=_u(rng, 1000, 3000), lambdaBe=_u(rng, 1500, 3000),
@@ -73,8 +77,8 @@ def sample(label, seed):
                  bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
     elif label == "slice_imbalance":
         starved = rng.choice(["urllc", "embb"])
-        p.update(gNbNum=1, interSiteDistance=500,
-                 ueNumPergNb=_u(rng, 8, 14), ueDistance=_u(rng, 5, 20), ueAreaSize=_u(rng, 10, 25),
+        p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 150, 300),
+                 ueNumPergNb=_u(rng, 8, 12), ueDistance=_u(rng, 5, 20), ueAreaSize=_u(rng, 10, 25),
                  totalTxPower=_u(rng, 35, 43))
         if starved == "urllc":
             p.update(lambdaUll=_u(rng, 15000, 30000), lambdaBe=_u(rng, 300, 1000),
