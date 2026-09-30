@@ -8,7 +8,7 @@ This is a research study on how mature LLMs are at O-RAN tasks. It compares O-RA
 
 - **L0: knowledge.** ORANBench multiple-choice questions. Code: `src/level0_eval.py`.
 - **L1: interpretation.** Diagnose the network state from a per-UE E2SM-KPM report produced by ns-3/5G-LENA. Code: `src/level1_generate.py` and `src/level1_eval.py`.
-- **L2: decision making.** Choose control knobs so the re-simulated network meets an intent. Not implemented yet; the knob space is `KNOBS` in `src/oranllm/sim.py`.
+- **L2: decision making.** Choose control knobs so the re-simulated network meets an intent. The dataset is built by `src/level2_generate.py`, with intents in `src/oranllm/intents.py` and the knob space in `KNOBS` in `src/oranllm/sim.py`. The evaluator is not written yet. Plan and decisions: `reports/level2planning/plan.md`.
 
 `docs/literature.md` has related work, model repo IDs, and quirks of the benchmark files.
 
@@ -24,6 +24,7 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 (cd ~/projects/ns-3-dev && ./ns3 build scratch/oran-kpm-scenario)
 
 .venv/bin/python src/level1_generate.py --per-class 40         # regenerate data/level1/scenarios.jsonl (slow: ~1 h of simulation)
+.venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~13 h of simulation, resumable)
 .venv/bin/python src/level0_eval.py --models <keys> | --report
 .venv/bin/python src/level1_eval.py --models <keys> [--cot] | --report | --show-prompt
 

@@ -11,7 +11,7 @@ per-UE KPM report is.
 
 import random
 
-from .sim import DEFAULT_KNOBS
+from .sim import DEFAULT_KNOBS, MAX_TOTAL_BANDWIDTH
 
 CLASSES = {
     "normal": "The network is healthy: good radio conditions and enough capacity; "
@@ -36,6 +36,13 @@ def _u(rng, a, b, nd=0):
     return round(v, nd) if nd else int(round(v))
 
 
+def _wide_carriers(rng):
+    """Generous carrier bandwidths that stay within the operator's spectrum budget."""
+    bw1 = rng.choice([40e6, 50e6])
+    bw2 = rng.choice([b for b in (50e6, 80e6) if bw1 + b <= MAX_TOTAL_BANDWIDTH])
+    return {"bandwidthBand1": bw1, "bandwidthBand2": bw2}
+
+
 def sample(label, seed):
     rng = random.Random(f"{label}-{seed}")
     # Every class uses 2 or 3 cells so the number of cells in the report carries
@@ -51,7 +58,7 @@ def sample(label, seed):
                  ueNumPergNb=_u(rng, 2, 6), ueDistance=_u(rng, 5, 25), ueAreaSize=_u(rng, 10, 30),
                  lambdaUll=_u(rng, 500, 2000), lambdaBe=_u(rng, 300, 1500),
                  totalTxPower=_u(rng, 35, 43),
-                 bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
+                 **_wide_carriers(rng))
     elif label == "congestion":
         bw1, bw2 = rng.choice([10e6, 20e6]), rng.choice([10e6, 20e6])
         p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 150, 300),
@@ -65,8 +72,8 @@ def sample(label, seed):
         p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 450, 600),
                  ueNumPergNb=_u(rng, 2, 6), ueDistance=_u(rng, 140, 190), ueAreaSize=_u(rng, 20, 50),
                  lambdaUll=_u(rng, 500, 2000), lambdaBe=_u(rng, 300, 1500),
-                 totalTxPower=_u(rng, 18, 26),
-                 bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
+                 totalTxPower=_u(rng, 20, 26),
+                 **_wide_carriers(rng))
     elif label == "interference":
         isd = _u(rng, 30, 60)
         p.update(gNbNum=n_cells, interSiteDistance=isd,
@@ -74,7 +81,7 @@ def sample(label, seed):
                  ueAreaSize=max(3, round(isd * 0.1)),
                  lambdaUll=_u(rng, 1000, 3000), lambdaBe=_u(rng, 1500, 3000),
                  totalTxPower=_u(rng, 38, 46),
-                 bandwidthBand1=rng.choice([40e6, 50e6]), bandwidthBand2=rng.choice([50e6, 80e6]))
+                 **_wide_carriers(rng))
     elif label == "slice_imbalance":
         starved = rng.choice(["urllc", "embb"])
         p.update(gNbNum=n_cells, interSiteDistance=_u(rng, 150, 300),

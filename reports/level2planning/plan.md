@@ -124,3 +124,31 @@ Full tables are in `m0_probe.md`. Setup: 8 degraded L1 scenarios, 155 simulation
 - Remove `Qos` from the scheduler choices.
 - Keep `simTime=800ms`. Prefer delivered ratio and SINR for intents. Use delay thresholds only where they separate "fixed" from "still overloaded" clearly, e.g. < 5 ms against tens of ms.
 - Oracle per task: the one-at-a-time sweep (about 20 configs) plus about 30 random multi-knob configs, about 50 in all. With about 60 tasks that's about 3000 sims, roughly 13 h, one overnight run.
+
+**Approved by the user (2026-09-30):** all three adjustments above.
+
+## M1 design as implemented
+
+- **Code:** `src/oranllm/intents.py` holds the intent families, text, metric, check and gain. `src/level2_generate.py` builds the dataset. `sim.validate_knobs` checks ranges, the 120 MHz budget, at least 8 PRBs per carrier, and one offset per cell.
+- **Intent families** (single constraint, round thresholds from a fixed ladder):
+
+  | Family | Metric | Levels |
+  |---|---|---|
+  | `urllc_delay` | Mean delay over URLLC UEs. A UE that received nothing counts as infinite. | ≤ 1 / 2 / 5 / 10 ms |
+  | `embb_delivery` | Total eMBB throughput / total eMBB offered | ≥ 95 / 90 / 80 / 70 % |
+  | `sinr_coverage` | Share of all UEs with SINR ≥ X (≥ 90 % required) | X = 25 / 20 / 15 / 10 / 5 / 0 dB |
+
+- **Families per environment type:**
+  - congestion: `urllc_delay`, `embb_delivery`
+  - coverage: `sinr_coverage`, `embb_delivery`
+  - interference: `sinr_coverage`, `urllc_delay`
+  - slice_imbalance: the starved slice's family
+- **Picking the intent:** among the (family, level) pairs that the no-op fails and at least one oracle config meets, choose a family at random (seeded), then a level at random.
+- **Oracle per task:**
+  - one-knob-at-a-time sweep, about 22 configs: power 20/28/36/44 dBm; each cell at −6 and −12 dB; 5 bandwidth splits; every valid numerology per carrier; the other schedulers
+  - plus 30 random configs, each changing 2–3 knob groups
+  - Each task records the best config and the valid config with the fewest knob changes that meets the intent, plus every candidate's metric value and KPM summary. The fraction of candidates that meet the intent is the random-policy baseline.
+- **Sampler fixes**, needed so that every no-op config is itself valid:
+  - `normal`, `coverage` and `interference` could draw 50 + 80 = 130 MHz, which is over budget. They now draw bw2 within budget.
+  - `coverage` power could go down to 18 dBm, below the 20 dBm knob minimum. It's now 20–26 dBm.
+- **Target:** 15 tasks per environment type, 60 in all.
