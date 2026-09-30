@@ -115,3 +115,23 @@ echo "=== Running 5G-LENA test (cttc-nr-demo) ==="
 echo ""
 echo "=== Setup completed successfully ==="
 echo "ns-3 tree: $NS3_DIR"
+
+# ---------------------------------------------------------------------------
+# 6. O-RAN LLM study: KPM scenario + LLM runtime
+# ---------------------------------------------------------------------------
+echo ""
+echo "=== Building oran-kpm-scenario (sim/oran-kpm-scenario.cc) ==="
+ln -sf "$REPO_DIR/sim/oran-kpm-scenario.cc" "$NS3_DIR/scratch/oran-kpm-scenario.cc"
+cd "$NS3_DIR" && ./ns3 build scratch/oran-kpm-scenario
+
+echo ""
+echo "=== Python env + llama.cpp + model weights ==="
+cd "$REPO_DIR"
+python3 -m venv .venv
+.venv/bin/pip install -q pandas pyyaml requests scikit-learn huggingface_hub matplotlib tqdm
+mkdir -p "$HOME/llm" && cd "$HOME/llm"
+if [ ! -x llama-b11270/llama-server ]; then
+    curl -sL -o llama.tgz https://github.com/ggml-org/llama.cpp/releases/download/b11270/llama-b11270-bin-ubuntu-x64.tar.gz
+    tar xzf llama.tgz
+fi
+cd "$REPO_DIR" && .venv/bin/python scripts/download_models.py
