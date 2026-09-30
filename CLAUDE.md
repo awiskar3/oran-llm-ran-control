@@ -38,12 +38,12 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
 
 **Simulator: `sim/oran-kpm-scenario.cc`.** An ns-3 program derived from 5G-LENA's `cttc-nr-demo`, symlinked into `~/projects/ns-3-dev/scratch/`. It writes a single JSON file of per-UE KPMs: RSRP, strongest-neighbor RSRP, RSRQ, SINR, MCS, BLER, and FlowMonitor throughput, loss, delay and jitter.
 - There are two slices. Every other UE is `urllc` (small packets, carrier 1) or `embb` (large packets, carrier 2).
-- UE *i* belongs to gNB `i % gNbNum`.
+- UE *i* is dropped around gNB `i % gNbNum`, but attaches to the gNB with the strongest received power (TX power incl. `cellPowerOffsets` minus 3GPP UMi pathloss). So power offsets move cell borders. It doesn't use 5G-LENA's `AttachToMaxRsrpGnb`, because that needs at least 20 PRBs on the URLLC carrier for the SSB.
 - It fixes two bugs in `cttc-nr-demo`: the demo drops every UE inside a 3 m square next to its gNB, and it only applies TX power and numerology to gNB 0.
 - The original demo is still used by `src/run_experiments.py` + `src/presets.yaml`, via `patches/5g-lena-custom-cttc-nr-demo.patch`. That is legacy, kept for reproducibility.
 
 **Library: `src/oranllm/`.**
-- **`sim.py`** runs the binary with `--key=value` params and caches results in `data/sim_cache/<sha1-of-params>.json`, so identical parameters never re-simulate. `run_many` uses threads, because each simulation is a separate process.
+- **`sim.py`** runs the binary with `--key=value` params and caches results in `data/sim_cache/<sha1 of params + simulator source>.json`, so identical parameters never re-simulate, and editing `sim/oran-kpm-scenario.cc` invalidates the cache automatically. `run_many` uses threads, because each simulation is a separate process.
 - **`scenarios.py`** holds the L1 class definitions (`CLASSES`; the definition text is shown to the LLM) and seeded random samplers per class. Keys starting with `_` are bookkeeping and are stripped by `sim_params()`.
 - **`kpm.py`** has three jobs:
   - `summary()`: per-slice aggregates.
@@ -65,6 +65,7 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
   - Any new feature that differs systematically between classes is a leak.
   - Samples that fail `symptoms_match` are rejected on purpose.
 - **Minimum PRBs per carrier.** PRBs = BW / (12 · 15 kHz · 2^µ). With about 7 PRBs or fewer the cell never schedules anything, which shows up as 100% loss and `tb_count` 0. Example: numerology 4 on a 10–20 MHz carrier. Pair narrow carriers with low numerology.
+- **The L1 dataset predates strongest-cell attachment.** It was generated with closest-gNB attachment, so regenerate it before publishing L1 results.
 - **High mobility cannot be diagnosed** in this simulator: there are no handovers, and the channel condition model is set to never update. Don't add it as an L1 class.
 - **Benchmark file format.** ORANBench (`prnshv/ORANBench`, used for L0) has 0-based answers, and its options already carry "1." to "4." prefixes. The raw ORAN-Bench-13K files are JSON Lines despite their `.json` names.
 - **What's committed under `data/`.** Only `data/level1/` (and a future `data/level2/`) is tracked. `data/sim_cache/`, `data/level0/` and `results/logs/` are ignored.

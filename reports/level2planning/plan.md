@@ -17,6 +17,7 @@ until v1 works and has been run.
 | 2 | Single-shot or closed-loop? | **Single-shot only in v1.** The closed loop (up to 3 rounds with re-simulated KPM feedback) comes later. | Keep v1 simple. Single-shot needs no simulation inside the evaluation loop. |
 | 3 | How much of the knob space, oracle and metric set goes into v1? | **Minimal set only** (see "v1 scope"). | Same principle. |
 | 4 | Where the simulations run during evaluation | **The model and the simulator run on the same machine.** `level2_eval.py` starts `llama-server` itself, the way L1 does, and runs the ns-3 re-simulations locally in the same run. Nothing runs remote, there's no network split, and there's no separate scoring pass. | Simplest setup. One command produces the final scores. |
+| 5 | Should per-cell power offsets be able to move UEs between cells? | **Yes.** The simulator now attaches each UE to the strongest cell (TX power incl. offset minus pathloss), not the closest one. The L1 dataset is stale as a result, and that's accepted: it was only an initial test. | With closest-gNB attachment, offsets only changed interference. A correct load-balancing answer ("lower cell X's power to push UEs to cell Y") would have been scored as a failure. |
 
 ## Running Level 2 (consequences of decision 4)
 
@@ -103,3 +104,23 @@ These are added one at a time after v1 has results:
 - Extra baselines and ablations:
   - a rule table (root cause → knob) given the true label
   - giving the LLM the true diagnosis, to separate interpretation errors from decision errors
+
+## M0 findings (2026-09-30)
+
+Full tables are in `m0_probe.md`. Setup: 8 degraded L1 scenarios, 155 simulations, with strongest-cell attachment.
+
+1. **Environment stays fixed.** 133/133 knob variants keep UE positions and offered load identical. Cell association changes only through power: offsets moved 1–3 UEs in 5 variants.
+2. **Deterministic.** All 8 base scenarios re-run without the cache give byte-identical KPMs.
+3. **Every knob moves the KPIs, and the expected fixes work:**
+   - congestion: widening the carriers (e.g. 80/40 MHz) brings URLLC delivery from 0.42–0.67 up to 0.98–0.99
+   - coverage: 44 dBm brings eMBB delivery from 0.12–0.19 up to 0.88–0.97
+   - interference-2: a −6 dB offset on cell 0 moves 3 UEs and gives full delivery at 0.5 ms URLLC delay
+   - slice_imbalance: rebalancing bandwidth or numerology helps, but no single knob fully fixes it (best eMBB delivery 0.88–0.92). Fixing it may need knobs combined.
+4. **The `Qos` scheduler crashes in 6 of 8 scenarios.** It's an assertion inside 5G-LENA's scheduler. Where it does run, it behaves like PF.
+5. **Measurement window.** Delivered/offered ratios are stable between 800 ms and 1600 ms. Delays under overload keep growing with time, as queues build, so they aren't stationary. 1600 ms also crashed both coverage scenarios in NR RRC cell reselection. Keep 800 ms.
+6. **Timing.** Throughput is about 16 s per simulation with 10 parallel workers: 155 sims took 42 min. A median single sim takes 100 s, and up to about 460 s for wide carriers at high numerology. The planned oracle (about 90 tasks × 300 configs) would take about 120 h, so the oracle has to shrink.
+
+### Proposed v1 adjustments (need the user's OK)
+- Remove `Qos` from the scheduler choices.
+- Keep `simTime=800ms`. Prefer delivered ratio and SINR for intents. Use delay thresholds only where they separate "fixed" from "still overloaded" clearly, e.g. < 5 ms against tens of ms.
+- Oracle per task: the one-at-a-time sweep (about 20 configs) plus about 30 random multi-knob configs, about 50 in all. With about 60 tasks that's about 3000 sims, roughly 13 h, one overnight run.

@@ -12,6 +12,9 @@
 //    configured gNB 0, the others silently kept the attribute defaults).
 //  * The MAC scheduler is a command-line knob (RR / PF / MR / Qos, OFDMA).
 //  * UE mobility uses a random heading instead of always +x.
+//  * UEs attach to the gNB with the strongest RSRP (not the closest one), so
+//    cellPowerOffsets move cell borders. UEs are still *dropped* around gNB
+//    (i % gNbNum) but may be served by a neighbour.
 //  * Packet checking/printing is disabled (it only slows the simulation).
 //  * Output is a single JSON file with E2SM-KPM-like per-UE measurements:
 //    serving/neighbour RSRP, RSRQ, SINR, MCS, BLER, plus per-flow
@@ -316,8 +319,37 @@ main(int argc, char* argv[])
     internet.Install(ues);
     Ipv4InterfaceContainer ueUllIpIface = nrEpcHelper->AssignUeIpv4Address(ueUllNetDev);
     Ipv4InterfaceContainer ueBeIpIface = nrEpcHelper->AssignUeIpv4Address(ueBeNetDev);
-    nrHelper->AttachToClosestGnb(ueUllNetDev, gnbNetDev);
-    nrHelper->AttachToClosestGnb(ueBeNetDev, gnbNetDev);
+    // Cell selection by strongest received power: per-cell TX power (incl. offset)
+    // minus the 3GPP UMi pathloss with its LOS/NLOS state, so power offsets shift
+    // cell borders like they would in a real network. Beamforming gain is taken as
+    // equal for all cells. NrHelper::AttachToMaxRsrpGnb is not used because it needs
+    // >= 20 PRBs on the primary carrier for the SSB, which narrow/high-numerology
+    // URLLC carriers do not have.
+    auto attachToStrongest = [&](const NetDeviceContainer& ueDevs) {
+        for (uint32_t u = 0; u < ueDevs.GetN(); ++u)
+        {
+            Ptr<MobilityModel> ueMm = ueDevs.Get(u)->GetNode()->GetObject<MobilityModel>();
+            double best = -std::numeric_limits<double>::infinity();
+            Ptr<NetDevice> bestGnb;
+            for (uint32_t g = 0; g < gnbNetDev.GetN(); ++g)
+            {
+                Ptr<NrGnbPhy> phy = NrHelper::GetGnbPhy(gnbNetDev.Get(g), 0);
+                Ptr<MobilityModel> gnbMm = gnbNetDev.Get(g)->GetNode()->GetObject<MobilityModel>();
+                double rx = phy->GetSpectrumPhy()
+                                ->GetSpectrumChannel()
+                                ->GetPropagationLossModel()
+                                ->CalcRxPower(phy->GetTxPower(), gnbMm, ueMm);
+                if (rx > best)
+                {
+                    best = rx;
+                    bestGnb = gnbNetDev.Get(g);
+                }
+            }
+            nrHelper->AttachToGnb(ueDevs.Get(u), bestGnb);
+        }
+    };
+    attachToStrongest(ueUllNetDev);
+    attachToStrongest(ueBeNetDev);
 
     // ---------------------------------------------------------------- traffic
     uint16_t dlPortUll = 1234;
