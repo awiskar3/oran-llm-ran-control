@@ -55,7 +55,8 @@ Possible network states:
 Which single network state best explains this report?
 {instruction}"""
 
-DIRECT = "Respond with only the state name, exactly as written above (e.g. normal)."
+DIRECT = ("Respond with only the state name, exactly as written above "
+          "(one of: " + ", ".join(CLASSES) + ").")
 COT = ("Briefly reason about the evidence (at most 5 sentences), then finish with a final "
        "line of the form 'Answer: <state name>'.")
 
