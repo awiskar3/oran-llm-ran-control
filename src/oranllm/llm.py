@@ -6,6 +6,14 @@ because some chat templates, e.g. Gemma-2, reject system messages; this keeps
 the prompt identical across models.
 
 Decoding is greedy (temperature 0, fixed seed) so runs are reproducible.
+
+Environment variables:
+  LLAMA_SERVER   path to llama-server (use a CUDA build for GPU)
+  LLM_NGL        layers to offload to GPU (-ngl); 0 = CPU only (default), 99 = all
+  LLM_THREADS    CPU threads (default 6)
+  LLM_BASE_URL   use an already-running OpenAI-compatible server instead of
+                 spawning llama-server (e.g. vLLM/Ollama on a GPU box); the
+                 model name sent is the registry key, or LLM_MODEL_NAME if set.
 """
 
 import os
@@ -47,15 +55,20 @@ class LocalModel:
         self.url = f"http://127.0.0.1:{self.port}"
         self.log_dir = log_dir or os.path.join(REPO, "results", "logs")
         self.proc = None
+        self.remote = os.environ.get("LLM_BASE_URL")
+        if self.remote:
+            self.url = self.remote.rstrip("/").removesuffix("/v1")
 
     def __enter__(self):
+        if self.remote:
+            return self
         if not os.path.exists(self.spec["path"]):
             raise FileNotFoundError(self.spec["path"])
         os.makedirs(self.log_dir, exist_ok=True)
         log = open(os.path.join(self.log_dir, f"llama-server-{self.key}.log"), "w")
         cmd = [LLAMA_SERVER, "-m", self.spec["path"], "--port", str(self.port),
                "-c", str(self.ctx), "-t", str(self.threads), "--jinja",
-               "--no-webui", "-np", "1"]
+               "--no-webui", "-np", "1", "-ngl", os.environ.get("LLM_NGL", "0")]
         self.proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         deadline = time.time() + 600
         while time.time() < deadline:
@@ -85,6 +98,8 @@ class LocalModel:
             "seed": 1234,
             "cache_prompt": True,
         }
+        if self.remote:
+            body["model"] = os.environ.get("LLM_MODEL_NAME", self.key)
         if stop:
             body["stop"] = stop
         if self.spec.get("no_think"):
