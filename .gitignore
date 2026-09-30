@@ -28,3 +28,10 @@ data/*
 
 
 .claude
+# Benchmark artefacts that ARE tracked (generated datasets and results)
+!data/level1/
+!data/level2/
+# Re-creatable / large
+data/sim_cache/
+data/level0/
+results/logs/
