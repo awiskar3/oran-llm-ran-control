@@ -24,7 +24,7 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 (cd ~/projects/ns-3-dev && ./ns3 build scratch/oran-kpm-scenario)
 
 .venv/bin/python src/level1_generate.py --per-class 40         # regenerate data/level1/scenarios.jsonl (slow: ~1 h of simulation)
-.venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~13 h of simulation, resumable)
+.venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~18 h at 6-10 workers, resumable; done, 60 tasks)
 .venv/bin/python src/level0_eval.py --models <keys> | --report
 .venv/bin/python src/level1_eval.py --models <keys> [--cot] | --report | --show-prompt
 .venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing
@@ -70,7 +70,8 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
 - **The L1 dataset predates strongest-cell attachment.** It was generated with closest-gNB attachment, so regenerate it before publishing L1 results.
 - **High mobility cannot be diagnosed** in this simulator: there are no handovers, and the channel condition model is set to never update. Don't add it as an L1 class.
 - **Benchmark file format.** ORANBench (`prnshv/ORANBench`, used for L0) has 0-based answers, and its options already carry "1." to "4." prefixes. The raw ORAN-Bench-13K files are JSON Lines despite their `.json` names.
-- **What's committed under `data/`.** Only `data/level1/` (and a future `data/level2/`) is tracked. `data/sim_cache/`, `data/level0/` and `results/logs/` are ignored.
+- **Long simulation runs and laptop suspend.** `sim.run` uses a 30-min wall-clock timeout, so a suspend makes in-flight simulations time out and get recorded as errors. Errors aren't cached. Restart the generator after any suspend, and block sleep during long runs with `systemd-inhibit --what=sleep:handle-lid-switch`.
+- **What's committed under `data/`.** Only `data/level1/` and `data/level2/` are tracked. `data/sim_cache/`, `data/level0/` and `results/logs/` are ignored.
 
 ## Workflow preferences
 

@@ -54,10 +54,12 @@ v1 is kept simple: one answer per task, feasible single-condition intents, and t
 |---|---|---|
 | L2 planning | v1 scope and decisions log | Done (`f62c9e8`) |
 | L2-M0: Feasibility probe | Strongest-cell attachment; checks that knob changes leave the environment fixed, runs are deterministic, every knob moves the KPIs; timing | Done (`97ef294`) |
-| L2-M1: Dataset | Intents, knob validator, generator (about 22 one-knob + 30 random oracle configs per task) | Code done (`63c8b73`); dataset (60 tasks, ~13 h) not generated |
+| L2-M1: Dataset | Intents, knob validator, generator (about 22 one-knob + 30 random oracle configs per task, plus 3 noise probes) | Done: 60 tasks, 15 per environment type |
 | L2-M2: Evaluator | `src/level2_eval.py`: prompt, JSON parsing, validation, re-simulation, scoring, no-op/random/oracle baselines | Done (`aef7f35`) |
-| L2-M2b: Correctness check | No-harm guard on the other slice; per-task noise band from start-time-shifted re-runs, used to filter intents and to report robust successes | Done |
+| L2-M2b: Correctness check | No-harm guard on the other slice; per-task noise band from start-time-shifted re-runs, used to filter intents and to report robust successes | Done (`6f62715`) |
 | L2-M3: Model runs | All model pairs on the 60 tasks | To do (GPU machine) |
+
+Baselines on the 60 tasks (success = intent met with no harm to the other slice): no-op 0.000, random oracle candidate 0.091, oracle best on the intent metric 0.950, oracle minimal 1.000. Details: `reports/level2planning/plan.md`.
 | L2 v2+ | Feedback loop, impossible intents, multi-condition intents, energy intent, CoT, extra metrics | Later, one at a time |
 
 ## Setup

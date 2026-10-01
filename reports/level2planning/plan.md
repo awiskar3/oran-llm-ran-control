@@ -1,6 +1,6 @@
 # Level 2 planning: decision making (knob control)
 
-Date: 2026-09-30. Status: M0, M1 code, M2 and the correctness check (no-harm + noise band) done; the 60-task dataset is being generated.
+Date: 2026-09-30. Status: v1 complete on the laptop: dataset (60 tasks), evaluator and correctness check are done. Next: model runs on the GPU machine.
 
 ## Guiding decision
 
@@ -186,3 +186,47 @@ Checking a proposal means re-simulating it and testing the intent. That's exact,
 - *What's stored.* `noise.margin` and the probe values go into each task. `oracle.minimal_knobs` is now the minimal *robust* fix.
 - *Evaluation.* The model is scored at the plain threshold. The report adds a `robust` column: the share of successes that also clear the threshold by the margin.
 - *Example.* On slice_imbalance-1 (eMBB ≥ 80 %, margin 0.01), 2 of the 4 oracle passes (0.805, 0.808) fall inside the band. The minimal robust fix is `numerologyBwp2=0`.
+
+## M1 dataset as generated (2026-10-02)
+
+`data/level2/tasks.jsonl`: 60 tasks, 15 per environment type, 28 with 2 cells and 32 with 3. 16 environments were rejected (`tasks.jsonl.rejected`):
+- interference: 11 rejected, mostly because the no-op was already healthy
+- slice_imbalance: 5 rejected, mostly because no intent was feasible with margin and without harm
+
+The run took about 18 h of wall-clock time in several sessions (10, 2 and then 6 workers, plus one laptop suspend). Simulations are cached, so every restart was lossless.
+
+| Environment | Intents |
+|---|---|
+| congestion | `urllc_delay` 14, `embb_delivery` 1 |
+| coverage | `sinr_coverage` 8, `embb_delivery` 7 |
+| interference | `sinr_coverage` 13, `urllc_delay` 2 |
+| slice_imbalance | `embb_delivery` 12, `urllc_delay` 3 |
+
+**Checks:**
+- No task has failed simulations among its oracle candidates. The suspend left no damage, because the run was restarted before any slice_imbalance task was written.
+- Every no-op config is valid, and the no-op fails every intent.
+
+**Family imbalance:** congestion is almost all `urllc_delay`. Its eMBB-delivery levels are rarely reachable without cutting URLLC delivery, i.e. without failing the no-harm guard. Accepted for v1. Per-family results are in the report.
+
+**Difficulty:**
+- The share of the ~52 oracle configs per task that succeed has a median of 0.06 (range 0.02–0.26).
+- The minimal robust fix changes 1 knob in 35 tasks, 2 in 22, 3 in 2 and 5 in 1.
+
+**The minimal fixes match the root causes.** This is a useful sanity check on the simulator and the intents:
+- congestion: carrier bandwidths (14/15)
+- coverage: `totalTxPower`, alone or with one more knob (15/15)
+- interference: `cellPowerOffsets` 8, numerology 4, power 3
+- slice_imbalance: bandwidth or numerology (15/15)
+
+**Baselines** (`src/level2_eval.py --report`, no LLM):
+
+| | success | met | harmed | robust | gain | knobs changed |
+|---|---|---|---|---|---|---|
+| no-op | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | 0.0 |
+| random oracle candidate (expected) | 0.091 | 0.096 | 0.005 | 0.083 | −0.144 | 2.0 |
+| oracle best on the intent metric | 0.950 | 1.000 | 0.050 | 0.933 | 1.000 | 2.1 |
+| oracle minimal | 1.000 | 1.000 | 0.000 | 1.000 | 0.961 | 1.5 |
+
+The guard matters in practice: in 3 of 60 tasks (5 %), the config that maximises the intent metric fails the no-harm guard.
+
+Prompts are 2.7–6.4 k characters (≤ about 2.1 k tokens), well inside the 8 k context.
