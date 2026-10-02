@@ -1,6 +1,6 @@
 # Level 2: why two machines give different simulation results
 
-Date: 2026-10-02. Status: investigated on the laptop. The root cause is not yet confirmed, because we still need environment details from the collaborator's machine.
+Date: 2026-10-02. Status: investigated on the laptop. Update: the user confirmed the collaborator's machine is a Mac, so the platform explanation below is now the most likely cause.
 
 ## Problem
 
@@ -21,7 +21,11 @@ The collaborator's run of `src/level2_generate.py` (branch `origin/awiskar-v1-kn
    - We built three variants in a scratch copy: optimized (`-O3 -march=native`), optimized with `-ffp-contract=fast` (1,205 FMA instructions in libnr), and optimized with Eigen turned off. **All three give byte-identical results to our default build** on 8 tasks. So the build profile, FMA rounding and Eigen are ruled out, at least for GCC on x86-64.
    - The optimized build runs almost exactly as fast as the collaborator's runs (coverage-3: 3.0 s here vs 2.93 s there). So they almost certainly used an optimized build. That explains the speed, but not the different numbers.
 
-## Most likely cause (medium-low confidence)
+## Most likely cause (now fairly likely: the collaborator ran on a Mac)
+
+The user has since confirmed that the collaborator's machine is a Mac. That fits the platform explanation below. A Mac build uses Apple clang with libc++ instead of GCC with libstdc++, and macOS's own math library. On Apple Silicon it is also ARM64, where clang fuses floating-point operations (FMA) by default. Any of these can change the scheduling and decoding outcomes in tiny ways that then snowball. libc++ also orders the elements of `std::sort` and `std::unordered_map` differently. Bit-identical results across Linux and macOS are therefore not achievable, so the fix is to generate and evaluate on the same platform.
+
+### Original assessment (medium-low confidence, before we knew it was a Mac)
 
 A different toolchain or platform on the collaborator's machine: the compiler (another GCC version, or clang), the C library's math functions (glibc version), or the CPU architecture or OS (for example ARM or macOS). The second possibility is that their ns-3 or nr checkout differs from what `setup.sh` produces, for example an existing directory that the script didn't re-clone.
 
@@ -40,6 +44,6 @@ To confirm, ask the collaborator for:
 - **Pin the build profile** to `./ns3 configure -d optimized`. It gives the same results here and is 3 to 4x faster, which would cut Level 2 generation from about 13 h to 3 or 4 h.
 - **Record a toolchain fingerprint** with every simulation result and in the dataset metadata: nr and ns-3 commits, build profile, compiler, glibc and architecture. Also add it to the `sim.py` cache key.
 - **Add an evaluator self-check.** At startup, re-run 2 or 3 stored no-op configs that are known to diverge (coverage-11, congestion-5, interference-9). Compare their per-UE results exactly with `noop.report.ues`, and refuse to run, or at least warn loudly, if they don't match.
-- **Generate and evaluate on one machine**, or ship the simulation cache together with the dataset.
+- **Generate and evaluate on one machine**, or ship the simulation cache together with the dataset. Given the Mac finding, this matters most: the Linux GPU machine should use the dataset generated on Linux, and the collaborator's macOS dataset should not be mixed with it.
 
 Side note: `sim.run(use_cache=False)` still writes its result into `data/sim_cache`.
