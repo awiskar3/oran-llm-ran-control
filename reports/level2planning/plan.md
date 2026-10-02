@@ -104,6 +104,7 @@ These are added one at a time after v1 has results:
 - Extra baselines and ablations:
   - a rule table (root cause → knob) given the true label
   - giving the LLM the true diagnosis, to separate interpretation errors from decision errors
+- Difficulty-weighted scoring (v2): weight each question by how rarely the oracle configs meet its goal, with the same question set for every model. Design, worked example and bias checks: `v2_difficulty_weighting.md`.
 
 ## M0 findings (2026-09-30)
 
