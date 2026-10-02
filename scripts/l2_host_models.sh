@@ -18,8 +18,9 @@
 #   LLM_NGL       GPU layers (default: 99 if nvidia-smi works, else 0 = CPU)
 #   LLM_THREADS   CPU threads (default 6)
 #   PORT          listen port (default 8080)
-#   L2_API_KEY    if set, clients must send it (client: LLM_API_KEY); use it when
-#                 the port is reachable beyond your own LAN
+#   L2_API_KEY    clients must send this key; defaults to the contents of
+#                 .l2_api_key in the repo root (git-ignored). The client script
+#                 reads the same file, so put the same key there on both machines.
 #
 # The server restarts itself if it crashes, and sleep is blocked while it runs.
 # Stop it with Ctrl-C.
@@ -35,6 +36,9 @@ THREADS="${LLM_THREADS:-6}"
 LOG_DIR="$REPO/results/logs"
 PRESETS="$LOG_DIR/l2_presets.ini"
 mkdir -p "$LOG_DIR"
+if [ -z "${L2_API_KEY:-}" ] && [ -f "$REPO/.l2_api_key" ]; then
+    L2_API_KEY="$(tr -d '[:space:]' < "$REPO/.l2_api_key")"
+fi
 
 [ -x "$PY" ] || { echo "missing $PY - run scripts/setup.sh first"; exit 1; }
 [ -x "$LLAMA_SERVER" ] || { echo "llama-server not found at $LLAMA_SERVER (set LLAMA_SERVER)"; exit 1; }
@@ -81,7 +85,11 @@ for ip in $(hostname -I 2>/dev/null || true); do
     echo "    http://$ip:$PORT"
 done
 echo "    (browse models: <url>/v1/models; server log: $LOG_DIR/l2_host_server.log)"
-[ -n "${L2_API_KEY:-}" ] && echo "    API key required: tell your friend to set LLM_API_KEY"
+if [ -n "${L2_API_KEY:-}" ]; then
+    echo "    API key required: your friend needs the same key in .l2_api_key"
+else
+    echo "    WARNING: no API key (.l2_api_key missing); anyone who can reach the port can use it"
+fi
 echo ""
 
 ARGS=(--models-preset "$PRESETS" --models-max 1 --host 0.0.0.0 --port "$PORT" --no-webui)
