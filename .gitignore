@@ -38,3 +38,5 @@ results/logs/
 
 # shared secret for the L2 split run (scripts/l2_*.sh)
 .l2_api_key
+# local run checklist (not shared)
+L2_RUN_CHECKLIST.md
