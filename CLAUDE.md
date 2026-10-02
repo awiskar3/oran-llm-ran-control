@@ -67,7 +67,8 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
   - Any new feature that differs systematically between classes is a leak.
   - Samples that fail `symptoms_match` are rejected on purpose.
 - **Minimum PRBs per carrier.** PRBs = BW / (12 · 15 kHz · 2^µ). With about 7 PRBs or fewer the cell never schedules anything, which shows up as 100% loss and `tb_count` 0. Example: numerology 4 on a 10–20 MHz carrier. Pair narrow carriers with low numerology.
-- **The L1 dataset predates strongest-cell attachment.** It was generated with closest-gNB attachment, so regenerate it before publishing L1 results.
+- **Known L1 leak, to fix in v2: UE count.** `ueNumPergNb` ranges differ by class in `scenarios.py` (congestion/slice_imbalance 8–14, others 2–6), and the report shows the UE count, so UE count alone scores ~0.38. Fix: a shared UE range for all classes, per-cell (not per-UE) load, UE-count bins balanced in the generator, and a UE-count leakage baseline in the report.
+- **The L1 dataset was generated on the collaborator's Mac** (with strongest-cell attachment). Attachment and RSRP reproduce on Linux, but dynamic KPIs (SINR, throughput, delay) differ slightly; see `reports/level2planning/cross_machine_repro.md`.
 - **High mobility cannot be diagnosed** in this simulator: there are no handovers, and the channel condition model is set to never update. Don't add it as an L1 class.
 - **Benchmark file format.** ORANBench (`prnshv/ORANBench`, used for L0) has 0-based answers, and its options already carry "1." to "4." prefixes. The raw ORAN-Bench-13K files are JSON Lines despite their `.json` names.
 - **Long simulation runs and laptop suspend.** `sim.run` uses a 30-min wall-clock timeout, so a suspend makes in-flight simulations time out and get recorded as errors. Errors aren't cached. Restart the generator after any suspend, and block sleep during long runs with `systemd-inhibit --what=sleep:handle-lid-switch`.
