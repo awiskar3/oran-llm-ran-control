@@ -35,3 +35,6 @@ data/*
 data/sim_cache/
 data/level0/
 results/logs/
+
+# shared secret for the L2 split run (scripts/l2_*.sh)
+.l2_api_key

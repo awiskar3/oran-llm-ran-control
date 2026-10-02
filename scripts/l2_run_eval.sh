@@ -16,7 +16,8 @@
 #   scripts/l2_run_eval.sh http://HOST:8080 --list     # only show the host's models
 #
 # Environment:
-#   LLM_API_KEY   if the host set L2_API_KEY
+#   LLM_API_KEY   the host's API key; defaults to the contents of .l2_api_key in
+#                 the repo root (git-ignored; the same file the host reads)
 #   SIM_WORKERS   parallel ns-3 simulations (default: CPU count - 2)
 #   NS3_DIR       ns-3 checkout (default ~/projects/ns-3-dev)
 #   L2_DATA, L2_OUT_DIR  other task file / output directory, e.g. a 2-task smoke test:
@@ -49,6 +50,10 @@ if [ -z "${L2_AWAKE:-}" ]; then
     fi
 fi
 
+if [ -z "${LLM_API_KEY:-}" ] && [ -f "$REPO/.l2_api_key" ]; then
+    LLM_API_KEY="$(tr -d '[:space:]' < "$REPO/.l2_api_key")"
+fi
+export LLM_API_KEY="${LLM_API_KEY:-}"
 auth=()
 [ -n "${LLM_API_KEY:-}" ] && auth=(-H "Authorization: Bearer $LLM_API_KEY")
 
