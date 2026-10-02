@@ -122,6 +122,26 @@ Every number below is from the v1 data (`data/level2/tasks.jsonl` and the collab
 - `src/oranllm/stats.py`: add the weighted sign-flip permutation test, the percentile bootstrap and the Holm correction.
 - Open choice for v2: fixed threshold rungs (as now) or per-network thresholds from each network's oracle distribution (design step 3).
 
+## Simulation needs for v2 (noted 2026-10-02, to do in v2)
+
+**No new simulations needed for the weighting itself.** The goal pool, k, n and w for the 60 v1 networks, the per-network thresholds and the frozen question set are all computed from cached results. A check on 2026-10-02 rebuilt all 173 pool goals from `data/sim_cache/` with 0 cache misses.
+
+**Simulations needed for other v2 items:**
+
+| Item | What runs | Rough cost |
+|---|---|---|
+| Evaluating each model (as in v1) | 1 re-simulation per question per model | 60 sims per model, on the GPU machine |
+| More networks for power (e.g. 30 per environment type) | Full generation for the new networks only | ~13 h with the default build, ~3–4 h optimized |
+| L1 UE-count leak fix | L1 regeneration | ~1 h |
+| Optional k = 1 re-check (R2) | 3 start-shift runs per passing config | a few hundred sims |
+| Machine-insensitive generation (e.g. a pinned Docker toolchain) | Regenerate everything inside it | a full generation |
+
+**The cache is required to build the v2 pool.**
+- *Where it lives.* `data/sim_cache/` (38 MB, ~4,100 results) exists only on the dev laptop and isn't in git.
+- *Why it's required.* `tasks.jsonl` can't replace it: it stores oracle results only for the goal v1 picked, and not the per-UE reports that the other goals' metrics and the no-harm check need.
+- *How it gets lost.* The cache key includes the simulator source, so any edit to `sim/oran-kpm-scenario.cc` invalidates it, as would deleting the directory. Either forces a ~13 h re-run.
+- *First v2 step, before touching the simulator:* archive the cache, e.g. as a GitHub release asset, or compute the v2 goal pool and commit it.
+
 ## References
 
 - E. Miller, [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640), 2024: paired differences, clustered standard errors.
