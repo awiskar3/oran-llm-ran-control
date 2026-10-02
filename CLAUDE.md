@@ -27,7 +27,11 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 .venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~18 h at 6-10 workers, resumable; done, 60 tasks)
 .venv/bin/python src/level0_eval.py --models <keys> | --report
 .venv/bin/python src/level1_eval.py --models <keys> [--cot] | --report | --show-prompt
-.venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing
+.venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing, --phase answer|simulate
+
+# L2 split run: GPU host serves the models, the other machine prompts + simulates (overnight, resumable)
+scripts/l2_host_models.sh                          # GPU host: download all models, serve them via a llama-server router
+scripts/l2_run_eval.sh http://HOST:8080 [keys...]  # simulator machine: run L2 on every model the host offers (--list to browse)
 
 .venv/bin/python -m pyflakes src/                              # lint (there is no test suite)
 ```
@@ -56,7 +60,8 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
 - **`llm.py`** spawns `llama-server` (llama.cpp, `--jinja`) per model and sends one user-turn chat request, with no system role because Gemma-2 rejects it. Decoding is greedy with a fixed seed. Environment variables:
   - `LLM_NGL`: layers to offload to the GPU.
   - `LLAMA_SERVER`: path to the binary.
-  - `LLM_BASE_URL`: use an existing OpenAI-compatible server instead of spawning one.
+  - `LLM_BASE_URL`: use an existing OpenAI-compatible server instead of spawning one. The request's model name is the registry key, which selects the model on a llama-server router; the evaluator stops early if the server doesn't list it, and retries outages for up to `LLM_RETRY_S` seconds.
+  - `LLM_API_KEY`: bearer token for a remote server.
   - `LLM_THREADS`: CPU threads.
 - **`stats.py`** holds the Wilson CI and the exact McNemar test. The reports pair each model with the `base:` it declares in `configs/models.yaml`.
 

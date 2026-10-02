@@ -14,6 +14,10 @@ Environment variables:
   LLM_BASE_URL   use an already-running OpenAI-compatible server instead of
                  spawning llama-server (e.g. vLLM/Ollama on a GPU box); the
                  model name sent is the registry key, or LLM_MODEL_NAME if set.
+                 With a llama-server router (scripts/l2_host_models.sh) the name
+                 selects the model. Connection errors and 5xx replies are retried
+                 for up to LLM_RETRY_S seconds (default 3600).
+  LLM_API_KEY    bearer token for a remote server started with --api-key
 """
 
 import os
@@ -59,8 +63,44 @@ class LocalModel:
         if self.remote:
             self.url = self.remote.rstrip("/").removesuffix("/v1")
 
+    def _headers(self):
+        key = os.environ.get("LLM_API_KEY")
+        return {"Authorization": f"Bearer {key}"} if key else {}
+
+    def _model_name(self):
+        return os.environ.get("LLM_MODEL_NAME", self.key)
+
+    def _post(self, body):
+        """POST a chat request; on a remote server retry outages instead of failing."""
+        deadline = time.time() + float(os.environ.get("LLM_RETRY_S", "3600"))
+        wait = 5
+        while True:
+            try:
+                r = requests.post(self.url + "/v1/chat/completions", json=body,
+                                  headers=self._headers(), timeout=1800)
+                if not (self.remote and r.status_code >= 500):
+                    return r
+                why = f"HTTP {r.status_code}: {r.text[:200]}"
+            except requests.RequestException as e:
+                if not self.remote:
+                    raise
+                why = repr(e)
+            if time.time() > deadline:
+                raise RuntimeError(f"remote LLM server unavailable: {why}")
+            print(f"[{self.key}] server problem ({why}); retrying in {wait}s", flush=True)
+            time.sleep(wait)
+            wait = min(wait * 2, 120)
+
     def __enter__(self):
         if self.remote:
+            # fail fast on a model the server does not offer, rather than
+            # recording every answer as an error
+            r = requests.get(self.url + "/v1/models", headers=self._headers(), timeout=30)
+            r.raise_for_status()
+            ids = {m["id"] for m in r.json().get("data", [])}
+            if self._model_name() not in ids:
+                raise RuntimeError(f"server {self.url} has no model {self._model_name()!r}; "
+                                   f"it offers: {', '.join(sorted(ids))}")
             return self
         if not os.path.exists(self.spec["path"]):
             raise FileNotFoundError(self.spec["path"])
@@ -99,13 +139,13 @@ class LocalModel:
             "cache_prompt": True,
         }
         if self.remote:
-            body["model"] = os.environ.get("LLM_MODEL_NAME", self.key)
+            body["model"] = self._model_name()
         if stop:
             body["stop"] = stop
         if self.spec.get("no_think"):
             body["chat_template_kwargs"] = {"enable_thinking": False}
         t0 = time.time()
-        r = requests.post(self.url + "/v1/chat/completions", json=body, timeout=1800)
+        r = self._post(body)
         if r.status_code != 200:
             # e.g. prompt longer than context: record as an empty answer rather than crash
             return {"text": "", "error": r.text[:500], "latency_s": time.time() - t0,

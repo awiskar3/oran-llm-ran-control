@@ -39,6 +39,10 @@ and the scoring phase fills in any unscored rows.
     python src/level2_eval.py --show-prompt
     python src/level2_eval.py --models qwen2.5-7b,qwen2.5-7b-oransight
     python src/level2_eval.py --report
+
+With --phase answer / --phase simulate the two phases run separately, e.g. to
+simulate one model while a remote GPU answers for the next
+(scripts/l2_run_eval.sh).
 """
 
 import argparse
@@ -418,6 +422,8 @@ def main():
     ap.add_argument("--workers", type=int, default=None, help="parallel simulations")
     ap.add_argument("--show-prompt", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--phase", choices=("all", "answer", "simulate"), default="all",
+                    help="answer = LLM only, simulate = score existing answers only")
     args = ap.parse_args()
 
     OUT_DIR = args.out_dir
@@ -430,10 +436,15 @@ def main():
         os.makedirs(OUT_DIR, exist_ok=True)
         keys = [k for k in args.models.split(",") if k]
         paths = {k: os.path.join(OUT_DIR, f"{k}.jsonl") for k in keys}
-        for k in keys:            # all LLM work first (GPU) ...
-            answer(k, tasks, registry, args.threads, paths[k])
-        for k in keys:            # ... then all simulations (CPU)
-            simulate(paths[k], tasks, args.workers)
+        if args.phase != "simulate":
+            for k in keys:            # all LLM work first (GPU) ...
+                answer(k, tasks, registry, args.threads, paths[k])
+        if args.phase != "answer":
+            for k in keys:            # ... then all simulations (CPU)
+                if os.path.exists(paths[k]):
+                    simulate(paths[k], tasks, args.workers)
+        if args.phase == "answer":
+            return
     report(tasks, registry)
 
 
