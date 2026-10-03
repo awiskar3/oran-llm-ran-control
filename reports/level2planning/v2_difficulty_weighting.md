@@ -1,6 +1,6 @@
 # Level 2 v2 design: difficulty-weighted scoring
 
-Date: 2026-10-02. Status: **proposal, not implemented.** The v1 dataset and scorer stay frozen. This file records the design agreed in discussion, the statistical risks we checked against the v1 data, and how the design handles each one. Everything below has to be fixed **before** any v2 LLM run (see R9).
+Date: 2026-10-02. Status: **implemented 2026-10-03 on branch `level2-v2`** (see "Implementation" at the end). The v1 dataset and scorer stay frozen. This file records the design agreed in discussion, the statistical risks we checked against the v1 data, and how the design handles each one. Everything below has to be fixed **before** any v2 LLM run (see R9).
 
 ## Why change v1
 
@@ -150,3 +150,20 @@ Every number below is from the v1 data (`data/level2/tasks.jsonl` and the collab
 - F. M. Polo et al., [tinyBenchmarks: evaluating LLMs with fewer examples](https://proceedings.mlr.press/v235/maia-polo24a.html), ICML 2024: IRT on LLM benchmarks.
 - [Lost in Benchmarks? Rethinking LLM Benchmarking with Item Response Theory](https://arxiv.org/abs/2505.15055), 2025: IRT-based ability can re-rank models compared with plain accuracy.
 - L. Kish, *Survey Sampling*, 1965: the effective sample size of a weighted mean (see e.g. [Q wiki on design effects](https://wiki.q-researchsoftware.com/wiki/Extra_deff)).
+
+## Implementation (2026-10-03)
+
+Choices made for the open points, fixed before any v2 LLM run (R9):
+
+- **Thresholds: fixed rungs, as in v1.** No per-network thresholds and no difficulty quota. Both stay possible later without new simulations.
+- **Question draw: v1's seeded rule** (`choose_intent`: a family, then a threshold, seeded by the task id) applied to the rebuilt pool. The 60 questions, and every oracle row, are therefore identical to v1 (`level2_v2_build.py select` checks this), so answers from v1 runs can be scored in v2 without re-running the models.
+- **n** counts all oracle configs, including the rare simulation errors, which count as failures.
+
+Files:
+
+- `src/level2_v2_build.py pool` rebuilds every goal from `data/sim_cache/` and aborts on any cache miss. It writes `data/level2/pool.jsonl` (173 goals, with each config's outcome per goal), which is committed. This answers the cache-loss risk above: the pool and question set can be rebuilt from git alone.
+- `src/level2_v2_build.py select` writes `data/level2/tasks_v2.jsonl`: v1 tasks plus `difficulty` (k, k_robust, n, share, w, w_robust, tier, w_tier) and a `pool` summary of the network's goals.
+- `src/level2_eval.py` defaults to the v2 file. It adds `w` and `score` to each scored answer, and to the report adds weighted score with bootstrap CI, skill, the weighted sign-flip test with Holm (next to Holm-corrected McNemar), the sensitivity table and success by tier. With `--data data/level2/tasks.jsonl` it prints the v1 report unchanged.
+- `src/oranllm/stats.py`: `weighted_score`, `bootstrap_ci`, `signflip_p` (with equal weights it matches exact McNemar on every exact case checked) and `holm`.
+
+Check against this document: 173 goals, 25 networks with a single goal, w from 1.92 to 4.83, n_eff 56.6. Tiers are 6 easy, 37 medium and 17 hard. Scoring strategy A through the evaluator reproduces 0.217 unweighted, 0.208 weighted, 0.206 with tier weights, 0.207 with robust k, skill 0.14, and the random baseline 0.091 / 0.075.

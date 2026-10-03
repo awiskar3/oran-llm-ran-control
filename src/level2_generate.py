@@ -134,9 +134,9 @@ def shift_start(env, ms):
     return {**env, "appStartTime": f"{t + ms}ms"}
 
 
-def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
-    """Pick an intent the no-op robustly fails and some candidate robustly meets
-    without harm, or None."""
+def goal_pool(env_type, starved, noop_report, cand, probes):
+    """Every intent the no-op robustly fails and some candidate robustly meets
+    without harm, as {family: [threshold, ...]} (empty if there is none)."""
     options = {}
     for fam in intents.families_for(env_type, starved):
         m = intents.noise(fam, noop_report, probes)
@@ -148,6 +148,11 @@ def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
             if any(c["report"] and intents.robust_meets(it, c["report"], m)
                    and not intents.harm(it, c["report"], noop_report) for c in cand):
                 options.setdefault(fam, []).append(x)
+    return options
+
+
+def choose_intent(task_id, options):
+    """Seeded pick from a goal pool: a family, then one of its thresholds (None if empty)."""
     if not options:
         return None
     rng = random.Random(f"{task_id}-intent")
@@ -155,28 +160,26 @@ def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
     return intents.make(fam, rng.choice(options[fam]))
 
 
-def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports, probes):
-    cand = [{"knobs": k, "report": None if "error" in r else r} for k, r in zip(cand_knobs, cand_reports)]
-    probes = [p for p in probes if "error" not in p]
-    if len(probes) < len(intents.NOISE_SHIFTS_MS):
-        return None
-    it = choose_intent(task_id, env_type, starved, noop, cand, probes)
-    if it is None:
-        return None
-    margin = intents.noise(it["family"], noop, probes)
-    v_noop = intents.value(it, noop)
-    better_low = intents.FAMILIES[it["family"]]["better"] == "lower"
+def goal_rows(it, cand, noop, margin):
+    """Per-candidate outcome of one intent (rows without knobs and summary)."""
     rows = []
     for c in cand:
         if c["report"] is None:
-            rows.append({"knobs": c["knobs"], "error": True})
+            rows.append({"error": True})
             continue
         v = intents.value(it, c["report"])
         harm = intents.harm(it, c["report"], noop)
-        rows.append({"knobs": c["knobs"], "value": v, "meets": intents.meets(it, v), "harm": harm,
+        rows.append({"value": v, "meets": intents.meets(it, v), "harm": harm,
                      "success": intents.meets(it, v) and not harm,
-                     "robust": intents.robust_meets(it, c["report"], margin) and not harm,
-                     "summary": kpm.summary(c["report"])})
+                     "robust": intents.robust_meets(it, c["report"], margin) and not harm})
+    return rows
+
+
+def assemble_task(task_id, env_type, seed, starved, env, base, noop, it, margin, probe_values, rows):
+    """A task record from one intent's candidate rows (each with knobs and, unless
+    it errored, summary)."""
+    v_noop = intents.value(it, noop)
+    better_low = intents.FAMILIES[it["family"]]["better"] == "lower"
     ok = [r for r in rows if not r.get("error")]
     best = (min if better_low else max)(ok, key=lambda r: r["value"])
     meeting = [r for r in ok if r["success"]]
@@ -188,7 +191,7 @@ def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, ca
         "intent": {**it, "text": intents.text(it)},
         "noop": {"value": v_noop, "summary": kpm.summary(noop), "report": noop},
         "noise": {"margin": margin, "shifts_ms": intents.NOISE_SHIFTS_MS,
-                  "probe_values": [intents.value(it, p) for p in probes]},
+                  "probe_values": probe_values},
         "oracle": {"n_configs": len(rows), "n_errors": len(rows) - len(ok),
                    "n_meet": len(meeting), "frac_meet": len(meeting) / len(rows),
                    "n_robust": sum(r["robust"] for r in ok),
@@ -197,6 +200,25 @@ def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, ca
                    "minimal_n_changed": n_changed(minimal["knobs"], base)},
         "candidates": rows,
     }
+
+
+def candidates(cand_knobs, cand_reports):
+    return [{"knobs": k, "report": None if "error" in r else r} for k, r in zip(cand_knobs, cand_reports)]
+
+
+def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports, probes):
+    cand = candidates(cand_knobs, cand_reports)
+    probes = [p for p in probes if "error" not in p]
+    if len(probes) < len(intents.NOISE_SHIFTS_MS):
+        return None
+    it = choose_intent(task_id, goal_pool(env_type, starved, noop, cand, probes))
+    if it is None:
+        return None
+    margin = intents.noise(it["family"], noop, probes)
+    rows = [{"knobs": c["knobs"], **r, **({} if r.get("error") else {"summary": kpm.summary(c["report"])})}
+            for c, r in zip(cand, goal_rows(it, cand, noop, margin))]
+    return assemble_task(task_id, env_type, seed, starved, env, base, noop, it, margin,
+                         [intents.value(it, p) for p in probes], rows)
 
 
 def main():

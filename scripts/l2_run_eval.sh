@@ -59,7 +59,7 @@ auth=()
 
 # 1. checks ---------------------------------------------------------------------
 [ -x "$PY" ] || { echo "missing $PY - run scripts/setup.sh first"; exit 1; }
-[ -f data/level2/tasks.jsonl ] || { echo "missing data/level2/tasks.jsonl - git pull"; exit 1; }
+[ -f data/level2/tasks_v2.jsonl ] || { echo "missing data/level2/tasks_v2.jsonl - git pull"; exit 1; }
 "$PY" -c 'import sys; sys.path.insert(0, "src"); from oranllm import sim; print("ns-3 binary:", sim.binary())' \
     || exit 1
 
@@ -98,7 +98,7 @@ export LLM_RETRY_S="${LLM_RETRY_S:-900}"   # how long one request rides out a ho
 WORKERS=()
 [ -n "${SIM_WORKERS:-}" ] && WORKERS=(--workers "$SIM_WORKERS")
 OUT_DIR="${L2_OUT_DIR:-$REPO/results/level2}"
-EVAL=("$PY" src/level2_eval.py --data "${L2_DATA:-$REPO/data/level2/tasks.jsonl}" --out-dir "$OUT_DIR")
+EVAL=("$PY" src/level2_eval.py --data "${L2_DATA:-$REPO/data/level2/tasks_v2.jsonl}" --out-dir "$OUT_DIR")
 
 # 2. answers (remote GPU), one model at a time, in the background ------------------
 answer_all() {

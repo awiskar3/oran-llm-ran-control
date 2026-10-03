@@ -9,6 +9,7 @@ This is a research study on how mature LLMs are at O-RAN tasks. It compares O-RA
 - **L0: knowledge.** ORANBench multiple-choice questions. Code: `src/level0_eval.py`.
 - **L1: interpretation.** Diagnose the network state from a per-UE E2SM-KPM report produced by ns-3/5G-LENA. Code: `src/level1_generate.py` and `src/level1_eval.py`.
 - **L2: decision making.** Choose control knobs so the re-simulated network meets an intent. The dataset is built by `src/level2_generate.py`, with intents in `src/oranllm/intents.py` and the knob space in `KNOBS` in `src/oranllm/sim.py`. The evaluator is `src/level2_eval.py`. Plan and decisions: `reports/level2planning/plan.md`.
+  - **v2 (difficulty weighting)** is built by `src/level2_v2_build.py` into `data/level2/tasks_v2.jsonl`, the evaluator's default. It asks the same 60 questions as v1 (so v1 answers stay valid) and adds each task's weight; the evaluator never recomputes weights. `data/level2/tasks.jsonl` stays the frozen v1 set. Design: `reports/level2planning/v2_difficulty_weighting.md`.
 
 `docs/literature.md` has related work, model repo IDs, and quirks of the benchmark files.
 
@@ -25,6 +26,7 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 
 .venv/bin/python src/level1_generate.py --per-class 40         # regenerate data/level1/scenarios.jsonl (slow: ~1 h of simulation)
 .venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~18 h at 6-10 workers, resumable; done, 60 tasks)
+.venv/bin/python src/level2_v2_build.py pool | select     # v2: goal pool from data/sim_cache/ (cache hits only), then the frozen weighted question set data/level2/tasks_v2.jsonl
 .venv/bin/python src/level0_eval.py --models <keys> | --report
 .venv/bin/python src/level1_eval.py --models <keys> [--cot] | --report | --show-prompt
 .venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing, --phase answer|simulate

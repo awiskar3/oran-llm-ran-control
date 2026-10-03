@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Level 2: can an LLM choose RAN control knobs that meet an operator intent?
 
-Each task in data/level2/tasks.jsonl is a degraded ns-3/5G-LENA environment,
+Each task in data/level2/tasks.jsonl (v1) is a degraded ns-3/5G-LENA environment,
 its current knob settings, the per-UE KPM report they produce, and one
 single-constraint intent that the current settings fail and at least one
 oracle configuration meets without harming the other slice, both by more
@@ -31,6 +31,18 @@ Reference points (no LLM): no-op, a random oracle candidate (the expected
 success/gain of picking one of the task's oracle configurations uniformly),
 and the oracle best / minimal configurations.
 
+v2 (data/level2/tasks_v2.jsonl, the default; same questions as v1, so v1
+answers stay valid) adds difficulty weighting, see
+reports/level2planning/v2_difficulty_weighting.md. Each task stores its
+weight w = -log2((k + 1) / (n + 2)), where k of the n oracle configs succeed;
+the evaluator never recomputes it. Per model:
+  * weighted: sum of w * success / sum of w (95% percentile bootstrap CI);
+  * skill:    (weighted - random) / (1 - random), random = the expected
+    weighted score of a random oracle candidate;
+  * fine-tuned vs. base: paired sign-flip permutation test on w * success,
+    Holm-corrected over the model pairs, next to the unweighted McNemar test;
+  * sensitivity: unweighted success, 1/2/3 tier weights, k from robust successes.
+
 Evaluation runs in two phases: first the LLM answers every task (GPU busy),
 then all valid proposals are simulated in parallel (CPU busy). Both phases
 resume: answers are appended to results/level2/<model>.jsonl as they come,
@@ -57,10 +69,10 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm import intents, kpm, sim  # noqa: E402
 from oranllm.llm import LocalModel, load_registry  # noqa: E402
-from oranllm.stats import mcnemar_p, wilson  # noqa: E402
+from oranllm.stats import bootstrap_ci, holm, mcnemar_p, signflip_p, weighted_score, wilson  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.path.join(REPO, "data", "level2", "tasks.jsonl")
+DATA = os.path.join(REPO, "data", "level2", "tasks_v2.jsonl")
 OUT_DIR = os.path.join(REPO, "results", "level2")
 GAIN_FLOOR = -1.0
 
@@ -279,6 +291,9 @@ def score_row(row, task, report=None):
                          and intents.robust_meets(it, report, margin))
     row["gain"] = max(GAIN_FLOOR, intents.gain(it, v, v_noop, v_best))
     row["n_changed"] = n_changed(row["knobs"], task["knobs"]) if row["valid"] else 0
+    if "difficulty" in task:
+        row["w"] = task["difficulty"]["w"]
+        row["score"] = row["w"] * row["success"]
     return row
 
 
@@ -314,10 +329,12 @@ def score(df):
 
 
 def baselines(tasks):
-    rows = []
+    """Baseline rows, and each baseline's per-task (expected) success by task id."""
+    rows, vecs, ids = [], {}, [t["id"] for t in tasks]
     noop = pd.DataFrame([{"success": False, "met": False, "robust": False, "valid": True,
                           "gain": 0.0, "n_changed": 0} for _ in tasks])
     rows.append({"model": "no-op (keep current knobs)", "family": "baseline", **score(noop)})
+    vecs[rows[-1]["model"]] = pd.Series(0.0, index=ids)
 
     def cand_row(t, c):
         if c.get("error"):
@@ -331,9 +348,10 @@ def baselines(tasks):
     # expected scores of one uniformly random oracle candidate per task
     per_task = [pd.DataFrame([cand_row(t, c) for c in t["candidates"]]).astype(float).mean() for t in tasks]
     exp = pd.DataFrame(per_task).mean()
+    vecs[RANDOM] = pd.Series([p.success for p in per_task], index=ids)
     n = len(tasks)
     lo, hi = wilson(round(exp.success * n), n)
-    rows.append({"model": "random oracle candidate (expected)", "family": "baseline", "n": n,
+    rows.append({"model": RANDOM, "family": "baseline", "n": n,
                  "success": exp.success, "ci95": f"~[{lo:.3f}, {hi:.3f}]", "met": exp.met,
                  "harmed": exp.met - exp.success, "robust": exp.robust, "valid": 1.0,
                  "gain": exp.gain, "knobs_changed": exp.n_changed})
@@ -341,21 +359,71 @@ def baselines(tasks):
         df = pd.DataFrame([cand_row(t, next(c for c in t["candidates"] if c["knobs"] == t["oracle"][kkey]))
                            for t in tasks])
         rows.append({"model": name, "family": "baseline", **score(df)})
-    return rows
+        vecs[name] = pd.Series(df.success.astype(float).values, index=ids)
+    return rows, vecs
+
+
+RANDOM = "random oracle candidate (expected)"
 
 
 def breakdown(runs, tasks, col):
-    key = {t["id"]: (t["intent"]["family"] if col == "intent" else t["env_type"]) for t in tasks}
+    get = {"intent": lambda t: t["intent"]["family"], "env": lambda t: t["env_type"],
+           "tier": lambda t: t["difficulty"]["tier"]}[col]
+    key = {t["id"]: get(t) for t in tasks}
     out = {}
     for tag, df in runs.items():
         g = df.assign(grp=df.index.map(key)).groupby("grp").success.mean()
         out[tag] = g
-    return pd.DataFrame(out).T
+    out = pd.DataFrame(out).T
+    return out[[c for c in ("easy", "medium", "hard") if c in out]] if col == "tier" else out
+
+
+def W(tasks, field="w"):
+    return {t["id"]: t["difficulty"][field] for t in tasks}
+
+
+def add_weighted(table, vecs, runs, tasks):
+    """Weighted score, CI and skill columns, and the sensitivity table."""
+    ids = [t["id"] for t in tasks]
+    succ = dict(vecs)
+    succ.update({tag: df.success.astype(float).reindex(ids) for tag, df in runs.items()})
+    variants = {"headline w": W(tasks), "unweighted": {i: 1.0 for i in ids},
+                "tier 1/2/3": W(tasks, "w_tier"), "w from robust k": W(tasks, "w_robust")}
+
+    def ws(s, w):
+        s = s.dropna()
+        return weighted_score(s.tolist(), [w[i] for i in s.index])
+
+    w = variants["headline w"]
+    rand = ws(succ[RANDOM], w)
+    cols = {"weighted": [], "w_ci95": [], "skill": []}
+    for name in table.model:
+        s = succ.get(name)
+        if s is None:
+            for c in cols.values():
+                c.append(math.nan if c is not cols["w_ci95"] else "")
+            continue
+        v = ws(s, w)
+        cols["weighted"].append(v)
+        if name == RANDOM:
+            cols["w_ci95"].append("")
+        else:
+            s = s.dropna()
+            lo, hi = bootstrap_ci(s.tolist(), [w[i] for i in s.index])
+            cols["w_ci95"].append(f"[{lo:.3f}, {hi:.3f}]")
+        cols["skill"].append((v - rand) / (1 - rand))
+    pos = list(table.columns).index("ci95") + 1
+    for j, (c, vals) in enumerate(cols.items()):
+        table.insert(pos + j, c, vals)
+    sens = pd.DataFrame([{"model": name, **{k: ws(s, wv) for k, wv in variants.items()}}
+                         for name, s in succ.items()])
+    return table, sens
 
 
 def report(tasks, registry):
     ids = {t["id"] for t in tasks}
-    rows, runs = baselines(tasks), {}
+    rows, vecs = baselines(tasks)
+    runs = {}
     for f in sorted(os.listdir(OUT_DIR)) if os.path.isdir(OUT_DIR) else []:
         if not f.endswith(".jsonl"):
             continue
@@ -371,6 +439,9 @@ def report(tasks, registry):
         rows.append({"model": tag, "family": registry.get(tag, {}).get("family", "?"),
                      **score(df), "sec_per_task": df.latency_s.mean()})
     table = pd.DataFrame(rows)
+    weighted = all("difficulty" in t for t in tasks)
+    if weighted:
+        table, sens = add_weighted(table, vecs, runs, tasks)
 
     pairs = []
     for tag, df in runs.items():
@@ -384,27 +455,52 @@ def report(tasks, registry):
                           "base_success": sum(a_ok) / len(common), "ft_success": sum(f_ok) / len(common),
                           "base_gain": runs[b].loc[common].gain.mean(), "ft_gain": df.loc[common].gain.mean(),
                           "ft_only_success": n01, "base_only_success": n10, "mcnemar_p": p})
+            if weighted:
+                w = [W(tasks)[i] for i in common]
+                pairs[-1].update({"base_weighted": weighted_score(a_ok, w), "ft_weighted": weighted_score(f_ok, w),
+                                  "signflip_p": signflip_p(a_ok, f_ok, w)[0]})
+    if pairs:
+        for col in ("mcnemar_p", "signflip_p") if weighted else ("mcnemar_p",):
+            for r, h in zip(pairs, holm([r[col] for r in pairs])):
+                r[col + "_holm"] = h
     pairs = pd.DataFrame(pairs)
 
     envs = pd.Series([t["env_type"] for t in tasks]).value_counts().to_dict()
     fams = pd.Series([t["intent"]["family"] for t in tasks]).value_counts().to_dict()
-    md = ["# Level 2 — knob control results (v1: single shot, single constraint)", "",
+    title = "v2: difficulty-weighted" if weighted else "v1"
+    md = [f"# Level 2 — knob control results ({title}; single shot, single constraint)", "",
           f"{len(tasks)} tasks; environments {envs}; intents {fams}.",
           "success = intent met after re-simulation and no other slice lost more than "
           f"{round(100 * intents.NO_HARM_DROP)} points of delivered traffic; met = intent met, ignoring harm; "
           "harmed = met but not success; robust = success that also clears the threshold by the task's "
           "noise margin; valid = answer parses and passes the knob validator (invalid answers are not "
           f"applied); gain = normalised gain vs. the oracle best, floored at {GAIN_FLOOR:g}; "
-          "knobs_changed = mean over valid answers.", "",
+          "knobs_changed = mean over valid answers." + (
+              " weighted = sum of w * success / sum of w, with w = -log2((k + 1) / (n + 2)) when k of "
+              "the task's n oracle configs succeed (95% percentile bootstrap CI over tasks); skill = "
+              "(weighted - random) / (1 - random), where random is the random oracle candidate's "
+              "expected weighted score." if weighted else ""), "",
           table.to_markdown(index=False, floatfmt=".3f"), ""]
     if not pairs.empty:
-        md += ["## Fine-tuned vs. base (paired, exact McNemar on success)", "",
+        md += ["## Fine-tuned vs. base (paired" + (
+                   "; exact McNemar on success and sign-flip permutation test on w * success, "
+                   "both Holm-corrected over the pairs)" if weighted else ", exact McNemar on success)"), "",
                pairs.to_markdown(index=False, floatfmt=".3f"), ""]
+    if weighted:
+        md += ["## Sensitivity of the weighted score", "",
+               "Same answers, other weightings: none (unweighted success), tier weights "
+               "(easy 1 / medium 2 / hard 3 for >= 20% / 5-20% / < 5% of oracle configs succeeding), "
+               "and w with k counting only robust oracle successes.", "",
+               sens.to_markdown(index=False, floatfmt=".3f"), ""]
     if runs:
         md += ["## Success by environment type", "",
                breakdown(runs, tasks, "env").to_markdown(floatfmt=".2f"), "",
                "## Success by intent family", "",
                breakdown(runs, tasks, "intent").to_markdown(floatfmt=".2f"), ""]
+        if weighted:
+            tiers = pd.Series([t["difficulty"]["tier"] for t in tasks]).value_counts().to_dict()
+            md += [f"## Success by difficulty tier (descriptive; tasks per tier {tiers})", "",
+                   breakdown(runs, tasks, "tier").to_markdown(floatfmt=".2f"), ""]
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "summary.md"), "w") as f:
         f.write("\n".join(md))

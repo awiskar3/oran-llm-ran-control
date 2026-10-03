@@ -18,13 +18,14 @@ src/oranllm/scenarios.py    randomised generators for the root-cause classes (L1
 src/oranllm/kpm.py          KPM summaries, symptom checks, LLM-facing report text
 src/oranllm/llm.py          llama.cpp server manager + chat client
 src/oranllm/intents.py      L2 intents: spec, text, metric, check, normalised gain
-src/oranllm/stats.py        Wilson CI, exact McNemar
+src/oranllm/stats.py        Wilson CI, exact McNemar; weighted score, bootstrap CI, sign-flip test, Holm
 src/level0_eval.py          L0: ORANBench MCQ evaluation
 src/level1_generate.py      L1: builds data/level1/scenarios.jsonl (simulate, verify symptoms)
 src/level1_eval.py          L1: KPM-diagnosis evaluation + decision-tree/majority baselines
 src/level2_probe.py         L2 M0: simulator feasibility probe for knob control
 src/level2_generate.py      L2 M1: builds data/level2/tasks.jsonl (no-op sim, oracle, intent choice)
-src/level2_eval.py          L2 M2: knob-control evaluation (LLM answers, re-simulation, baselines, McNemar)
+src/level2_v2_build.py      L2 v2: goal pool (data/level2/pool.jsonl) and weighted question set (tasks_v2.jsonl)
+src/level2_eval.py          L2 M2: knob-control evaluation (LLM answers, re-simulation, baselines, McNemar; v2 weighting)
 reports/level2planning/     L2 plan, decisions log, M0 probe results
 scripts/setup.sh            ns-3 + 5G-LENA + scenario + llama.cpp + weights
 ```
@@ -58,9 +59,10 @@ v1 is kept simple: one answer per task, feasible single-condition intents, and t
 | L2-M2: Evaluator | `src/level2_eval.py`: prompt, JSON parsing, validation, re-simulation, scoring, no-op/random/oracle baselines | Done (`aef7f35`) |
 | L2-M2b: Correctness check | No-harm guard on the other slice; per-task noise band from start-time-shifted re-runs, used to filter intents and to report robust successes | Done (`6f62715`) |
 | L2-M3: Model runs | All model pairs on the 60 tasks | To do (GPU machine) |
-
-Baselines on the 60 tasks (success = intent met with no harm to the other slice): no-op 0.000, random oracle candidate 0.091, oracle best on the intent metric 0.950, oracle minimal 1.000. Details: `reports/level2planning/plan.md`.
+| L2-v2a: Difficulty weighting | Goal pool per network from the sim cache (`data/level2/pool.jsonl`, 173 goals); same 60 questions as v1, each with its weight w = −log₂((k+1)/(n+2)); weighted score, bootstrap CI, skill, weighted sign-flip test with Holm, sensitivity rows. Design: `reports/level2planning/v2_difficulty_weighting.md` | Done (branch `level2-v2`) |
 | L2 v2+ | Feedback loop, impossible intents, multi-condition intents, energy intent, CoT, extra metrics | Later, one at a time |
+
+Baselines on the 60 tasks (success = intent met with no harm to the other slice): no-op 0.000, random oracle candidate 0.091 (weighted 0.075), oracle best on the intent metric 0.950, oracle minimal 1.000. Details: `reports/level2planning/plan.md`.
 
 ## Setup
 
