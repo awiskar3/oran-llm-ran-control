@@ -120,7 +120,7 @@ Every number below is from the v1 data (`data/level2/tasks.jsonl` and the collab
   - add weighted score, skill and the random guesser to the summary;
   - keep the unweighted columns and the sensitivity rows.
 - `src/oranllm/stats.py`: add the weighted sign-flip permutation test, the percentile bootstrap and the Holm correction.
-- Open choice for v2: fixed threshold rungs (as now) or per-network thresholds from each network's oracle distribution (design step 3).
+- ~~Open choice for v2: fixed threshold rungs (as now) or per-network thresholds from each network's oracle distribution (design step 3).~~ Decided 2026-10-03: fixed rungs (see Implementation).
 
 ## Simulation needs for v2 (noted 2026-10-02, to do in v2)
 
@@ -155,7 +155,12 @@ Every number below is from the v1 data (`data/level2/tasks.jsonl` and the collab
 
 Choices made for the open points, fixed before any v2 LLM run (R9):
 
-- **Thresholds: fixed rungs, as in v1.** No per-network thresholds and no difficulty quota. Both stay possible later without new simulations.
+- **Thresholds: fixed rungs, as in v1. Final (decided with the user on 2026-10-03).** No per-network thresholds and no difficulty quota. Reasons:
+  - The weight already measures how hard a fixed threshold is. Per-network thresholds would set k/n by construction, so w would collapse into roughly the tier weights instead of being measured.
+  - Round thresholds read like real operator intents ("delay ≤ 5 ms", not "≤ 3.7 ms").
+  - They keep the questions identical to v1, so v1 answers score in v2 without re-running models.
+  - Thresholds taken from oracle results would inherit the machine drift in R8.
+  - The cost is an uneven tier mix (6 easy, 37 medium, 17 hard). Per-tier results are descriptive anyway (R5).
 - **Question draw: v1's seeded rule** (`choose_intent`: a family, then a threshold, seeded by the task id) applied to the rebuilt pool. The 60 questions, and every oracle row, are therefore identical to v1 (`level2_v2_build.py select` checks this), so answers from v1 runs can be scored in v2 without re-running the models.
 - **n** counts all oracle configs, including the rare simulation errors, which count as failures.
 
