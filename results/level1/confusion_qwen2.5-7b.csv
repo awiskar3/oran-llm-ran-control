@@ -1,0 +1,6 @@
+label,coverage,normal,slice_imbalance
+normal,2,3,35
+congestion,0,0,40
+coverage,13,0,27
+interference,1,1,38
+slice_imbalance,1,0,39

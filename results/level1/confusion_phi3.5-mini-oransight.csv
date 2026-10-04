@@ -1,0 +1,6 @@
+label,INVALID,coverage
+normal,0,40
+congestion,30,10
+coverage,0,40
+interference,0,40
+slice_imbalance,28,12
