@@ -2,6 +2,8 @@
 
 Status 2026-10-05. The v1 run is done and committed as run (L1 e4a6805, L2 6fef410). The evaluation hardening is committed (main 8edba6d) and merged into `level2-v2` (3f78bbe), but nothing has been re-run with it yet. Background: `reports/response_analysis.md`.
 
+Setup for a fresh machine: `scripts/setup.sh`. The ns-3 result cache is committed (`data/sim_cache/`, 4,485 results made on Linux), so every simulation already run (all oracle configs and all v1 answers) is a cache hit. **Run new simulations on Linux** if possible: dynamic KPIs differ slightly on macOS (`reports/level2planning/cross_machine_repro.md`), and new results would then mix platforms with the cached ones. Do not edit `sim/oran-kpm-scenario.cc`, or every cache key changes.
+
 Rules that hold for every step: same prompt, budget and decoding for all models; parser changes re-applied to every stored reply; as-run scores reported next to the new ones. Long jobs on the laptop run as a systemd user unit with `LLAMA_ARG_CACHE_RAM=0` (see CLAUDE.md); the user decides when they start.
 
 ## 1. Re-ask replies cut off by the old token budgets (GPU)
@@ -18,7 +20,7 @@ Rules that hold for every step: same prompt, budget and decoding for all models;
 
 ## 3. Level 2 v2 (branch `level2-v2`, worktree `../oran-llm-ran-control-v2`)
 
-- [ ] Merge the revised results from `main` into `level2-v2` (same 60 questions, so v2 scores the same answers; the simulations are cache hits).
+- [ ] Merge the revised results from `main` into `level2-v2` (same 60 questions, so v2 scores the same answers; the simulations are cache hits). In the local worktree, remove the `data/sim_cache` symlink first, since the merge now brings the tracked cache.
 - [ ] `src/level2_eval.py --report` there and commit the difficulty-weighted report.
 
 ## 4. Write-up
