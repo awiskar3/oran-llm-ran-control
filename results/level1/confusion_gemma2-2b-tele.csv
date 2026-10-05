@@ -1,6 +1,6 @@
 label,INVALID,congestion,coverage
-normal,26,9,5
-congestion,26,14,0
-coverage,20,15,5
-interference,18,11,11
-slice_imbalance,20,20,0
+normal,1,26,13
+congestion,16,17,7
+coverage,2,27,11
+interference,0,31,9
+slice_imbalance,15,13,12
