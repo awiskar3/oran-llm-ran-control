@@ -31,8 +31,9 @@ data/*
 # Benchmark artefacts that ARE tracked (generated datasets and results)
 !data/level1/
 !data/level2/
+# ns-3 result cache (~42 MB): lets others re-score and re-simulate without re-running
+!data/sim_cache/
 # Re-creatable / large
-data/sim_cache/
 data/level0/
 results/logs/
 
