@@ -88,7 +88,7 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
 - **High mobility cannot be diagnosed** in this simulator: there are no handovers, and the channel condition model is set to never update. Don't add it as an L1 class.
 - **Benchmark file format.** ORANBench (`prnshv/ORANBench`, used for L0) has 0-based answers, and its options already carry "1." to "4." prefixes. The raw ORAN-Bench-13K files are JSON Lines despite their `.json` names.
 - **Long simulation runs and laptop suspend.** `sim.run` uses a 30-min wall-clock timeout, so a suspend makes in-flight simulations time out and get recorded as errors. Errors aren't cached. Restart the generator after any suspend, and block sleep during long runs with `systemd-inhibit --what=sleep:handle-lid-switch`.
-- **What's committed under `data/`.** Only `data/level1/` and `data/level2/` are tracked. `data/sim_cache/`, `data/level0/` and `results/logs/` are ignored.
+- **What's committed under `data/`.** `data/level1/`, `data/level2/` and `data/sim_cache/` are tracked; the cache (generated on Linux) lets anyone re-score L2 answers without re-simulating known configs. `data/level0/` and `results/logs/` are ignored. Never edit `sim/oran-kpm-scenario.cc` casually: its hash is part of every cache key.
 
 ## Workflow preferences
 
