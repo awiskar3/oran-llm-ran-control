@@ -1,0 +1,200 @@
+{"id": "normal-1", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 10.703, "prompt_tokens": 1520, "error": null}
+{"id": "normal-2", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.894, "prompt_tokens": 1519, "error": null}
+{"id": "normal-3", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 5.185, "prompt_tokens": 866, "error": null}
+{"id": "normal-4", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.771, "prompt_tokens": 1750, "error": null}
+{"id": "normal-5", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 5.396, "prompt_tokens": 866, "error": null}
+{"id": "normal-6", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.062, "prompt_tokens": 1025, "error": null}
+{"id": "normal-7", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.517, "prompt_tokens": 1507, "error": null}
+{"id": "normal-8", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.159, "prompt_tokens": 1266, "error": null}
+{"id": "normal-9", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.588, "prompt_tokens": 1184, "error": null}
+{"id": "normal-10", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.163, "prompt_tokens": 1266, "error": null}
+{"id": "normal-11", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.858, "prompt_tokens": 1356, "error": null}
+{"id": "normal-12", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.764, "prompt_tokens": 1750, "error": null}
+{"id": "normal-13", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.854, "prompt_tokens": 1356, "error": null}
+{"id": "normal-14", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.888, "prompt_tokens": 1508, "error": null}
+{"id": "normal-15", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.888, "prompt_tokens": 1507, "error": null}
+{"id": "normal-16", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.486, "prompt_tokens": 1991, "error": null}
+{"id": "normal-17", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.069, "prompt_tokens": 1265, "error": null}
+{"id": "normal-18", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.889, "prompt_tokens": 1508, "error": null}
+{"id": "normal-19", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 5.389, "prompt_tokens": 870, "error": null}
+{"id": "normal-20", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.171, "prompt_tokens": 1266, "error": null}
+{"id": "normal-21", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.239, "prompt_tokens": 1025, "error": null}
+{"id": "normal-22", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.9, "prompt_tokens": 1520, "error": null}
+{"id": "normal-23", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.028, "prompt_tokens": 1508, "error": null}
+{"id": "normal-24", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.847, "prompt_tokens": 1346, "error": null}
+{"id": "normal-25", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.891, "prompt_tokens": 1508, "error": null}
+{"id": "normal-26", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.068, "prompt_tokens": 1266, "error": null}
+{"id": "normal-27", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.752, "prompt_tokens": 1750, "error": null}
+{"id": "normal-28", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.885, "prompt_tokens": 1520, "error": null}
+{"id": "normal-29", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.631, "prompt_tokens": 1192, "error": null}
+{"id": "normal-30", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.889, "prompt_tokens": 1764, "error": null}
+{"id": "normal-31", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.029, "prompt_tokens": 1750, "error": null}
+{"id": "normal-32", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.161, "prompt_tokens": 1274, "error": null}
+{"id": "normal-33", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.853, "prompt_tokens": 1346, "error": null}
+{"id": "normal-35", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.528, "prompt_tokens": 1184, "error": null}
+{"id": "normal-37", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.666, "prompt_tokens": 1031, "error": null}
+{"id": "normal-38", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.59, "prompt_tokens": 1192, "error": null}
+{"id": "normal-40", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.646, "prompt_tokens": 1346, "error": null}
+{"id": "normal-42", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.839, "prompt_tokens": 1346, "error": null}
+{"id": "normal-43", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.929, "prompt_tokens": 1356, "error": null}
+{"id": "normal-44", "label": "normal", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.53, "prompt_tokens": 1184, "error": null}
+{"id": "congestion-1", "label": "congestion", "pred": null, "correct": false, "raw": ", \n1, 1, 1, ", "latency_s": 22.666, "prompt_tokens": 3051, "error": null}
+{"id": "congestion-2", "label": "congestion", "pred": null, "correct": false, "raw": "505005005555", "latency_s": 29.359, "prompt_tokens": 3798, "error": null}
+{"id": "congestion-3", "label": "congestion", "pred": null, "correct": false, "raw": "565698999999", "latency_s": 28.78, "prompt_tokens": 3797, "error": null}
+{"id": "congestion-4", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage\n\nThis report indicates that the network is", "latency_s": 15.877, "prompt_tokens": 2216, "error": null}
+{"id": "congestion-5", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.811, "prompt_tokens": 2048, "error": null}
+{"id": "congestion-6", "label": "congestion", "pred": null, "correct": false, "raw": "1,1,1, \n, \n1", "latency_s": 21.251, "prompt_tokens": 2879, "error": null}
+{"id": "congestion-7", "label": "congestion", "pred": null, "correct": false, "raw": "555555555053", "latency_s": 27.118, "prompt_tokens": 3547, "error": null}
+{"id": "congestion-8", "label": "congestion", "pred": null, "correct": false, "raw": "100, \n15, \n\n", "latency_s": 20.002, "prompt_tokens": 2712, "error": null}
+{"id": "congestion-9", "label": "congestion", "pred": null, "correct": false, "raw": "s, and, 5, 1, 1", "latency_s": 18.363, "prompt_tokens": 2543, "error": null}
+{"id": "congestion-10", "label": "congestion", "pred": null, "correct": false, "raw": "505555 16551", "latency_s": 25.004, "prompt_tokens": 3295, "error": null}
+{"id": "congestion-11", "label": "congestion", "pred": null, "correct": false, "raw": "\n1, \n\nfor \n\n\n1", "latency_s": 20.046, "prompt_tokens": 2722, "error": null}
+{"id": "congestion-12", "label": "congestion", "pred": null, "correct": false, "raw": "1000, \n\n10, ", "latency_s": 19.282, "prompt_tokens": 2710, "error": null}
+{"id": "congestion-13", "label": "congestion", "pred": null, "correct": false, "raw": "909999999999", "latency_s": 29.398, "prompt_tokens": 3801, "error": null}
+{"id": "congestion-14", "label": "congestion", "pred": null, "correct": false, "raw": "10165, 1016,", "latency_s": 27.078, "prompt_tokens": 3549, "error": null}
+{"id": "congestion-15", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.795, "prompt_tokens": 2042, "error": null}
+{"id": "congestion-16", "label": "congestion", "pred": null, "correct": false, "raw": "\nE2, a, the, the, the,", "latency_s": 17.241, "prompt_tokens": 2381, "error": null}
+{"id": "congestion-17", "label": "congestion", "pred": null, "correct": false, "raw": "\nO-RAN RAN RAN RAN,", "latency_s": 16.363, "prompt_tokens": 2376, "error": null}
+{"id": "congestion-18", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 12.705, "prompt_tokens": 1879, "error": null}
+{"id": "congestion-19", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage\n\nThe network state that best explains this", "latency_s": 15.748, "prompt_tokens": 2210, "error": null}
+{"id": "congestion-20", "label": "congestion", "pred": null, "correct": false, "raw": "766,1,6,5,5,", "latency_s": 27.152, "prompt_tokens": 3561, "error": null}
+{"id": "congestion-21", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.798, "prompt_tokens": 2043, "error": null}
+{"id": "congestion-22", "label": "congestion", "pred": null, "correct": false, "raw": "\n<|RAN, the, the, the,", "latency_s": 17.222, "prompt_tokens": 2384, "error": null}
+{"id": "congestion-23", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.806, "prompt_tokens": 2048, "error": null}
+{"id": "congestion-24", "label": "congestion", "pred": null, "correct": false, "raw": "66505 151666", "latency_s": 27.075, "prompt_tokens": 3548, "error": null}
+{"id": "congestion-25", "label": "congestion", "pred": null, "correct": false, "raw": " 15151515505", "latency_s": 24.982, "prompt_tokens": 3301, "error": null}
+{"id": "congestion-26", "label": "congestion", "pred": null, "correct": false, "raw": ", \n10, \n,2,c", "latency_s": 20.574, "prompt_tokens": 2800, "error": null}
+{"id": "congestion-27", "label": "congestion", "pred": null, "correct": false, "raw": "569999969699", "latency_s": 29.359, "prompt_tokens": 3799, "error": null}
+{"id": "congestion-28", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 12.944, "prompt_tokens": 1887, "error": null}
+{"id": "congestion-29", "label": "congestion", "pred": null, "correct": false, "raw": " 16156534333", "latency_s": 24.984, "prompt_tokens": 3303, "error": null}
+{"id": "congestion-30", "label": "congestion", "pred": null, "correct": false, "raw": "\n\nfor \n\nfor the UE, \n", "latency_s": 20.028, "prompt_tokens": 2721, "error": null}
+{"id": "congestion-31", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 15.373, "prompt_tokens": 2212, "error": null}
+{"id": "congestion-32", "label": "congestion", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 14.586, "prompt_tokens": 2208, "error": null}
+{"id": "congestion-33", "label": "congestion", "pred": null, "correct": false, "raw": "<|RAN, the network slice, the network slice", "latency_s": 17.216, "prompt_tokens": 2383, "error": null}
+{"id": "congestion-34", "label": "congestion", "pred": null, "correct": false, "raw": "590905865165", "latency_s": 29.362, "prompt_tokens": 3790, "error": null}
+{"id": "congestion-37", "label": "congestion", "pred": null, "correct": false, "raw": ", \n, 1, \n, \n", "latency_s": 22.689, "prompt_tokens": 3049, "error": null}
+{"id": "congestion-38", "label": "congestion", "pred": null, "correct": false, "raw": "N,c,C, \n, \nin", "latency_s": 20.681, "prompt_tokens": 2810, "error": null}
+{"id": "congestion-39", "label": "congestion", "pred": null, "correct": false, "raw": " 15 1515, 53", "latency_s": 24.982, "prompt_tokens": 3312, "error": null}
+{"id": "congestion-40", "label": "congestion", "pred": null, "correct": false, "raw": "559599999995", "latency_s": 29.362, "prompt_tokens": 3799, "error": null}
+{"id": "congestion-44", "label": "congestion", "pred": null, "correct": false, "raw": "15, 1, \n0, 1", "latency_s": 22.662, "prompt_tokens": 3045, "error": null}
+{"id": "congestion-45", "label": "congestion", "pred": null, "correct": false, "raw": "809099999999", "latency_s": 29.358, "prompt_tokens": 3800, "error": null}
+{"id": "coverage-1", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 6.164, "prompt_tokens": 1020, "error": null}
+{"id": "coverage-2", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.895, "prompt_tokens": 1512, "error": null}
+{"id": "coverage-3", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 5.178, "prompt_tokens": 866, "error": null}
+{"id": "coverage-4", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.475, "prompt_tokens": 1172, "error": null}
+{"id": "coverage-5", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.59, "prompt_tokens": 1477, "error": null}
+{"id": "coverage-6", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.756, "prompt_tokens": 1757, "error": null}
+{"id": "coverage-7", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.887, "prompt_tokens": 1513, "error": null}
+{"id": "coverage-8", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 5.178, "prompt_tokens": 864, "error": null}
+{"id": "coverage-9", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.168, "prompt_tokens": 1267, "error": null}
+{"id": "coverage-10", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.862, "prompt_tokens": 1506, "error": null}
+{"id": "coverage-11", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 6.588, "prompt_tokens": 1021, "error": null}
+{"id": "coverage-12", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 6.671, "prompt_tokens": 1025, "error": null}
+{"id": "coverage-13", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.892, "prompt_tokens": 1515, "error": null}
+{"id": "coverage-14", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 13.433, "prompt_tokens": 1978, "error": null}
+{"id": "coverage-15", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.067, "prompt_tokens": 1252, "error": null}
+{"id": "coverage-16", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.892, "prompt_tokens": 1509, "error": null}
+{"id": "coverage-17", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.159, "prompt_tokens": 1268, "error": null}
+{"id": "coverage-18", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.662, "prompt_tokens": 1733, "error": null}
+{"id": "coverage-19", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.888, "prompt_tokens": 1521, "error": null}
+{"id": "coverage-20", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.16, "prompt_tokens": 1268, "error": null}
+{"id": "coverage-21", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.895, "prompt_tokens": 1519, "error": null}
+{"id": "coverage-22", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.163, "prompt_tokens": 1266, "error": null}
+{"id": "coverage-23", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.209, "prompt_tokens": 1263, "error": null}
+{"id": "coverage-24", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.196, "prompt_tokens": 1253, "error": null}
+{"id": "coverage-25", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.857, "prompt_tokens": 1488, "error": null}
+{"id": "coverage-26", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.857, "prompt_tokens": 1351, "error": null}
+{"id": "coverage-27", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.857, "prompt_tokens": 1495, "error": null}
+{"id": "coverage-28", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.759, "prompt_tokens": 1754, "error": null}
+{"id": "coverage-29", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.032, "prompt_tokens": 1763, "error": null}
+{"id": "coverage-30", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.632, "prompt_tokens": 1190, "error": null}
+{"id": "coverage-31", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 5.183, "prompt_tokens": 864, "error": null}
+{"id": "coverage-32", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.529, "prompt_tokens": 1185, "error": null}
+{"id": "coverage-33", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.893, "prompt_tokens": 1760, "error": null}
+{"id": "coverage-34", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 9.89, "prompt_tokens": 1524, "error": null}
+{"id": "coverage-35", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 8.164, "prompt_tokens": 1267, "error": null}
+{"id": "coverage-36", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 6.59, "prompt_tokens": 1024, "error": null}
+{"id": "coverage-37", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 5.188, "prompt_tokens": 863, "error": null}
+{"id": "coverage-38", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 11.759, "prompt_tokens": 1753, "error": null}
+{"id": "coverage-39", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 7.629, "prompt_tokens": 1190, "error": null}
+{"id": "coverage-40", "label": "coverage", "pred": "coverage", "correct": true, "raw": "Coverage", "latency_s": 6.76, "prompt_tokens": 1180, "error": null}
+{"id": "interference-2", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.891, "prompt_tokens": 1524, "error": null}
+{"id": "interference-3", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.25, "prompt_tokens": 1520, "error": null}
+{"id": "interference-6", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.89, "prompt_tokens": 1765, "error": null}
+{"id": "interference-8", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.032, "prompt_tokens": 1765, "error": null}
+{"id": "interference-10", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.889, "prompt_tokens": 1527, "error": null}
+{"id": "interference-11", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.633, "prompt_tokens": 1193, "error": null}
+{"id": "interference-12", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.89, "prompt_tokens": 1767, "error": null}
+{"id": "interference-18", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.029, "prompt_tokens": 1768, "error": null}
+{"id": "interference-20", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.883, "prompt_tokens": 1523, "error": null}
+{"id": "interference-21", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.257, "prompt_tokens": 1523, "error": null}
+{"id": "interference-23", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.849, "prompt_tokens": 1359, "error": null}
+{"id": "interference-31", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.921, "prompt_tokens": 1358, "error": null}
+{"id": "interference-35", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.884, "prompt_tokens": 1524, "error": null}
+{"id": "interference-37", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.852, "prompt_tokens": 1363, "error": null}
+{"id": "interference-38", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.158, "prompt_tokens": 1276, "error": null}
+{"id": "interference-39", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.209, "prompt_tokens": 1276, "error": null}
+{"id": "interference-40", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.886, "prompt_tokens": 1767, "error": null}
+{"id": "interference-41", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.174, "prompt_tokens": 1279, "error": null}
+{"id": "interference-42", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.888, "prompt_tokens": 1532, "error": null}
+{"id": "interference-44", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.159, "prompt_tokens": 1276, "error": null}
+{"id": "interference-45", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.886, "prompt_tokens": 1768, "error": null}
+{"id": "interference-47", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.85, "prompt_tokens": 1360, "error": null}
+{"id": "interference-48", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.886, "prompt_tokens": 1526, "error": null}
+{"id": "interference-49", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 11.89, "prompt_tokens": 1766, "error": null}
+{"id": "interference-50", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 9.893, "prompt_tokens": 1522, "error": null}
+{"id": "interference-53", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.726, "prompt_tokens": 1200, "error": null}
+{"id": "interference-56", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.854, "prompt_tokens": 1363, "error": null}
+{"id": "interference-60", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.051, "prompt_tokens": 1358, "error": null}
+{"id": "interference-66", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.587, "prompt_tokens": 1194, "error": null}
+{"id": "interference-74", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.779, "prompt_tokens": 1195, "error": null}
+{"id": "interference-86", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.788, "prompt_tokens": 1193, "error": null}
+{"id": "interference-95", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.782, "prompt_tokens": 1194, "error": null}
+{"id": "interference-98", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.664, "prompt_tokens": 1033, "error": null}
+{"id": "interference-105", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.595, "prompt_tokens": 1194, "error": null}
+{"id": "interference-136", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.854, "prompt_tokens": 1361, "error": null}
+{"id": "interference-158", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.64, "prompt_tokens": 1195, "error": null}
+{"id": "interference-162", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.852, "prompt_tokens": 1360, "error": null}
+{"id": "interference-179", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 8.049, "prompt_tokens": 1357, "error": null}
+{"id": "interference-182", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 7.591, "prompt_tokens": 1193, "error": null}
+{"id": "interference-198", "label": "interference", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 6.788, "prompt_tokens": 1195, "error": null}
+{"id": "slice_imbalance-1", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "000000, 5, 0", "latency_s": 24.441, "prompt_tokens": 3244, "error": null}
+{"id": "slice_imbalance-3", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.786, "prompt_tokens": 2020, "error": null}
+{"id": "slice_imbalance-4", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "P,c, \n\n\n1, and ", "latency_s": 18.035, "prompt_tokens": 2505, "error": null}
+{"id": "slice_imbalance-5", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 12.489, "prompt_tokens": 1855, "error": null}
+{"id": "slice_imbalance-7", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 14.938, "prompt_tokens": 2183, "error": null}
+{"id": "slice_imbalance-8", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "500000, 5, 0", "latency_s": 24.558, "prompt_tokens": 3245, "error": null}
+{"id": "slice_imbalance-9", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.796, "prompt_tokens": 2017, "error": null}
+{"id": "slice_imbalance-10", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\n\n\nfor,1,1, \n", "latency_s": 20.32, "prompt_tokens": 2752, "error": null}
+{"id": "slice_imbalance-11", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "5 50003, 3, ", "latency_s": 26.387, "prompt_tokens": 3489, "error": null}
+{"id": "slice_imbalance-12", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 13.793, "prompt_tokens": 2018, "error": null}
+{"id": "slice_imbalance-13", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 15.19, "prompt_tokens": 2191, "error": null}
+{"id": "slice_imbalance-14", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "s,s, 5, 1, 2", "latency_s": 18.316, "prompt_tokens": 2519, "error": null}
+{"id": "slice_imbalance-16", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 14.913, "prompt_tokens": 2182, "error": null}
+{"id": "slice_imbalance-18", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "5000000, 5, ", "latency_s": 24.454, "prompt_tokens": 3244, "error": null}
+{"id": "slice_imbalance-20", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "10, \n\nfor,1,1,", "latency_s": 20.178, "prompt_tokens": 2750, "error": null}
+{"id": "slice_imbalance-22", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 15.098, "prompt_tokens": 2184, "error": null}
+{"id": "slice_imbalance-24", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "1050105.2010", "latency_s": 26.397, "prompt_tokens": 3481, "error": null}
+{"id": "slice_imbalance-26", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 15.108, "prompt_tokens": 2186, "error": null}
+{"id": "slice_imbalance-27", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\nO-RAN RAN RAN RAN R", "latency_s": 16.989, "prompt_tokens": 2353, "error": null}
+{"id": "slice_imbalance-29", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 14.956, "prompt_tokens": 2183, "error": null}
+{"id": "slice_imbalance-30", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\nThe report,\n\nThe report,\n\nThe", "latency_s": 16.981, "prompt_tokens": 2352, "error": null}
+{"id": "slice_imbalance-31", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\n\n\n1, and 2,s,", "latency_s": 18.045, "prompt_tokens": 2509, "error": null}
+{"id": "slice_imbalance-32", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\nfor,1,1,1,RAN", "latency_s": 20.319, "prompt_tokens": 2754, "error": null}
+{"id": "slice_imbalance-33", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\nThe report,\n\nThe report,\n\nThe", "latency_s": 16.982, "prompt_tokens": 2340, "error": null}
+{"id": "slice_imbalance-36", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 14.838, "prompt_tokens": 2175, "error": null}
+{"id": "slice_imbalance-38", "label": "slice_imbalance", "pred": null, "correct": false, "raw": ", \n1, 10,0, ", "latency_s": 22.257, "prompt_tokens": 2992, "error": null}
+{"id": "slice_imbalance-40", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "000, 5000, 5", "latency_s": 24.406, "prompt_tokens": 3242, "error": null}
+{"id": "slice_imbalance-41", "label": "slice_imbalance", "pred": "coverage", "correct": false, "raw": "Coverage", "latency_s": 15.105, "prompt_tokens": 2184, "error": null}
+{"id": "slice_imbalance-42", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "100, \n\nfor,1,1", "latency_s": 20.316, "prompt_tokens": 2749, "error": null}
+{"id": "slice_imbalance-44", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\n1,0, and 2, 1", "latency_s": 18.312, "prompt_tokens": 2510, "error": null}
+{"id": "slice_imbalance-46", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "The O-RAN RAN RAN RAN R", "latency_s": 16.986, "prompt_tokens": 2341, "error": null}
+{"id": "slice_imbalance-48", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\ncell, 1, and 1,0", "latency_s": 18.038, "prompt_tokens": 2503, "error": null}
+{"id": "slice_imbalance-50", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "10, \nfor,1,1, ", "latency_s": 20.159, "prompt_tokens": 2751, "error": null}
+{"id": "slice_imbalance-54", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "s, \nRRAN.\n\n\nfor", "latency_s": 18.3, "prompt_tokens": 2526, "error": null}
+{"id": "slice_imbalance-55", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "50000 5, 100", "latency_s": 24.438, "prompt_tokens": 3245, "error": null}
+{"id": "slice_imbalance-56", "label": "slice_imbalance", "pred": null, "correct": false, "raw": ", 5777, 5777", "latency_s": 26.382, "prompt_tokens": 3491, "error": null}
+{"id": "slice_imbalance-57", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "\n\n\ncell, 1, and 1,", "latency_s": 18.038, "prompt_tokens": 2502, "error": null}
+{"id": "slice_imbalance-58", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "515 101555, ", "latency_s": 26.39, "prompt_tokens": 3486, "error": null}
+{"id": "slice_imbalance-67", "label": "slice_imbalance", "pred": null, "correct": false, "raw": ", 1.0, 10, \n", "latency_s": 22.253, "prompt_tokens": 2991, "error": null}
+{"id": "slice_imbalance-69", "label": "slice_imbalance", "pred": null, "correct": false, "raw": "a, \n\nfor,1, \na", "latency_s": 20.174, "prompt_tokens": 2751, "error": null}

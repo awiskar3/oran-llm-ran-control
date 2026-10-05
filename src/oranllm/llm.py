@@ -149,13 +149,15 @@ class LocalModel:
         if r.status_code != 200:
             # e.g. prompt longer than context: record as an empty answer rather than crash
             return {"text": "", "error": r.text[:500], "latency_s": time.time() - t0,
-                    "prompt_tokens": None, "completion_tokens": 0}
+                    "prompt_tokens": None, "completion_tokens": 0, "finish_reason": None}
         j = r.json()
-        msg = j["choices"][0]["message"]
+        choice = j["choices"][0]
+        msg = choice["message"]
         text = msg.get("content") or ""
         return {
             "text": text,
             "latency_s": round(time.time() - t0, 3),
             "prompt_tokens": j.get("usage", {}).get("prompt_tokens"),
             "completion_tokens": j.get("usage", {}).get("completion_tokens"),
+            "finish_reason": choice.get("finish_reason"),  # "length" = cut off at max_tokens
         }
