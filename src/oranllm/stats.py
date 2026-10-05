@@ -27,3 +27,13 @@ def mcnemar_p(a, b):
     k = min(n01, n10)
     p = sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n
     return min(1.0, 2 * p), n01, n10
+
+
+def holm(pvals):
+    """Holm-adjusted p-values, in the input order."""
+    order = sorted(range(len(pvals)), key=lambda i: pvals[i])
+    out, run = [0.0] * len(pvals), 0.0
+    for r, i in enumerate(order):
+        run = max(run, min(1.0, (len(pvals) - r) * pvals[i]))
+        out[i] = run
+    return out

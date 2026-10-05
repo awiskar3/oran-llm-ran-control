@@ -57,12 +57,14 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm import intents, kpm, sim  # noqa: E402
 from oranllm.llm import LocalModel, load_registry  # noqa: E402
-from oranllm.stats import mcnemar_p, wilson  # noqa: E402
+from oranllm.stats import holm, mcnemar_p, wilson  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(REPO, "data", "level2", "tasks.jsonl")
 OUT_DIR = os.path.join(REPO, "results", "level2")
 GAIN_FLOOR = -1.0
+# Output budget: room for a short explanation before (or after) the JSON object.
+MAX_TOKENS = 1024
 
 PROMPT = """You are an O-RAN RAN control expert working as an xApp in the Near-RT RIC.
 Below is a downlink E2SM-KPM measurement report collected from a 5G NR network
@@ -140,25 +142,118 @@ def build_prompt(task):
 
 # --- answer parsing ------------------------------------------------------------
 
-def extract_json(text):
-    """First balanced {...} object in a reply that parses as JSON (None if none)."""
-    t = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
-    for start in [m.start() for m in re.finditer(r"\{", t)]:
-        depth = 0
-        for i in range(start, len(t)):
-            if t[i] == "{":
+# Parser v2 (2026-10-05), from the replies of the 12-model v1 run
+# (reports/response_analysis.md):
+#   * made-up keys (e.g. "constraints", "PRBs") are ignored and listed in
+#     ignored_keys instead of invalidating the answer (decided with the user);
+#   * a complete {...} object with a syntax error is repaired (trailing commas,
+#     Python literals, single quotes) or, failing that, its top-level knob pairs
+#     are salvaged; a cut-off object (braces never close) is still no answer;
+#   * the object that holds a known knob wins over earlier objects without one.
+# Values are never guessed: out-of-range or unreadable knob values stay invalid.
+PARSER_VERSION = 2
+
+
+def _objects(t):
+    """Yield (text, complete) for every top-level {...} object (never one nested in another)."""
+    end = 0
+    for m in re.finditer(r"\{", t):
+        if m.start() < end:
+            continue  # inside the previous object
+        depth, in_str, esc = 0, False, False
+        for i in range(m.start(), len(t)):
+            c = t[i]
+            if in_str:
+                esc, in_str = (not esc and c == "\\"), in_str and not (c == '"' and not esc)
+                continue
+            if c == '"':
+                in_str = True
+            elif c == "{":
                 depth += 1
-            elif t[i] == "}":
+            elif c == "}":
                 depth -= 1
                 if depth == 0:
-                    try:
-                        obj = json.loads(t[start:i + 1])
-                    except json.JSONDecodeError:
-                        break
-                    if isinstance(obj, dict):
-                        return obj
+                    end = i + 1
+                    yield t[m.start():end], True
                     break
-    return None
+        else:
+            yield t[m.start():], False
+            return  # everything after an unclosed '{' is inside it
+
+
+def _repair(s):
+    """Fix common JSON slips; returns None if nothing changed."""
+    r = re.sub(r",\s*([}\]])", r"\1", s)                         # trailing commas
+    r = re.sub(r"\bTrue\b", "true", re.sub(r"\bFalse\b", "false", re.sub(r"\bNone\b", "null", r)))
+    if '"' not in r and "'" in r:                                  # Python-style single quotes
+        r = r.replace("'", '"')
+    return r if r != s else None
+
+
+_VALUE = r'(-?\d+(?:\.\d+)?(?:\s*[a-zA-Z]+)?|"[^"\n]*"|\[[^\[\]{}]*\])'
+
+
+def _salvage(s):
+    """Top-level "knob": value pairs of a complete but unparseable object.
+
+    A knob whose value is not a plain number, string or flat list (e.g. a nested
+    list or an expression) is kept as its raw text, so that normalise() reports
+    it as unreadable instead of the knob silently disappearing.
+    """
+    out = {}
+    for k in sim.KNOBS:
+        for m in re.finditer(r'["\']?\b' + k + r'\b["\']?\s*:\s*', s):
+            if s[:m.start()].count("{") - s[:m.start()].count("}") != 1:
+                continue  # inside a nested object
+            v = re.match(_VALUE + r"\s*[,}\n]", s[m.end():])
+            if v is None:
+                out[k] = s[m.end():m.end() + 40]  # unreadable on purpose
+            else:
+                try:
+                    out[k] = json.loads(v.group(1))
+                except json.JSONDecodeError:
+                    out[k] = v.group(1)
+            break
+    return out or None
+
+
+def extract_answer(text):
+    """The proposed change in a reply: (dict, how) or (None, why).
+
+    how: 'json' | 'repaired' | 'salvaged'; why: 'no JSON object' | 'JSON object cut off'.
+    """
+    t = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
+    found, cut = [], False
+    for s, complete in _objects(t):
+        if not complete:
+            cut = True
+            continue
+        for how, cand in (("json", s), ("repaired", _repair(s))):
+            if cand is None:
+                continue
+            try:
+                obj = json.loads(cand)
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                found.append((obj, how))
+                break
+        else:
+            obj = _salvage(s)
+            if obj:
+                found.append((obj, "salvaged"))
+    rank = {"json": 0, "repaired": 1, "salvaged": 2}
+    with_knob = [f for f in found if any(k in sim.KNOBS for k in f[0])]
+    if with_knob:
+        return min(with_knob, key=lambda f: rank[f[1]])
+    if found:
+        return found[0]
+    return None, "JSON object cut off" if cut else "no JSON object"
+
+
+def extract_json(text):
+    """The proposed change as a dict (None if the reply holds none)."""
+    return extract_answer(text)[0]
 
 
 def _num(v):
@@ -172,14 +267,18 @@ def _num(v):
 def normalise(change, task):
     """Merge a proposed change into the current knobs.
 
-    Returns (knobs, problems). Bandwidths may be given in MHz or Hz; offsets as
-    a list, a comma-separated string, or a {cell_id: dB} mapping.
+    Returns (knobs, problems, ignored). Bandwidths may be given in MHz or Hz;
+    offsets as a list, a comma-separated string, or a {cell_id: dB} mapping.
+    Keys that are not knobs are ignored (listed in `ignored`); an answer with
+    keys but no knob among them is a problem.
     """
     n = task["env"]["gNbNum"]
     knobs, errs = dict(task["knobs"]), []
+    ignored = [k for k in change if k not in sim.KNOBS]
+    if change and len(ignored) == len(change):
+        return knobs, ["no knob among the keys: " + ", ".join(map(str, ignored))], ignored
     for k, v in change.items():
         if k not in sim.KNOBS:
-            errs.append(f"unknown knob {k}")
             continue
         try:
             if k.startswith("bandwidthBand"):
@@ -217,7 +316,21 @@ def normalise(change, task):
         knobs[k] = v
     if not errs:
         errs = sim.validate_knobs(knobs, n)
-    return knobs, errs
+    return knobs, errs, ignored
+
+
+def parse_answer(text, task):
+    """Everything the scorer needs from a reply, as row fields."""
+    change, how = extract_answer(text)
+    if change is None:
+        knobs, errs, ignored = None, [how], []
+        how = None
+    else:
+        knobs, errs, ignored = normalise(change, task)
+    return {"change": change, "parse": how, "ignored_keys": ignored,
+            "copies_example": change == json.loads(EXAMPLE),
+            "knobs": knobs if not errs else None, "valid": not errs, "problems": errs,
+            "parser": PARSER_VERSION}
 
 
 def n_changed(a, b):
@@ -241,17 +354,12 @@ def answer(model_key, tasks, registry, threads, path):
         return
     with LocalModel(registry[model_key], ctx=8192, threads=threads) as m, open(path, "a") as f:
         for n, t in enumerate(todo, 1):
-            r = m.chat(build_prompt(t), max_tokens=256)
-            change = extract_json(r["text"])
-            if change is None:
-                knobs, errs = None, ["no JSON object in the answer"]
-            else:
-                knobs, errs = normalise(change, t)
+            r = m.chat(build_prompt(t), max_tokens=MAX_TOKENS)
             f.write(json.dumps({
-                "id": t["id"], "raw": r["text"], "change": change,
-                "knobs": knobs if not errs else None, "valid": not errs, "problems": errs,
+                "id": t["id"], "raw": r["text"], **parse_answer(r["text"], t),
                 "latency_s": r["latency_s"], "prompt_tokens": r["prompt_tokens"],
-                "error": r.get("error")}) + "\n")
+                "completion_tokens": r["completion_tokens"], "finish_reason": r.get("finish_reason"),
+                "max_tokens": MAX_TOKENS, "error": r.get("error")}) + "\n")
             f.flush()
             if n % 10 == 0:
                 print(f"[{model_key}] {n}/{len(todo)}", flush=True)
@@ -302,6 +410,38 @@ def simulate(path, tasks, workers):
     os.replace(path + ".tmp", path)
 
 
+SCORE_KEYS = ("value", "met", "success", "robust", "gain", "n_changed", "summary", "harm", "sim_error")
+ASRUN_KEYS = ("valid", "problems", "knobs", "change", "value", "met", "success", "robust", "gain")
+
+
+def rescore(path, tasks):
+    """Re-parse every stored reply with the current parser (no model calls).
+
+    The first rescore keeps the original verdict under "asrun". Rows whose
+    validity or knobs change lose their scores, so the next --phase simulate
+    re-simulates exactly those (usually cache misses only for new knob sets).
+    """
+    by_id = {t["id"]: t for t in tasks}
+    rows = [json.loads(line) for line in open(path)]
+    n_new = 0
+    for r in rows:
+        if r["id"] not in by_id:
+            continue
+        r.setdefault("asrun", {**{k: r.get(k) for k in ASRUN_KEYS}, "parser": r.get("parser", 1)})
+        old = (r["valid"], r["knobs"])
+        r.update(parse_answer(r["raw"], by_id[r["id"]]))
+        if (r["valid"], r["knobs"]) != old:
+            n_new += 1
+            for k in SCORE_KEYS:
+                r.pop(k, None)
+    with open(path + ".tmp", "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    os.replace(path + ".tmp", path)
+    print(f"[{os.path.basename(path)}] re-parsed {len(rows)} replies; {n_new} changed and need "
+          f"--phase simulate", flush=True)
+
+
 # --- report --------------------------------------------------------------------
 
 def score(df):
@@ -310,7 +450,12 @@ def score(df):
     return {"n": n, "success": k / n if n else math.nan, "ci95": f"[{lo:.3f}, {hi:.3f}]",
             "met": df.met.mean(), "harmed": (df.met & ~df.success).mean(), "robust": df.robust.mean(),
             "valid": df.valid.mean(), "gain": df.gain.mean(),
-            "knobs_changed": df.n_changed[df.valid].mean() if df.valid.any() else math.nan}
+            "knobs_changed": df.n_changed[df.valid].mean() if df.valid.any() else math.nan,
+            # how answers were read (parser v2 diagnostics; NaN for rows written before v2)
+            "ignored_keys": df.ignored_keys.map(bool).mean() if "ignored_keys" in df else math.nan,
+            "salvaged": (df.parse == "salvaged").mean() if "parse" in df else math.nan,
+            "copies_example": df.copies_example.mean() if "copies_example" in df else math.nan,
+            "cut_off": (df.finish_reason == "length").mean() if "finish_reason" in df else math.nan}
 
 
 def baselines(tasks):
@@ -355,21 +500,39 @@ def breakdown(runs, tasks, col):
 
 def report(tasks, registry):
     ids = {t["id"] for t in tasks}
-    rows, runs = baselines(tasks), {}
+    rows, runs, asrun = baselines(tasks), {}, []
     for f in sorted(os.listdir(OUT_DIR)) if os.path.isdir(OUT_DIR) else []:
         if not f.endswith(".jsonl"):
             continue
         tag = f[:-6]
         df = pd.DataFrame([json.loads(line) for line in open(os.path.join(OUT_DIR, f))])
         if "success" not in df:
-            print(f"{tag}: not scored yet - rerun with --models {tag}")
+            print(f"{tag}: not scored yet - rerun with --phase simulate --models {tag}")
             continue
-        df = df[df.id.isin(ids) & df.success.notna()].drop_duplicates("id").set_index("id")
+        df = df[df.id.isin(ids)].drop_duplicates("id")
+        if "asrun" in df:  # as-run vs. current over every answer, scored or not
+            a = pd.DataFrame(df.asrun.tolist(), index=df.index)
+            asrun.append({"model": tag, "asrun_valid": a.valid.mean(), "valid": df.valid.mean(),
+                          "asrun_success": a.success.fillna(False).astype(bool).mean(),
+                          "asrun_gain": a.gain.mean(),
+                          "changed_answers": sum(x != y or k != j for x, y, k, j in
+                                                 zip(a.valid, df.valid, a.knobs, df.knobs))})
+        missing = len(ids) - int(df.success.notna().sum())
+        df = df[df.success.notna()].set_index("id")
         for c in ("success", "met", "robust", "valid"):
             df[c] = df[c].astype(bool)
-        runs[tag] = df
-        rows.append({"model": tag, "family": registry.get(tag, {}).get("family", "?"),
+        shown = tag
+        if missing:  # never compare a partial run silently
+            print(f"WARNING: {tag}: {missing} of {len(ids)} tasks unanswered or unscored "
+                  f"(--phase simulate --models {tag}); left out of the paired tests")
+            shown = f"{tag} (INCOMPLETE, {missing} missing)"
+        else:
+            runs[tag] = df
+        rows.append({"model": shown, "family": registry.get(tag, {}).get("family", "?"),
                      **score(df), "sec_per_task": df.latency_s.mean()})
+        if asrun and asrun[-1]["model"] == tag:
+            asrun[-1].update(success=df.success.mean() if not missing else math.nan,
+                             gain=df.gain.mean() if not missing else math.nan)
     table = pd.DataFrame(rows)
 
     pairs = []
@@ -385,6 +548,8 @@ def report(tasks, registry):
                           "base_gain": runs[b].loc[common].gain.mean(), "ft_gain": df.loc[common].gain.mean(),
                           "ft_only_success": n01, "base_only_success": n10, "mcnemar_p": p})
     pairs = pd.DataFrame(pairs)
+    if not pairs.empty:  # several fine-tune/base pairs are tested: Holm-adjust the p-values
+        pairs["holm_p"] = holm(pairs.mcnemar_p.tolist())
 
     envs = pd.Series([t["env_type"] for t in tasks]).value_counts().to_dict()
     fams = pd.Series([t["intent"]["family"] for t in tasks]).value_counts().to_dict()
@@ -395,11 +560,21 @@ def report(tasks, registry):
           "harmed = met but not success; robust = success that also clears the threshold by the task's "
           "noise margin; valid = answer parses and passes the knob validator (invalid answers are not "
           f"applied); gain = normalised gain vs. the oracle best, floored at {GAIN_FLOOR:g}; "
-          "knobs_changed = mean over valid answers.", "",
+          "knobs_changed = mean over valid answers. Parser diagnostics: ignored_keys = answers with "
+          "made-up keys (ignored); salvaged = knob pairs read from an object with a JSON syntax error; "
+          "copies_example = answer is the prompt's example verbatim; cut_off = reply stopped by the "
+          "token budget (recorded from parser v2 on).", "",
           table.to_markdown(index=False, floatfmt=".3f"), ""]
     if not pairs.empty:
         md += ["## Fine-tuned vs. base (paired, exact McNemar on success)", "",
                pairs.to_markdown(index=False, floatfmt=".3f"), ""]
+    if asrun:
+        md += [f"## As run vs. current parser (v{PARSER_VERSION})", "",
+               "asrun = the scoring recorded when the model answered; changed_answers = answers whose "
+               "validity or knobs differ.", "",
+               pd.DataFrame(asrun)[["model", "asrun_valid", "valid", "asrun_success", "success",
+                                    "asrun_gain", "gain", "changed_answers"]]
+               .to_markdown(index=False, floatfmt=".3f"), ""]
     if runs:
         md += ["## Success by environment type", "",
                breakdown(runs, tasks, "env").to_markdown(floatfmt=".2f"), "",
@@ -422,8 +597,9 @@ def main():
     ap.add_argument("--workers", type=int, default=None, help="parallel simulations")
     ap.add_argument("--show-prompt", action="store_true")
     ap.add_argument("--report", action="store_true")
-    ap.add_argument("--phase", choices=("all", "answer", "simulate"), default="all",
-                    help="answer = LLM only, simulate = score existing answers only")
+    ap.add_argument("--phase", choices=("all", "answer", "simulate", "rescore"), default="all",
+                    help="answer = LLM only, simulate = score existing answers only, "
+                         "rescore = re-parse stored replies with the current parser (then simulate)")
     args = ap.parse_args()
 
     OUT_DIR = args.out_dir
@@ -435,7 +611,14 @@ def main():
     if not args.report:
         os.makedirs(OUT_DIR, exist_ok=True)
         keys = [k for k in args.models.split(",") if k]
+        if args.phase == "rescore" and not keys:   # default: every stored run
+            keys = sorted(f[:-6] for f in os.listdir(OUT_DIR) if f.endswith(".jsonl"))
         paths = {k: os.path.join(OUT_DIR, f"{k}.jsonl") for k in keys}
+        if args.phase == "rescore":
+            for k in keys:
+                rescore(paths[k], tasks)
+            report(tasks, registry)
+            return
         if args.phase != "simulate":
             for k in keys:            # all LLM work first (GPU) ...
                 answer(k, tasks, registry, args.threads, paths[k])

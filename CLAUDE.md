@@ -27,13 +27,23 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 .venv/bin/python src/level2_generate.py --per-env 15          # data/level2/tasks.jsonl (slow: ~18 h at 6-10 workers, resumable; done, 60 tasks)
 .venv/bin/python src/level0_eval.py --models <keys> | --report
 .venv/bin/python src/level1_eval.py --models <keys> [--cot] | --report | --show-prompt
-.venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing, --phase answer|simulate
+.venv/bin/python src/level2_eval.py --models <keys> | --report | --show-prompt   # also --data/--out-dir for testing, --phase answer|simulate|rescore
 
 # L2 split run: GPU host serves the models, the other machine prompts + simulates (overnight, resumable)
 scripts/l2_host_models.sh                          # GPU host: download all models, serve them via a llama-server router
 scripts/l2_run_eval.sh http://HOST:8080 [keys...]  # simulator machine: run L2 on every model the host offers (--list to browse)
 
-.venv/bin/python -m pyflakes src/                              # lint (there is no test suite)
+# re-score stored replies after a parser change (no model calls; L2 then re-simulates changed answers)
+.venv/bin/python src/level1_eval.py --rescore
+.venv/bin/python src/level2_eval.py --phase rescore && .venv/bin/python src/level2_eval.py --phase simulate --models <keys>
+# re-ask only the replies that hit an old, smaller token budget (--dry-run = count only)
+.venv/bin/python scripts/requery_truncated.py --level 1|2 [--models <keys>] [--dry-run]
+# whole local run in phases (L1, L2 answers, L2 simulation, reports); resumable
+systemd-run --user --unit=oran-eval -p Restart=on-failure -p RestartSec=10min --working-directory=$PWD \
+    /bin/bash -c "exec systemd-inhibit --what=sleep:idle:handle-lid-switch scripts/run_local_phased.sh >> results/logs/local_phased.out 2>&1"
+
+.venv/bin/python -m pyflakes src/ tests/ scripts/             # lint
+.venv/bin/python -m unittest discover tests                    # parser regression tests (real v1 replies)
 ```
 
 Model keys are the entries in `configs/models.yaml`.
@@ -57,13 +67,14 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
   - `to_text()`: the report table the LLM sees.
 
   Configuration, UE distances and packet counts are deliberately hidden from the LLM.
+- **Answer parsing (parser v2, `reports/response_analysis.md`).** L1 `parse_reply` matches whole words, skips negated mentions and returns no label when several are named (unless one is quoted). L2 `parse_answer` ignores made-up keys (`ignored_keys`), repairs or salvages a complete-but-malformed JSON object, never guesses values, and flags `copies_example`. The first `--rescore` keeps the as-run verdict (`asrun_*` / `asrun`) for the side-by-side table.
 - **`llm.py`** spawns `llama-server` (llama.cpp, `--jinja`) per model and sends one user-turn chat request, with no system role because Gemma-2 rejects it. Decoding is greedy with a fixed seed. Environment variables:
   - `LLM_NGL`: layers to offload to the GPU.
   - `LLAMA_SERVER`: path to the binary.
   - `LLM_BASE_URL`: use an existing OpenAI-compatible server instead of spawning one. The request's model name is the registry key, which selects the model on a llama-server router; the evaluator stops early if the server doesn't list it, and retries outages for up to `LLM_RETRY_S` seconds.
   - `LLM_API_KEY`: bearer token for a remote server.
   - `LLM_THREADS`: CPU threads.
-- **`stats.py`** holds the Wilson CI and the exact McNemar test. The reports pair each model with the `base:` it declares in `configs/models.yaml`.
+- **`stats.py`** holds the Wilson CI, the exact McNemar test and the Holm correction (across the fine-tune/base pairs). The reports pair each model with the `base:` it declares in `configs/models.yaml`.
 
 ## Invariants and gotchas
 
@@ -82,4 +93,5 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
 ## Workflow preferences
 
 - **Commits.** Make one commit per research milestone and push it to `origin main`.
-- **LLM runs.** Don't launch LLM evaluation runs on the dev laptop (CPU only). The user runs them on a GPU machine.
+- **LLM runs.** The user decides when models are (re-)run. The dev laptop has a GTX 1650 (4 GB); run long jobs as a systemd user unit (command above) with `LLAMA_ARG_CACHE_RAM=0`, because 7–8B models with partial offload pushed the 14 GB laptop into two systemd-oomd kills.
+- **Same rule for every model.** Prompt, token budget and decoding are identical for all models; parser changes are re-applied to every stored reply and reported next to the as-run scores.
