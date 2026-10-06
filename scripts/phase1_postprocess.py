@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Wait for available experiments, then regenerate review artifacts fail-safely.
+
+This prepares validation material; it does not declare the research complete,
+push, commit, or substitute for the agent/researcher's final repository review.
+"""
+import argparse
+import datetime
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'src'))
+from oranllm.provenance import digest,file_hash,experiment_lock
+from phase1_evaluate import registry
+from oranllm.llm import load_registry
+from phase1_efficiency import validate_repeats,RAW_PROMPT
+
+
+def load(path):
+    return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
+
+
+def verify_identity(path,items):
+    meta=json.loads(Path(str(path)+'.meta.json').read_text());identity=meta['identity']
+    if digest(identity)!=meta['identity_sha256'] or identity['dataset_sha256']!=digest(items):
+        raise ValueError('Invalid final result identity: '+str(path))
+    return identity
+
+
+def verify_result(path,items,level):
+    verify_identity(path,items)
+    rows=load(path);idkey='qid' if level==0 else 'id'
+    if len(rows)!=len(items) or {r[idkey] for r in rows}!={r[idkey] for r in items}:
+        raise ValueError('Incomplete/duplicate final result: '+str(path))
+    if any(r.get('error') or (level==2 and ('success' not in r or r.get('sim_error'))) for r in rows):
+        raise ValueError('Unresolved execution error: '+str(path))
+
+
+def verify_measurement(path,items,tier,level=None):
+    identity=verify_identity(path,items)
+    micro=level is None
+    expected_parser='efficiency-v2' if micro else 'observed-task-latency-v2'
+    expected_source='scripts/phase1_efficiency.py' if micro else 'scripts/phase1_task_latency.py'
+    if (identity.get('parser')!=expected_parser or identity.get('temperature')!=0 or
+        identity.get('seed')!=1234 or identity.get('max_tokens')!=(64 if micro else (8,128,1024)[level]) or
+        identity.get('context')!=(8192 if micro or level else 2048) or
+        identity.get('model',{}).get('measurement_source_sha256')!=file_hash(ROOT/expected_source)):
+        raise ValueError('Incompatible measurement protocol: '+str(path))
+    if (int(identity['serving']['ngl'])>0)!=(tier=='Apple-Metal-single-stream'):
+        raise ValueError('Measurement tier conflicts with provenance: '+str(path))
+    rows=load(path)
+    if micro:
+        validate_repeats(rows,10,tier)
+        if len(rows)!=10 or identity.get('prompt_sha256')!=digest([
+            RAW_PROMPT,'First 256 tokenizer IDs; raw completion; 64 output cap; one warmup']):
+            raise ValueError('Incomplete or incompatible efficiency repetitions: '+str(path))
+    else:
+        idkey='qid' if level==0 else 'id'
+        if (len(rows)!=len(items) or len({r['item_id'] for r in rows})!=len(rows) or
+            {r['item_id'] for r in rows}!={r[idkey] for r in items}):
+            raise ValueError('Incomplete/foreign task latency: '+str(path))
+        if any(r.get('tier')!=tier or r.get('level')!=level or r.get('simulation_error') for r in rows):
+            raise ValueError('Incompatible or failed task latency: '+str(path))
+    fields=('request_s',) if micro else ('task_s','inference_request_s','simulation_s')
+    if any(not isinstance(r.get(k),(int,float)) or not math.isfinite(r[k]) or r[k]<0
+           for r in rows for k in fields):
+        raise ValueError('Invalid measurement duration: '+str(path))
+
+
+def verify_control_subset(level,main_items):
+    path=ROOT/f'data/phase1/l{level}_control60.jsonl'
+    items=load(path);manifest=json.loads(Path(str(path)+'.manifest.json').read_text())
+    source=ROOT/f'data/phase1/l{level}_v2.jsonl'
+    original={r['id']:r for r in main_items}
+    if (len(items)!=60 or len({r['id'] for r in items})!=60 or
+        manifest['dataset_sha256']!=digest(items) or manifest['source_sha256']!=file_hash(source) or
+        any(r!=original.get(r['id']) for r in items)):
+        raise ValueError('Invalid control subset or provenance: '+str(path))
+    return items
+
+
+def run(script,*args):
+    command=[str(ROOT/'.venv/bin/python'),str(ROOT/script),*map(str,args)]
+    print('RUN',command,flush=True)
+    result=subprocess.run(command,cwd=ROOT,env={**os.environ,'PHASE1_SIM':'1',
+        'NS3_DIR':str(ROOT/'.phase1_runtime/ns-3-dev'),'SIM_SOURCE':str(ROOT/'sim/oran-kpm-scenario-v2.cc'),
+        'SIM_CACHE_DIR':str(ROOT/'data/phase1/sim_cache_corrected')},capture_output=True,text=True)
+    stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+    log=ROOT/'reports/phase1/runtime'/f'{stamp}_{Path(script).stem}_postprocess.log'
+    log.write_text(result.stdout+result.stderr)
+    if result.returncode:
+        raise RuntimeError(f'Postprocessing failed: {command}; preserved log {log}')
+    return dict(command=command,exit_code=result.returncode,log=str(log.relative_to(ROOT)))
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--wait',action='store_true');args=ap.parse_args();os.chdir(ROOT)
+    if subprocess.check_output(['git','branch','--show-current'],text=True).strip()!='phase1-benchmark':
+        raise RuntimeError('Only phase1-benchmark is authorized')
+    with experiment_lock(ROOT/'reports/phase1/runtime/postprocess'):
+        required=('evaluate-l0','public-l0','generate-l1','evaluate-l1','public-l1','controls-l1',
+                  'evaluate-l2','public-l2','controls-l2','stress','efficiency')
+        while True:
+            missing=[s for s in required if not (ROOT/'reports/phase1/runtime'/f'{s}.complete.json').is_file()]
+            if not missing:
+                break
+            if not args.wait:
+                raise RuntimeError('Unfinished prerequisite stages: '+str(missing))
+            print('WAIT final available-experiment postprocessing:',missing,flush=True);time.sleep(30)
+        specs=registry();keys=list(specs)
+        if len(keys)!=19:
+            raise ValueError('Frozen available roster changed; review protocol before finalization')
+        checks=[];datasets={};core_keys=set(load_registry())
+        for level in (0,1,2):
+            data=ROOT/('data/phase1/l0_subset.jsonl' if level==0 else f'data/phase1/l{level}_v2.jsonl')
+            items=load(data)
+            datasets[level]=items
+            if len(items)!=(450,600,240)[level]:
+                raise ValueError('Final dataset size mismatch')
+            if level:
+                checks.append(run('scripts/phase1_validate.py','--level',level,'--data',data))
+            for key in keys:
+                directory=('l0_v4' if key in core_keys else 'l0_controls_v4') if level==0 else f'l{level}_v2'
+                verify_result(ROOT/f'results/phase1/{directory}/{key}.jsonl',items,level)
+            directories=['results/phase1/l0_v4','results/phase1/l0_controls_v4'] if level==0 else [f'results/phase1/l{level}_v2']
+            checks.append(run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',directories[0],
+                *(['--additional-results',directories[1]] if level==0 else [])))
+            checks.append(run('scripts/phase1_failure_examples.py','--level',level,'--data',data,
+                '--results',*directories,'--out',f'reports/phase1/l{level}_failure_examples.json'))
+        for split,n in [('prevalence',300),('borderline',96),('combined',60)]:
+            items=load(f'data/phase1/l1_stress_{split}.jsonl')
+            if len(items)!=n or len({r['id'] for r in items})!=n:
+                raise ValueError('Incomplete stress data: '+split)
+            for key in keys:
+                verify_result(ROOT/f'results/phase1/stress_{split}/{key}.jsonl',items,1)
+            checks.append(run('scripts/phase1_analyze_stress.py','--split',split))
+        controls={level:verify_control_subset(level,datasets[level]) for level in (1,2)}
+        from phase1_execute import CONTROL
+        for level in (1,2):
+            for condition in ('repeat1','repeat2','cpu','paraphrase1','paraphrase2'):
+                items=datasets[level] if level==1 and condition in ('repeat1','repeat2','cpu') else controls[level]
+                for key in CONTROL.split(','):
+                    verify_result(ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl',items,level)
+        for tier in ('Apple-Metal-single-stream','Apple-CPU-single-stream'):
+            for key in keys:
+                verify_measurement(ROOT/f'results/phase1/efficiency/{tier}/{key}.jsonl',
+                    [dict(prompt_tokens=256,repeats=10,tier=tier)],tier)
+                for level in (0,1,2):
+                    items=datasets[0][::max(1,len(datasets[0])//20)][:20] if level==0 else controls[level][::3][:20]
+                    verify_measurement(ROOT/f'results/phase1/task_latency/{tier}/l{level}/{key}.jsonl',items,tier,level)
+        for script in ('scripts/phase1_analyze_efficiency.py','scripts/phase1_template_effect.py',
+                       'scripts/phase1_parser_sensitivity.py','scripts/phase1_cache_manifest.py',
+                       'scripts/phase1_model_manifest.py','scripts/phase1_figures.py'):
+            checks.append(run(script))
+        for command in ([str(ROOT/'.venv/bin/python'),'-m','pyflakes','src/','tests/','scripts/'],
+                        [str(ROOT/'.venv/bin/python'),'-m','unittest','discover','tests']):
+            result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True)
+            checks.append(dict(command=command,exit_code=result.returncode,stdout=result.stdout,stderr=result.stderr))
+            if result.returncode:
+                raise RuntimeError('Final implementation checks failed')
+        frozen=subprocess.check_output(['git','diff','--name-only','2001bcb','--','data/level1','data/level2',
+                                       'data/sim_cache','results/level1','results/level2'],text=True)
+        if frozen.strip():
+            raise RuntimeError('Historical tracked artifacts changed')
+        report=dict(checked_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),checks=checks,
+            historical_tracked_changes=[],available_experiment_checks_passed=True,
+            remaining='Agent must review final evidence/figures, update paper and every requirement status, organize local result commits and produce handoff. External/human dependencies remain explicit. No remote writes performed.')
+        (ROOT/'reports/phase1/postprocess_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+        print('Available experiments validated; final agent/researcher review still required',flush=True)
+
+
+if __name__=='__main__':
+    main()

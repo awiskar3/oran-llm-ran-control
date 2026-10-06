@@ -2,9 +2,9 @@
 
 This is a recovery note, **not the final Phase 1 handoff or a completion claim**. Work remains active on the local `phase1-benchmark` branch; no remote write has occurred.
 
-As of the 2026-10-06 execution, the corrected full L1 generator and corrected L2 generator are running. L1 has passed the normal and much of the congestion quota; the first four L2 environments were accepted after complete oracle/noise evaluation. The required targets remain 600 and 240. Preserve partial files and their generation identities; cached simulations allow compatible resumes. No partial main set may replace the required experiment.
+The corrected L1 main dataset is complete and validated at 600 items. The corrected L2 generator remains active at 20 accepted tasks toward 240. Preserve partial files and their generation identities; cached simulations allow compatible resumes. No partial main set may replace the required experiment.
 
-The original full L0 results in `results/phase1/l0_v2` remain frozen. The full repeat in `l0_v3` captured richer token/timing/finish-reason fields and finished, as did the seven public configurations in `l0_controls`. All additional public weights are available. Final native-format runs are now active in `l0_v4` and `l0_controls_v4`. Queued drivers wait for complete datasets or prerequisite results; they are not evidence of completed experiments.
+The original full L0 results in `results/phase1/l0_v2` remain frozen. The full repeat in `l0_v3` captured richer token/timing/finish-reason fields and finished, as did the seven public configurations in `l0_controls`. All additional public weights are available. All 19 final native-format configurations in `l0_v4` and `l0_controls_v4` completed their 450-item runs; statistics and figures are committed. Queued drivers wait for complete datasets or prerequisite results; they are not evidence of completed experiments.
 
 The serving diagnostic found a ChatML fallback mismatch for the Tele artifacts. All three now use the upstream documented instruction/newline interface. The independent corrected probe validated actual rendering and matching raw/chat token counts; all evidence is preserved in `serving_format_validity.md` and the two probe files. Commit `7ba5043` froze this correction and added parser/template content hashes. Do not edit the loaded client halfway through a multi-model process: provenance hashes must describe the code actually loaded by that process.
 
@@ -14,10 +14,18 @@ Remaining available work includes completion/validation of both datasets, all mo
 
 Genuine external or human dependencies are separate: two human audit raters, authenticated vendor endpoints, a remote frontier/GPU host and higher-precision resources, independent labeled transfer traces or a working ns-O-RAN/RIC stack, and calibrated energy/VRAM instrumentation. Provider access, host inventory, source-access evidence, blank audit materials and adapter tests document these limitations. Do not fabricate replacements.
 
-Recent implementation checks passed 42 unit tests and pyflakes. Archive verification checked all 4,909 frozen simulator source files against their SHA256 manifest. Historical tracked v1 dataset/result paths have no diff from the original assessment commit. Repeat the required checks and historical-preservation review at final validation.
+Latest implementation checks passed 58 unit tests and pyflakes. Archive verification checked all 4,909 frozen simulator source files against their SHA256 manifest. Historical tracked v1 dataset/result paths have no diff from the original assessment commit. Repeat the required checks and historical-preservation review at final validation.
 
 ## Recovery checkpoint, 2026-10-06 15:35 UTC
 
 A live check found the former experiment workers no longer running; the cause is not established. Saved outputs showed L1 generation completed and validated (600 items), L2 reached 20 tasks, all 12 core and seven added native-format L0 configurations completed. Resumed L1 inference recovered 600/600 answers for both initial Llama configurations and 530 saved Gemma-base answers. L2 generation and all waiting evaluation/control stages were restarted through tracked tool sessions with unchanged identities; live server and simulator processes were confirmed. Background `nohup` launches did not persist in this execution environment, so they are not treated as running work. The PID-bound idle-sleep guard was restarted.
 
 The full L1 reference KPI tree scores .9883 balanced accuracy; count and traffic-only controls do not exceed .20. See `l1_dataset_findings.md`. Latest unit checks: 46 passed; pyflakes clean. Borderline search pilot v2 is active; full stress remains unexecuted pending validation. These are checkpoints, not final completion claims.
+
+## Validation checkpoint, 2026-10-06 16:50 UTC
+
+Five L1 configurations completed all 600 answers; the TeleGemma run continues. Low-prevalence stress generation is active; all four borderline classes passed the v3 boundary-search pilot without changing the visibility rules. The 29 overlapping necessary symptom screens are documented and a uniform post-hoc sensitivity analysis supplements, rather than replaces, the main 600-case analysis.
+
+`scripts/phase1_postprocess.py --wait` now waits for every available experiment stage, then independently verifies full dataset sizes, sidecar identity checksums, error-free unique task coverage, control subset membership/source hashes, and all control outputs. Efficiency checks verify tier/offload consistency, frozen measurement-source identities, fixed-token repetition coverage, exact task membership, and finite durations. It regenerates analyses, figures, manifests and failure examples, and runs the required checks. Two regression tests exercise corrupt identities, duplicated rows, unresolved simulations, mislabeled tiers, foreign measurement tasks and nonfinite durations. The revised waiting process was restarted; inference and generators were unaffected.
+
+Passing this final automation is necessary but is not itself a completion claim: the agent must still review the final figures/evidence, update all requirement statuses and paper claims, organize local result commits, and produce the final handoff. Human/external blockers stay explicit.
