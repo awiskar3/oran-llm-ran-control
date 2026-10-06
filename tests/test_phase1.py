@@ -510,6 +510,17 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_progress_counts_exclude_an_incomplete_append(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_progress_watch import written_rows
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'active.jsonl'
+            self.assertEqual(written_rows(path),dict(written_rows=0,pending_last_line=False))
+            path.write_bytes(b'{}\n{"unfinished":')
+            self.assertEqual(written_rows(path),dict(written_rows=1,pending_last_line=True))
+            with path.open('ab') as stream: stream.write(b'1}\n')
+            self.assertEqual(written_rows(path),dict(written_rows=2,pending_last_line=False))
+
     def test_uncached_latency_runs_preserve_benchmark_cache_bytes(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         import phase1_task_latency as latency
