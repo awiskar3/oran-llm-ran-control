@@ -1,0 +1,7 @@
+{
+  "complete": true,
+  "n_source_files": 4909,
+  "archive_sha256": "d3ee0619bf116d916b48243b08a1fc9e1108071b43e4083de5268eb687d1a1d8",
+  "source_tree_sha256": "9b8733211bbd8438e65312be7ab2ce5fa3dbbd0b785e832604fea5872ca85a56",
+  "method": "Streamed every archived file and compared its SHA256; no extraction or rebuild."
+}
