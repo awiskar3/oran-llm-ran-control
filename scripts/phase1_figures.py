@@ -64,7 +64,10 @@ def main():
         fig.tight_layout(rect=(0,0,.8,1));fig.savefig(out/'l1_severity.png',dpi=180);plt.close(fig)
     if 1 in levels and levels[1]['models']:
         ordered=sorted(levels[1]['models'],key=lambda r:r['balanced_accuracy'])
-        selected=list(dict.fromkeys([ordered[-1]['model'],ordered[len(ordered)//2]['model'],ordered[0]['model']]))
+        selected=list(dict.fromkeys([ordered[-1]['model'],ordered[len(ordered)//2]['model']]))
+        collapsed=sorted(ordered,key=lambda r:r['top_label'],reverse=True)
+        candidate=next((r['model'] for r in collapsed if r['model'] not in selected),collapsed[0]['model'])
+        selected=list(dict.fromkeys([*selected,candidate]))
         fig,axes=plt.subplots(1,len(selected),figsize=(6*len(selected),5),squeeze=False)
         for ax,model in zip(axes.flat,selected):
             df=pd.read_csv(root/f'l1_confusion_{model}.csv',index_col=0)
@@ -111,7 +114,9 @@ def main():
                     ax.errorbar(row.mean_task_s,row.headroom,xerr=[[row.mean_task_s-row.mean_task_ci_low],[row.mean_task_ci_high-row.mean_task_s]],fmt='o',color='#36798a')
                     ax.annotate(row.model,(row.mean_task_s,row.headroom),fontsize=6)
                 ax.plot([r.mean_task_s for r in frontier],[r.headroom for r in frontier],color='#a24033',label='empirical Pareto frontier')
-                ax.set_xscale('log');ax.set_xlabel('Observed benchmark task seconds');ax.set_ylabel('Full-set headroom');ax.set_title(f'L{level}: {tier}');ax.legend(fontsize=8)
+                ax.set_xscale('log');ax.set_xlabel('Observed benchmark task seconds');ax.set_ylabel('Full-set Metal benchmark headroom');ax.set_title(f'L{level}: {tier}');ax.legend(fontsize=8)
+                if 'CPU' in tier:
+                    ax.text(.02,.02,'Accuracy axis uses the full Metal run; CPU task-subset scores are reported separately.',transform=ax.transAxes,fontsize=7,wrap=True)
             fig.tight_layout();fig.savefig(out/f'l{level}_pareto.png',dpi=180);plt.close(fig)
     fig,ax=plt.subplots(figsize=(12,7));ax.set_xlim(0,3);ax.set_ylim(0,4.5);ax.axis('off')
     columns=[['L0: specification knowledge','Frozen four-option MCQs','Uniform model request\n8-token output cap','Letter extraction','Accuracy; audit sensitivity'],

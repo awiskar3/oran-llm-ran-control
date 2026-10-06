@@ -149,7 +149,7 @@ def stress(wait):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--stage',required=True,choices=(
-        'generate-l1','evaluate-l0','evaluate-l1','evaluate-l2','controls-l1','controls-l2','public-l0','public-l1','public-l2','stress','efficiency','manifest','template-probe','host-health'))
+        'generate-l1','evaluate-l0','evaluate-l1','evaluate-l2','controls-l1','controls-l2','public-l0','public-l1','public-l2','stress','efficiency','manifest','template-probe','host-health','awake-guard'))
     ap.add_argument('--wait',action='store_true');args=ap.parse_args()
     os.chdir(ROOT)
     branch=subprocess.check_output(['git','branch','--show-current'],text=True).strip()
@@ -175,6 +175,8 @@ def main():
             run('scripts/phase1_template_probe.py')
         elif args.stage=='host-health':
             run('scripts/phase1_host_health.py')
+        elif args.stage=='awake-guard':
+            run('scripts/phase1_awake_guard.py')
         else:
             # Run only when experiment workers have been quiesced by the caller.
             available=','.join(k for k,s in registry().items() if Path(s.get('path','missing')).is_file())

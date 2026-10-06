@@ -174,6 +174,12 @@ not live network actuation latency. Primary runs alongside generation provide
 descriptive request latency only. Energy, independent VRAM and API cost remain
 unavailable unless measured with suitable tooling and actual provider usage.
 
+The full benchmark accuracy axis in the efficiency Pareto figures comes from
+the Metal experiment. CPU timing panels use that artifact performance reference,
+not a claim that CPU accuracy is identical. Actual CPU task-subset scores and
+the three-model offload flip controls are reported separately; numerical
+agreement for every artifact is not assumed.
+
 ## 5. Results
 
 Use `l0_models.csv`, `l1_models.csv`, `l2_models.csv`, their paired/stratum tables,
