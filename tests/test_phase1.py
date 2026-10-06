@@ -510,6 +510,32 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_l2_cached_evidence_rejects_changed_candidate_noise_and_noop(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_cache_manifest as cache_manifest
+        report={'duration_sec':1,'measurement':2}
+        task=dict(id='synthetic',env={},knobs={},intent={'family':'embb_delivery'},
+            noop={'report':dict(report),'summary':{'measurement':2},'value':2},
+            noise={'shifts_ms':[-1,1,2],'probe_values':[2,2,2],'margin':.1},
+            candidates=[dict(knobs={},value=2,meets=True,harm=[],success=True,robust=True,
+                summary={'measurement':2})])
+        with patch.object(cache_manifest.kpm,'summary',return_value={'measurement':2}),patch.multiple(
+                cache_manifest.intents,value=lambda *args:2,noise=lambda *args:.1,harm=lambda *args:[],
+                meets=lambda *args:True,robust_meets=lambda *args:True),patch('level2_generate.shift_start',return_value={}):
+            load=lambda params:report
+            cache_manifest.verify_l2_evidence(task,load)
+            task['noop']['report']['duration_sec']=999
+            cache_manifest.verify_l2_evidence(task,load)
+            task['candidates'][0]['harm']=['False guard claim']
+            with self.assertRaisesRegex(ValueError,'candidate evidence/cache mismatch'):
+                cache_manifest.verify_l2_evidence(task,load)
+            task['candidates'][0]['harm']=[];task['noise']['probe_values'][0]=3
+            with self.assertRaisesRegex(ValueError,'noise evidence/cache mismatch'):
+                cache_manifest.verify_l2_evidence(task,load)
+            task['noise']['probe_values'][0]=2;task['noop']['report']['measurement']=3
+            with self.assertRaisesRegex(ValueError,'no-op report/cache mismatch'):
+                cache_manifest.verify_l2_evidence(task,load)
+
     def test_all_stress_generation_and_validation_precede_inference(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         import phase1_execute
