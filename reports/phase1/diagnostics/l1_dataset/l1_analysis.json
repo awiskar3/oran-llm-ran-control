@@ -1,0 +1,60 @@
+{
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "n": 600,
+  "references": {
+    "decision_tree": {
+      "accuracy": 0.9883333333333333,
+      "balanced_accuracy": 0.9883333333333333,
+      "macro_f1": 0.9882676322650532,
+      "kappa": 0.9854166666666667,
+      "top_label": 0.205,
+      "top_output_share": 0.205
+    },
+    "cell_count": {
+      "accuracy": 0.165,
+      "balanced_accuracy": 0.16499999999999998,
+      "macro_f1": 0.11204192848656443,
+      "kappa": -0.043749999999999956,
+      "top_label": 0.5033333333333333,
+      "top_output_share": 0.5033333333333333
+    },
+    "ue_count": {
+      "accuracy": 0.12833333333333333,
+      "balanced_accuracy": 0.12833333333333335,
+      "macro_f1": 0.12452639825625882,
+      "kappa": -0.08958333333333335,
+      "top_label": 0.28,
+      "top_output_share": 0.28
+    },
+    "count_joint": {
+      "accuracy": 0.115,
+      "balanced_accuracy": 0.11500000000000002,
+      "macro_f1": 0.10780670710980511,
+      "kappa": -0.10624999999999996,
+      "top_label": 0.3233333333333333,
+      "top_output_share": 0.3233333333333333
+    },
+    "traffic_only": {
+      "accuracy": 0.08833333333333333,
+      "balanced_accuracy": 0.08833333333333335,
+      "macro_f1": 0.07223153137062567,
+      "kappa": -0.13958333333333317,
+      "top_label": 0.44333333333333336,
+      "top_output_share": 0.44333333333333336
+    },
+    "count_and_traffic": {
+      "accuracy": 0.085,
+      "balanced_accuracy": 0.08499999999999999,
+      "macro_f1": 0.07059313893385337,
+      "kappa": -0.14375000000000004,
+      "top_label": 0.42833333333333334,
+      "top_output_share": 0.42833333333333334
+    }
+  },
+  "models": [],
+  "pairs": [],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval"
+}

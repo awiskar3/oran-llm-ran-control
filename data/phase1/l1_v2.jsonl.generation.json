@@ -1,0 +1,12 @@
+{
+  "design": {
+    "generator_source": "c63f583c6aa993790aa963b352f77ec56bf024d72370faa5f2871e1f50834f63",
+    "replicates": 5,
+    "attempts": 100,
+    "sampler": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+    "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "simulator_source": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+    "version": "phase1-v2"
+  },
+  "git_commit": "829b1924f38ae8332b45b01f225c76580948aa80"
+}

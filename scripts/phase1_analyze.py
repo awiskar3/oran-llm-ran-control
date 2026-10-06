@@ -38,9 +38,21 @@ def analyze(level, data, directory, out, additional=None):
     floor=.25 if level==0 else .2
     ceiling=1.
     if level==1:
+        nuisance_items=[]
+        for item in items:
+            summary=dict(item['summary'])
+            for traffic in ('urllc','embb'):
+                ues=[u for u in item['report']['ues'] if u['traffic']==traffic]
+                summary[traffic+'_count']=len(ues)
+                summary[traffic+'_offered_total']=sum(u['offered_mbps'] for u in ues)
+                summary[traffic+'_offered_per_ue']=summary[traffic+'_offered_total']/len(ues)
+            nuisance_items.append({**item,'summary':summary})
+        traffic_features=[f'{traffic}_{feature}' for traffic in ('urllc','embb')
+                          for feature in ('count','offered_total','offered_per_ue')]
         for name,features in [('decision_tree',None),('cell_count',['n_cells']),('ue_count',['n_ues']),
-                              ('count_joint',['n_cells','n_ues'])]:
-            df=tree_baseline(items) if features is None else tree_baseline(items,features)
+                              ('count_joint',['n_cells','n_ues']),('traffic_only',traffic_features),
+                              ('count_and_traffic',['n_cells','n_ues',*traffic_features])]:
+            df=tree_baseline(items) if features is None else tree_baseline(nuisance_items,features)
             if name=="decision_tree":
                 reference_predictions=dict(zip(df.id,df.correct.astype(float)))
             refs[name]=stats.classification_metrics(df.label.tolist(),df.pred.tolist(),list(dict.fromkeys(t['label'] for t in items)))

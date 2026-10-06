@@ -15,3 +15,9 @@ Remaining available work includes completion/validation of both datasets, all mo
 Genuine external or human dependencies are separate: two human audit raters, authenticated vendor endpoints, a remote frontier/GPU host and higher-precision resources, independent labeled transfer traces or a working ns-O-RAN/RIC stack, and calibrated energy/VRAM instrumentation. Provider access, host inventory, source-access evidence, blank audit materials and adapter tests document these limitations. Do not fabricate replacements.
 
 Recent implementation checks passed 42 unit tests and pyflakes. Archive verification checked all 4,909 frozen simulator source files against their SHA256 manifest. Historical tracked v1 dataset/result paths have no diff from the original assessment commit. Repeat the required checks and historical-preservation review at final validation.
+
+## Recovery checkpoint, 2026-10-06 15:35 UTC
+
+A live check found the former experiment workers no longer running; the cause is not established. Saved outputs showed L1 generation completed and validated (600 items), L2 reached 20 tasks, all 12 core and seven added native-format L0 configurations completed. Resumed L1 inference recovered 600/600 answers for both initial Llama configurations and 530 saved Gemma-base answers. L2 generation and all waiting evaluation/control stages were restarted through tracked tool sessions with unchanged identities; live server and simulator processes were confirmed. Background `nohup` launches did not persist in this execution environment, so they are not treated as running work. The PID-bound idle-sleep guard was restarted.
+
+The full L1 reference KPI tree scores .9883 balanced accuracy; count and traffic-only controls do not exceed .20. See `l1_dataset_findings.md`. Latest unit checks: 46 passed; pyflakes clean. Borderline search pilot v2 is active; full stress remains unexecuted pending validation. These are checkpoints, not final completion claims.
