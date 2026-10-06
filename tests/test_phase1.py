@@ -167,3 +167,23 @@ class MultiCauseTests(unittest.TestCase):
         self.assertIsNone(parse_multiple('["normal","congestion"]'))
         self.assertIsNone(parse_multiple('["coverage","coverage"]'))
         self.assertIsNone(parse_multiple('["coverage"] or ["congestion"]'))
+
+
+class GgufMetadataTests(unittest.TestCase):
+    def test_template_and_array_metadata(self):
+        import struct
+        from oranllm.gguf_meta import read
+        def string(value):
+            encoded=value.encode();return struct.pack('<Q',len(encoded))+encoded
+        blob=b'GGUF'+struct.pack('<IQQ',3,0,2)
+        blob+=string('tokenizer.ggml.tokens')+struct.pack('<IIQ',9,8,2)+string('first')+string('second')
+        blob+=string('tokenizer.chat_template')+struct.pack('<I',8)+string('{{ messages }}')
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'fixture.gguf';path.write_bytes(blob)
+            result=read(path)
+            self.assertEqual(result['metadata']['tokenizer.ggml.tokens']['count'],2)
+            self.assertEqual(result['metadata']['tokenizer.chat_template'],'{{ messages }}')
+            self.assertEqual(len(result['chat_template_sha256']),64)
+            path.write_bytes(b'broken')
+            with self.assertRaises(ValueError):
+                read(path)

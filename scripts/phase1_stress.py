@@ -42,7 +42,8 @@ def main():
         label='normal' if args.split=='prevalence' and i<270 else faults[i%4]
         for attempt in range(args.attempts):
             seed=5000000+('prevalence','borderline','combined').index(args.split)*100000+i*args.attempts+attempt
-            p=scenarios.sample_v2(label,seed,2+(i//4)%2,(i//8)%3,(i//24)%2,(i//48)%2)
+            p=scenarios.sample_v2(label,seed,2+(i//4)%2,(i//8)%3,(i//24)%2,(i//48)%2,
+                                  starved_slice=('urllc','embb')[(i//4)%2])
             if args.split=='borderline':
                 old=scenarios.sample(label,seed)
                 # Scan near original visibility boundaries; preserve balanced nuisances.

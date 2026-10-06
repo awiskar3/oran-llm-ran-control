@@ -21,6 +21,7 @@ from phase1_controls import subset,flips,load
 CORE=','.join(load_registry())
 CONTROL='llama3.2-1b,qwen2.5-7b,qwen2.5-7b-oransight'
 PY=str(ROOT/'.venv/bin/python')
+DRIVER_HASH=digest(Path(__file__).read_text())
 
 
 def environment(ngl=99):
@@ -40,7 +41,7 @@ def run(script,*arguments,ngl=99):
     if '--level' in strings and strings[strings.index('--level')+1]=='0':
         env.pop('PHASE1_SIM',None)
     print('RUN',command,'LOG',path,flush=True)
-    inference=Path(script).name in ('phase1_evaluate.py','phase1_efficiency.py','phase1_task_latency.py')
+    inference=Path(script).name in ('phase1_evaluate.py','phase1_efficiency.py','phase1_task_latency.py','phase1_template_probe.py')
     lock_path=ROOT/'results/phase1/.local_inference.lock';lock_path.parent.mkdir(parents=True,exist_ok=True)
     with (lock_path.open('a') if inference else nullcontext()) as lock,path.open('w') as log:
         if inference:
@@ -65,15 +66,30 @@ def wait_dataset(level,wait):
 
 
 def evaluate(level,wait):
-    data=wait_dataset(level,wait)
-    run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',f'results/phase1/l{level}_v2',
+    data=ROOT/'data/phase1/l0_subset.jsonl' if level==0 else wait_dataset(level,wait)
+    target='results/phase1/l0_v3' if level==0 else f'results/phase1/l{level}_v2'
+    run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,
         '--models',CORE,*(['--simulate','--workers','4'] if level==2 else []))
-    run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',f'results/phase1/l{level}_v2')
+    run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',target,
+        *(['--additional-results','results/phase1/l0_controls'] if level==0 else []))
     run('scripts/phase1_figures.py')
 
 
 def controls(level,wait):
     data=wait_dataset(level,wait);subset(level,data)
+    required=len(load(data))
+    while True:
+        ready=True
+        for model in CONTROL.split(','):
+            path=ROOT/f'results/phase1/l{level}_v2/{model}.jsonl'
+            records=load(path) if path.exists() else []
+            if len(records)!=required or (level==2 and any('success' not in r or r.get('sim_error') for r in records)):
+                ready=False
+        if ready:
+            break
+        if not wait:
+            raise RuntimeError('Primary comparison models must finish before robustness controls')
+        print('WAIT primary comparison results',flush=True);time.sleep(30)
     small=ROOT/f'data/phase1/l{level}_control60.jsonl'
     comparisons=[]
     for repeat in (1,2):
@@ -117,6 +133,9 @@ def public_controls(level,wait):
         target=f'results/phase1/l{level}_controls' if level==0 else f'results/phase1/l{level}_v2'
         run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,'--models',model,
             *(['--simulate','--workers','4'] if level==2 else []))
+    run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',f'results/phase1/l{level}_v2',
+        *(['--additional-results','results/phase1/l0_controls'] if level==0 else []))
+    run('scripts/phase1_figures.py')
 
 
 def stress(wait):
@@ -130,7 +149,7 @@ def stress(wait):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--stage',required=True,choices=(
-        'generate-l1','evaluate-l1','evaluate-l2','controls-l1','controls-l2','public-l0','public-l1','public-l2','stress','efficiency'))
+        'generate-l1','evaluate-l0','evaluate-l1','evaluate-l2','controls-l1','controls-l2','public-l0','public-l1','public-l2','stress','efficiency','manifest','template-probe'))
     ap.add_argument('--wait',action='store_true');args=ap.parse_args()
     os.chdir(ROOT)
     branch=subprocess.check_output(['git','branch','--show-current'],text=True).strip()
@@ -148,17 +167,24 @@ def main():
             public_controls(int(args.stage[-1]),args.wait)
         elif args.stage=='stress':
             stress(args.wait)
+        elif args.stage=='manifest':
+            for kind in ('l0','simulator'):
+                run('scripts/phase1_manifest.py','--kind',kind)
+            run('scripts/phase1_model_manifest.py')
+        elif args.stage=='template-probe':
+            run('scripts/phase1_template_probe.py')
         else:
             # Run only when experiment workers have been quiesced by the caller.
+            available=','.join(k for k,s in registry().items() if Path(s.get('path','missing')).is_file())
             for tier,ngl in [('Apple-Metal-single-stream',99),('Apple-CPU-single-stream',0)]:
-                run('scripts/phase1_efficiency.py','--models',CORE,'--tier',tier,ngl=ngl)
+                run('scripts/phase1_efficiency.py','--models',available,'--tier',tier,ngl=ngl)
                 for level in (0,1,2):
                     if level:
                         wait_dataset(level,args.wait)
-                    run('scripts/phase1_task_latency.py','--level',level,'--models',CORE,'--tier',tier,ngl=ngl)
+                    run('scripts/phase1_task_latency.py','--level',level,'--models',available,'--tier',tier,ngl=ngl)
         manifest=ROOT/'reports/phase1/runtime'/f'{args.stage}.complete.json'
         manifest.write_text(json.dumps(dict(stage=args.stage,finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                                          driver_sha256=digest(Path(__file__).read_text())),indent=2))
+                                          driver_sha256=DRIVER_HASH),indent=2))
         print('COMPLETE',args.stage,flush=True)
 
 

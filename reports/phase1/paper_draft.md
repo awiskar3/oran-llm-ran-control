@@ -1,0 +1,221 @@
+# ORAN-LLM-Bench: A Standardized, Simulation-Grounded Benchmark for Evaluating LLMs in O-RAN Systems
+
+**Research draft.** Numerical results belong to the generated per-level tables,
+with their dataset hashes and completion flags. This draft must not be treated
+as a completed evaluation or a submission-ready manuscript while experiments,
+human audit, or external-resource requirements remain outstanding.
+
+## Abstract
+
+We study the capabilities needed to turn specification knowledge into network
+diagnosis and configuration decisions. ORAN-LLM-Bench separates these into
+three tasks: multiple-choice specification questions, interpretation of static
+simulated measurements, and configuration proposals scored by re-simulation.
+Its central comparisons pair six published telecom/O-RAN artifacts with their
+registered general instruct baselines. Corrected scenario generation balances
+UE counts and traffic nuisances, keeps simulated slice routing fixed, and
+requires observable faults and feasible operator intents. Exact paired tests,
+multiple-comparison correction, paired uncertainty, stratified bootstrap and
+planning MDEs constrain the conclusions. The benchmark measures quantized
+artifacts under explicit serving protocols; it does not establish field safety,
+full-precision equivalence, or live RIC actuation performance.
+
+## 1. Introduction
+
+Specification knowledge is useful for O-RAN applications, but a model that
+answers a question correctly may still fail to interpret measurements or
+select a beneficial action. The three-level design separates these abilities
+so that strengths and failures remain visible. The simulation scorer evaluates
+an actual proposed configuration rather than similarity to a reference answer.
+
+The artifact contributes a controlled scenario design, paired artifact-level
+comparisons, an identified and resumable experiment protocol, and analysis
+that distinguishes unsuccessful reasoning from extraction and serving failures.
+Publication of the branch, a licensed dataset release and claims about
+unavailable proprietary/frontier models are separate from local execution.
+
+## 2. Background and scope
+
+The measurement input is KPM-like, not an encoded E2AP/E2SM-KPM indication.
+Its throughput, delay, loss and jitter are end-to-end flow statistics, not QoE.
+Transport-block SINR is a proxy for a reference-signal measurement; FlowMonitor
+delay is not RLC SDU delay. There are no O1 PM/FM alarms, temporal inference,
+validated mobility/handover scenarios or live E2SM-RC control messages.
+L2 changes power, spectrum allocation, numerology, scheduler and cell-power
+offsets in an offline simulator; these are configuration proposals rather than
+a demonstrated standards-compliant per-UE RC action path.
+
+Relevant work includes ORAN-Bench-13K, ORANSight-2.0, Tele-LLMs, ns-O-RAN and
+OpenRAN Gym/Colosseum. Source links and the original research bibliography are
+in `phase1_benchmark_plan.md`; the final manuscript requires author review of
+the precise related-work and contribution claims.
+
+## 3. Benchmark design
+
+![Three-level evaluation pipeline](figures/benchmark_pipeline.png)
+
+### 3.1 Knowledge
+
+L0 freezes 450 ORANBench questions, 150 per difficulty, using seed 0 and
+stable source row IDs. `data/phase1/l0_manifest.json` records the exact source
+revision, parquet digest, sampling rule and evaluated subset. The primary
+response protocol requests one option number with an eight-token cap. This
+strict output contract may penalize verbose or reasoning configurations;
+invalid and length-truncated responses must accompany the accuracy table.
+
+The source questions were model-generated. Two independent human raters are
+to audit 120 stratified items. Blank materials, evidence instructions and
+adjudication infrastructure are provided. Human labels must not be inferred
+from model agreement. Until those annotations exist, item-error estimates,
+audited accuracy and conclusions about gold-label correctness are pending.
+
+### 3.2 Interpretation
+
+The corrected main L1 design contains 600 targeted items: five classes,
+two cell counts, three shared UE-count bins, two traffic mixes, two severity
+settings and five replicates. Each class has identical configured nuisance
+and joint-nuisance distributions. Traffic rates scale inversely with slice UE
+count so that extra UEs do not mechanically imply extra per-cell offered load.
+Application payload load and realized FlowMonitor load are recorded separately.
+
+The unchanged visibility filter rejects intended faults that are not apparent
+in the measured snapshot. This creates a diagnosable-case distribution rather
+than a representative deployment prevalence. Normal cases span generous and
+constrained healthy capacity. Severity uses known radio/geometric or capacity
+axes with independent stochastic channel realizations. Per-severity results
+are difficulty curves, not assertions that every seed worsens monotonically.
+
+The initial simulator placement correlated slice parity with cell assignment.
+Contiguous per-cell placement removes that coupling. Calibration also found
+that automatic same-cell BWP switching could override the intended QoS slice
+routing. Final scenarios disable this unplanned behavior with an explicit
+hysteresis setting. Failed pilots, routing diagnostics and excluded early L2
+tasks remain available; `carrier_routing_validity.md` gives the evidence.
+
+Separate low-prevalence, near-boundary and combined-fault splits assess false
+alarms and diagnostic robustness. Combined coverage/congestion cases require
+removal-of-cause counterfactuals and a separate multi-cause response schema;
+their scores are not pooled into the single-label primary metric.
+
+### 3.3 Decisions
+
+L2 targets 240 distinct environments, 60 per environment type. A finite
+oracle search evaluates one-knob sweeps and 30 random multiknob candidates.
+Three traffic-start perturbations estimate a task-specific noise margin.
+Acceptance requires a robustly degraded no-op and at least one robustly
+successful feasible candidate without harm to the guarded slice.
+
+Intent families are balanced among actually feasible supported choices.
+Unsupported combinations and sparse strata are reported rather than filled
+with invented tasks. Complete oracle and noise simulations are required;
+execution errors are retried and remain resumable, not treated as evidence
+of infeasibility. Model proposals are validated and re-simulated in the same
+identified environment. The oracle is a finite search, not a global optimum.
+
+### 3.4 Extraction and provenance
+
+All models at a level receive the same task text, output cap and parser.
+Invalid outputs count as errors. The primary parsers and any controlled
+multi-cause schema are versioned. Historical as-run/parser-v2 differences
+are retained, with fresh comparisons generated without editing frozen v1
+results. Transport and simulator errors are distinct from task failures.
+
+Dataset, prompt, artifact, parser, serving and simulation identities precede
+resume. An overlapping row ID does not authorize adopting an old answer.
+Actual GGUF metadata, native-template hashes and missing-template cases are
+recorded in the model manifest. Exact copied simulator sources and the
+pre-existing NR helper patch accompany upstream commits and binary hashes.
+
+## 4. Evaluation framework
+
+Primary comparisons retain the six registered domain/general-instruct pairs.
+Additional public controls explore size, newer families, reasoning mode and
+a larger telecom artifact; added comparisons are exploratory. These are
+comparisons of published artifacts, not randomized interventions on a common
+training recipe. In particular, a general instruct baseline need not be the
+exact pretraining parent of a telecom model with its own continued pretraining
+and instruction tuning. Template and training-recipe differences are threats
+to causal attribution and require explicit reporting.
+
+Accuracy is primary for L0, balanced accuracy with macro-F1 and Cohen's kappa
+for L1, and intent success without harm for L2. Prediction concentration,
+invalidity, truncation and example copying characterize output failures.
+L2 reports robustness and guard violations separately. Its legacy capped
+gain convention assigns binary recovery to infinite-delay baselines; this
+must not be described as ordinary continuous normalized improvement.
+Secondary gain inference also reports a fixed finite-baseline subset.
+
+Single proportions receive Wilson intervals. Paired comparisons use exact
+McNemar tests, discordant counts, Jeffreys paired posterior credible intervals
+and 10,000 deterministic within-stratum bootstrap replicates. Holm correction
+uses the predeclared six-pair family per level. Planning MDEs use alpha .05,
+80% power and the conservative first Holm threshold. Non-significance is not
+evidence of equivalence or an upper bound on all possible improvements.
+
+Headroom uses empirical current-dataset reference rows: four-way chance and
+one for L0; chance and the cross-validated KPI tree for L1; the expected success
+of a uniformly random evaluated candidate and the feasible finite-oracle
+ceiling for L2. Joint bootstrap resampling retains covariance with reference
+rows. The tree is a solvability reference rather than an LLM performance
+target. Its normalization interval is conditional on its observed out-of-fold
+predictions and does not refit the tree within each bootstrap replicate.
+
+Reproducibility controls repeat three configurations on full L1 and a fixed
+L2 subset, compare CPU-only/Metal offload, and use two fixed instruction
+paraphrases on 60 stratified items. Parsed flip rates have aligned denominators
+and uncertainty. Cross-host and higher-precision controls require suitable
+resources and are not inferred from agreement on one machine.
+
+Efficiency is tier-specific. Fixed-token streamed microbenchmarks measure
+TTFT, decode rate and sampled server RSS. Separate steady-state task runs
+observe prompt construction, inference, parsing and uncached L2 simulation
+on one clock. These are offline benchmark latencies, excluding model load,
+not live network actuation latency. Primary runs alongside generation provide
+descriptive request latency only. Energy, independent VRAM and API cost remain
+unavailable unless measured with suitable tooling and actual provider usage.
+
+## 5. Results
+
+Use `l0_models.csv`, `l1_models.csv`, `l2_models.csv`, their paired/stratum tables,
+stress reports, flip-rate records and efficiency tables. Only rows explicitly
+marked complete belong in headline comparisons. Figures are generated from
+those tables by `scripts/phase1_figures.py`: headroom, format failures, paired
+effects with MDE, confusion matrices, severity, L2 strata/robustness and measured
+tier-specific Pareto fronts. Missing measurements are not zeros.
+
+The first fully executed L0 artifact set showed mixed domain effects and
+substantial format failure for the Tele configurations. Corrected output
+records and native-template validation are necessary before interpreting
+those gaps. A reasoning configuration that exhausts the eight-token budget
+without a final option demonstrates failure of this output contract, not
+absence of knowledge. Final numerical claims must use the final identified
+result set and distinguish these effects from specification contamination.
+
+## 6. Discussion and limitations
+
+The interpretation task can fail through label collapse, numerical reasoning,
+format extraction or a serving mismatch. Baseline solvability and prompt
+controls address different explanations; one cannot establish the others.
+Every negative and contradictory result remains part of the record.
+
+The synthetic carrier widths calibrate capacity but do not claim a deployable
+FR2 channel plan. Source-generated questions, finite oracle coverage, selection
+on observable symptoms, fixed traffic, sparse feasible strata, artifact
+quantization and host differences limit generalization. External transfer
+requires independent measurements and defensible label evidence. Current
+trace-access and ns-O-RAN runtime dependencies are documented separately;
+no compatible external dataset or frontier/API results are fabricated.
+
+## 7. Conclusion and artifact appendix
+
+This benchmark distinguishes specification answers, measurement interpretation
+and simulator-scored proposals under an explicit statistical and provenance
+protocol. Its final conclusions must follow the executed evidence and retain
+unavailable-resource and human-review limitations. Phase 2 can extend temporal
+telemetry, real encoded control paths and independently validated transfer.
+
+The artifact appendix comprises the authoritative plan, frozen protocol,
+datasheet, source/data/model manifests, exact commands, raw model replies,
+simulation caches, analysis scripts, generated figures and final handoff.
+The local branch has not been published; release licensing and author review
+remain separate decisions.

@@ -51,7 +51,8 @@ def main():
                     fn+=int(fault and not alarm);tn+=int(not fault and not alarm)
                     invalid_normal+=int(not fault and pred is None)
                 row.update(fault_precision=ratio(tp,tp+fp),fault_recall=ratio(tp,tp+fn),
-                           fault_precision_ci95=wilson(tp,tp+fp),fault_recall_ci95=wilson(tp,tp+fn),
+                           fault_precision_ci95=wilson(tp,tp+fp) if tp+fp else None,
+                           fault_recall_ci95=wilson(tp,tp+fn) if tp+fn else None,
                            false_alarm_rate=ratio(fp,fp+tn),false_alarm_ci95=wilson(fp,fp+tn),
                            invalid_normal_rate=ratio(invalid_normal,fp+tn),
                            policy='Invalid outputs are abstentions: misses on faults; reported separately on normal items.')

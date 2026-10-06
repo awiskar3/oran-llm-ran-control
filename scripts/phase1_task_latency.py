@@ -6,6 +6,7 @@ import os
 import sys
 import time
 import subprocess
+import datetime
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm import sim
@@ -44,7 +45,8 @@ def main():
             todo=[t for t in data if t[idkey] not in done]
             if not todo:
                 continue
-            with LocalModel(spec,ctx=ctx) as model,path.open('a') as stream:
+            stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            with LocalModel(spec,ctx=ctx,log_dir=str(root/'server_logs'/stamp)) as model,path.open('a') as stream:
                 model.chat(prompt(data[0],args.level),max_tokens=budget)  # unscored warm-up
                 for task in todo:
                     start=time.perf_counter();built=prompt(task,args.level)

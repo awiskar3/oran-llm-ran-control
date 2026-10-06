@@ -18,7 +18,7 @@ def load(path):
     return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
 
 
-def analyze(level, data, directory, out):
+def analyze(level, data, directory, out, additional=None):
     items=load(data)
     idkey='qid' if level==0 else 'id'
     ids=[t[idkey] for t in items]
@@ -57,7 +57,10 @@ def analyze(level, data, directory, out):
     factorial_rows=[]
     core_registry=load_registry()
     registry=full_registry()
-    for path in sorted(Path(directory).glob('*.jsonl')):
+    paths=sorted([p for directory_name in [directory,*(additional or [])] for p in Path(directory_name).glob('*.jsonl')])
+    if len({p.stem for p in paths})!=len(paths):
+        raise ValueError('Duplicate model configurations across results directories')
+    for path in paths:
         meta=Path(str(path)+'.meta.json')
         if not meta.exists():
             raise ValueError(f'unidentified results: {path}')
@@ -83,10 +86,12 @@ def analyze(level, data, directory, out):
         row=dict(model=path.stem,n=len(rs),expected_n=len(ids),complete=len(rs)==len(ids),
                  success_or_accuracy=float(np.mean(correct)),wilson_low=lo,wilson_high=hi,
                  invalid=float(np.mean([not r.get('valid',r.get('pred') is not None) for r in rs])),
-                 cut_off=float(np.mean([r.get('finish_reason')=='length' for r in rs])),
+                 cut_off=float(np.mean([r['finish_reason']=='length' for r in rs])) if all(r.get('finish_reason') is not None for r in rs) else None,
                  inference_request_s=float(np.mean([r['latency_s'] for r in rs])),
-                 output_tokens=float(np.mean([r.get('completion_tokens') or 0 for r in rs])),
-                 tier='Apple-Metal-single-stream',timing_semantics='request latency; excludes L2 simulation')
+                 output_tokens=float(np.mean([r['completion_tokens'] for r in rs])) if all(r.get('completion_tokens') is not None for r in rs) else None,
+                 tier='API-not-hardware-comparable' if identity['identity']['model'].get('provider') else
+                      'Apple-Metal-single-stream' if int(identity['identity']['serving']['ngl'])>0 else 'Apple-CPU-single-stream',
+                 timing_semantics='request latency; excludes L2 simulation')
         metric=np.mean(correct)
         interval=(lo,hi)
         if level==1:
@@ -102,8 +107,10 @@ def analyze(level, data, directory, out):
             confusion.to_csv(out/f'l1_confusion_{path.stem}.csv')
         if level==2:
             row.update(gain=float(np.mean([r['gain'] for r in rs])),
+                       met=float(np.mean([r.get('met',False) for r in rs])),
                        robust=float(np.mean([r.get('robust',False) for r in rs])),
                        harmed=float(np.mean([bool(r.get('harm')) for r in rs])),
+                       met_but_harmed=float(np.mean([r.get('met',False) and bool(r.get('harm')) for r in rs])),
                        copies_example=float(np.mean([r.get('copies_example',False) for r in rs])))
             row['gain_ci95']=stats.stratified_bootstrap([r['gain'] for r in rs],[strata[i] for i in selected])
             eligible=[i for i in selected if gain_eligible[i]]
@@ -193,9 +200,10 @@ def main():
     ap.add_argument('--data',required=True)
     ap.add_argument('--results',required=True)
     ap.add_argument('--out',default='reports/phase1')
+    ap.add_argument('--additional-results',action='append')
     args=ap.parse_args()
     out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
-    analyze(args.level,args.data,args.results,out)
+    analyze(args.level,args.data,args.results,out,args.additional_results)
 
 
 if __name__=='__main__':
