@@ -99,11 +99,19 @@ def mde_summary(n,discordant):
 
 def classification_metrics(truth, pred, labels):
     from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score, recall_score
+    if not len(truth) or len(truth)!=len(pred) or not len(labels) or len(set(labels))!=len(labels):
+        raise ValueError('nonempty aligned classifications and unique labels required')
+    if any(t not in labels for t in truth):
+        raise ValueError('Every gold label must belong to the declared taxonomy')
     pred = [p if p in labels else '__invalid__' for p in pred]
+    # Agreement has no chance-corrected interpretation without category variation.
+    kappa=None if len(set(truth)|set(pred))==1 else float(cohen_kappa_score(truth,pred))
+    if kappa is not None and not math.isfinite(kappa):
+        kappa=None
     return dict(accuracy=accuracy_score(truth, pred),
                 balanced_accuracy=recall_score(truth, pred, labels=labels, average='macro', zero_division=0),
                 macro_f1=f1_score(truth, pred, labels=labels, average='macro', zero_division=0),
-                kappa=cohen_kappa_score(truth, pred),
+                kappa=kappa,
                 top_label=max(pred.count(p) for p in labels) / len(pred),
                 top_output_share=max(pred.count(p) for p in set(pred)) / len(pred))
 
