@@ -1,41 +1,424 @@
 [
- {"section":"0;1.1","requirement":"Preserve paired evaluation, Wilson intervals, exact McNemar and six-pair Holm","status":"COMPLETE","files":["src/oranllm/stats.py","scripts/phase1_analyze.py","tests/test_phase1.py"],"evidence":"Executed on all 19 L0 configurations. New L1/L2 tables remain dependent on unfinished model runs."},
- {"section":"1.1;4.5","requirement":"Retain as-run versus parser-v2 evidence","status":"COMPLETE","files":["scripts/phase1_parser_sensitivity.py","reports/phase1/historical_parser_sensitivity.md"],"evidence":"Read-only extraction of frozen v1 records; source SHA256 recorded. No historical rewrite."},
- {"section":"1.1;3.2","requirement":"Non-LLM references: majority/chance, counts, KPI tree, no-op, random candidate, finite oracle","status":"PARTIAL","files":["scripts/phase1_analyze.py","reports/phase1/l1_dataset_findings.md"],"evidence":"L0 and full L1 references executed; final L2 references await 240 tasks."},
- {"section":"1.2.1","requirement":"Paired-difference interval and discordant counts","status":"COMPLETE","files":["src/oranllm/stats.py","reports/phase1/l0_pairs.csv"],"evidence":"Explicitly labeled Jeffreys paired Bayesian credible interval; deterministic paired bootstrap also supplied."},
- {"section":"1.2.2;1.3","requirement":"MDE table and powered expansion","status":"PARTIAL","files":["src/oranllm/stats.py","reports/phase1/l0_pairs.csv","data/phase1/l1_v2.jsonl","src/level2_generate.py"],"evidence":"600 L1 items complete; 240 L2 target remains in generation. Zero-discordance plug-in MDE is null with sensitivity, not evidence of equivalence."},
- {"section":"1.2.3","requirement":"Per-stratum Wilson uncertainty and deterministic 10k stratified bootstrap","status":"PARTIAL","files":["scripts/phase1_analyze.py","src/oranllm/stats.py"],"evidence":"Implemented/tested and executed for L0; final L1/L2 comparisons pending. No invented clustering."},
- {"section":"1.2.4","requirement":"Balanced accuracy, macro-F1, kappa and label-bias share for L1","status":"PARTIAL","files":["scripts/phase1_analyze.py","reports/phase1/l1_dataset_findings.md"],"evidence":"Reference results complete; all model results pending."},
- {"section":"1.2.5","requirement":"L2 primary binary success and paired continuous gain inference","status":"PARTIAL","files":["scripts/phase1_analyze.py","src/oranllm/phase1_metrics.py","tests/test_phase1.py"],"evidence":"Implemented/tested, including harmful metric-best versus feasible reference and infinite-baseline semantics. Full experiment pending."},
- {"section":"1.4","requirement":"Content-bound result provenance and safe resume","status":"COMPLETE","files":["src/oranllm/provenance.py","reports/phase1/model_manifest.json","reports/phase1/simulator_build.json"],"evidence":"Dataset/prompt/model/artifact/parser/template/server/simulation identities; locks and incompatible-resume regression tests."},
- {"section":"1.4","requirement":"Full-L1/fixed-L2 three-model same-host repeats","status":"PARTIAL","files":["scripts/phase1_controls.py","scripts/phase1_execute.py"],"evidence":"Implemented; waiting for prerequisite primary results."},
- {"section":"1.4","requirement":"CPU/Metal offload and two-paraphrase flip-rate controls","status":"PARTIAL","files":["scripts/phase1_controls.py","scripts/phase1_execute.py","data/phase1/l1_control60.jsonl"],"evidence":"Fixed stratified 60-item subset prepared; runs pending primary results."},
- {"section":"1.4","requirement":"Fresh laptop/GPU-host inference comparison","status":"BLOCKED","files":["reports/phase1/reproducibility.md"],"evidence":"No second host or remote GPU endpoint available. Local CPU/Metal controls do not substitute for cross-host comparison."},
- {"section":"1.4","requirement":"Simulator provenance and historical Mac/Linux discrepancy","status":"COMPLETE","files":["reports/phase1/simulator_source_manifest.json","reports/phase1/simulator_archive_validation.json","reports/phase1/reproducibility.md"],"evidence":"4909 archived source files verified; exact dirty NR helper patch preserved; historical cross-machine results clearly labeled historical."},
- {"section":"1.4","requirement":"Q4 artifact qualification and optional higher-precision control","status":"PARTIAL","files":["reports/phase1/model_manifest.json","reports/phase1/paper_draft.md"],"evidence":"Q4 claims qualified. Optional Q8/FP16 family controls not executed; suitable larger GPU host unavailable."},
- {"section":"1.5","requirement":"Named fixed serving tiers and fixed-token TTFT/decode/RSS","status":"PARTIAL","files":["scripts/phase1_efficiency.py","reports/phase1/hardware.json"],"evidence":"Infrastructure and streamed-token fixture tests ready; isolated CPU/Metal measurements wait for concurrent workers to finish."},
- {"section":"1.5","requirement":"End-to-end task latency and output tokens per level/tier","status":"PARTIAL","files":["scripts/phase1_task_latency.py","scripts/phase1_analyze_efficiency.py"],"evidence":"20 tasks/level/configuration/tier configured, including uncached L2 simulations; inference-only latency separately labeled. Execution pending."},
- {"section":"1.5","requirement":"Idle-subtracted reliable energy and independent VRAM","status":"BLOCKED","files":["reports/phase1/power_access.json","reports/phase1/protocol.md"],"evidence":"powermetrics requires unavailable sudo password; no NVML/RAPL/external calibrated meter. Unified server RSS measurable; independent VRAM/energy remain null."},
- {"section":"1.5","requirement":"API latency and cost, separate from local hardware","status":"BLOCKED","files":["src/oranllm/providers.py","reports/phase1/provider_runbook.md"],"evidence":"Adapters ready; no authorized authenticated provider endpoint/credentials or actual billed requests. No fabricated latency/cost."},
- {"section":"2.1;2.2.6","requirement":"Honest KPM/flow/configuration naming and RC/O1/temporal scope","status":"COMPLETE","files":["scripts/phase1_evaluate.py","reports/phase1/datasheet.md","reports/phase1/paper_draft.md"],"evidence":"Spec-style names carry proxy suffixes; flow delay is not claimed as RLC delay; no live E2AP/RC/O1/time-series claim."},
- {"section":"2.1;2.2.1","requirement":"UE-count, cell/slice coupling and nuisance leakage controls","status":"COMPLETE","files":["sim/oran-kpm-scenario-v2.cc","src/oranllm/scenarios.py","scripts/phase1_validate.py","reports/phase1/l1_dataset_validation.json"],"evidence":"All 600 items validated; exact marginal/joint balance; observed counts; traffic-only classifiers; fixed-carrier routing correction."},
- {"section":"2.2.1","requirement":"600-item balanced factorial main L1 dataset","status":"COMPLETE","files":["data/phase1/l1_v2.jsonl","data/phase1/l1_v2.jsonl.generation.json","reports/phase1/l1_dataset_findings.md"],"evidence":"120/class, 2 cells counts, 3 shared UE bins, 2 mixes, 2 severities, 5 replicates; cross-validated KPI tree BA .9883."},
- {"section":"2.2.2;2.2.5","requirement":"Healthy capacity variation and controlled/realized traffic","status":"COMPLETE","files":["data/phase1/l1_v2.jsonl","src/oranllm/scenarios.py","reports/phase1/protocol.md"],"evidence":"Healthy low/mid/near-capacity controls; equal configured per-class traffic; FlowMonitor realized offered Mbps retained. Temporal traffic remains a future v3 scope."},
- {"section":"2.2.3","requirement":"Low-prevalence split with precision/recall/false alarms","status":"PARTIAL","files":["scripts/phase1_stress.py","scripts/phase1_analyze_stress.py"],"evidence":"300-item 270-normal/30-fault design; generation and model evaluations pending."},
- {"section":"2.2.3","requirement":"Near-boundary severity stress split","status":"PARTIAL","files":["scripts/phase1_stress.py","data/phase1/pilots/stress_smoke","data/phase1/pilots/stress_boundary_v2"],"evidence":"Failed initial pilot preserved. Fixed-seed threshold search pilots in progress; full 96-item experiment not yet executed."},
- {"section":"2.2.3","requirement":"Combined causes and multi-cause scoring","status":"PARTIAL","files":["src/oranllm/stress.py","scripts/phase1_stress.py","data/phase1/pilots/stress_smoke/combined.jsonl"],"evidence":"Two-item counterfactual smoke passed; full 60-case experiment and uniform multi-cause evaluation pending."},
- {"section":"2.2.4","requirement":"Known-axis severity ladder and model difficulty curves","status":"PARTIAL","files":["src/oranllm/scenarios.py","scripts/phase1_analyze.py","scripts/phase1_figures.py"],"evidence":"Two-severity main dataset complete; model curves pending. No assertion that every random realization worsens monotonically."},
- {"section":"2.2.7","requirement":"50-item independent external transfer benchmark","status":"BLOCKED","files":["src/oranllm/transfer.py","scripts/phase1_external_probe.py","reports/phase1/external_transfer_spec.md"],"evidence":"Strict adapter/schema validated. Compatible independently evidenced root-cause labels/trace access absent; Colosseum catalog access failed, ns-O-RAN/RIC runtime unavailable. No forced taxonomy or simulated human gold."},
- {"section":"2.2.8","requirement":"L0 120-item independent two-rater audit and flagged-item sensitivity","status":"REQUIRES HUMAN REVIEW","files":["scripts/phase1_audit.py","data/phase1/audit"],"evidence":"Blank stratified material, instructions, annotation/adjudication schema and analysis prepared. Genuine human annotation cannot be completed autonomously."},
- {"section":"2.2.9","requirement":"Datasheet, seeds, definitions, leakage checks, licenses and cache","status":"PARTIAL","files":["reports/phase1/datasheet.md","reports/phase1/simulator_build.json","data/phase1/sim_cache_corrected"],"evidence":"Datasheet/provenance prepared; final L2/stress composition pending. Release license and underlying source redistribution require author review; model weights not committed."},
- {"section":"3.1","requirement":"Six core pairs evaluated uniformly across L0/L1/L2","status":"PARTIAL","files":["configs/models.yaml","scripts/phase1_evaluate.py","results/phase1/l0_v4"],"evidence":"All 12 core L0 runs complete; L1 active; L2 waits for complete data."},
- {"section":"3.1","requirement":"Larger public telecom, general size controls and separate reasoning configuration","status":"PARTIAL","files":["configs/phase1_controls.yaml","reports/phase1/model_manifest.json","results/phase1/l0_controls_v4"],"evidence":"Seven added configurations available and L0 complete, including Tele-8B, Qwen3-8B, Gemma3-4B/12B, Phi4-14B and thinking Qwen3-4B. L1/L2 pending; full large cloud ladder unavailable on this host."},
- {"section":"3.1","requirement":"Large open frontier and six proprietary flagship/fast rows","status":"BLOCKED","files":["configs/phase1_providers.example.yaml","src/oranllm/providers.py","reports/phase1/provider_runbook.md"],"evidence":"Provider adapters and exact-ID/repeat validation implemented; no credentials/pinned accessible models/remote frontier host. No requests or fabricated results."},
- {"section":"3.1","requirement":"Uniform prompts/parsers/budgets/decoding and pinned native interfaces","status":"COMPLETE","files":["scripts/phase1_evaluate.py","configs/phase1_instruction_newline.jinja","reports/phase1/serving_format_validity.md"],"evidence":"Same task text/rules; documented native Tele templates validated independently. Historical fallback preserved. Three-repeat API policy ready but inaccessible."},
- {"section":"3.2","requirement":"Empirical headroom references and uncertainty","status":"PARTIAL","files":["scripts/phase1_analyze.py","src/oranllm/stats.py"],"evidence":"L0 complete; L1 new CV reference rather than frozen .97; L2 expected random/finite-feasible reference rather than frozen v1 constants. Final L1/L2 pending."},
- {"section":"3.2;4.5","requirement":"Headroom, failure, domain/MDE, severity, confusion, L2-stratum and Pareto figures","status":"PARTIAL","files":["scripts/phase1_figures.py","reports/phase1/figures"],"evidence":"L0 figures generated; forest visually reviewed. L1/L2/stress/efficiency panels pending final actual data; no invented measurements."},
- {"section":"4.1-4.4","requirement":"Introduction, related work, pipeline figure, design and evaluation methods","status":"PARTIAL","files":["reports/phase1/paper_draft.md","reports/phase1/figures/benchmark_pipeline.svg"],"evidence":"Draft and methods provided. Authors must review source claims and final contribution wording."},
- {"section":"4.5-4.6","requirement":"Final tables, failure analysis, scale/reasoning/domain effects and edge feasibility","status":"PARTIAL","files":["reports/phase1/l0_findings.md","reports/phase1/l1_dataset_findings.md","reports/phase1/paper_draft.md"],"evidence":"Executed L0 and L1-reference findings recorded, including negative results. Final all-level conclusions await experiments."},
- {"section":"4.7-4.9","requirement":"Threats, Phase 2 pointer and reproducible artifact appendix","status":"PARTIAL","files":["reports/phase1/paper_draft.md","reports/phase1/reproducibility.md","reports/phase1/datasheet.md"],"evidence":"Scope/quantization/contamination/cross-host/power limitations explicit. Final artifact manifests and complete handoff await finished local runs."},
- {"section":"5.1-5.8","requirement":"Complete prioritized to-do list and final requirement review","status":"PARTIAL","files":["reports/phase1/requirement_inventory.json","reports/phase1/execution_checkpoint.md"],"evidence":"Every substantive section mapped here; local experiments ongoing. This inventory is a checkpoint, not a final handoff."}
+  {
+    "section": "0;1.1",
+    "requirement": "Preserve paired evaluation, Wilson intervals, exact McNemar and six-pair Holm",
+    "status": "COMPLETE",
+    "files": [
+      "src/oranllm/stats.py",
+      "scripts/phase1_analyze.py",
+      "tests/test_phase1.py"
+    ],
+    "evidence": "Executed on all 19 L0 configurations. New L1/L2 tables remain dependent on unfinished model runs."
+  },
+  {
+    "section": "1.1;4.5",
+    "requirement": "Retain as-run versus parser-v2 evidence",
+    "status": "COMPLETE",
+    "files": [
+      "scripts/phase1_parser_sensitivity.py",
+      "reports/phase1/historical_parser_sensitivity.md"
+    ],
+    "evidence": "Read-only extraction of frozen v1 records; source SHA256 recorded. No historical rewrite."
+  },
+  {
+    "section": "1.1;3.2",
+    "requirement": "Non-LLM references: majority/chance, counts, KPI tree, no-op, random candidate, finite oracle",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_analyze.py",
+      "reports/phase1/l1_dataset_findings.md"
+    ],
+    "evidence": "L0 and full L1 references executed; final L2 references await 240 tasks."
+  },
+  {
+    "section": "1.2.1",
+    "requirement": "Paired-difference interval and discordant counts",
+    "status": "COMPLETE",
+    "files": [
+      "src/oranllm/stats.py",
+      "reports/phase1/l0_pairs.csv"
+    ],
+    "evidence": "Explicitly labeled Jeffreys paired Bayesian credible interval; deterministic paired bootstrap also supplied."
+  },
+  {
+    "section": "1.2.2;1.3",
+    "requirement": "MDE table and powered expansion",
+    "status": "PARTIAL",
+    "files": [
+      "src/oranllm/stats.py",
+      "reports/phase1/l0_pairs.csv",
+      "data/phase1/l1_v2.jsonl",
+      "src/level2_generate.py"
+    ],
+    "evidence": "600 L1 items complete; 240 L2 target remains in generation. Zero-discordance plug-in MDE is null with sensitivity, not evidence of equivalence."
+  },
+  {
+    "section": "1.2.3",
+    "requirement": "Per-stratum Wilson uncertainty and deterministic 10k stratified bootstrap",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_analyze.py",
+      "src/oranllm/stats.py"
+    ],
+    "evidence": "Implemented/tested and executed for L0; final L1/L2 comparisons pending. No invented clustering."
+  },
+  {
+    "section": "1.2.4",
+    "requirement": "Balanced accuracy, macro-F1, kappa and label-bias share for L1",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_analyze.py",
+      "reports/phase1/l1_dataset_findings.md"
+    ],
+    "evidence": "Reference results complete; all model results pending."
+  },
+  {
+    "section": "1.2.5",
+    "requirement": "L2 primary binary success and paired continuous gain inference",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_analyze.py",
+      "src/oranllm/phase1_metrics.py",
+      "tests/test_phase1.py"
+    ],
+    "evidence": "Implemented/tested, including harmful metric-best versus feasible reference and infinite-baseline semantics. Full experiment pending."
+  },
+  {
+    "section": "1.4",
+    "requirement": "Content-bound result provenance and safe resume",
+    "status": "COMPLETE",
+    "files": [
+      "src/oranllm/provenance.py",
+      "reports/phase1/model_manifest.json",
+      "reports/phase1/simulator_build.json"
+    ],
+    "evidence": "Dataset/prompt/model/artifact/parser/template/server/simulation identities; locks and incompatible-resume regression tests."
+  },
+  {
+    "section": "1.4",
+    "requirement": "Full-L1/fixed-L2 three-model same-host repeats",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_controls.py",
+      "scripts/phase1_execute.py"
+    ],
+    "evidence": "Implemented; waiting for prerequisite primary results."
+  },
+  {
+    "section": "1.4",
+    "requirement": "CPU/Metal offload and two-paraphrase flip-rate controls",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_controls.py",
+      "scripts/phase1_execute.py",
+      "data/phase1/l1_control60.jsonl"
+    ],
+    "evidence": "Fixed stratified 60-item subset prepared; runs pending primary results."
+  },
+  {
+    "section": "1.4",
+    "requirement": "Fresh laptop/GPU-host inference comparison",
+    "status": "BLOCKED",
+    "files": [
+      "reports/phase1/reproducibility.md"
+    ],
+    "evidence": "No second host or remote GPU endpoint available. Local CPU/Metal controls do not substitute for cross-host comparison."
+  },
+  {
+    "section": "1.4",
+    "requirement": "Simulator provenance and historical Mac/Linux discrepancy",
+    "status": "COMPLETE",
+    "files": [
+      "reports/phase1/simulator_source_manifest.json",
+      "reports/phase1/simulator_archive_validation.json",
+      "reports/phase1/reproducibility.md"
+    ],
+    "evidence": "4909 archived source files verified; exact dirty NR helper patch preserved; historical cross-machine results clearly labeled historical."
+  },
+  {
+    "section": "1.4",
+    "requirement": "Q4 artifact qualification and optional higher-precision control",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/model_manifest.json",
+      "reports/phase1/paper_draft.md"
+    ],
+    "evidence": "Q4 claims qualified. Optional Q8/FP16 family controls not executed; suitable larger GPU host unavailable."
+  },
+  {
+    "section": "1.5",
+    "requirement": "Named fixed serving tiers and fixed-token TTFT/decode/RSS",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_efficiency.py",
+      "reports/phase1/hardware.json"
+    ],
+    "evidence": "Infrastructure and streamed-token fixture tests ready; isolated CPU/Metal measurements wait for concurrent workers to finish."
+  },
+  {
+    "section": "1.5",
+    "requirement": "End-to-end task latency and output tokens per level/tier",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_task_latency.py",
+      "scripts/phase1_analyze_efficiency.py"
+    ],
+    "evidence": "20 tasks/level/configuration/tier configured, including uncached L2 simulations; inference-only latency separately labeled. Execution pending."
+  },
+  {
+    "section": "1.5",
+    "requirement": "Idle-subtracted reliable energy and independent VRAM",
+    "status": "BLOCKED",
+    "files": [
+      "reports/phase1/power_access.json",
+      "reports/phase1/protocol.md"
+    ],
+    "evidence": "powermetrics requires unavailable sudo password; no NVML/RAPL/external calibrated meter. Unified server RSS measurable; independent VRAM/energy remain null."
+  },
+  {
+    "section": "1.5",
+    "requirement": "API latency and cost, separate from local hardware",
+    "status": "BLOCKED",
+    "files": [
+      "src/oranllm/providers.py",
+      "reports/phase1/provider_runbook.md"
+    ],
+    "evidence": "Adapters ready; no authorized authenticated provider endpoint/credentials or actual billed requests. No fabricated latency/cost."
+  },
+  {
+    "section": "2.1;2.2.6",
+    "requirement": "Honest KPM/flow/configuration naming and RC/O1/temporal scope",
+    "status": "COMPLETE",
+    "files": [
+      "scripts/phase1_evaluate.py",
+      "reports/phase1/datasheet.md",
+      "reports/phase1/paper_draft.md"
+    ],
+    "evidence": "Spec-style names carry proxy suffixes; flow delay is not claimed as RLC delay; no live E2AP/RC/O1/time-series claim."
+  },
+  {
+    "section": "2.1;2.2.1",
+    "requirement": "UE-count, cell/slice coupling and nuisance leakage controls",
+    "status": "COMPLETE",
+    "files": [
+      "sim/oran-kpm-scenario-v2.cc",
+      "src/oranllm/scenarios.py",
+      "scripts/phase1_validate.py",
+      "reports/phase1/l1_dataset_validation.json"
+    ],
+    "evidence": "All 600 items validated; exact marginal/joint balance; observed counts; traffic-only classifiers; fixed-carrier routing correction."
+  },
+  {
+    "section": "2.2.1",
+    "requirement": "600-item balanced factorial main L1 dataset",
+    "status": "COMPLETE",
+    "files": [
+      "data/phase1/l1_v2.jsonl",
+      "data/phase1/l1_v2.jsonl.generation.json",
+      "reports/phase1/l1_dataset_findings.md"
+    ],
+    "evidence": "120/class, 2 cells counts, 3 shared UE bins, 2 mixes, 2 severities, 5 replicates; cross-validated KPI tree BA .9883."
+  },
+  {
+    "section": "2.2.2;2.2.5",
+    "requirement": "Healthy capacity variation and controlled/realized traffic",
+    "status": "COMPLETE",
+    "files": [
+      "data/phase1/l1_v2.jsonl",
+      "src/oranllm/scenarios.py",
+      "reports/phase1/protocol.md"
+    ],
+    "evidence": "Healthy low/mid/near-capacity controls; equal configured per-class traffic; FlowMonitor realized offered Mbps retained. Temporal traffic remains a future v3 scope."
+  },
+  {
+    "section": "2.2.3",
+    "requirement": "Low-prevalence split with precision/recall/false alarms",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_stress.py",
+      "scripts/phase1_analyze_stress.py"
+    ],
+    "evidence": "300-item 270-normal/30-fault design; generation and model evaluations pending."
+  },
+  {
+    "section": "2.2.3",
+    "requirement": "Near-boundary severity stress split",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_stress.py",
+      "data/phase1/pilots/stress_smoke",
+      "data/phase1/pilots/stress_boundary_v2"
+    ],
+    "evidence": "Failed initial pilot preserved. Fixed-seed threshold search pilots in progress; full 96-item experiment not yet executed."
+  },
+  {
+    "section": "2.2.3",
+    "requirement": "Combined causes and multi-cause scoring",
+    "status": "PARTIAL",
+    "files": [
+      "src/oranllm/stress.py",
+      "scripts/phase1_stress.py",
+      "data/phase1/pilots/stress_smoke/combined.jsonl"
+    ],
+    "evidence": "Two-item counterfactual smoke passed; full 60-case experiment and uniform multi-cause evaluation pending."
+  },
+  {
+    "section": "2.2.4",
+    "requirement": "Known-axis severity ladder and model difficulty curves",
+    "status": "PARTIAL",
+    "files": [
+      "src/oranllm/scenarios.py",
+      "scripts/phase1_analyze.py",
+      "scripts/phase1_figures.py"
+    ],
+    "evidence": "Two-severity main dataset complete; model curves pending. No assertion that every random realization worsens monotonically."
+  },
+  {
+    "section": "2.2.7",
+    "requirement": "50-item independent external transfer benchmark",
+    "status": "BLOCKED",
+    "files": [
+      "src/oranllm/transfer.py",
+      "scripts/phase1_external_probe.py",
+      "reports/phase1/external_transfer_spec.md"
+    ],
+    "evidence": "Strict adapter/schema validated. Compatible independently evidenced root-cause labels/trace access absent; Colosseum catalog access failed, ns-O-RAN/RIC runtime unavailable. No forced taxonomy or simulated human gold."
+  },
+  {
+    "section": "2.2.8",
+    "requirement": "L0 120-item independent two-rater audit and flagged-item sensitivity",
+    "status": "REQUIRES HUMAN REVIEW",
+    "files": [
+      "scripts/phase1_audit.py",
+      "data/phase1/audit"
+    ],
+    "evidence": "Blank stratified material, instructions, annotation/adjudication schema and analysis prepared. Genuine human annotation cannot be completed autonomously."
+  },
+  {
+    "section": "2.2.9",
+    "requirement": "Datasheet, seeds, definitions, leakage checks, licenses and cache",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/datasheet.md",
+      "reports/phase1/simulator_build.json",
+      "data/phase1/sim_cache_corrected"
+    ],
+    "evidence": "Datasheet/provenance prepared; final L2/stress composition pending. Release license and underlying source redistribution require author review; model weights not committed."
+  },
+  {
+    "section": "3.1",
+    "requirement": "Six core pairs evaluated uniformly across L0/L1/L2",
+    "status": "PARTIAL",
+    "files": [
+      "configs/models.yaml",
+      "scripts/phase1_evaluate.py",
+      "results/phase1/l0_v4"
+    ],
+    "evidence": "All 12 core L0 runs complete; L1 active; L2 waits for complete data."
+  },
+  {
+    "section": "3.1",
+    "requirement": "Larger public telecom, general size controls and separate reasoning configuration",
+    "status": "PARTIAL",
+    "files": [
+      "configs/phase1_controls.yaml",
+      "reports/phase1/model_manifest.json",
+      "results/phase1/l0_controls_v4"
+    ],
+    "evidence": "Seven added configurations available and L0 complete, including Tele-8B, Qwen3-8B, Gemma3-4B/12B, Phi4-14B and thinking Qwen3-4B. L1/L2 pending; full large cloud ladder unavailable on this host."
+  },
+  {
+    "section": "3.1",
+    "requirement": "Large open frontier and six proprietary flagship/fast rows",
+    "status": "BLOCKED",
+    "files": [
+      "configs/phase1_providers.example.yaml",
+      "src/oranllm/providers.py",
+      "reports/phase1/provider_runbook.md"
+    ],
+    "evidence": "Provider adapters and exact-ID/repeat validation implemented; no credentials/pinned accessible models/remote frontier host. No requests or fabricated results."
+  },
+  {
+    "section": "3.1",
+    "requirement": "Uniform prompts/parsers/budgets/decoding and pinned native interfaces",
+    "status": "COMPLETE",
+    "files": [
+      "scripts/phase1_evaluate.py",
+      "configs/phase1_instruction_newline.jinja",
+      "reports/phase1/serving_format_validity.md"
+    ],
+    "evidence": "Same task text/rules; documented native Tele templates validated independently. Historical fallback preserved. Three-repeat API policy ready but inaccessible."
+  },
+  {
+    "section": "3.2",
+    "requirement": "Empirical headroom references and uncertainty",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_analyze.py",
+      "src/oranllm/stats.py"
+    ],
+    "evidence": "L0 complete; L1 new CV reference rather than frozen .97; L2 expected random/finite-feasible reference rather than frozen v1 constants. Final L1/L2 pending."
+  },
+  {
+    "section": "3.2;4.5",
+    "requirement": "Headroom, failure, domain/MDE, severity, confusion, L2-stratum and Pareto figures",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_figures.py",
+      "reports/phase1/figures"
+    ],
+    "evidence": "L0 figures generated; forest visually reviewed. L1/L2/stress/efficiency panels pending final actual data; no invented measurements."
+  },
+  {
+    "section": "4.1-4.4",
+    "requirement": "Introduction, related work, pipeline figure, design and evaluation methods",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/paper_draft.md",
+      "reports/phase1/figures/benchmark_pipeline.svg"
+    ],
+    "evidence": "Draft and methods provided. Authors must review source claims and final contribution wording."
+  },
+  {
+    "section": "4.5-4.6",
+    "requirement": "Final tables, failure analysis, scale/reasoning/domain effects and edge feasibility",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/l0_findings.md",
+      "reports/phase1/l1_dataset_findings.md",
+      "reports/phase1/paper_draft.md"
+    ],
+    "evidence": "Executed L0 and L1-reference findings recorded, including negative results. Final all-level conclusions await experiments."
+  },
+  {
+    "section": "4.7-4.9",
+    "requirement": "Threats, Phase 2 pointer and reproducible artifact appendix",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/paper_draft.md",
+      "reports/phase1/reproducibility.md",
+      "reports/phase1/datasheet.md"
+    ],
+    "evidence": "Scope/quantization/contamination/cross-host/power limitations explicit. Final artifact manifests and complete handoff await finished local runs."
+  },
+  {
+    "section": "2.1;2.2;4.7",
+    "requirement": "Audit necessary symptom-screen overlap and avoid claiming disjoint causal gold",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_screen_sensitivity.py",
+      "reports/phase1/l1_dataset_validation.json"
+    ],
+    "evidence": "29/600 overlaps recorded without changing primary labels; uniform post-hoc 571-case class-weighted sensitivity implemented/tested. Final model sensitivity and independent expert adjudication pending."
+  },
+  {
+    "section": "5.1-5.8",
+    "requirement": "Complete prioritized to-do list and final requirement review",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/requirement_inventory.json",
+      "reports/phase1/execution_checkpoint.md"
+    ],
+    "evidence": "Every substantive section mapped here; local experiments ongoing. This inventory is a checkpoint, not a final handoff."
+  }
 ]

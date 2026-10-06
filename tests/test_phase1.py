@@ -458,3 +458,40 @@ class RealizedTrafficBalanceTests(unittest.TestCase):
         selected[0]['report']['ues'][0]['offered_mbps']+=.00001
         report=validate_l1(selected,expected=10)
         self.assertIn('realized traffic joint nuisance imbalance',report['errors'])
+
+
+class ScreenSensitivityTests(unittest.TestCase):
+    def test_uniform_exclusions_class_weights_and_protocol_matching(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_screen_sensitivity import analyze
+        from oranllm.provenance import digest
+        normal=dict(urllc_thr_ratio=1,embb_thr_ratio=1,urllc_loss=0,embb_loss=0,
+            urllc_delay=1,embb_delay=1,rsrp=-70,sinr=30,bler=0,nbr_gap=30)
+        definitions={
+            'normal':normal,
+            'congestion':{**normal,'urllc_thr_ratio':.5,'embb_thr_ratio':.5},
+            'coverage':{**normal,'rsrp':-120,'sinr':5,'urllc_thr_ratio':.5},
+            'interference':{**normal,'rsrp':-80,'sinr':12,'nbr_gap':5,'bler':.2,'urllc_thr_ratio':.94},
+            'slice_imbalance':{**normal,'urllc_thr_ratio':.5}}
+        items=[dict(id=label,label=label,summary=s,scenario={'gNbNum':2}) for label,s in definitions.items()]
+        items.append(dict(id='interference2',label='interference',summary=definitions['interference'],scenario={'gNbNum':2}))
+        items.append(dict(id='overlap',label='interference',summary={**normal,'nbr_gap':5,'bler':.2,'urllc_thr_ratio':.5},scenario={'gNbNum':2}))
+        identity=dict(dataset_sha256=digest(items),prompt_sha256='fixture',parser=2,max_tokens=128,context=8192,temperature=0,seed=1234)
+        with tempfile.TemporaryDirectory() as directory:
+            for name in ('llama3.2-1b','llama3.2-1b-tele'):
+                rows=[]
+                for item in items:
+                    pred='coverage' if name=='llama3.2-1b' and item['label']=='normal' else item['label']
+                    rows.append(dict(id=item['id'],pred=pred,correct=pred==item['label']))
+                path=Path(directory)/f'{name}.jsonl';path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+                Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            r=analyze(items,directory);pair=next(p for p in r['pairs'] if p['ft']=='llama3.2-1b-tele')
+            self.assertEqual([e['id'] for e in r['excluded']],['overlap'])
+            self.assertEqual(r['n'],6)
+            self.assertAlmostEqual(pair['accuracy_delta'],1/6)
+            self.assertAlmostEqual(pair['balanced_accuracy_delta'],.2)
+            path=Path(directory)/'llama3.2-1b-tele.jsonl.meta.json'
+            wrong={**identity,'prompt_sha256':'incompatible'}
+            path.write_text(json.dumps(dict(identity=wrong,identity_sha256=digest(wrong))))
+            with self.assertRaisesRegex(ValueError,'Incompatible paired'):
+                analyze(items,directory)

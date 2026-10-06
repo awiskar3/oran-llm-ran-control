@@ -1,5 +1,241 @@
 {
   "errors": [],
+  "symptom_screen_overlaps": [
+    {
+      "id": "v2-interference-2-0-0-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-0-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-0-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-1-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-0-0-3",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-0-0",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-0-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-0-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-0-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-1-1-0-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-1-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-3-2-0-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    }
+  ],
+  "symptom_screen_overlap_n": 29,
+  "screen_note": "Necessary visibility screens are not mutually exclusive root-cause gold labels; intended mechanism labels are retained. Overlap sensitivity must apply uniformly across models.",
   "observed_traffic_joint_table": {
     "normal": {
       "(2, 8, 2, 46.084, 6, 40.9188)": 10,

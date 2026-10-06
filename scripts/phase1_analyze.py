@@ -213,6 +213,10 @@ def analyze(level, data, directory, out, additional=None):
                 bootstrap_replicates=10000,seed=1234,
                 interpretation='Non-significance is not equivalence. MDE is a planning approximation.',
                 paired_interval='Jeffreys Dirichlet posterior equal-tail 95% credible interval')
+    if level==1:
+        from phase1_screen_sensitivity import analyze as screen_sensitivity
+        sensitivity=screen_sensitivity(items,directory)
+        (out/'l1_screen_sensitivity.json').write_text(json.dumps(sensitivity,indent=2)+'\n')
     (out/f'l{level}_analysis.json').write_text(json.dumps(result,indent=2))
     (out/f'l{level}_summary.md').write_text(f'# Phase 1 L{level}\n\n'+pd.DataFrame(rows).to_markdown(index=False)+'\n\n'+pd.DataFrame(pairs).to_markdown(index=False)+'\n\n'+result['interpretation']+'\n')
 

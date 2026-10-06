@@ -1,6 +1,6 @@
 # Phase 1 requirement checkpoint
 
-This is an in-progress audit against every substantive section of the authoritative plan. It is not a final handoff or a declaration of completion. Status includes execution where the requirement calls for experiments.
+In-progress audit, not a final handoff. Execution-dependent requirements remain incomplete until their experiments finish.
 
 | Plan section | Requirement | Status | Evidence / remaining work |
 |---|---|---|---|
@@ -42,4 +42,5 @@ This is an in-progress audit against every substantive section of the authoritat
 | 4.1-4.4 | Introduction, related work, pipeline figure, design and evaluation methods | PARTIAL | Draft and methods provided. Authors must review source claims and final contribution wording. |
 | 4.5-4.6 | Final tables, failure analysis, scale/reasoning/domain effects and edge feasibility | PARTIAL | Executed L0 and L1-reference findings recorded, including negative results. Final all-level conclusions await experiments. |
 | 4.7-4.9 | Threats, Phase 2 pointer and reproducible artifact appendix | PARTIAL | Scope/quantization/contamination/cross-host/power limitations explicit. Final artifact manifests and complete handoff await finished local runs. |
+| 2.1;2.2;4.7 | Audit necessary symptom-screen overlap and avoid claiming disjoint causal gold | PARTIAL | 29/600 overlaps recorded without changing primary labels; uniform post-hoc 571-case class-weighted sensitivity implemented/tested. Final model sensitivity and independent expert adjudication pending. |
 | 5.1-5.8 | Complete prioritized to-do list and final requirement review | PARTIAL | Every substantive section mapped here; local experiments ongoing. This inventory is a checkpoint, not a final handoff. |
