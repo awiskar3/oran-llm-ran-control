@@ -41,6 +41,11 @@ def validate_l1(rows,expected=600):
             errors.append('invisible label: '+row['id'])
         if summ['n_cells'] != row['scenario']['gNbNum']:
             errors.append('observed cell-count mismatch: '+row['id'])
+        if summ['n_ues'] != row['scenario']['gNbNum']*row['scenario']['ueNumPergNb']:
+            errors.append('observed UE-count mismatch: '+row['id'])
+        observed_urllc=sum(u['traffic']=='urllc' for u in row['report']['ues'])
+        if observed_urllc!=p['gNbNum']*round(p['ueNumPergNb']*p['urllcShare']):
+            errors.append('observed slice-count mismatch: '+row['id'])
         configured_per_cell=round(row['scenario']['ueNumPergNb']*row['scenario']['urllcShare'])
         # Strongest-cell attachment can redistribute UEs. Record observed slice
         # composition separately; do not mistake intended topology for attachment.

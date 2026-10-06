@@ -294,3 +294,29 @@ class GainReferenceTests(unittest.TestCase):
         task['candidates']=task['candidates'][:1]
         with self.assertRaises(ValueError):
             feasible_reference(task)
+
+
+class StressBoundaryTests(unittest.TestCase):
+    def test_search_keeps_seed_and_nuisances_and_records_crossings(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_stress as stress
+        p=dict(RngRun=123,gNbNum=2,ueNumPergNb=4,bandwidthBand1=2e6,bandwidthBand2=2e6)
+        def evaluate(q):
+            ratio=q['bandwidthBand1']/10e6
+            return dict(urllc_thr_ratio=ratio,embb_thr_ratio=ratio,sinr=40)
+        with patch.object(stress.kpm,'summary',side_effect=lambda r:r):
+            found,report,history=stress.boundary_search('congestion',p,evaluate)
+        self.assertEqual(found['RngRun'],123)
+        self.assertEqual(found['ueNumPergNb'],4)
+        self.assertEqual(found['bandwidthBand1'],found['bandwidthBand2'])
+        self.assertTrue(0<=stress.margin('congestion',report)<=.25)
+        self.assertGreater(len(history),1)
+        self.assertFalse(history[0]['visible'])
+
+    def test_unavailable_boundary_is_not_fabricated(self):
+        import phase1_stress as stress
+        with patch.object(stress.kpm,'summary',return_value=dict(urllc_thr_ratio=1,embb_thr_ratio=1,sinr=40)):
+            found,report,history=stress.boundary_search('congestion',{},lambda p:{},steps=3)
+        self.assertIsNone(found)
+        self.assertIsNone(report)
+        self.assertEqual(len(history),3)
