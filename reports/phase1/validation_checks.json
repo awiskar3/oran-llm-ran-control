@@ -62,5 +62,21 @@
       }
     ],
     "scope": "Intermediate simulation/API/measurement integrity fixes; pending edits committed with this record. Experiments remain active."
+  },
+  {
+    "checked_utc": "2026-10-06T16:33:18.380972+00:00",
+    "git_commit": "84dc2705470f3e8f217f5c8935db94ee9af9901f",
+    "checks": [
+      {
+        "command": ".venv/bin/python -m unittest discover tests",
+        "exit_code": 0,
+        "tests": 56
+      },
+      {
+        "command": ".venv/bin/python -m pyflakes src/ tests/ scripts/",
+        "exit_code": 0
+      }
+    ],
+    "scope": "Intermediate necessary-screen overlap audit and class-weighted paired sensitivity. Main dataset labels/protocol unchanged; simulations and inference active."
   }
 ]

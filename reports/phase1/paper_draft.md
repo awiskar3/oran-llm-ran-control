@@ -259,3 +259,13 @@ checks. The fixed five-fold KPI tree reached .9883 balanced accuracy;
 nuisance-only count/traffic controls did not exceed .20. This validates
 solvability within the selected synthetic distribution, not external validity.
 Final L1/L2 model and stress conclusions remain pending.
+
+The necessary visibility screens overlap on 29 of 600 L1 cases, principally
+interference with slice-imbalance symptoms. This does not independently prove
+that the controlled-mechanism labels are wrong, but rules out a claim that
+those screens define disjoint diagnoses. All primary labels/cases are retained.
+A uniform post-hoc screen-exclusive sensitivity uses 571 cases and class-weighted
+paired balanced-accuracy bootstrap inference; its McNemar tests ordinary
+accuracy and forms a separate exploratory six-pair family. Alternate labels
+receive no extra credit. Independent causal/diagnostic adjudication remains
+a limitation, alongside the high conditional KPI-tree solvability score.

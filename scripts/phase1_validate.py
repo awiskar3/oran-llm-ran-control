@@ -31,6 +31,7 @@ def validate_l1(rows,expected=600):
         required=collections.Counter({cell:5 for cell in itertools.product(scenarios.CLASSES,(2,3),range(3),range(2),range(2))})
         if factorial!=required:
             errors.append('incorrect factorial/severity quotas')
+    screen_overlaps=[]
     observed_traffic={label:collections.Counter() for label in scenarios.CLASSES}
     for row in rows:
         p=row['scenario']
@@ -38,6 +39,9 @@ def validate_l1(rows,expected=600):
         if row['stratum']!=design or p['ueNumPergNb']!=(4,8,12)[p['_load_bin']] or p['urllcShare']!=(.25,.75)[p['_traffic_mix']]:
             errors.append('inconsistent recorded design: '+row['id'])
         summ=kpm.summary(row['report'])
+        matches=[label for label in scenarios.CLASSES if kpm.symptoms_match(label,summ)]
+        if matches!=[row['label']]:
+            screen_overlaps.append(dict(id=row['id'],label=row['label'],matching_screens=matches))
         if not kpm.symptoms_match(row['label'],summ):
             errors.append('invisible label: '+row['id'])
         if summ['n_cells'] != row['scenario']['gNbNum']:
@@ -62,7 +66,10 @@ def validate_l1(rows,expected=600):
         row.setdefault('_validation',{})['configured_urllc_ues_per_cell']=configured_per_cell
     if any(c!=observed_traffic['normal'] for c in observed_traffic.values()):
         errors.append('realized traffic joint nuisance imbalance')
-    return dict(errors=errors,observed_traffic_joint_table=observed_traffic,
+    return dict(errors=errors,symptom_screen_overlaps=screen_overlaps,
+                symptom_screen_overlap_n=len(screen_overlaps),
+                screen_note='Necessary visibility screens are not mutually exclusive root-cause gold labels; intended mechanism labels are retained. Overlap sensitivity must apply uniformly across models.',
+                observed_traffic_joint_table=observed_traffic,
                 observed_traffic_fields=['observed_cells','observed_ues','urllc_count','urllc_offered_mbps','embb_count','embb_offered_mbps'],
                 offered_load_comparison_precision_mbps=1e-6,nuisance_tables=tables,joint_nuisance_table=joint,class_counts=labels,
                 factorial_counts={str(k):v for k,v in factorial.items()},
