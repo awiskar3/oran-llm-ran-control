@@ -19,6 +19,10 @@ from oranllm.provenance import digest,file_hash,experiment_lock
 from phase1_evaluate import registry,prompt
 from oranllm.llm import load_registry
 from phase1_efficiency import validate_repeats,RAW_PROMPT
+from level0_eval import parse_answer as parse_l0
+from level1_eval import parse_reply
+from level2_eval import parse_answer as parse_l2
+from oranllm.stress import parse_multiple
 
 
 def load(path):
@@ -69,6 +73,25 @@ def verify_result(path,items,level,require_scoring=True):
         raise ValueError('Incomplete/duplicate final result: '+str(path))
     if any(r.get('error') or (level==2 and ((require_scoring and 'success' not in r) or r.get('sim_error'))) for r in rows):
         raise ValueError('Unresolved execution error: '+str(path))
+
+
+def verify_answers(path,items,level):
+    """Check saved extraction/correctness against raw replies and frozen gold."""
+    idkey='qid' if level==0 else 'id';lookup={t[idkey]:t for t in items}
+    for row in load(path):
+        item=lookup[row[idkey]]
+        if level==0:
+            pred=parse_l0(row['raw']);expected=dict(pred=pred,answer=item['answer'],correct=pred==item['answer'])
+        elif level==1:
+            if item.get('split')=='combined':
+                pred=parse_multiple(row['raw']);expected=dict(pred=pred,labels=item['labels'],correct=pred==sorted(item['labels']))
+            else:
+                pred,_=parse_reply(row['raw']);expected=dict(pred=pred,label=item['label'],correct=pred==item['label'])
+        else:
+            parsed=parse_l2(row['raw'],item)
+            expected={k:parsed[k] for k in ('valid','knobs','copies_example') if k in parsed}
+        if any(row.get(k)!=v for k,v in expected.items()):
+            raise ValueError('Saved extraction/score disagrees with raw reply or frozen gold: '+str(path))
 
 
 def verify_measurement(path,items,tier,level=None):
@@ -167,7 +190,8 @@ def main():
             for key in keys:
                 directory=('l0_v4' if key in core_keys else 'l0_controls_v4') if level==0 else f'l{level}_v2'
                 path=ROOT/f'results/phase1/{directory}/{key}.jsonl'
-                verify_result(path,items,level);verify_task_protocol(path,items,level);verified_paths[path]=key
+                verify_result(path,items,level);verify_answers(path,items,level)
+                verify_task_protocol(path,items,level);verified_paths[path]=key
             directories=['results/phase1/l0_v4','results/phase1/l0_controls_v4'] if level==0 else [f'results/phase1/l{level}_v2']
             checks.append(run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',directories[0],
                 *(['--additional-results',directories[1]] if level==0 else [])))
@@ -180,7 +204,8 @@ def main():
             checks.append(run('scripts/phase1_validate_stress.py','--split',split))
             for key in keys:
                 path=ROOT/f'results/phase1/stress_{split}/{key}.jsonl'
-                verify_result(path,items,1);verify_task_protocol(path,items,1);verified_paths[path]=key
+                verify_result(path,items,1);verify_answers(path,items,1)
+                verify_task_protocol(path,items,1);verified_paths[path]=key
             checks.append(run('scripts/phase1_analyze_stress.py','--split',split))
         controls={level:verify_control_subset(level,datasets[level]) for level in (1,2)}
         from phase1_execute import CONTROL
@@ -189,7 +214,8 @@ def main():
                 items=datasets[level] if level==1 and condition in ('repeat1','repeat2','cpu') else controls[level]
                 for key in CONTROL.split(','):
                     path=ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl'
-                    verify_result(path,items,level,require_scoring=False);verified_paths[path]=key
+                    verify_result(path,items,level,require_scoring=False);verify_answers(path,items,level)
+                    verified_paths[path]=key
             checks.append(run('scripts/phase1_analyze_controls.py','--level',level))
         for tier in ('Apple-Metal-single-stream','Apple-CPU-single-stream'):
             for key in keys:
