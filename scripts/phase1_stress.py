@@ -31,7 +31,11 @@ def boundary_search(label, scenario, evaluate=None, steps=12):
     """
     evaluate = evaluate or (lambda p: sim.run_retry(scenarios.sim_params(p)))
     history=[]
-    if label=='coverage':
+    if label=='interference':
+        low,high=.2*scenario['interSiteDistance'],.55*scenario['interSiteDistance']
+        def proposal(value):
+            return {**scenario,'ueDistance':value}
+    elif label=='coverage':
         low,high=20.,46.
         def proposal(value):
             return {**scenario,'totalTxPower':value}
@@ -54,7 +58,7 @@ def boundary_search(label, scenario, evaluate=None, steps=12):
             return p,r,history
         # Higher power/capacity moves toward the healthy side on this axis.
         # A negative margin signals a crossed boundary, even if other rules fail.
-        if m<.125:
+        if (m<.125) != (label=='interference'):
             high=value
         else:
             low=value
@@ -93,7 +97,7 @@ def main():
             if args.split=='borderline':
                 old=scenarios.sample(label,seed)
                 # Scan near original visibility boundaries; preserve balanced nuisances.
-                if label in ('coverage','interference'):
+                if label=='coverage':
                     for key in ('totalTxPower','ueDistance','ueAreaSize','interSiteDistance','bandwidthBand1','bandwidthBand2'):
                         p[key]=old[key]
             labels=[label]
@@ -114,7 +118,7 @@ def main():
                     counterfactuals[name]=dict(report=report,expected=cause,visible=kpm.symptoms_match(cause,kpm.summary(report)))
                 if not all(c['visible'] for c in counterfactuals.values()):
                     continue
-            elif args.split=='borderline' and label!='interference':
+            elif args.split=='borderline':
                 p,r,search_history=boundary_search(label,p)
                 searches.append(dict(seed=seed,proposals=search_history,accepted=p is not None))
                 search_dir=Path(str(path)+'.searches');search_dir.mkdir(exist_ok=True)
