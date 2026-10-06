@@ -510,6 +510,16 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_all_stress_generation_and_validation_precede_inference(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_execute
+        with patch.object(phase1_execute,'wait_dataset'),patch.object(phase1_execute,'registry',
+                return_value={'fixture':{'path':__file__}}),patch.object(phase1_execute,'run') as run:
+            phase1_execute.stress(True)
+        commands=[call.args[0] for call in run.call_args_list]
+        self.assertEqual(commands[:6],['scripts/phase1_stress.py','scripts/phase1_validate_stress.py']*3)
+        self.assertEqual(commands[6:],['scripts/phase1_evaluate.py','scripts/phase1_analyze_stress.py']*3)
+
     def test_frozen_audit_materials_and_forms_cannot_be_substituted(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_audit import validate_materials
