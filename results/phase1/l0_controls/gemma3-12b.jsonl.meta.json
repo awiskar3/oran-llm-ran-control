@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "dataset_sha256": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40",
+    "prompt_sha256": "a91851355e72d8f94e5ce071eee85158d36a61d5e2948aee393db8c7fa5c9068",
+    "model": {
+      "family": "general",
+      "repo": "bartowski/google_gemma-3-12b-it-GGUF",
+      "file": "google_gemma-3-12b-it-Q4_K_M.gguf",
+      "key": "gemma3-12b"
+    },
+    "artifact_sha256": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b",
+    "parser": "l0-v1",
+    "max_tokens": 8,
+    "context": 2048,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "394e92af2078e58808cd06dcf81285027831e9206227231beb249316292249fd",
+      "ngl": "99",
+      "threads": 6
+    },
+    "sources": {
+      "src/oranllm/llm.py": "85598fa8fdbdcc808d3c23be048813a209c8cda8c00c6d382fc77d38e65b0b8a",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b"
+    }
+  },
+  "identity_sha256": "ab234979fd0a276fcf6a37c899ea98d2f5e6c21e0e03c4f7866e48ba4b5623a6",
+  "git_commit": "a413f31a3806846e7d48fc62bf6b6dac6a7bb832",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+}
