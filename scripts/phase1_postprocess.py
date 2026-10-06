@@ -51,7 +51,10 @@ def verify_task_protocol(path,items,level):
         context=2048 if level==0 else 8192,temperature=0,seed=1234)
     if any(identity.get(k)!=v for k,v in expected.items()):
         raise ValueError('Nonuniform primary/stress task protocol: '+str(path))
-    if any(file_hash(ROOT/source)!=sha for source,sha in identity.get('sources',{}).items()):
+    required_sources={'src/oranllm/llm.py','src/oranllm/kpm.py','sim/oran-kpm-scenario.cc',
+                      'src/level0_eval.py','src/level1_eval.py','src/level2_eval.py'}
+    if set(identity.get('sources',{}))!=required_sources or any(
+            file_hash(ROOT/source)!=sha for source,sha in identity.get('sources',{}).items()):
         raise ValueError('Primary/stress local source identity mismatch: '+str(path))
     if level==1 and any(t.get('split')=='combined' for t in items):
         expected_multiple=dict(name='phase1-multiple-causes',parser_source_sha256=file_hash(ROOT/'src/oranllm/stress.py'))
