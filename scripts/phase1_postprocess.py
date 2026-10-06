@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from oranllm.provenance import digest,file_hash,experiment_lock
-from phase1_evaluate import registry
+from phase1_evaluate import registry,prompt
 from oranllm.llm import load_registry
 from phase1_efficiency import validate_repeats,RAW_PROMPT
 
@@ -30,6 +30,33 @@ def verify_identity(path,items):
     if digest(identity)!=meta['identity_sha256'] or identity['dataset_sha256']!=digest(items):
         raise ValueError('Invalid final result identity: '+str(path))
     return identity
+
+
+def verify_model_identity(path,manifest):
+    meta=json.loads(Path(str(path)+'.meta.json').read_text());identity=meta['identity']
+    expected={k:v for k,v in manifest['configuration'].items() if k!='path'}
+    if (digest(identity)!=meta['identity_sha256'] or path.stem!=manifest['model'] or
+        identity.get('artifact_sha256')!=manifest['artifact_sha256'] or
+        any(identity.get('model',{}).get(k)!=v for k,v in expected.items())):
+        raise ValueError('Result model/artifact disagrees with final manifest: '+str(path))
+    template=manifest.get('effective_template_override')
+    if identity.get('serving',{}).get('chat_template_file_sha256')!=(template['sha256'] if template else None):
+        raise ValueError('Result native template disagrees with final manifest: '+str(path))
+
+
+def verify_task_protocol(path,items,level):
+    identity=verify_identity(path,items)
+    expected=dict(prompt_sha256=digest([prompt(t,level) for t in items]),
+        parser='l0-v1' if level==0 else 2,max_tokens=(8,128,1024)[level],
+        context=2048 if level==0 else 8192,temperature=0,seed=1234)
+    if any(identity.get(k)!=v for k,v in expected.items()):
+        raise ValueError('Nonuniform primary/stress task protocol: '+str(path))
+    if any(file_hash(ROOT/source)!=sha for source,sha in identity.get('sources',{}).items()):
+        raise ValueError('Primary/stress local source identity mismatch: '+str(path))
+    if level==1 and any(t.get('split')=='combined' for t in items):
+        expected_multiple=dict(name='phase1-multiple-causes',parser_source_sha256=file_hash(ROOT/'src/oranllm/stress.py'))
+        if identity.get('model',{}).get('answer_protocol')!=expected_multiple:
+            raise ValueError('Combined-cause parser identity mismatch: '+str(path))
 
 
 def verify_result(path,items,level,require_scoring=True):
@@ -120,7 +147,7 @@ def main():
         specs=registry();keys=list(specs)
         if len(keys)!=19:
             raise ValueError('Frozen available roster changed; review protocol before finalization')
-        checks=[];datasets={};core_keys=set(load_registry())
+        checks=[];datasets={};core_keys=set(load_registry());verified_paths={}
         for level in (0,1,2):
             data=ROOT/('data/phase1/l0_subset.jsonl' if level==0 else f'data/phase1/l{level}_v2.jsonl')
             items=load(data)
@@ -131,7 +158,8 @@ def main():
                 checks.append(run('scripts/phase1_validate.py','--level',level,'--data',data))
             for key in keys:
                 directory=('l0_v4' if key in core_keys else 'l0_controls_v4') if level==0 else f'l{level}_v2'
-                verify_result(ROOT/f'results/phase1/{directory}/{key}.jsonl',items,level)
+                path=ROOT/f'results/phase1/{directory}/{key}.jsonl'
+                verify_result(path,items,level);verify_task_protocol(path,items,level);verified_paths[path]=key
             directories=['results/phase1/l0_v4','results/phase1/l0_controls_v4'] if level==0 else [f'results/phase1/l{level}_v2']
             checks.append(run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',directories[0],
                 *(['--additional-results',directories[1]] if level==0 else [])))
@@ -143,7 +171,8 @@ def main():
                 raise ValueError('Incomplete stress data: '+split)
             checks.append(run('scripts/phase1_validate_stress.py','--split',split))
             for key in keys:
-                verify_result(ROOT/f'results/phase1/stress_{split}/{key}.jsonl',items,1)
+                path=ROOT/f'results/phase1/stress_{split}/{key}.jsonl'
+                verify_result(path,items,1);verify_task_protocol(path,items,1);verified_paths[path]=key
             checks.append(run('scripts/phase1_analyze_stress.py','--split',split))
         controls={level:verify_control_subset(level,datasets[level]) for level in (1,2)}
         from phase1_execute import CONTROL
@@ -151,19 +180,27 @@ def main():
             for condition in ('repeat1','repeat2','cpu','paraphrase1','paraphrase2'):
                 items=datasets[level] if level==1 and condition in ('repeat1','repeat2','cpu') else controls[level]
                 for key in CONTROL.split(','):
-                    verify_result(ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl',items,level,require_scoring=False)
+                    path=ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl'
+                    verify_result(path,items,level,require_scoring=False);verified_paths[path]=key
             checks.append(run('scripts/phase1_analyze_controls.py','--level',level))
         for tier in ('Apple-Metal-single-stream','Apple-CPU-single-stream'):
             for key in keys:
-                verify_measurement(ROOT/f'results/phase1/efficiency/{tier}/{key}.jsonl',
-                    [dict(prompt_tokens=256,repeats=10,tier=tier)],tier)
+                path=ROOT/f'results/phase1/efficiency/{tier}/{key}.jsonl'
+                verify_measurement(path,[dict(prompt_tokens=256,repeats=10,tier=tier)],tier);verified_paths[path]=key
                 for level in (0,1,2):
                     items=datasets[0][::max(1,len(datasets[0])//20)][:20] if level==0 else controls[level][::3][:20]
-                    verify_measurement(ROOT/f'results/phase1/task_latency/{tier}/l{level}/{key}.jsonl',items,tier,level)
+                    path=ROOT/f'results/phase1/task_latency/{tier}/l{level}/{key}.jsonl'
+                    verify_measurement(path,items,tier,level);verified_paths[path]=key
         for script in ('scripts/phase1_analyze_efficiency.py','scripts/phase1_template_effect.py',
                        'scripts/phase1_parser_sensitivity.py','scripts/phase1_cache_manifest.py',
                        'scripts/phase1_model_manifest.py','scripts/phase1_figures.py'):
             checks.append(run(script))
+        manifests=json.loads((ROOT/'reports/phase1/model_manifest.json').read_text())
+        manifest_by_key={r['model']:r for r in manifests}
+        if len(manifests)!=19 or set(manifest_by_key)!=set(keys) or any(r['status']!='available' for r in manifests):
+            raise ValueError('Final available model manifest is incomplete or duplicated')
+        for path,key in verified_paths.items():
+            verify_model_identity(path,manifest_by_key[key])
         for command in ([str(ROOT/'.venv/bin/python'),'-m','pyflakes','src/','tests/','scripts/'],
                         [str(ROOT/'.venv/bin/python'),'-m','unittest','discover','tests']):
             result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True)
@@ -178,6 +215,7 @@ def main():
             raise RuntimeError('Historical tracked artifacts changed')
         report=dict(checked_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),checks=checks,
             historical_tracked_changes=[],available_experiment_checks_passed=True,
+            verified_result_files=len(verified_paths),model_manifest_sha256=file_hash(ROOT/'reports/phase1/model_manifest.json'),
             remaining='Agent must review final evidence/figures, update paper and every requirement status, organize local result commits and produce handoff. External/human dependencies remain explicit. No remote writes performed.')
         (ROOT/'reports/phase1/postprocess_validation.json').write_text(json.dumps(report,indent=2)+'\n')
         print('Available experiments validated; final agent/researcher review still required',flush=True)

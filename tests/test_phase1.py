@@ -498,6 +498,43 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_primary_protocol_rejects_uncontrolled_output_budget(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_postprocess import verify_task_protocol
+        from phase1_evaluate import prompt
+        from oranllm.provenance import digest
+        items=[dict(qid=1,question='Synthetic fixture only',choices=['A','B','C','D'])]
+        identity=dict(dataset_sha256=digest(items),prompt_sha256=digest([prompt(items[0],0)]),
+            parser='l0-v1',max_tokens=8,context=2048,temperature=0,seed=1234)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'result.jsonl'
+            def write():
+                Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            write();verify_task_protocol(path,items,0)
+            identity['max_tokens']=1024;write()
+            with self.assertRaisesRegex(ValueError,'Nonuniform primary/stress'):
+                verify_task_protocol(path,items,0)
+
+    def test_final_artifact_and_native_template_match_results(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_postprocess import verify_model_identity
+        from oranllm.provenance import digest
+        manifest=dict(model='fixture',configuration={'key':'fixture','path':'not-read','family':'test'},
+            artifact_sha256='actual-weight',effective_template_override={'sha256':'native-template'})
+        identity=dict(model={'key':'fixture','family':'test'},artifact_sha256='actual-weight',
+            serving={'chat_template_file_sha256':'native-template'})
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'fixture.jsonl'
+            def write():
+                Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            write();verify_model_identity(path,manifest)
+            identity['artifact_sha256']='wrong-weight';write()
+            with self.assertRaisesRegex(ValueError,'model/artifact disagrees'):
+                verify_model_identity(path,manifest)
+            identity['artifact_sha256']='actual-weight';identity['serving']['chat_template_file_sha256']='fallback';write()
+            with self.assertRaisesRegex(ValueError,'native template disagrees'):
+                verify_model_identity(path,manifest)
+
     def test_result_completeness_identity_and_simulation_errors(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_postprocess import verify_result
