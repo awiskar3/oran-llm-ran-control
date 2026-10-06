@@ -112,6 +112,10 @@ def sample_v2(label, seed, cells, load_bin, traffic_mix, severity, starved_slice
     size/rate combinations preserve offered bits while varying traffic mix.
     """
     p = sample(label, seed)
+    # This ns-3 revision otherwise overrides QoS routing after an autonomous
+    # same-cell primary-BWP switch. Keep the experimental slices on their
+    # assigned carriers; the large hysteresis disables this unplanned control.
+    p['ns3::NrUeRrc::BwpSwitchHysteresis'] = 1000
     ues = (4, 8, 12)[load_bin]
     p.update(gNbNum=cells, ueNumPergNb=ues, ueSpeed=0, urllcShare=(.25,.75)[traffic_mix],
              packetSizeUll=(100, 200)[traffic_mix],

@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "per_env": 60,
+    "n_random": 30,
+    "max_seed": 500,
+    "envs": "congestion,coverage,interference,slice_imbalance",
+    "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "sources": {
+      "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/src/level2_generate.py": "e16dcbd95a6d12438fcfce9808a06258a5e7251816598f1a0413ac650691eaaa",
+      "src/oranllm/intents.py": "42c75ed774d4e55121a39c0926eee5bbf37e47fa477d8cb5eb49e7c46fc2d299",
+      "src/oranllm/scenarios_legacy.py": "f909e192cfcebb144b2d0bba4540365a57b0a6e06e726ba6baa86973726ea010"
+    }
+  },
+  "git_commit": "d6f00e74499bd327c11b023dfd333d517a927143",
+  "identity_refinements": [
+    {
+      "original_identity": {
+        "per_env": 60,
+        "n_random": 30,
+        "max_seed": 500,
+        "envs": "congestion,coverage,interference,slice_imbalance",
+        "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+        "sources": {
+          "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/src/level2_generate.py": "a132644e2fc59d8a0ab5374e0a0b8e5c0e701ece7377630a2fe8b333d4a342a2",
+          "src/oranllm/intents.py": "42c75ed774d4e55121a39c0926eee5bbf37e47fa477d8cb5eb49e7c46fc2d299",
+          "src/oranllm/scenarios.py": "76daec186dc9cb7dbaa07bd4534dd555129d582d238dda0ba3bf0ff86f55d2a4"
+        }
+      },
+      "original_identity_sha256": "36b6e6cd8c36722e16a9d3a8aba960a0ee9f63f7b01d7d2f2327b45b741de2b9",
+      "reason": "Freeze byte-identical legacy sampler used by L2; unrelated L1 v2 sampler edits excluded",
+      "proof": "legacy source bytes equal d6f00e7 prefix; original generator archived; generation logic unchanged"
+    }
+  ]
+}

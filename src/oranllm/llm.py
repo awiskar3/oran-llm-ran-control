@@ -159,6 +159,8 @@ class LocalModel:
             "latency_s": round(time.time() - t0, 3),
             "prompt_tokens": j.get("usage", {}).get("prompt_tokens"),
             "completion_tokens": j.get("usage", {}).get("completion_tokens"),
+            "reasoning_text": msg.get("reasoning_content"),
+            "response_model_id": j.get("model"),
             "timings": j.get("timings", {}),
             "latency_kind": "inference_request_wall_clock",
             "finish_reason": choice.get("finish_reason"),  # "length" = cut off at max_tokens

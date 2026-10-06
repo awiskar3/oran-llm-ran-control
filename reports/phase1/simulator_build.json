@@ -1,0 +1,12 @@
+{
+  "git_commit": "d6f00e74499bd327c11b023dfd333d517a927143",
+  "upstream_versions": {
+    ".": "d2add90b452d600cfb4859baed8e9ea633519447",
+    "contrib/nr": "cedceadda17392c90587fb9400eb9b1f8c236713"
+  },
+  "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+  "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "build_configuration": "nr,flow-monitor; default asserts on; 4 workers"
+}

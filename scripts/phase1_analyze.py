@@ -24,6 +24,9 @@ def analyze(level, data, directory, out):
     if len(set(ids)) != len(ids):
         raise ValueError('duplicate dataset IDs')
     lookup={t[idkey]:t for t in items}
+    gain_eligible={t[idkey]:bool(np.isfinite(t['noop']['value']) and
+                              np.isfinite(t['oracle']['best_value']) and
+                              t['noop']['value']!=t['oracle']['best_value']) for t in items} if level==2 else {}
     strata={t[idkey]:str(t['difficulty'] if level==0 else
                         (t['label'],t['scenario']['gNbNum']) if level==1 else
                         (t['env_type'],t['intent']['family'])) for t in items}
@@ -99,6 +102,12 @@ def analyze(level, data, directory, out):
                        harmed=float(np.mean([bool(r.get('harm')) for r in rs])),
                        copies_example=float(np.mean([r.get('copies_example',False) for r in rs])))
             row['gain_ci95']=stats.stratified_bootstrap([r['gain'] for r in rs],[strata[i] for i in selected])
+            eligible=[i for i in selected if gain_eligible[i]]
+            row['gain_semantics']='Legacy capped utility; infinite-baseline tasks use binary recovery convention.'
+            row['finite_baseline_gain_n']=len(eligible)
+            row['finite_baseline_gain']=float(np.mean([byid[i]['gain'] for i in eligible])) if eligible else None
+            row['finite_baseline_gain_ci95']=stats.stratified_bootstrap([byid[i]['gain'] for i in eligible],
+                                        [strata[i] for i in eligible]) if eligible else None
         row.update(headroom=(metric-floor)/(ceiling-floor) if ceiling>floor else None,
                    headroom_ci95=[(v-floor)/(ceiling-floor) for v in interval] if ceiling>floor else None,
                    floor=float(floor),ceiling=float(ceiling))
@@ -131,6 +140,12 @@ def analyze(level, data, directory, out):
         if level==2:
             gain=[models[ft][i]['gain']-models[base][i]['gain'] for i in common]
             pair.update(gain_delta=float(np.mean(gain)),gain_difference_ci95=stats.stratified_bootstrap(gain,[strata[i] for i in common]))
+            eligible=[i for i in common if gain_eligible[i]]
+            finite_diff=[models[ft][i]['gain']-models[base][i]['gain'] for i in eligible]
+            pair.update(finite_baseline_gain_n=len(eligible),
+                        finite_baseline_gain_delta=float(np.mean(finite_diff)) if eligible else None,
+                        finite_baseline_gain_difference_ci95=stats.stratified_bootstrap(finite_diff,
+                                   [strata[i] for i in eligible]) if eligible else None)
         pairs.append(pair)
     # Fixed preregistered six-pair family, including unavailable comparisons at p=1.
     adjusted=stats.holm([p['p'] for p in pairs]+[1.]*(6-len(pairs)))

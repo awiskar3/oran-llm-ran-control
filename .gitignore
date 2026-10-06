@@ -46,3 +46,5 @@ L2_RUN_CHECKLIST.md
 data/phase1/models/*.gguf
 data/phase1/models/.cache/
 .phase1_runtime/
+results/phase1/**/*.lock
+data/phase1/**/*.lock

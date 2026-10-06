@@ -253,7 +253,10 @@ def main():
                 tid = f"v2-{env_type}-{seed}" if args.phase1 else f"{env_type}-{seed}"
                 if tid not in done_ids:
                     run_seed = (ENV_TYPES.index(env_type) + 1) * 1000000 + seed if args.phase1 else seed
-                    batch.append((tid, run_seed, scenarios.sample(env_type, run_seed)))
+                    params = scenarios.sample(env_type, run_seed)
+                    if args.phase1:
+                        params['ns3::NrUeRrc::BwpSwitchHysteresis'] = 1000
+                    batch.append((tid, run_seed, params))
                 seed += 1
             if not batch:
                 break
