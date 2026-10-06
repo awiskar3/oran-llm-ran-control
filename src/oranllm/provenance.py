@@ -38,7 +38,10 @@ def bind(path, items, prompts, spec, parser, budget, ctx, threads=None):
                                  ngl=os.environ.get('LLM_NGL', '0'),
                                  threads=threads or int(os.environ.get('LLM_THREADS', '6'))),
                     sources={p: file_hash(p) for p in ['src/oranllm/llm.py', 'src/oranllm/kpm.py',
-                                                      'sim/oran-kpm-scenario.cc']})
+                                                      'sim/oran-kpm-scenario.cc','src/level0_eval.py',
+                                                      'src/level1_eval.py','src/level2_eval.py']})
+    if spec.get('chat_template_file'):
+        identity['serving']['chat_template_file_sha256']=file_hash(spec['chat_template_file'])
     if os.environ.get("PHASE1_SIM"):
         from . import sim
         identity["simulation"] = dict(binary_sha256=file_hash(sim.binary()),

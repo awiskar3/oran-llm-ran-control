@@ -25,6 +25,8 @@ def main():
         source=[r for r in downloads if r['file']==path.name]
         rows.append(dict(model=key,status='available',configuration=spec,artifact_sha256=artifact_hash,
                          quantization='Q4_K_M',gguf=metadata,download_records=source,
+                         effective_template_override=dict(path=spec['chat_template_file'],sha256=file_hash(spec['chat_template_file']),
+                             reason='Upstream documented instruction/newline interface; missing GGUF native template') if spec.get('chat_template_file') else None,
                          upstream_revision=source[0]['revision'] if source else None,
                          lineage_caveat='General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components.'))
         print('Recorded',key,flush=True)

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate scientific figures only from final tables, label any partial rows."""
 import json
+import argparse
 import os
 from pathlib import Path
 os.environ.setdefault('MPLCONFIGDIR',str(Path('.phase1_runtime/matplotlib').resolve()))
@@ -13,7 +14,8 @@ from matplotlib.patches import FancyBboxPatch
 
 
 def main():
-    root=Path('reports/phase1'); out=root/'figures';out.mkdir(exist_ok=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--reports-root',default='reports/phase1');args=ap.parse_args()
+    root=Path(args.reports_root); out=root/'figures';out.mkdir(parents=True,exist_ok=True)
     levels={int(p.name[1]):json.loads(p.read_text()) for p in root.glob('l*_analysis.json')}
     for level,result in levels.items():
         rows=result['models']

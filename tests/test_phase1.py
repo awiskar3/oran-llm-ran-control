@@ -261,3 +261,14 @@ class SimulatorSourceVerificationTests(unittest.TestCase):
             path.write_text('changed')
             with self.assertRaises(ValueError):
                 verify_sources(root,manifest)
+
+
+class TemplateIdentityTests(unittest.TestCase):
+    def test_template_contents_bind_resume(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);template=root/'template.jinja';template.write_text('first format')
+            output=root/'results.jsonl';spec=dict(key='fixture',chat_template_file=str(template))
+            bind(output,[{'id':1}],['instruction'],spec,2,128,8192)
+            template.write_text('incompatible format')
+            with self.assertRaises(ValueError):
+                bind(output,[{'id':1}],['instruction'],spec,2,128,8192)

@@ -21,6 +21,7 @@ models:
     base: llama3.2-1b
     repo: ka-oh/Llama-3.2-1B-Tele-it-Q4_K_M-GGUF
     file: llama-3.2-1b-tele-it-q4_k_m.gguf
+    chat_template_file: configs/phase1_instruction_newline.jinja
 
   # --- 2B tier -------------------------------------------------------------
   gemma2-2b:
@@ -37,6 +38,7 @@ models:
     base: gemma2-2b
     repo: NextGLab/Gemma-2-2B-Tele-it_GGUF
     file: AliMaatouk_Gemma-2-2B-Tele-it-Q4_K_M.gguf
+    chat_template_file: configs/phase1_instruction_newline.jinja
 
   # --- 4B tier -------------------------------------------------------------
   phi3.5-mini:
