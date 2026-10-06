@@ -199,7 +199,7 @@ def main():
                     items=datasets[0][::max(1,len(datasets[0])//20)][:20] if level==0 else controls[level][::3][:20]
                     path=ROOT/f'results/phase1/task_latency/{tier}/l{level}/{key}.jsonl'
                     verify_measurement(path,items,tier,level);verified_paths[path]=key
-        for script in ('scripts/phase1_analyze_efficiency.py','scripts/phase1_template_effect.py',
+        for script in ('scripts/phase1_rendered_precision.py','scripts/phase1_analyze_efficiency.py','scripts/phase1_template_effect.py',
                        'scripts/phase1_parser_sensitivity.py','scripts/phase1_cache_manifest.py',
                        'scripts/phase1_model_manifest.py','scripts/phase1_figures.py'):
             checks.append(run(script))

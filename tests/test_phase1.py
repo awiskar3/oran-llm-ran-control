@@ -510,6 +510,23 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_rendered_precision_uses_only_displayed_values(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_rendered_precision import reconstruct_report
+        from oranllm import kpm
+        ue={k:1.234 for k,_ in kpm.KPM_COLUMNS}
+        ue.update(cell_id=2,imsi=1,traffic='urllc',rsrp_dbm=-123.456,sinr_db=7.123,
+                  delay_ms=None,distance_m=999)
+        reconstructed=reconstruct_report({'ues':[ue],'params':{'secret_config':1}})
+        visible=reconstructed['ues'][0]
+        self.assertEqual(visible['rsrp_dbm'],-123.5)
+        self.assertEqual(visible['sinr_db'],7.12)
+        self.assertEqual(visible['offered_mbps'],1.23)
+        self.assertIsNone(visible['delay_ms'])
+        self.assertEqual(visible['cell_id'],2)
+        self.assertNotIn('distance_m',visible)
+        self.assertNotIn('params',reconstructed)
+
     def test_progress_counts_exclude_an_incomplete_append(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_progress_watch import written_rows
