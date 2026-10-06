@@ -28,12 +28,16 @@ def analyze(level, data, directory, out):
                         (t['label'],t['scenario']['gNbNum']) if level==1 else
                         (t['env_type'],t['intent']['family'])) for t in items}
     refs={}
+    reference_predictions={}
+    protocol_identities={}
     floor=.25 if level==0 else .2
     ceiling=1.
     if level==1:
         for name,features in [('decision_tree',None),('cell_count',['n_cells']),('ue_count',['n_ues']),
                               ('count_joint',['n_cells','n_ues'])]:
             df=tree_baseline(items) if features is None else tree_baseline(items,features)
+            if name=="decision_tree":
+                reference_predictions=dict(zip(df.id,df.correct.astype(float)))
             refs[name]=stats.classification_metrics(df.label.tolist(),df.pred.tolist(),list(dict.fromkeys(t['label'] for t in items)))
         ceiling=refs['decision_tree']['balanced_accuracy']
     if level==2:
@@ -53,6 +57,8 @@ def analyze(level, data, directory, out):
         identity=json.loads(meta.read_text())
         if identity['identity']['dataset_sha256'] != digest(items):
             raise ValueError(f'incompatible results: {path}')
+        fields=('dataset_sha256','prompt_sha256','parser','max_tokens','context','temperature','seed')
+        protocol_identities[path.stem]={k:identity['identity'][k] for k in fields}
         records=load(path)
         if len({r[idkey] for r in records})!=len(records):
             raise ValueError('duplicate answer IDs')
@@ -60,7 +66,7 @@ def analyze(level, data, directory, out):
         extra=set(byid)-set(ids)
         if extra:
             raise ValueError('foreign answer IDs')
-        selected=[i for i in ids if i in byid and (level!=2 or 'success' in byid[i])]
+        selected=[i for i in ids if i in byid and (level!=2 or ('success' in byid[i] and not byid[i].get('sim_error')))]
         if not selected:
             continue
         rs=[byid[i] for i in selected]
@@ -96,6 +102,10 @@ def analyze(level, data, directory, out):
         row.update(headroom=(metric-floor)/(ceiling-floor) if ceiling>floor else None,
                    headroom_ci95=[(v-floor)/(ceiling-floor) for v in interval] if ceiling>floor else None,
                    floor=float(floor),ceiling=float(ceiling))
+        if row['complete']:
+            floor_vector=[floor]*len(ids) if level!=2 else random
+            ceiling_vector=[reference_predictions[i] for i in ids] if level==1 else [ceiling]*len(ids)
+            row['headroom_ci95']=stats.headroom_bootstrap(correct,floor_vector,ceiling_vector,[strata[i] for i in ids])
         rows.append(row)
         for s in sorted(set(strata[i] for i in selected)):
             outcomes=[correct[j] for j,i in enumerate(selected) if strata[i]==s]
@@ -106,6 +116,8 @@ def analyze(level, data, directory, out):
         base=spec.get('base')
         if ft not in models or base not in models:
             continue
+        if protocol_identities[ft]!=protocol_identities[base]:
+            raise ValueError(f"incompatible paired protocols: {ft} vs {base}")
         common=[i for i in ids if i in models[ft] and i in models[base]]
         a=[bool(models[base][i].get('success' if level==2 else 'correct')) for i in common]
         b=[bool(models[ft][i].get('success' if level==2 else 'correct')) for i in common]

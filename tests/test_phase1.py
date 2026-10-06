@@ -66,3 +66,82 @@ class ProviderTests(unittest.TestCase):
                 m=ProviderModel(dict(key='mock',provider=vendor,credential_env='TEST_KEY',model_id='pinned'))
                 self.assertEqual(m.chat('prompt')['text'],'normal')
                 self.assertEqual(m.chat('prompt')['completion_tokens'],1)
+
+
+class StatisticsEdgeTests(unittest.TestCase):
+    def test_wilson_boundaries(self):
+        import math
+        self.assertTrue(math.isnan(stats.wilson(0,0)[0]))
+        self.assertAlmostEqual(stats.wilson(0,100)[0],0)
+        self.assertAlmostEqual(stats.wilson(100,100)[1],1)
+
+    def test_bootstrap_validation(self):
+        for values,strata in [([],[]),([1],[]),([float('nan')],['a'])]:
+            with self.assertRaises(ValueError):
+                stats.stratified_bootstrap(values,strata)
+
+    def test_invalid_predictions_are_errors(self):
+        m=stats.classification_metrics(['a','b'],['a',None],['a','b'])
+        self.assertEqual(m['balanced_accuracy'],.5)
+        self.assertEqual(m['accuracy'],.5)
+        interval=stats.classification_bootstrap(['a','b'],['a',None],['a','b'],['a','b'])
+        self.assertEqual(interval['balanced_accuracy'],(.5,.5))
+
+    def test_large_exact_mcnemar(self):
+        p,b,c=stats.mcnemar_p([False]*1200,[True]*1200)
+        self.assertLess(p,.001)
+        self.assertEqual((b,c),(1200,0))
+
+
+class TransferAndValidityTests(unittest.TestCase):
+    def test_no_fabricated_external_labels(self):
+        from oranllm.transfer import adapt
+        with self.assertRaises(ValueError):
+            adapt(dict(label='congestion',report={'ues':[]}), 'source','CC-BY','hash')
+
+    def test_invalid_not_label_collapse(self):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            metrics=stats.classification_metrics(['a','b'],[None,None],['a','b'])
+        self.assertEqual(metrics['top_label'],0.)
+        self.assertEqual(metrics['top_output_share'],1.)
+
+    def test_invalid_statistical_inputs(self):
+        with self.assertRaises(ValueError):
+            stats.holm([float('nan')])
+        with self.assertRaises(ValueError):
+            stats.wilson(2,1)
+
+    def test_simulation_error_clears_on_retry(self):
+        import level2_eval
+        from oranllm import sim
+        with open('data/level2/tasks.jsonl') as f:
+            task=json.loads(next(f))
+        row={'valid':True,'knobs':task['knobs'],'sim_error':'transient','harm':['old harm']}
+        report=task['noop']['report']
+        with patch.object(sim,'run',return_value=report):
+            level2_eval.score_row(row,task,report)
+        self.assertNotIn('sim_error',row)
+        self.assertEqual(row['harm'],[])
+
+
+class LockTests(unittest.TestCase):
+    def test_competing_writer_refused(self):
+        from oranllm.provenance import experiment_lock
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'run.jsonl'
+            with experiment_lock(path):
+                with self.assertRaises(RuntimeError):
+                    with experiment_lock(path):
+                        pass
+            with experiment_lock(path):
+                pass
+
+
+class HeadroomTests(unittest.TestCase):
+    def test_joint_reference_covariance(self):
+        interval=stats.headroom_bootstrap([0,1,0,1],[0,0,0,0],[0,1,0,1],['a','b','a','b'])
+        self.assertEqual(interval,(1.,1.))
+        with self.assertRaises(ValueError):
+            stats.headroom_bootstrap([1],[1],[1],['a'])

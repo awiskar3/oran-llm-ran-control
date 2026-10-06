@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "dataset_sha256": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40",
+    "prompt_sha256": "a91851355e72d8f94e5ce071eee85158d36a61d5e2948aee393db8c7fa5c9068",
+    "model": {
+      "family": "general",
+      "repo": "Qwen/Qwen3-4B-GGUF",
+      "file": "Qwen3-4B-Q4_K_M.gguf",
+      "no_think": true,
+      "key": "qwen3-4b"
+    },
+    "artifact_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+    "parser": "l0-v1",
+    "max_tokens": 8,
+    "context": 2048,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "394e92af2078e58808cd06dcf81285027831e9206227231beb249316292249fd",
+      "ngl": "99",
+      "threads": 6
+    },
+    "sources": {
+      "src/oranllm/llm.py": "65702c7e8293c9a3eaeefe24e1e1066f1538831199e32c4440a870813f7a91ed",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b"
+    }
+  },
+  "identity_sha256": "26cff19ec88830457109322049854ff1c1046657babd97ae0b08b59f04feb607",
+  "git_commit": "a2acf8cedd2619105357f649687d352ee0464fb1",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+}

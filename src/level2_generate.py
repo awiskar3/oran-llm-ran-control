@@ -26,7 +26,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm.provenance import digest, file_hash, revision
-from oranllm import intents, kpm, scenarios, sim  # noqa: E402
+from oranllm import intents, kpm, scenarios_legacy as scenarios, sim  # noqa: E402
 
 ENV_TYPES = ["congestion", "coverage", "interference", "slice_imbalance"]
 BW = sim.KNOBS["bandwidthBand1"]["choices"]
@@ -220,15 +220,17 @@ def main():
     if args.phase1:
         identity = dict(per_env=args.per_env, n_random=args.n_random, max_seed=args.max_seed,
                         envs=args.envs, simulator=file_hash(sim.binary()),
-                        sources={p: file_hash(p) for p in [__file__, "src/oranllm/intents.py", "src/oranllm/scenarios.py"]})
+                        sources={p: file_hash(p) for p in [__file__, "src/oranllm/intents.py", "src/oranllm/scenarios_legacy.py"]})
         meta_path = args.out + ".generation.json"
+        record = dict(identity=identity, git_commit=revision())
         if os.path.exists(meta_path):
-            if json.load(open(meta_path))["identity"] != identity:
+            record = json.load(open(meta_path))
+            if record["identity"] != identity:
                 raise ValueError("generation identity mismatch")
         elif os.path.exists(args.out):
             raise ValueError("unidentified generation")
         with open(meta_path, "w") as f:
-            json.dump(dict(identity=identity, git_commit=revision()), f, indent=2)
+            json.dump(record, f, indent=2)
     done_ids, have, counts = set(), {}, {}
     if os.path.exists(args.out):
         for line in open(args.out):
@@ -248,9 +250,10 @@ def main():
             # 1. no-op simulations for a batch of new environments
             batch = []
             while len(batch) < args.batch and seed <= args.max_seed:
-                tid = f"{env_type}-{seed}"
+                tid = f"v2-{env_type}-{seed}" if args.phase1 else f"{env_type}-{seed}"
                 if tid not in done_ids:
-                    batch.append((tid, seed, scenarios.sample(env_type, seed)))
+                    run_seed = (ENV_TYPES.index(env_type) + 1) * 1000000 + seed if args.phase1 else seed
+                    batch.append((tid, run_seed, scenarios.sample(env_type, run_seed)))
                 seed += 1
             if not batch:
                 break

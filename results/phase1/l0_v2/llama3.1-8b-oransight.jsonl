@@ -1,0 +1,450 @@
+{"qid": 2, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct answer is 4. O", "latency_s": 1.102, "prompt_tokens": 130}
+{"qid": 3, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. O-CU-UP", "latency_s": 1.038, "prompt_tokens": 139}
+{"qid": 7, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Enhanced interoperability between different vendors", "latency_s": 0.968, "prompt_tokens": 135}
+{"qid": 8, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Backhaul", "latency_s": 0.616, "prompt_tokens": 129}
+{"qid": 9, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. RF Processing Unit", "latency_s": 0.76, "prompt_tokens": 129}
+{"qid": 10, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Data", "latency_s": 0.961, "prompt_tokens": 138}
+{"qid": 12, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Power over Ethernet (POE", "latency_s": 0.926, "prompt_tokens": 137}
+{"qid": 15, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. By", "latency_s": 0.859, "prompt_tokens": 154}
+{"qid": 16, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. 41A", "latency_s": 0.805, "prompt_tokens": 136}
+{"qid": 17, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To terminate O-RAN fr", "latency_s": 1.253, "prompt_tokens": 192}
+{"qid": 18, "difficulty": "hard", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. ", "latency_s": 0.884, "prompt_tokens": 145}
+{"qid": 21, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Reducing capital expenditure (CAPE", "latency_s": 0.915, "prompt_tokens": 132}
+{"qid": 23, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Setting the \"isAutos", "latency_s": 0.909, "prompt_tokens": 173}
+{"qid": 24, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To ensure secure communication between the", "latency_s": 0.952, "prompt_tokens": 190}
+{"qid": 25, "difficulty": "hard", "answer": 2, "pred": 0, "correct": false, "raw": "1. Real-time control information transmission\n\n", "latency_s": 1.003, "prompt_tokens": 146}
+{"qid": 26, "difficulty": "medium", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. ", "latency_s": 0.895, "prompt_tokens": 142}
+{"qid": 28, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.863, "prompt_tokens": 156}
+{"qid": 29, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.962, "prompt_tokens": 174}
+{"qid": 32, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. 50 ohm", "latency_s": 0.815, "prompt_tokens": 134}
+{"qid": 33, "difficulty": "medium", "answer": 1, "pred": null, "correct": false, "raw": "The primary method used by the Shared O", "latency_s": 0.946, "prompt_tokens": 175}
+{"qid": 36, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. LLS-C1 to L", "latency_s": 0.912, "prompt_tokens": 165}
+{"qid": 38, "difficulty": "hard", "answer": 0, "pred": 3, "correct": false, "raw": "The correct option is 4. E", "latency_s": 0.909, "prompt_tokens": 162}
+{"qid": 43, "difficulty": "medium", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. O", "latency_s": 0.966, "prompt_tokens": 149}
+{"qid": 45, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct answer is 4. Control", "latency_s": 0.96, "prompt_tokens": 145}
+{"qid": 47, "difficulty": "hard", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4.", "latency_s": 0.933, "prompt_tokens": 131}
+{"qid": 50, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "1. UE positioning results, including location", "latency_s": 0.924, "prompt_tokens": 165}
+{"qid": 56, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To optimize network performance by assigning", "latency_s": 0.906, "prompt_tokens": 180}
+{"qid": 58, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To identify potential performance issues by", "latency_s": 0.87, "prompt_tokens": 161}
+{"qid": 68, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. The", "latency_s": 1.012, "prompt_tokens": 158}
+{"qid": 69, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Monitoring", "latency_s": 0.894, "prompt_tokens": 146}
+{"qid": 82, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. By using a separate Section Type", "latency_s": 0.977, "prompt_tokens": 165}
+{"qid": 90, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. KAFKA_DATA_STREAM", "latency_s": 0.95, "prompt_tokens": 138}
+{"qid": 96, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. They can be proprietary, standardized", "latency_s": 1.144, "prompt_tokens": 162}
+{"qid": 105, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.927, "prompt_tokens": 185}
+{"qid": 106, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. ", "latency_s": 0.986, "prompt_tokens": 136}
+{"qid": 121, "difficulty": "easy", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. To", "latency_s": 0.968, "prompt_tokens": 163}
+{"qid": 125, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. r", "latency_s": 1.029, "prompt_tokens": 144}
+{"qid": 126, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. User", "latency_s": 0.977, "prompt_tokens": 124}
+{"qid": 127, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To measure the number of successful", "latency_s": 0.998, "prompt_tokens": 161}
+{"qid": 133, "difficulty": "hard", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. ", "latency_s": 1.003, "prompt_tokens": 146}
+{"qid": 138, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "4. Software enablement by BBDEV", "latency_s": 1.039, "prompt_tokens": 143}
+{"qid": 139, "difficulty": "medium", "answer": 1, "pred": 3, "correct": false, "raw": "4. Route Target (RT) and", "latency_s": 0.947, "prompt_tokens": 162}
+{"qid": 140, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. To", "latency_s": 1.008, "prompt_tokens": 186}
+{"qid": 144, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. The RIC CONTROL FAILURE message", "latency_s": 1.084, "prompt_tokens": 187}
+{"qid": 145, "difficulty": "hard", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. The", "latency_s": 0.985, "prompt_tokens": 173}
+{"qid": 146, "difficulty": "hard", "answer": 2, "pred": null, "correct": false, "raw": "The equivalent field for \"fault-severity", "latency_s": 0.924, "prompt_tokens": 147}
+{"qid": 151, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To develop and promote open radio", "latency_s": 0.947, "prompt_tokens": 153}
+{"qid": 154, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. \"", "latency_s": 0.931, "prompt_tokens": 168}
+{"qid": 157, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. O", "latency_s": 0.942, "prompt_tokens": 166}
+{"qid": 158, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. LOCKED", "latency_s": 0.847, "prompt_tokens": 133}
+{"qid": 162, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Adaptive", "latency_s": 1.028, "prompt_tokens": 135}
+{"qid": 163, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Transport", "latency_s": 1.023, "prompt_tokens": 141}
+{"qid": 164, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. The specific O-DU port", "latency_s": 0.97, "prompt_tokens": 178}
+{"qid": 168, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.962, "prompt_tokens": 190}
+{"qid": 170, "difficulty": "easy", "answer": 1, "pred": null, "correct": false, "raw": "The primary purpose of the CTI (", "latency_s": 0.987, "prompt_tokens": 170}
+{"qid": 172, "difficulty": "hard", "answer": 2, "pred": 0, "correct": false, "raw": "The correct option is 1. Traffic", "latency_s": 0.953, "prompt_tokens": 139}
+{"qid": 175, "difficulty": "easy", "answer": 1, "pred": 0, "correct": false, "raw": "1. Managing the transfer of configuration files", "latency_s": 1.105, "prompt_tokens": 164}
+{"qid": 176, "difficulty": "easy", "answer": 1, "pred": 0, "correct": false, "raw": "1. HTTP/REST", "latency_s": 1.337, "prompt_tokens": 121}
+{"qid": 182, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 5.22, "prompt_tokens": 178}
+{"qid": 188, "difficulty": "medium", "answer": 0, "pred": 1, "correct": false, "raw": "The primary role of the O2ims", "latency_s": 5.46, "prompt_tokens": 186}
+{"qid": 191, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Improved interoperability and vendor diversity", "latency_s": 5.04, "prompt_tokens": 137}
+{"qid": 192, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. R", "latency_s": 6.554, "prompt_tokens": 222}
+{"qid": 194, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. IPSec", "latency_s": 3.883, "prompt_tokens": 126}
+{"qid": 197, "difficulty": "medium", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. Option", "latency_s": 4.028, "prompt_tokens": 136}
+{"qid": 202, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. E2 Node originated messages are", "latency_s": 4.495, "prompt_tokens": 161}
+{"qid": 203, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Building", "latency_s": 4.085, "prompt_tokens": 171}
+{"qid": 207, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Core", "latency_s": 3.953, "prompt_tokens": 127}
+{"qid": 209, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. When", "latency_s": 3.896, "prompt_tokens": 158}
+{"qid": 210, "difficulty": "medium", "answer": 2, "pred": 0, "correct": false, "raw": "The correct option is 1. To", "latency_s": 3.975, "prompt_tokens": 166}
+{"qid": 211, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To define the specifications for an", "latency_s": 3.774, "prompt_tokens": 182}
+{"qid": 212, "difficulty": "easy", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. The", "latency_s": 3.584, "prompt_tokens": 187}
+{"qid": 213, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. Both 1 and 2", "latency_s": 3.267, "prompt_tokens": 144}
+{"qid": 217, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Subscription", "latency_s": 3.392, "prompt_tokens": 139}
+{"qid": 219, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. The", "latency_s": 2.795, "prompt_tokens": 190}
+{"qid": 223, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Near-RT RIC", "latency_s": 2.383, "prompt_tokens": 132}
+{"qid": 227, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "4. O-RAN TS: \"", "latency_s": 2.111, "prompt_tokens": 175}
+{"qid": 244, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 1.98, "prompt_tokens": 142}
+{"qid": 251, "difficulty": "medium", "answer": 3, "pred": 1, "correct": false, "raw": "The correct option is 2. HTTP", "latency_s": 1.899, "prompt_tokens": 136}
+{"qid": 254, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "1. Building NR neighbour relations\n\nThis", "latency_s": 1.649, "prompt_tokens": 147}
+{"qid": 256, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Network Configuration Protocol (NETCONF", "latency_s": 1.468, "prompt_tokens": 140}
+{"qid": 259, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Near-RT RIC\n\n", "latency_s": 1.317, "prompt_tokens": 149}
+{"qid": 260, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct answer is 2. According", "latency_s": 1.287, "prompt_tokens": 138}
+{"qid": 264, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Security", "latency_s": 1.409, "prompt_tokens": 133}
+{"qid": 269, "difficulty": "easy", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. Power", "latency_s": 1.509, "prompt_tokens": 134}
+{"qid": 278, "difficulty": "easy", "answer": 2, "pred": 0, "correct": false, "raw": "1. O-RAN ALLIANCE", "latency_s": 1.323, "prompt_tokens": 152}
+{"qid": 281, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. EVPN E-Line\n\nExplanation", "latency_s": 1.435, "prompt_tokens": 139}
+{"qid": 286, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. RAN Sharing", "latency_s": 1.07, "prompt_tokens": 128}
+{"qid": 294, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. OR", "latency_s": 1.88, "prompt_tokens": 241}
+{"qid": 296, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Due", "latency_s": 1.386, "prompt_tokens": 151}
+{"qid": 298, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. Determine", "latency_s": 1.398, "prompt_tokens": 167}
+{"qid": 307, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. O-RAN ALLIANCE", "latency_s": 1.41, "prompt_tokens": 134}
+{"qid": 309, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To provide connectivity between Computer Systems", "latency_s": 1.431, "prompt_tokens": 145}
+{"qid": 310, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. PN23", "latency_s": 1.033, "prompt_tokens": 134}
+{"qid": 313, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Utilize A1 policies to", "latency_s": 1.504, "prompt_tokens": 178}
+{"qid": 316, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Processing SRB (Signalling", "latency_s": 1.397, "prompt_tokens": 175}
+{"qid": 323, "difficulty": "medium", "answer": 0, "pred": 3, "correct": false, "raw": "4. Decentralizing the O-C", "latency_s": 1.469, "prompt_tokens": 187}
+{"qid": 326, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. OR", "latency_s": 1.38, "prompt_tokens": 157}
+{"qid": 329, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Data Registration API\n\nThis API", "latency_s": 1.397, "prompt_tokens": 133}
+{"qid": 334, "difficulty": "medium", "answer": 0, "pred": 3, "correct": false, "raw": "4. T-GM", "latency_s": 1.125, "prompt_tokens": 137}
+{"qid": 335, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Quality of Service (QoS", "latency_s": 1.446, "prompt_tokens": 154}
+{"qid": 339, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct answer is 4. O", "latency_s": 1.38, "prompt_tokens": 127}
+{"qid": 346, "difficulty": "hard", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. The", "latency_s": 1.415, "prompt_tokens": 166}
+{"qid": 351, "difficulty": "easy", "answer": 1, "pred": 0, "correct": false, "raw": "1. United States", "latency_s": 1.003, "prompt_tokens": 119}
+{"qid": 354, "difficulty": "medium", "answer": 1, "pred": null, "correct": false, "raw": "The primary goal of the \"Served", "latency_s": 1.841, "prompt_tokens": 196}
+{"qid": 360, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. SHA256", "latency_s": 1.085, "prompt_tokens": 134}
+{"qid": 372, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. High PHY and Low PHY", "latency_s": 1.342, "prompt_tokens": 147}
+{"qid": 375, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Elements in the same row,", "latency_s": 1.487, "prompt_tokens": 172}
+{"qid": 384, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Trace", "latency_s": 1.457, "prompt_tokens": 192}
+{"qid": 385, "difficulty": "hard", "answer": 2, "pred": 1, "correct": false, "raw": "2. A1", "latency_s": 1.006, "prompt_tokens": 135}
+{"qid": 388, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. To", "latency_s": 1.821, "prompt_tokens": 194}
+{"qid": 401, "difficulty": "hard", "answer": 3, "pred": 0, "correct": false, "raw": "1. Tcpreplay\n\nExplanation", "latency_s": 1.347, "prompt_tokens": 140}
+{"qid": 403, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. ORAN-WG7.I", "latency_s": 1.387, "prompt_tokens": 151}
+{"qid": 404, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Claims related to all patents and", "latency_s": 1.482, "prompt_tokens": 168}
+{"qid": 410, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. This", "latency_s": 1.38, "prompt_tokens": 185}
+{"qid": 412, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. To use an AI/ML", "latency_s": 1.33, "prompt_tokens": 158}
+{"qid": 414, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the communication capabilities between", "latency_s": 1.422, "prompt_tokens": 170}
+{"qid": 417, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To track the number of inbound", "latency_s": 1.389, "prompt_tokens": 165}
+{"qid": 419, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 1.501, "prompt_tokens": 182}
+{"qid": 424, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. To ensure accurate time synchronization across", "latency_s": 1.479, "prompt_tokens": 168}
+{"qid": 432, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Two", "latency_s": 1.435, "prompt_tokens": 172}
+{"qid": 437, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. \"", "latency_s": 1.423, "prompt_tokens": 166}
+{"qid": 438, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. The O-DU extracts required", "latency_s": 1.887, "prompt_tokens": 224}
+{"qid": 442, "difficulty": "hard", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. acceleration", "latency_s": 1.474, "prompt_tokens": 142}
+{"qid": 443, "difficulty": "hard", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4.", "latency_s": 0.622, "prompt_tokens": 128}
+{"qid": 446, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.588, "prompt_tokens": 178}
+{"qid": 448, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. R", "latency_s": 0.595, "prompt_tokens": 144}
+{"qid": 461, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. R", "latency_s": 0.559, "prompt_tokens": 155}
+{"qid": 464, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. According", "latency_s": 0.59, "prompt_tokens": 168}
+{"qid": 465, "difficulty": "hard", "answer": 1, "pred": 2, "correct": false, "raw": "3. Both S1 and X2", "latency_s": 0.568, "prompt_tokens": 153}
+{"qid": 470, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Radio Signal Processor (FPGA", "latency_s": 0.56, "prompt_tokens": 137}
+{"qid": 473, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. The E2 node generates a", "latency_s": 0.78, "prompt_tokens": 211}
+{"qid": 474, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Any system, device, method", "latency_s": 0.787, "prompt_tokens": 206}
+{"qid": 475, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the radio's ability", "latency_s": 0.805, "prompt_tokens": 199}
+{"qid": 477, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To reduce the likelihood of collisions", "latency_s": 0.639, "prompt_tokens": 172}
+{"qid": 480, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. D", "latency_s": 0.577, "prompt_tokens": 147}
+{"qid": 485, "difficulty": "medium", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. ran", "latency_s": 0.566, "prompt_tokens": 134}
+{"qid": 487, "difficulty": "easy", "answer": 0, "pred": null, "correct": false, "raw": "The primary purpose of the O-RAN", "latency_s": 0.588, "prompt_tokens": 154}
+{"qid": 492, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Performance", "latency_s": 0.576, "prompt_tokens": 137}
+{"qid": 496, "difficulty": "hard", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. To", "latency_s": 0.588, "prompt_tokens": 159}
+{"qid": 506, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. The MCS index for the initial", "latency_s": 0.819, "prompt_tokens": 195}
+{"qid": 511, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. POST", "latency_s": 0.583, "prompt_tokens": 129}
+{"qid": 514, "difficulty": "easy", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. Providing", "latency_s": 0.593, "prompt_tokens": 165}
+{"qid": 515, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the functionality of the", "latency_s": 0.618, "prompt_tokens": 192}
+{"qid": 517, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Technical Specification", "latency_s": 0.42, "prompt_tokens": 119}
+{"qid": 518, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. It", "latency_s": 0.586, "prompt_tokens": 166}
+{"qid": 520, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Pull-based file reporting.", "latency_s": 0.573, "prompt_tokens": 150}
+{"qid": 521, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. HTTP", "latency_s": 0.378, "prompt_tokens": 125}
+{"qid": 524, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. By using the txScheme field", "latency_s": 0.59, "prompt_tokens": 162}
+{"qid": 526, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. PNF Plug-n-Play", "latency_s": 0.583, "prompt_tokens": 145}
+{"qid": 529, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To simulate network conditions and test", "latency_s": 0.609, "prompt_tokens": 183}
+{"qid": 535, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. The", "latency_s": 0.83, "prompt_tokens": 211}
+{"qid": 539, "difficulty": "medium", "answer": 1, "pred": 2, "correct": false, "raw": "3. Both 1 and 2", "latency_s": 0.611, "prompt_tokens": 143}
+{"qid": 551, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Accelerator (e.g.,", "latency_s": 0.722, "prompt_tokens": 139}
+{"qid": 552, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. Respond with a RIC CONTROL", "latency_s": 0.662, "prompt_tokens": 166}
+{"qid": 553, "difficulty": "easy", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. Accounting", "latency_s": 0.555, "prompt_tokens": 118}
+{"qid": 562, "difficulty": "hard", "answer": 0, "pred": null, "correct": false, "raw": "The primary mechanism used by an ingress PE", "latency_s": 0.614, "prompt_tokens": 183}
+{"qid": 563, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Layer", "latency_s": 0.58, "prompt_tokens": 153}
+{"qid": 564, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the functionality of Open", "latency_s": 0.609, "prompt_tokens": 178}
+{"qid": 568, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. To", "latency_s": 0.633, "prompt_tokens": 189}
+{"qid": 572, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. CB", "latency_s": 0.608, "prompt_tokens": 140}
+{"qid": 575, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. +", "latency_s": 0.57, "prompt_tokens": 129}
+{"qid": 576, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.613, "prompt_tokens": 170}
+{"qid": 581, "difficulty": "hard", "answer": 1, "pred": 3, "correct": false, "raw": "The correct option is 4. The", "latency_s": 0.594, "prompt_tokens": 140}
+{"qid": 582, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Detect", "latency_s": 0.603, "prompt_tokens": 167}
+{"qid": 583, "difficulty": "easy", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. q", "latency_s": 0.63, "prompt_tokens": 185}
+{"qid": 588, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. A revision that maintains interoperability", "latency_s": 0.605, "prompt_tokens": 168}
+{"qid": 590, "difficulty": "easy", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. Hardware", "latency_s": 0.61, "prompt_tokens": 174}
+{"qid": 594, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. SCTP", "latency_s": 0.448, "prompt_tokens": 135}
+{"qid": 598, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. E2SM-NI-Control", "latency_s": 0.621, "prompt_tokens": 164}
+{"qid": 602, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. Clock", "latency_s": 0.602, "prompt_tokens": 137}
+{"qid": 605, "difficulty": "easy", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. Cal", "latency_s": 0.784, "prompt_tokens": 159}
+{"qid": 615, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To define the IQ usage mask", "latency_s": 0.626, "prompt_tokens": 172}
+{"qid": 616, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. ", "latency_s": 0.863, "prompt_tokens": 205}
+{"qid": 621, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Secondary", "latency_s": 0.654, "prompt_tokens": 158}
+{"qid": 622, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Collecting O-RU capabilities", "latency_s": 0.641, "prompt_tokens": 169}
+{"qid": 623, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Zero-trust architecture\n\nThe", "latency_s": 0.622, "prompt_tokens": 130}
+{"qid": 626, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Connecting", "latency_s": 0.678, "prompt_tokens": 160}
+{"qid": 628, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. RFC", "latency_s": 0.607, "prompt_tokens": 126}
+{"qid": 633, "difficulty": "easy", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. To", "latency_s": 0.682, "prompt_tokens": 168}
+{"qid": 636, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. gNBs, O-C", "latency_s": 0.612, "prompt_tokens": 157}
+{"qid": 642, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. The presence of \"Criticality", "latency_s": 0.88, "prompt_tokens": 192}
+{"qid": 646, "difficulty": "medium", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. O", "latency_s": 0.632, "prompt_tokens": 135}
+{"qid": 647, "difficulty": "hard", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. ", "latency_s": 0.653, "prompt_tokens": 138}
+{"qid": 650, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. <o-ran-uplane", "latency_s": 0.972, "prompt_tokens": 263}
+{"qid": 652, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. DN", "latency_s": 0.689, "prompt_tokens": 134}
+{"qid": 653, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. vendor", "latency_s": 0.699, "prompt_tokens": 133}
+{"qid": 657, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. The use of standardized interfaces for", "latency_s": 0.731, "prompt_tokens": 152}
+{"qid": 658, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. To detect and alert on degraded", "latency_s": 0.661, "prompt_tokens": 152}
+{"qid": 659, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Subscription identifier and data subscription update", "latency_s": 0.704, "prompt_tokens": 137}
+{"qid": 663, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 0.672, "prompt_tokens": 151}
+{"qid": 669, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. RFC", "latency_s": 0.651, "prompt_tokens": 129}
+{"qid": 671, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. ", "latency_s": 0.861, "prompt_tokens": 216}
+{"qid": 679, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. The", "latency_s": 0.937, "prompt_tokens": 204}
+{"qid": 681, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. It retains its previous sleep mode", "latency_s": 0.659, "prompt_tokens": 162}
+{"qid": 682, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "1. RAN Slice SLA Assurance", "latency_s": 0.723, "prompt_tokens": 146}
+{"qid": 684, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. A", "latency_s": 0.659, "prompt_tokens": 141}
+{"qid": 685, "difficulty": "medium", "answer": 2, "pred": 0, "correct": false, "raw": "1. O-DU", "latency_s": 0.575, "prompt_tokens": 134}
+{"qid": 686, "difficulty": "medium", "answer": 2, "pred": null, "correct": false, "raw": "The primary objective of the Resource Status Reporting", "latency_s": 0.671, "prompt_tokens": 184}
+{"qid": 689, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Fac", "latency_s": 0.691, "prompt_tokens": 183}
+{"qid": 691, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. -", "latency_s": 0.754, "prompt_tokens": 143}
+{"qid": 694, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. ", "latency_s": 0.644, "prompt_tokens": 132}
+{"qid": 699, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Stand", "latency_s": 0.712, "prompt_tokens": 150}
+{"qid": 702, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. ", "latency_s": 0.985, "prompt_tokens": 206}
+{"qid": 704, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.761, "prompt_tokens": 169}
+{"qid": 705, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. O", "latency_s": 0.702, "prompt_tokens": 180}
+{"qid": 707, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To generate low jitter, high", "latency_s": 0.71, "prompt_tokens": 155}
+{"qid": 708, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. The", "latency_s": 0.715, "prompt_tokens": 192}
+{"qid": 709, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Management", "latency_s": 0.712, "prompt_tokens": 145}
+{"qid": 716, "difficulty": "easy", "answer": 1, "pred": 2, "correct": false, "raw": "3. ORAN-WG1.Use", "latency_s": 0.74, "prompt_tokens": 152}
+{"qid": 717, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. R", "latency_s": 0.738, "prompt_tokens": 151}
+{"qid": 718, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. Indoor or outdoor deployment environment\n\n", "latency_s": 0.644, "prompt_tokens": 140}
+{"qid": 719, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. ", "latency_s": 0.778, "prompt_tokens": 138}
+{"qid": 721, "difficulty": "easy", "answer": 1, "pred": null, "correct": false, "raw": "The primary purpose of the test described in", "latency_s": 0.749, "prompt_tokens": 188}
+{"qid": 722, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. O-RAN ALLIANCE", "latency_s": 0.776, "prompt_tokens": 132}
+{"qid": 726, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.745, "prompt_tokens": 156}
+{"qid": 734, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct answer is 4. O", "latency_s": 0.736, "prompt_tokens": 128}
+{"qid": 737, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. The", "latency_s": 1.078, "prompt_tokens": 194}
+{"qid": 738, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 0.845, "prompt_tokens": 148}
+{"qid": 741, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. To", "latency_s": 0.899, "prompt_tokens": 168}
+{"qid": 743, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Certificate", "latency_s": 0.875, "prompt_tokens": 156}
+{"qid": 744, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. ", "latency_s": 0.833, "prompt_tokens": 150}
+{"qid": 745, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the radio's ability", "latency_s": 1.231, "prompt_tokens": 207}
+{"qid": 747, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "4. To test the authorization mechanism for", "latency_s": 1.163, "prompt_tokens": 173}
+{"qid": 749, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. E", "latency_s": 0.81, "prompt_tokens": 149}
+{"qid": 753, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. Retrieve", "latency_s": 1.27, "prompt_tokens": 215}
+{"qid": 765, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To evaluate the latency performance of", "latency_s": 0.905, "prompt_tokens": 178}
+{"qid": 767, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.924, "prompt_tokens": 191}
+{"qid": 777, "difficulty": "hard", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3.", "latency_s": 0.856, "prompt_tokens": 134}
+{"qid": 784, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. To handle radio frequency (RF", "latency_s": 0.949, "prompt_tokens": 162}
+{"qid": 786, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 0.956, "prompt_tokens": 141}
+{"qid": 789, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Open", "latency_s": 0.902, "prompt_tokens": 133}
+{"qid": 797, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Lack", "latency_s": 0.893, "prompt_tokens": 161}
+{"qid": 805, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. \u2264", "latency_s": 0.871, "prompt_tokens": 147}
+{"qid": 814, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. User", "latency_s": 1.13, "prompt_tokens": 127}
+{"qid": 819, "difficulty": "medium", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. `", "latency_s": 1.043, "prompt_tokens": 147}
+{"qid": 822, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. Section", "latency_s": 1.067, "prompt_tokens": 135}
+{"qid": 825, "difficulty": "hard", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. OR", "latency_s": 1.475, "prompt_tokens": 204}
+{"qid": 826, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.951, "prompt_tokens": 144}
+{"qid": 833, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To standardize and promote the", "latency_s": 1.069, "prompt_tokens": 155}
+{"qid": 834, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. matching", "latency_s": 1.065, "prompt_tokens": 135}
+{"qid": 835, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 1.091, "prompt_tokens": 131}
+{"qid": 841, "difficulty": "medium", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. Release", "latency_s": 0.952, "prompt_tokens": 124}
+{"qid": 847, "difficulty": "easy", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. O", "latency_s": 1.128, "prompt_tokens": 148}
+{"qid": 859, "difficulty": "easy", "answer": 2, "pred": null, "correct": false, "raw": "The primary goal of the O-RAN", "latency_s": 1.12, "prompt_tokens": 168}
+{"qid": 861, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Support for the reMask Parameter", "latency_s": 1.006, "prompt_tokens": 146}
+{"qid": 862, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "1. To verify the proper synchronization of", "latency_s": 1.742, "prompt_tokens": 201}
+{"qid": 863, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. All", "latency_s": 1.065, "prompt_tokens": 130}
+{"qid": 864, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. To provide rApps with information", "latency_s": 1.246, "prompt_tokens": 169}
+{"qid": 866, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. RJ45", "latency_s": 1.001, "prompt_tokens": 127}
+{"qid": 870, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. O-RAN ALLIANCE", "latency_s": 1.176, "prompt_tokens": 135}
+{"qid": 871, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. O-DU", "latency_s": 1.125, "prompt_tokens": 133}
+{"qid": 874, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 1.25, "prompt_tokens": 155}
+{"qid": 875, "difficulty": "easy", "answer": 2, "pred": null, "correct": false, "raw": "The primary role of the rApp (", "latency_s": 1.153, "prompt_tokens": 146}
+{"qid": 876, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. 5QIList", "latency_s": 1.043, "prompt_tokens": 141}
+{"qid": 888, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Lack of authentication and authorization for", "latency_s": 1.131, "prompt_tokens": 159}
+{"qid": 891, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Providing a reference design specification for", "latency_s": 1.09, "prompt_tokens": 156}
+{"qid": 900, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Synchronous Ethernet and IEEE ", "latency_s": 1.306, "prompt_tokens": 134}
+{"qid": 902, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Distribution", "latency_s": 1.341, "prompt_tokens": 137}
+{"qid": 904, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Operating", "latency_s": 1.198, "prompt_tokens": 134}
+{"qid": 907, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. \u2264", "latency_s": 1.174, "prompt_tokens": 154}
+{"qid": 908, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. UE", "latency_s": 0.803, "prompt_tokens": 129}
+{"qid": 910, "difficulty": "easy", "answer": 1, "pred": 2, "correct": false, "raw": "3. Non-exclusive, transferable,", "latency_s": 1.147, "prompt_tokens": 162}
+{"qid": 913, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Near-RT RIC", "latency_s": 1.257, "prompt_tokens": 138}
+{"qid": 914, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To measure the volume of UL", "latency_s": 1.167, "prompt_tokens": 186}
+{"qid": 918, "difficulty": "medium", "answer": 3, "pred": 0, "correct": false, "raw": "The correct option is 1. Mechanical", "latency_s": 1.266, "prompt_tokens": 130}
+{"qid": 919, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. The O-RU's support", "latency_s": 1.945, "prompt_tokens": 194}
+{"qid": 920, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. To", "latency_s": 1.177, "prompt_tokens": 157}
+{"qid": 921, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "1. T_FH1_max", "latency_s": 1.31, "prompt_tokens": 157}
+{"qid": 922, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. r", "latency_s": 1.484, "prompt_tokens": 139}
+{"qid": 928, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Policy", "latency_s": 1.232, "prompt_tokens": 120}
+{"qid": 931, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Stream Control Transmission Protocol (S", "latency_s": 1.318, "prompt_tokens": 143}
+{"qid": 937, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. O-DU6 hardware", "latency_s": 1.222, "prompt_tokens": 131}
+{"qid": 939, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Path", "latency_s": 1.284, "prompt_tokens": 145}
+{"qid": 940, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Central", "latency_s": 1.092, "prompt_tokens": 131}
+{"qid": 945, "difficulty": "easy", "answer": 1, "pred": null, "correct": false, "raw": "The primary function of the O-CU", "latency_s": 1.189, "prompt_tokens": 171}
+{"qid": 946, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 1.225, "prompt_tokens": 178}
+{"qid": 947, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. OR", "latency_s": 0.771, "prompt_tokens": 121}
+{"qid": 955, "difficulty": "easy", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. ", "latency_s": 1.143, "prompt_tokens": 153}
+{"qid": 959, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Harmonized VES events reduce", "latency_s": 1.299, "prompt_tokens": 175}
+{"qid": 961, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. The conflicting provision is removed,", "latency_s": 1.188, "prompt_tokens": 156}
+{"qid": 968, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Installation", "latency_s": 1.253, "prompt_tokens": 165}
+{"qid": 973, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the O-RU", "latency_s": 1.191, "prompt_tokens": 176}
+{"qid": 975, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. Transmit Diversity", "latency_s": 1.022, "prompt_tokens": 134}
+{"qid": 977, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. By", "latency_s": 1.162, "prompt_tokens": 166}
+{"qid": 978, "difficulty": "medium", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. IP", "latency_s": 1.295, "prompt_tokens": 161}
+{"qid": 984, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. A standardized interface between the Radio", "latency_s": 1.311, "prompt_tokens": 167}
+{"qid": 985, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. E", "latency_s": 1.172, "prompt_tokens": 186}
+{"qid": 989, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify the functionality of the", "latency_s": 2.171, "prompt_tokens": 195}
+{"qid": 991, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. The", "latency_s": 1.61, "prompt_tokens": 202}
+{"qid": 992, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. The", "latency_s": 1.679, "prompt_tokens": 237}
+{"qid": 994, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "Option 2: By installing BGP", "latency_s": 1.353, "prompt_tokens": 187}
+{"qid": 996, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. Inside an OTA chamber", "latency_s": 1.061, "prompt_tokens": 147}
+{"qid": 998, "difficulty": "easy", "answer": 0, "pred": 3, "correct": false, "raw": "4. All of the above.", "latency_s": 1.14, "prompt_tokens": 123}
+{"qid": 999, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Both conducted antenna ports and TAB", "latency_s": 1.245, "prompt_tokens": 133}
+{"qid": 1001, "difficulty": "medium", "answer": 1, "pred": 2, "correct": false, "raw": "3. Ethernet", "latency_s": 0.752, "prompt_tokens": 130}
+{"qid": 1004, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To provide frequency, phase and", "latency_s": 1.116, "prompt_tokens": 154}
+{"qid": 1005, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To verify that the gNB", "latency_s": 1.586, "prompt_tokens": 210}
+{"qid": 1008, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. TLS", "latency_s": 0.762, "prompt_tokens": 126}
+{"qid": 1009, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. \"urn:o-ran:", "latency_s": 1.071, "prompt_tokens": 169}
+{"qid": 1010, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. Both O-RU and O", "latency_s": 1.117, "prompt_tokens": 151}
+{"qid": 1012, "difficulty": "easy", "answer": 2, "pred": 1, "correct": false, "raw": "The primary focus of Chapter 2 in", "latency_s": 1.075, "prompt_tokens": 157}
+{"qid": 1016, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. PTP parameters like PTP", "latency_s": 1.132, "prompt_tokens": 172}
+{"qid": 1019, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "1. GNSS Synchronization", "latency_s": 0.997, "prompt_tokens": 132}
+{"qid": 1024, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. Cloud Site\n\nThis option corresponds", "latency_s": 1.097, "prompt_tokens": 136}
+{"qid": 1028, "difficulty": "medium", "answer": 1, "pred": 3, "correct": false, "raw": "The correct option is 4. Building", "latency_s": 1.099, "prompt_tokens": 186}
+{"qid": 1033, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Technical enhancements, corrections, and", "latency_s": 1.202, "prompt_tokens": 145}
+{"qid": 1034, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "4. A1 is a distributed intelligence", "latency_s": 1.593, "prompt_tokens": 193}
+{"qid": 1036, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Facilitating inter-en-gNB", "latency_s": 1.066, "prompt_tokens": 168}
+{"qid": 1041, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. The test is considered a success", "latency_s": 1.12, "prompt_tokens": 174}
+{"qid": 1044, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. o-ran-aggregation-base", "latency_s": 1.265, "prompt_tokens": 153}
+{"qid": 1045, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. To offer informative content that may", "latency_s": 0.989, "prompt_tokens": 155}
+{"qid": 1046, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. resource", "latency_s": 1.063, "prompt_tokens": 141}
+{"qid": 1049, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To evaluate the O-DU", "latency_s": 1.128, "prompt_tokens": 176}
+{"qid": 1059, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. O-RAN Fronth", "latency_s": 1.043, "prompt_tokens": 143}
+{"qid": 1061, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is **4**.", "latency_s": 1.045, "prompt_tokens": 135}
+{"qid": 1066, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. O-RAN ALLIANCE", "latency_s": 1.11, "prompt_tokens": 141}
+{"qid": 1071, "difficulty": "hard", "answer": 1, "pred": null, "correct": false, "raw": "The primary purpose of the \"UC-", "latency_s": 1.144, "prompt_tokens": 185}
+{"qid": 1075, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. {", "latency_s": 1.024, "prompt_tokens": 153}
+{"qid": 1078, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. IEEE", "latency_s": 1.131, "prompt_tokens": 154}
+{"qid": 1081, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Adaptive", "latency_s": 1.079, "prompt_tokens": 135}
+{"qid": 1083, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. T", "latency_s": 1.569, "prompt_tokens": 229}
+{"qid": 1084, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. To ensure the continued operation of", "latency_s": 1.062, "prompt_tokens": 176}
+{"qid": 1087, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. O", "latency_s": 1.037, "prompt_tokens": 140}
+{"qid": 1088, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. TLS 1.2/", "latency_s": 1.096, "prompt_tokens": 134}
+{"qid": 1089, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. O", "latency_s": 1.063, "prompt_tokens": 172}
+{"qid": 1090, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Solution", "latency_s": 1.002, "prompt_tokens": 138}
+{"qid": 1095, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. The HAM is responsible for", "latency_s": 1.592, "prompt_tokens": 197}
+{"qid": 1098, "difficulty": "medium", "answer": 0, "pred": 3, "correct": false, "raw": "The correct option is 4. RFC", "latency_s": 1.058, "prompt_tokens": 152}
+{"qid": 1099, "difficulty": "easy", "answer": 2, "pred": 0, "correct": false, "raw": "The correct option is 1. Real", "latency_s": 1.103, "prompt_tokens": 147}
+{"qid": 1103, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Open", "latency_s": 0.987, "prompt_tokens": 132}
+{"qid": 1107, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Push", "latency_s": 1.07, "prompt_tokens": 134}
+{"qid": 1113, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. namespace", "latency_s": 1.126, "prompt_tokens": 164}
+{"qid": 1114, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above. According", "latency_s": 1.073, "prompt_tokens": 142}
+{"qid": 1115, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above.", "latency_s": 1.167, "prompt_tokens": 181}
+{"qid": 1117, "difficulty": "hard", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. ", "latency_s": 1.07, "prompt_tokens": 147}
+{"qid": 1118, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. CMP", "latency_s": 1.162, "prompt_tokens": 177}
+{"qid": 1119, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. To measure the power of the", "latency_s": 1.24, "prompt_tokens": 169}
+{"qid": 1122, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. A collection of O-RAN", "latency_s": 1.058, "prompt_tokens": 155}
+{"qid": 1127, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. NET", "latency_s": 1.069, "prompt_tokens": 135}
+{"qid": 1132, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. To limit the attack surface in", "latency_s": 1.065, "prompt_tokens": 151}
+{"qid": 1137, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. A", "latency_s": 1.145, "prompt_tokens": 185}
+{"qid": 1139, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Comb", "latency_s": 1.086, "prompt_tokens": 134}
+{"qid": 1141, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct answer is 1. According", "latency_s": 1.076, "prompt_tokens": 131}
+{"qid": 1142, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. \u00b1", "latency_s": 1.049, "prompt_tokens": 148}
+{"qid": 1144, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. A", "latency_s": 1.089, "prompt_tokens": 177}
+{"qid": 1150, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "1. Within 1 millisecond", "latency_s": 1.121, "prompt_tokens": 145}
+{"qid": 1153, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. O-RAN ALLIANCE", "latency_s": 1.031, "prompt_tokens": 130}
+{"qid": 1155, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. R", "latency_s": 1.076, "prompt_tokens": 132}
+{"qid": 1168, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. \u2264", "latency_s": 1.079, "prompt_tokens": 178}
+{"qid": 1175, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Both Near-RT RIC", "latency_s": 1.053, "prompt_tokens": 144}
+{"qid": 1180, "difficulty": "hard", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. ", "latency_s": 1.081, "prompt_tokens": 144}
+{"qid": 1183, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. OR", "latency_s": 1.111, "prompt_tokens": 181}
+{"qid": 1185, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2.", "latency_s": 1.054, "prompt_tokens": 137}
+{"qid": 1186, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Split", "latency_s": 1.026, "prompt_tokens": 128}
+{"qid": 1187, "difficulty": "medium", "answer": 2, "pred": 1, "correct": false, "raw": "The correct option is 2. Receive", "latency_s": 1.117, "prompt_tokens": 193}
+{"qid": 1196, "difficulty": "easy", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. Send", "latency_s": 1.118, "prompt_tokens": 152}
+{"qid": 1204, "difficulty": "easy", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. S", "latency_s": 1.054, "prompt_tokens": 161}
+{"qid": 1213, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "3. time-offset", "latency_s": 0.824, "prompt_tokens": 137}
+{"qid": 1214, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. The", "latency_s": 1.15, "prompt_tokens": 154}
+{"qid": 1216, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. A computer system with a managed", "latency_s": 1.434, "prompt_tokens": 181}
+{"qid": 1218, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above. The", "latency_s": 1.1, "prompt_tokens": 145}
+{"qid": 1219, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. To", "latency_s": 1.214, "prompt_tokens": 157}
+{"qid": 1223, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. To identify the O-RU", "latency_s": 1.164, "prompt_tokens": 168}
+{"qid": 1224, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct answer is 4. O", "latency_s": 1.186, "prompt_tokens": 153}
+{"qid": 1225, "difficulty": "easy", "answer": 3, "pred": 1, "correct": false, "raw": "The correct option is 2. To", "latency_s": 1.11, "prompt_tokens": 152}
+{"qid": 1228, "difficulty": "hard", "answer": 3, "pred": 2, "correct": false, "raw": "3. O-DU", "latency_s": 0.892, "prompt_tokens": 147}
+{"qid": 1240, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. The", "latency_s": 1.536, "prompt_tokens": 210}
+{"qid": 1241, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. Network", "latency_s": 1.109, "prompt_tokens": 126}
+{"qid": 1243, "difficulty": "hard", "answer": 3, "pred": 3, "correct": true, "raw": "The correct option is 4. A", "latency_s": 1.318, "prompt_tokens": 183}
+{"qid": 1245, "difficulty": "medium", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above. The", "latency_s": 1.16, "prompt_tokens": 137}
+{"qid": 1246, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Fault", "latency_s": 1.232, "prompt_tokens": 151}
+{"qid": 1249, "difficulty": "medium", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. The", "latency_s": 1.02, "prompt_tokens": 153}
+{"qid": 1250, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. Format", "latency_s": 1.128, "prompt_tokens": 135}
+{"qid": 1251, "difficulty": "medium", "answer": 2, "pred": 0, "correct": false, "raw": "1. CTISessionGroup\n\nExplanation", "latency_s": 1.252, "prompt_tokens": 139}
+{"qid": 1254, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. O-RAN Distributed Unit", "latency_s": 1.137, "prompt_tokens": 139}
+{"qid": 1260, "difficulty": "hard", "answer": 2, "pred": 3, "correct": false, "raw": "The correct option is 4. Q", "latency_s": 1.04, "prompt_tokens": 154}
+{"qid": 1265, "difficulty": "easy", "answer": 0, "pred": 2, "correct": false, "raw": "The correct answer is 3. E", "latency_s": 1.011, "prompt_tokens": 136}
+{"qid": 1269, "difficulty": "medium", "answer": 3, "pred": 0, "correct": false, "raw": "The correct option is 1. Temperature", "latency_s": 1.092, "prompt_tokens": 152}
+{"qid": 1271, "difficulty": "hard", "answer": 3, "pred": 2, "correct": false, "raw": "The correct answer is 3. Site", "latency_s": 1.014, "prompt_tokens": 137}
+{"qid": 1272, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Configure", "latency_s": 1.083, "prompt_tokens": 157}
+{"qid": 1275, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. By using an O&M command", "latency_s": 1.082, "prompt_tokens": 148}
+{"qid": 1279, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.991, "prompt_tokens": 156}
+{"qid": 1283, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. OR.CellUA.DistP", "latency_s": 1.181, "prompt_tokens": 186}
+{"qid": 1288, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. The", "latency_s": 1.084, "prompt_tokens": 164}
+{"qid": 1289, "difficulty": "medium", "answer": 1, "pred": null, "correct": false, "raw": "The primary method used by an SR-P", "latency_s": 1.056, "prompt_tokens": 143}
+{"qid": 1296, "difficulty": "medium", "answer": 3, "pred": 2, "correct": false, "raw": "The correct option is 3. Regular", "latency_s": 1.053, "prompt_tokens": 130}
+{"qid": 1298, "difficulty": "easy", "answer": 3, "pred": null, "correct": false, "raw": "The primary goal of Open Radio Access Networks", "latency_s": 1.088, "prompt_tokens": 148}
+{"qid": 1299, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. PDCP", "latency_s": 0.876, "prompt_tokens": 128}
+{"qid": 1302, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 1.036, "prompt_tokens": 150}
+{"qid": 1303, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. R", "latency_s": 1.072, "prompt_tokens": 156}
+{"qid": 1304, "difficulty": "hard", "answer": 1, "pred": 2, "correct": false, "raw": "The correct option is 3. RFC", "latency_s": 1.082, "prompt_tokens": 141}
+{"qid": 1309, "difficulty": "hard", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. ", "latency_s": 1.195, "prompt_tokens": 145}
+{"qid": 1319, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. The O-RU uses the", "latency_s": 1.531, "prompt_tokens": 207}
+{"qid": 1321, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. The O-DU provides a", "latency_s": 1.465, "prompt_tokens": 193}
+{"qid": 1325, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Solution", "latency_s": 1.079, "prompt_tokens": 138}
+{"qid": 1329, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "The correct option is 1. To", "latency_s": 1.209, "prompt_tokens": 185}
+{"qid": 1332, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Hybrid-ODU privileged account", "latency_s": 0.991, "prompt_tokens": 145}
+{"qid": 1342, "difficulty": "easy", "answer": 1, "pred": 3, "correct": false, "raw": "The correct option is 4. The", "latency_s": 1.066, "prompt_tokens": 150}
+{"qid": 1343, "difficulty": "medium", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. g", "latency_s": 1.065, "prompt_tokens": 150}
+{"qid": 1344, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. To verify the accuracy of the", "latency_s": 1.07, "prompt_tokens": 177}
+{"qid": 1347, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Management Service\n\nExplanation: In", "latency_s": 1.082, "prompt_tokens": 130}
+{"qid": 1352, "difficulty": "hard", "answer": 0, "pred": 3, "correct": false, "raw": "4. All of the above.", "latency_s": 1.096, "prompt_tokens": 136}
+{"qid": 1353, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. CIS Critical Security Controls", "latency_s": 1.122, "prompt_tokens": 146}
+{"qid": 1364, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. RAN Intelligent Controller (RIC", "latency_s": 1.044, "prompt_tokens": 140}
+{"qid": 1367, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. R", "latency_s": 1.155, "prompt_tokens": 138}
+{"qid": 1368, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Synchronization and Timing Design", "latency_s": 1.147, "prompt_tokens": 128}
+{"qid": 1369, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. C-RNTI", "latency_s": 0.963, "prompt_tokens": 140}
+{"qid": 1370, "difficulty": "hard", "answer": 0, "pred": 1, "correct": false, "raw": "The correct option is 2. ", "latency_s": 1.05, "prompt_tokens": 141}
+{"qid": 1371, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 0.993, "prompt_tokens": 174}
+{"qid": 1376, "difficulty": "hard", "answer": 0, "pred": 1, "correct": false, "raw": "2. Initiate an RIC Subscription", "latency_s": 1.102, "prompt_tokens": 170}
+{"qid": 1378, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct answer is 3. e", "latency_s": 1.045, "prompt_tokens": 126}
+{"qid": 1381, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. To", "latency_s": 1.462, "prompt_tokens": 188}
+{"qid": 1383, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "1. Synchronization and Timing", "latency_s": 0.931, "prompt_tokens": 137}
+{"qid": 1385, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. The", "latency_s": 1.197, "prompt_tokens": 178}
+{"qid": 1390, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "1. Near-RT RIC", "latency_s": 1.02, "prompt_tokens": 129}
+{"qid": 1395, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. An", "latency_s": 1.17, "prompt_tokens": 179}
+{"qid": 1397, "difficulty": "easy", "answer": 3, "pred": 3, "correct": true, "raw": "4. All of the above. According", "latency_s": 1.109, "prompt_tokens": 141}
+{"qid": 1400, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. Managing radio resource allocation for different", "latency_s": 1.005, "prompt_tokens": 165}
+{"qid": 1401, "difficulty": "hard", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. To", "latency_s": 1.661, "prompt_tokens": 194}
+{"qid": 1405, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Handles", "latency_s": 1.113, "prompt_tokens": 161}
+{"qid": 1406, "difficulty": "easy", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Open", "latency_s": 0.941, "prompt_tokens": 131}
+{"qid": 1409, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. To", "latency_s": 1.344, "prompt_tokens": 182}
+{"qid": 1412, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. Both IP packets and Ethernet frames", "latency_s": 1.268, "prompt_tokens": 135}
+{"qid": 1419, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "1. The request is successfully processed.", "latency_s": 1.055, "prompt_tokens": 134}
+{"qid": 1423, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "2. EiJobResultObject", "latency_s": 0.932, "prompt_tokens": 145}
+{"qid": 1426, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. To reset the E2 interface", "latency_s": 0.997, "prompt_tokens": 179}
+{"qid": 1428, "difficulty": "medium", "answer": 1, "pred": 0, "correct": false, "raw": "1. To define the source MAC address", "latency_s": 0.947, "prompt_tokens": 162}
+{"qid": 1434, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "The correct answer is 3. e", "latency_s": 0.93, "prompt_tokens": 128}
+{"qid": 1436, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct answer is **3**.", "latency_s": 0.951, "prompt_tokens": 130}
+{"qid": 1439, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "2. Near-RT RIC", "latency_s": 0.949, "prompt_tokens": 146}
+{"qid": 1440, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. RRC (Radio Resource Control", "latency_s": 0.929, "prompt_tokens": 123}
+{"qid": 1452, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "Option 1: The SMO/", "latency_s": 1.488, "prompt_tokens": 256}
+{"qid": 1455, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "1. software-activate", "latency_s": 0.812, "prompt_tokens": 125}
+{"qid": 1457, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "2. Openness", "latency_s": 0.816, "prompt_tokens": 131}
+{"qid": 1460, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Near", "latency_s": 1.199, "prompt_tokens": 172}
+{"qid": 1461, "difficulty": "easy", "answer": 2, "pred": 2, "correct": true, "raw": "3. SMA cable", "latency_s": 0.816, "prompt_tokens": 134}
+{"qid": 1462, "difficulty": "easy", "answer": 1, "pred": 3, "correct": false, "raw": "The correct option is 4. idle", "latency_s": 1.069, "prompt_tokens": 118}
+{"qid": 1463, "difficulty": "easy", "answer": 0, "pred": 2, "correct": false, "raw": "3. Distributed across multiple cell sites.", "latency_s": 0.97, "prompt_tokens": 152}
+{"qid": 1464, "difficulty": "medium", "answer": 1, "pred": null, "correct": false, "raw": "The primary purpose of the \"Security Key", "latency_s": 0.997, "prompt_tokens": 187}
+{"qid": 1466, "difficulty": "easy", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Cause", "latency_s": 0.939, "prompt_tokens": 132}
+{"qid": 1469, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. \u2264", "latency_s": 0.957, "prompt_tokens": 144}
+{"qid": 1470, "difficulty": "hard", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. To", "latency_s": 1.003, "prompt_tokens": 172}
+{"qid": 1471, "difficulty": "medium", "answer": 0, "pred": 0, "correct": true, "raw": "The correct option is 1. Near", "latency_s": 1.417, "prompt_tokens": 233}
+{"qid": 1472, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "3. AVOID", "latency_s": 0.843, "prompt_tokens": 131}
+{"qid": 1473, "difficulty": "hard", "answer": 0, "pred": 2, "correct": false, "raw": "The correct option is 3. max", "latency_s": 1.632, "prompt_tokens": 242}
+{"qid": 1474, "difficulty": "medium", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. Ens", "latency_s": 1.174, "prompt_tokens": 167}
+{"qid": 1475, "difficulty": "hard", "answer": 1, "pred": 0, "correct": false, "raw": "1. Shared Resource Operator", "latency_s": 0.909, "prompt_tokens": 144}
+{"qid": 1476, "difficulty": "medium", "answer": 1, "pred": 3, "correct": false, "raw": "4. T-GM", "latency_s": 0.794, "prompt_tokens": 134}
+{"qid": 1477, "difficulty": "hard", "answer": 1, "pred": 1, "correct": true, "raw": "The correct option is 2. a", "latency_s": 0.917, "prompt_tokens": 155}
+{"qid": 1480, "difficulty": "medium", "answer": 2, "pred": 2, "correct": true, "raw": "The correct option is 3. SR", "latency_s": 0.94, "prompt_tokens": 126}

@@ -1,0 +1,403 @@
+{
+  "dataset_sha256": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40",
+  "n": 450,
+  "references": {},
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.62,
+      "wilson_low": 0.5743154866019912,
+      "wilson_high": 0.663653002844547,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.2551777777777778,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.49333333333333335,
+      "headroom_ci95": [
+        0.4324206488026549,
+        0.5515373371260627
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.05333333333333334,
+      "wilson_low": 0.03609838277788725,
+      "wilson_high": 0.078130017615554,
+      "invalid": 0.8888888888888888,
+      "cut_off": 0.0,
+      "inference_request_s": 0.46587555555555554,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": -0.2622222222222222,
+      "headroom_ci95": [
+        -0.28520215629615037,
+        -0.22915997651259468
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.58,
+      "wilson_low": 0.5339087155863161,
+      "wilson_high": 0.6247369440447093,
+      "invalid": 0.015555555555555555,
+      "cut_off": 0.0,
+      "inference_request_s": 0.31748,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.43999999999999995,
+      "headroom_ci95": [
+        0.3785449541150882,
+        0.499649258726279
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.7088888888888889,
+      "wilson_low": 0.6652885231585969,
+      "wilson_high": 0.7489529214335252,
+      "invalid": 0.03333333333333333,
+      "cut_off": 0.0,
+      "inference_request_s": 1.1533755555555556,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.6118518518518519,
+      "headroom_ci95": [
+        0.5537180308781292,
+        0.6652705619113669
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6911111111111111,
+      "wilson_low": 0.6469538419286331,
+      "wilson_high": 0.7320330116343722,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.5155622222222221,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5881481481481482,
+      "headroom_ci95": [
+        0.5292717892381775,
+        0.6427106821791629
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.1711111111111111,
+      "wilson_low": 0.13913433567658998,
+      "wilson_high": 0.20865573028474985,
+      "invalid": 0.4088888888888889,
+      "cut_off": 0.0,
+      "inference_request_s": 0.1725977777777778,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": -0.1051851851851852,
+      "headroom_ci95": [
+        -0.1478208857645467,
+        -0.05512569295366687
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.4777777777777778,
+      "wilson_low": 0.432009247284399,
+      "wilson_high": 0.5239225139292053,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.10664222222222224,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.30370370370370375,
+      "headroom_ci95": [
+        0.24267899637919865,
+        0.3652300185722737
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "phi3.5-mini-oransight",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.4666666666666667,
+      "wilson_low": 0.4210485889272526,
+      "wilson_high": 0.5128490528931535,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.6433311111111112,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.2888888888888889,
+      "headroom_ci95": [
+        0.2280647852363368,
+        0.35046540385753805
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.62,
+      "wilson_low": 0.5743154866019912,
+      "wilson_high": 0.663653002844547,
+      "invalid": 0.0022222222222222222,
+      "cut_off": 0.0,
+      "inference_request_s": 0.5489333333333333,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.49333333333333335,
+      "headroom_ci95": [
+        0.4324206488026549,
+        0.5515373371260627
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.7644444444444445,
+      "wilson_low": 0.7231006673807865,
+      "wilson_high": 0.8013113741773256,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.44802888888888887,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.6859259259259259,
+      "headroom_ci95": [
+        0.6308008898410487,
+        0.7350818322364341
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.7155555555555555,
+      "wilson_low": 0.6721835891579596,
+      "wilson_high": 0.755278327070081,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.4435622222222222,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.6207407407407407,
+      "headroom_ci95": [
+        0.5629114522106128,
+        0.6737044360934413
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "qwen3-4b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6911111111111111,
+      "wilson_low": 0.6469538419286331,
+      "wilson_high": 0.7320330116343722,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.2771733333333333,
+      "output_tokens": 0.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5881481481481482,
+      "headroom_ci95": [
+        0.5292717892381775,
+        0.6427106821791629
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    }
+  ],
+  "pairs": [
+    {
+      "ft": "llama3.2-1b-tele",
+      "base": "llama3.2-1b",
+      "n": 450,
+      "complete": true,
+      "delta": -0.30666666666666664,
+      "ft_only": 34,
+      "base_only": 172,
+      "p": 2.1463821304874877e-23,
+      "paired_credible_ci95": [
+        -0.3603116693052503,
+        -0.2495473736859218
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.3622222222222222,
+        -0.2511111111111111
+      ],
+      "mde_unadjusted": 0.08935624983222257,
+      "mde_six_pair": 0.11099033905923944,
+      "holm_p": 1.073191065243744e-22
+    },
+    {
+      "ft": "gemma2-2b-oransight",
+      "base": "gemma2-2b",
+      "n": 450,
+      "complete": true,
+      "delta": 0.04,
+      "ft_only": 61,
+      "base_only": 43,
+      "p": 0.09504367479940808,
+      "paired_credible_ci95": [
+        -0.004311806660364015,
+        0.0842639952562494
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.0044444444444444444,
+        0.08222222222222222
+      ],
+      "mde_unadjusted": 0.06349038976067164,
+      "mde_six_pair": 0.07886208183279277,
+      "holm_p": 0.19008734959881615
+    },
+    {
+      "ft": "gemma2-2b-tele",
+      "base": "gemma2-2b",
+      "n": 450,
+      "complete": true,
+      "delta": -0.5266666666666666,
+      "ft_only": 7,
+      "base_only": 244,
+      "p": 6.511305825299427e-63,
+      "paired_credible_ci95": [
+        -0.57261173535798,
+        -0.47511497531386854
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.5755555555555556,
+        -0.4777777777777778
+      ],
+      "mde_unadjusted": 0.09863434939513006,
+      "mde_six_pair": 0.12251476424769601,
+      "holm_p": 3.906783495179656e-62
+    },
+    {
+      "ft": "phi3.5-mini-oransight",
+      "base": "phi3.5-mini",
+      "n": 450,
+      "complete": true,
+      "delta": -0.15333333333333332,
+      "ft_only": 27,
+      "base_only": 96,
+      "p": 2.9123556601564054e-10,
+      "paired_credible_ci95": [
+        -0.19927437952444932,
+        -0.10673269836273373
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.2,
+        -0.10666666666666667
+      ],
+      "mde_unadjusted": 0.06904685141621969,
+      "mde_six_pair": 0.08576382137845293,
+      "holm_p": 1.1649422640625622e-09
+    },
+    {
+      "ft": "qwen2.5-7b-oransight",
+      "base": "qwen2.5-7b",
+      "n": 450,
+      "complete": true,
+      "delta": 0.04888888888888889,
+      "ft_only": 53,
+      "base_only": 31,
+      "p": 0.02138318993714459,
+      "paired_credible_ci95": [
+        0.009161929903372548,
+        0.08849484276647193
+      ],
+      "stratified_bootstrap_ci95": [
+        0.008888888888888889,
+        0.08888888888888889
+      ],
+      "mde_unadjusted": 0.057059894790542416,
+      "mde_six_pair": 0.07087469630135562,
+      "holm_p": 0.06414956981143377
+    },
+    {
+      "ft": "llama3.1-8b-oransight",
+      "base": "llama3.1-8b",
+      "n": 450,
+      "complete": true,
+      "delta": 0.017777777777777778,
+      "ft_only": 55,
+      "base_only": 47,
+      "p": 0.48843446453263284,
+      "paired_credible_ci95": [
+        -0.026060155253978614,
+        0.06174387066672224
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.02666666666666667,
+        0.06222222222222222
+      ],
+      "mde_unadjusted": 0.06287694165683137,
+      "mde_six_pair": 0.07810011148188478,
+      "holm_p": 0.48843446453263284
+    }
+  ],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval"
+}

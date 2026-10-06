@@ -370,6 +370,8 @@ def answer(model_key, tasks, registry, threads, path):
 
 def score_row(row, task, report=None):
     """Fill in value / success / gain for one answer (report = re-simulation)."""
+    row.pop("sim_error", None)
+    row.pop("harm", None)
     it = task["intent"]
     v_noop, v_best = task["noop"]["value"], task["oracle"]["best_value"]
     if not row["valid"]:
