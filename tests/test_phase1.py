@@ -506,6 +506,10 @@ class FinalValidationTests(unittest.TestCase):
         items=[dict(qid=1,question='Synthetic fixture only',choices=['A','B','C','D'])]
         identity=dict(dataset_sha256=digest(items),prompt_sha256=digest([prompt(items[0],0)]),
             parser='l0-v1',max_tokens=8,context=2048,temperature=0,seed=1234)
+        from oranllm.provenance import file_hash
+        root=Path(__file__).resolve().parents[1]
+        identity['sources']={p:file_hash(root/p) for p in ['src/oranllm/llm.py','src/oranllm/kpm.py',
+            'sim/oran-kpm-scenario.cc','src/level0_eval.py','src/level1_eval.py','src/level2_eval.py']}
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'result.jsonl'
             def write():
@@ -513,6 +517,9 @@ class FinalValidationTests(unittest.TestCase):
             write();verify_task_protocol(path,items,0)
             identity['max_tokens']=1024;write()
             with self.assertRaisesRegex(ValueError,'Nonuniform primary/stress'):
+                verify_task_protocol(path,items,0)
+            identity['max_tokens']=8;identity.pop('sources');write()
+            with self.assertRaisesRegex(ValueError,'local source identity mismatch'):
                 verify_task_protocol(path,items,0)
 
     def test_final_artifact_and_native_template_match_results(self):
