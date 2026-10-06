@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm import sim
 from oranllm.llm import LocalModel
-from oranllm.provenance import bind,experiment_lock
+from oranllm.provenance import bind,experiment_lock,file_hash
 from phase1_evaluate import registry,prompt
 from phase1_controls import subset,load
 from level0_eval import parse_answer as parse_l0
@@ -39,9 +39,13 @@ def main():
     for key in args.models.split(','):
         path=root/f'{key}.jsonl';spec=specs[key]
         with experiment_lock(path):
-            bind(path,data,[prompt(t,args.level) for t in data],spec,'observed-task-latency-v1',budget,ctx)
+            bind(path,data,[prompt(t,args.level) for t in data],
+                 {**spec,'measurement_source_sha256':file_hash(__file__),'measurement_tier':args.tier},
+                 'observed-task-latency-v2',budget,ctx)
             previous=load(path) if path.exists() else [];done={r['item_id'] for r in previous}
             idkey='qid' if args.level==0 else 'id'
+            if len(done)!=len(previous) or done-{t[idkey] for t in data}:
+                raise ValueError('Duplicate or foreign task-latency rows')
             todo=[t for t in data if t[idkey] not in done]
             if not todo:
                 continue

@@ -187,3 +187,33 @@ class GgufMetadataTests(unittest.TestCase):
             path.write_bytes(b'broken')
             with self.assertRaises(ValueError):
                 read(path)
+
+
+class EfficiencyResumeTests(unittest.TestCase):
+    def test_repetition_identity(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_efficiency import validate_repeats
+        row=dict(repeat=0,tier='Apple-CPU-single-stream',prompt_tokens=256)
+        validate_repeats([row],10,'Apple-CPU-single-stream')
+        for rows in ([row,row],[{**row,'repeat':2}],[{**row,'prompt_tokens':128}]):
+            with self.assertRaises(ValueError):
+                validate_repeats(rows,10,'Apple-CPU-single-stream')
+        with self.assertRaises(ValueError):
+            validate_repeats([row],10,'Apple-Metal-single-stream')
+
+
+class ProviderRegistryTests(unittest.TestCase):
+    def test_provider_ids_must_be_explicit(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_evaluate import registry
+        with self.assertRaises(ValueError):
+            registry('configs/phase1_providers.example.yaml')
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'providers.yaml'
+            spec={'models':{'fixture-provider':dict(provider='openai',credential_env='FIXTURE_KEY',model_id='pinned-fixture-id')}}
+            path.write_text(json.dumps(spec))
+            self.assertEqual(registry(path)['fixture-provider']['model_id'],'pinned-fixture-id')
+            spec['models']['llama3.2-1b']=spec['models'].pop('fixture-provider')
+            path.write_text(json.dumps(spec))
+            with self.assertRaises(ValueError):
+                registry(path)
