@@ -145,6 +145,9 @@ def stress(wait):
     for split in ('prevalence','borderline','combined'):
         run('scripts/phase1_stress.py','--split',split,'--workers','4')
         run('scripts/phase1_validate_stress.py','--split',split)
+    # Prepare independent datasets while the GPU is busy with primary inference.
+    # Inference remains serialized and efficiency waits for all generators.
+    for split in ('prevalence','borderline','combined'):
         run('scripts/phase1_evaluate.py','--level','1','--data',f'data/phase1/l1_stress_{split}.jsonl',
             '--out-dir',f'results/phase1/stress_{split}','--models',available)
         run('scripts/phase1_analyze_stress.py','--split',split)
