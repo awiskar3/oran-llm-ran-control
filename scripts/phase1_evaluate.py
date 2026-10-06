@@ -9,7 +9,7 @@ import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm.llm import LocalModel,load_registry
 from oranllm.providers import ProviderModel
-from oranllm.provenance import bind,experiment_lock
+from oranllm.provenance import bind,experiment_lock,file_hash
 from level0_eval import PROMPT as L0_PROMPT,format_options,parse_answer as l0_parse
 from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT,DIRECT
 from oranllm.stress import parse_multiple
@@ -92,6 +92,9 @@ def main():
     prompts=[prompt(t,args.level,args.variant) for t in items]
     for key in args.models.split(','):
         spec=specs[key]
+        if args.level==1 and any(item.get('split')=='combined' for item in items):
+            spec={**spec,'answer_protocol':dict(name='phase1-multiple-causes',
+                  parser_source_sha256=file_hash('src/oranllm/stress.py'))}
         path=out/f'{key}.jsonl'
         with experiment_lock(path):
             bind(path,items,prompts,spec,parser,budget,ctx)

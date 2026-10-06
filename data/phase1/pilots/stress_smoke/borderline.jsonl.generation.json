@@ -1,0 +1,8 @@
+{
+  "split": "borderline",
+  "attempts": 5,
+  "sampler": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+  "stress_source": "d7ad07e722e6bc18d7758862e41b42c27dc1bada1f4a5dad43aca6e71b2be7b0",
+  "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "smoke": true
+}
