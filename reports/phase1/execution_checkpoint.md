@@ -35,3 +35,9 @@ Passing this final automation is necessary but is not itself a completion claim:
 Six main L1 configurations have finished their 600-item evaluations, and Phi-3.5-mini inference continues. Low-prevalence stress generation has reached 259/300; the L2 generator has accepted 24/240 tasks. These counts are snapshots, not completed-dataset claims. The latest checks passed 69 tests and pyflakes.
 
 Final validation now binds each result to the fresh model-artifact manifest, native template, frozen prompt/parser/output budget, and recorded source hashes. Model-manifest generation writes atomically after all model hashes succeed, preserving prior complete evidence on failure; quantization labels come from the GGUF file type. A second temporary PID-bound idle-sleep guard can accompany the final postprocessor, so sleep inhibition continues through evaluations after L2 generation exits. It ends with that owned process and does not change persistent system settings.
+
+## Dataset checkpoint, 2026-10-06 17:55 UTC
+
+The full low-prevalence stress split is generated and independently validated at 300 cases (270 normal, 30 faults), canonical SHA256 `f284c419ec16d3957cec897cb1b62c74581898140b9d253d298b5722623dc2a2`. Validation found no errors and documented two overlapping necessary symptom screens without relabeling cases. Dataset generation/scoring sources and simulator identity remain frozen. The waiting stress driver had no child process when it was restarted to load independent pre-inference validation for all splits; no simulation or model inference was interrupted. All 19 stress model evaluations remain queued.
+
+Actual audit materials passed independent sample/schema/hash checks: 120 items, 40 per difficulty, with both rater forms blank and annotation pending. Latest implementation checks passed 73 unit tests and pyflakes.
