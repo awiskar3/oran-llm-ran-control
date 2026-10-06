@@ -547,3 +547,35 @@ class FinalValidationTests(unittest.TestCase):
             row['task_s']=1;row['item_id']='foreign';write()
             with self.assertRaisesRegex(ValueError,'Incomplete/foreign'):
                 final.verify_measurement(path,items,tier,0)
+
+
+class StressAnalysisTests(unittest.TestCase):
+    def test_abstentions_do_not_appear_as_operational_success(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_analyze_stress import summarize
+        items=[dict(id='n',label='normal'),dict(id='f',label='coverage')]
+        answers=[dict(id=r['id'],pred=None,correct=False) for r in items]
+        result=summarize(items,answers,'prevalence','fixture')
+        self.assertEqual(result['false_alarm_rate'],0)
+        self.assertIsNone(result['valid_only_false_alarm_rate'])
+        self.assertEqual(result['invalid_normal_rate'],1)
+        self.assertEqual(result['invalid_fault_rate'],1)
+        self.assertEqual(result['fault_recall'],0)
+        self.assertIsNone(result['fault_precision'])
+        self.assertEqual(result['per_class']['coverage']['n'],1)
+        self.assertGreater(result['exact_accuracy_ci95'][1],0)
+        answers[0]['correct']=True
+        with self.assertRaisesRegex(ValueError,'correctness disagrees'):
+            summarize(items,answers,'prevalence','fixture')
+
+    def test_combined_scoring_and_duplicate_rows(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_analyze_stress import summarize
+        items=[dict(id='a',labels=['coverage','congestion']),dict(id='b',labels=['coverage','congestion'])]
+        answers=[dict(id='a',pred=['congestion','coverage'],correct=True),dict(id='b',pred=['coverage'],correct=False)]
+        result=summarize(items,answers,'combined','fixture')
+        self.assertEqual(result['exact_accuracy'],.5)
+        self.assertEqual(result['micro_precision'],1)
+        self.assertEqual(result['micro_recall'],.75)
+        with self.assertRaisesRegex(ValueError,'complete unique'):
+            summarize(items,[answers[0]]*2,'combined','fixture')
