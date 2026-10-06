@@ -19,11 +19,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5851851851851851,
       "headroom_ci95": [
-        0.5288888888888889,
-        0.6414814814814814
+        0.5262229436953376,
+        0.6398837625504833
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "gemma3-4b",
@@ -41,11 +42,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.52,
       "headroom_ci95": [
-        0.46074074074074073,
-        0.5792592592592593
+        0.4595165581830445,
+        0.5773233142893482
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "llama3-8b",
@@ -63,11 +65,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5407407407407407,
       "headroom_ci95": [
-        0.48148148148148145,
-        0.597037037037037
+        0.4806669449235475,
+        0.5973032837494815
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "phi4-14b",
@@ -85,11 +88,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6651851851851852,
       "headroom_ci95": [
-        0.6118518518518519,
-        0.7185185185185186
+        0.6091054172534514,
+        0.7156469486233953
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "qwen3-4b-thinking",
@@ -108,10 +112,11 @@
       "headroom": -0.3333333333333333,
       "headroom_ci95": [
         -0.3333333333333333,
-        -0.3333333333333333
+        -0.32204716359187874
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "qwen3-8b",
@@ -129,11 +134,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5614814814814815,
       "headroom_ci95": [
-        0.5022222222222222,
-        0.6177777777777778
+        0.5018858417991097,
+        0.6172147430745555
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "tele-llama3-8b",
@@ -151,11 +157,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5318518518518518,
       "headroom_ci95": [
-        0.4725925925925926,
-        0.5881481481481482
+        0.4715942297009981,
+        0.5887487034574724
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "gemma2-2b-oransight",
@@ -173,11 +180,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
       "headroom_ci95": [
-        0.43407407407407406,
-        0.5525925925925926
+        0.4324206488026549,
+        0.5515373371260627
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "gemma2-2b-tele",
@@ -195,11 +203,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.22666666666666666,
       "headroom_ci95": [
-        0.1674074074074074,
-        0.28888888888888886
+        0.16701740794038775,
+        0.2881217125515785
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "gemma2-2b",
@@ -217,11 +226,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.43999999999999995,
       "headroom_ci95": [
-        0.38074074074074077,
-        0.5022222222222222
+        0.3785449541150882,
+        0.499649258726279
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "llama3.1-8b-oransight",
@@ -239,11 +249,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6118518518518519,
       "headroom_ci95": [
-        0.5555555555555556,
-        0.6651851851851852
+        0.5537180308781292,
+        0.6652705619113669
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "llama3.1-8b",
@@ -261,11 +272,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
       "headroom_ci95": [
-        0.5318518518518518,
-        0.6444444444444445
+        0.5292717892381775,
+        0.6427106821791629
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "llama3.2-1b-tele",
@@ -283,11 +295,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": -0.12296296296296298,
       "headroom_ci95": [
-        -0.1674074074074074,
-        -0.07555555555555556
+        -0.1639847215808249,
+        -0.07421644816650548
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "llama3.2-1b",
@@ -305,11 +318,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.30370370370370375,
       "headroom_ci95": [
-        0.2414814814814815,
-        0.36592592592592593
+        0.24267899637919865,
+        0.3652300185722737
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "phi3.5-mini-oransight",
@@ -327,11 +341,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.2888888888888889,
       "headroom_ci95": [
-        0.22666666666666666,
-        0.3511111111111111
+        0.2280647852363368,
+        0.35046540385753805
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "phi3.5-mini",
@@ -349,11 +364,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
       "headroom_ci95": [
-        0.4311111111111111,
-        0.5525925925925926
+        0.4324206488026549,
+        0.5515373371260627
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "qwen2.5-7b-oransight",
@@ -371,11 +387,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6859259259259259,
       "headroom_ci95": [
-        0.6325925925925926,
-        0.7362962962962963
+        0.6308008898410487,
+        0.7350818322364341
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "qwen2.5-7b",
@@ -393,11 +410,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6207407407407407,
       "headroom_ci95": [
-        0.5644444444444444,
-        0.677037037037037
+        0.5629114522106128,
+        0.6737044360934413
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     },
     {
       "model": "qwen3-4b",
@@ -415,11 +433,12 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
       "headroom_ci95": [
-        0.5318518518518518,
-        0.6444444444444445
+        0.5292717892381775,
+        0.6427106821791629
       ],
       "floor": 0.25,
-      "ceiling": 1.0
+      "ceiling": 1.0,
+      "headroom_interval_method": "transformed Wilson"
     }
   ],
   "pairs": [
@@ -637,5 +656,115 @@
   "bootstrap_replicates": 10000,
   "seed": 1234,
   "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
-  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval"
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "5553e117eb4892b30ef83b5c09681bc3c210300c",
+    "code_worktree_dirty": false,
+    "result_inputs": {
+      "gemma3-12b": {
+        "path": "results/phase1/l0_controls_v4/gemma3-12b.jsonl",
+        "records_sha256": "31b8f5fb59903c1d3df0af867dbfe67a0b0124a101c179ed0f5eacf75dcb6e31",
+        "identity_sha256": "730e29af9fc6399e7fce7fde3f6977f1c4571c1e6c9424ab9571eda2b9642ef8"
+      },
+      "gemma3-4b": {
+        "path": "results/phase1/l0_controls_v4/gemma3-4b.jsonl",
+        "records_sha256": "402b7256b13f8bc29590c5e6757722e48616185dc5c4ee6864aea7892b399e3e",
+        "identity_sha256": "95837220ad517d8cd5a55510c261b9a7e90978316259a98f40e43af1eea0982d"
+      },
+      "llama3-8b": {
+        "path": "results/phase1/l0_controls_v4/llama3-8b.jsonl",
+        "records_sha256": "3c129da2d22d5839e72be55194c261e5e52485785065d748afe6fab278ca1806",
+        "identity_sha256": "2f5322b0d59b0cee8d2c1104f3486bc5ce24c163ad0ae248d1a24554bf2132cf"
+      },
+      "phi4-14b": {
+        "path": "results/phase1/l0_controls_v4/phi4-14b.jsonl",
+        "records_sha256": "8619e2f4bd14ce125d6b3cdc11342cfced5f411e5b4be50d3fa32998b2febf71",
+        "identity_sha256": "65b4c73445e4f0745a8311c69d360e121fd5ea1efdf5c33419b0435c24360d1e"
+      },
+      "qwen3-4b-thinking": {
+        "path": "results/phase1/l0_controls_v4/qwen3-4b-thinking.jsonl",
+        "records_sha256": "a8f8c426ad68b0b60690c0dd5c85d0cd75f68c6ba48007d186189c5303578b22",
+        "identity_sha256": "ae12d25fa328c677632b743faa4ca0737b3ede9d7e15abee07474d1a783508cf"
+      },
+      "qwen3-8b": {
+        "path": "results/phase1/l0_controls_v4/qwen3-8b.jsonl",
+        "records_sha256": "327a71dec3fa47e9b166d00e8762a9f70e02c29e05cb5e8d49ec1a71d86b71dc",
+        "identity_sha256": "ee70c8ff216a401956dc21b2ddc90298bddeb1a96450e5bc6bdf60394668b135"
+      },
+      "tele-llama3-8b": {
+        "path": "results/phase1/l0_controls_v4/tele-llama3-8b.jsonl",
+        "records_sha256": "18bd9d23e938c94d6f605280ce5a0328bed0946e61aece12ec9866e0a4186d16",
+        "identity_sha256": "d2d152d4c7eaadb21a762385bedbfe9445482e3006d131ad95d98628fd458e82"
+      },
+      "gemma2-2b-oransight": {
+        "path": "results/phase1/l0_v4/gemma2-2b-oransight.jsonl",
+        "records_sha256": "ccbcb045e177c463acd8f0cb49280c1f66e4b97a1be93b872ebdfbdacae49591",
+        "identity_sha256": "726641f4ec9d43084f2f159f84bc3a9852512d4cdba7f205965bd6af39d3c60d"
+      },
+      "gemma2-2b-tele": {
+        "path": "results/phase1/l0_v4/gemma2-2b-tele.jsonl",
+        "records_sha256": "8aae462d8590e69d7cf70659859c2368db7609cc528cff647aef42ce5040a59c",
+        "identity_sha256": "fd8e61bf6be4fde9ec12bba78c7b11956009f59572a49b90b348d98dad89493a"
+      },
+      "gemma2-2b": {
+        "path": "results/phase1/l0_v4/gemma2-2b.jsonl",
+        "records_sha256": "710c5e167c99fce33041c8b4ec3d31f64c30222a8e3f7f41ec51faa250d5d02c",
+        "identity_sha256": "2b6964d774a61bccf52f2f78a26738136c512f2c8c7a91444bab40dfd03311b5"
+      },
+      "llama3.1-8b-oransight": {
+        "path": "results/phase1/l0_v4/llama3.1-8b-oransight.jsonl",
+        "records_sha256": "3eb1d094a6d369393d1ae1a14e756778132bfd12c00ea1e8a26569ffab237d49",
+        "identity_sha256": "a32030e0c211715e797db7d5f4c14d37d02588456b8a93ffe3ec735c253f930b"
+      },
+      "llama3.1-8b": {
+        "path": "results/phase1/l0_v4/llama3.1-8b.jsonl",
+        "records_sha256": "3fcf1e11c9c2bf5dbddf5dc51304b0b570df3dc66776e2e296edc4880d28540c",
+        "identity_sha256": "f5135b07552fcc537e446ffb6901fcab178d113e345260129936086f5deb9c38"
+      },
+      "llama3.2-1b-tele": {
+        "path": "results/phase1/l0_v4/llama3.2-1b-tele.jsonl",
+        "records_sha256": "af8ea46de497268841ef5d1c8680319ed63c4350a7b9b1f8b1b03d1038e91247",
+        "identity_sha256": "cded8dda8827901fa9094f47d43cb2e0f2629a75f86deebaa98da43b720d6c15"
+      },
+      "llama3.2-1b": {
+        "path": "results/phase1/l0_v4/llama3.2-1b.jsonl",
+        "records_sha256": "ea01de0762759568ba8f8fea9654da31f6614e37a8d8da9b33b0e3f3cd722d9b",
+        "identity_sha256": "3de646dd88817ef4858ec6a7c474bfd51f464fbdfda0a30078308d73785cc770"
+      },
+      "phi3.5-mini-oransight": {
+        "path": "results/phase1/l0_v4/phi3.5-mini-oransight.jsonl",
+        "records_sha256": "14f6a80abbe566b4af05a0aaf95a02daa6455753f27eccb17c227a975e1a48dd",
+        "identity_sha256": "ece6e4afa9265de2056c0b7d697d45aca539c20141590de1e666a64ce6fe9d99"
+      },
+      "phi3.5-mini": {
+        "path": "results/phase1/l0_v4/phi3.5-mini.jsonl",
+        "records_sha256": "123841ecd404e74ff52001dadb724b1e52555d9b1b9dc42e766bc5eb6c5c6b23",
+        "identity_sha256": "525ebfeb0347c3e7ca248c632894af4f54b88a6604f39afc7d3691b475b6dfc8"
+      },
+      "qwen2.5-7b-oransight": {
+        "path": "results/phase1/l0_v4/qwen2.5-7b-oransight.jsonl",
+        "records_sha256": "f61315aa33c0ef442aff997b9ed7ba917aacdf418c1e8d9c2754f0b705870575",
+        "identity_sha256": "d1f03ad3eaf0c21b81ba2676451d3beb707a5a9fb93b377eb7c6f839f7fa503c"
+      },
+      "qwen2.5-7b": {
+        "path": "results/phase1/l0_v4/qwen2.5-7b.jsonl",
+        "records_sha256": "52ec752430ee71f420b4119e1a6b51a4bf65e06c0bb0e2449597c80eea4ad4d2",
+        "identity_sha256": "4550dba8145fe0991702baf9124fe6ab545e1d20119eea6cbb95fa3ef308c702"
+      },
+      "qwen3-4b": {
+        "path": "results/phase1/l0_v4/qwen3-4b.jsonl",
+        "records_sha256": "bcc2b300ccf53d306359a5cd02484ebb313fc39da955509d896d3bc25c6b3282",
+        "identity_sha256": "731eca24532f2f5e1f6265d9c12a546db7d769811f8717c419d2f4f405eccf74"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "3bdf37a5618e27ec1ead363685fe9cff8cec5c5377a84032aa8adc040542b020",
+      "src/oranllm/stats.py": "0f20a7e43d23555b4654668e61a8ee5b128b90ab4cf6fe7a620ec5ad312d5d51",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
 }

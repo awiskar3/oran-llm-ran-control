@@ -1,0 +1,19 @@
+{
+  "git_commit": "69533524c3319a319ab94a617a4ba46a09d2f76e",
+  "source_sha256": "8332ac8b3fc160aa7a62ae25dfcfffa5bd90392ba6adb8d2fcaab0c82dee21e0",
+  "matplotlib_version": "3.11.2",
+  "dataset_sha256": {
+    "0": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40"
+  },
+  "inputs": {
+    "reports/phase1/l0_analysis.json": "e09ed26aa110e2a57f4cc222bc4d4a301f47a786cc95e8ec1db05bd0ba6dd002"
+  },
+  "figures": {
+    "reports/phase1/figures/benchmark_pipeline.png": "187c8f4abc452723a14b083dcabf25b226723d0dc8124d9d79fa82aaa3f56df4",
+    "reports/phase1/figures/benchmark_pipeline.svg": "1d1bf8582027fb776eac152bcd1a97316c768389b81617c598ba4207765bbd40",
+    "reports/phase1/figures/l0_domain_effect.png": "4a0a465ded133034ab98043c9aded5d698be8c8422bbfcaef3466558699848d6",
+    "reports/phase1/figures/l0_failures.png": "d9c340f1a9f7eda0c90d6e27aa8d4e32bc8dae800eb26d474478a6f2600750a5",
+    "reports/phase1/figures/l0_headroom.png": "738d4bf269cb34747d727c4b485016ddaced158a1002baa340fa3e7678c01fb8",
+    "reports/phase1/figures/l0_request_tradeoff.png": "8ef4b28c87adbe222147e58c617615f3e02a34f0b93f0a3b23a33c4c842681ec"
+  }
+}
