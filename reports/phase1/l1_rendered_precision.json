@@ -1,0 +1,62 @@
+{
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "n": 600,
+  "git_commit": "6c5705970c5cff28511b58884fb248f980915ae4",
+  "references": {
+    "full_precision_tree": {
+      "accuracy": 0.9883333333333333,
+      "balanced_accuracy": 0.9883333333333333,
+      "macro_f1": 0.9882676322650532,
+      "kappa": 0.9854166666666667,
+      "top_label": 0.205,
+      "top_output_share": 0.205
+    },
+    "rendered_precision_tree": {
+      "accuracy": 0.9883333333333333,
+      "balanced_accuracy": 0.9883333333333333,
+      "macro_f1": 0.9882676322650532,
+      "kappa": 0.9854166666666667,
+      "top_label": 0.205,
+      "top_output_share": 0.205
+    }
+  },
+  "prediction_flips": 0,
+  "prediction_flip_wilson95": [
+    0.0,
+    0.006361933328210577
+  ],
+  "visibility": {
+    "main": {
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "rounded_necessary_screen_failures": [],
+      "note": "Necessary screens are not disjoint causal labels; these diagnostics do not alter labels or scoring."
+    },
+    "prevalence": {
+      "n": 300,
+      "expected_n": 300,
+      "complete": true,
+      "dataset_sha256": "f284c419ec16d3957cec897cb1b62c74581898140b9d253d298b5722623dc2a2",
+      "rounded_necessary_screen_failures": [],
+      "note": "Necessary screens are not disjoint causal labels; these diagnostics do not alter labels or scoring."
+    },
+    "borderline": {
+      "n": 2,
+      "expected_n": 96,
+      "complete": false,
+      "dataset_sha256": "942431b6f528f90b46c6e3a54c9781ec9c9efae28d2a221a576c3907243330bb",
+      "rounded_necessary_screen_failures": [],
+      "note": "Necessary screens are not disjoint causal labels; these diagnostics do not alter labels or scoring."
+    }
+  },
+  "source_sha256": {
+    "scripts/phase1_rendered_precision.py": "65092697548a1f3b7fc251fa47a7499b8d0849c240c03a11e5e53f42516bf70c",
+    "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+    "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+    "scripts/phase1_evaluate.py": "4b6c614379f3ad825e629c06d983b89f8feea3d643b8b1b1488c78019aae065e"
+  },
+  "method": "Reconstruct exposed fields from the actual formatted table, without hidden simulator/configuration fields. Same fixed depth-4 tree and five-fold stratified CV seed 0 for both representations. Proxy aliases change column names, not values.",
+  "interpretation": "An information-availability diagnostic, not a model comparison or quantization-equivalence result. Main labels, prompts, model scoring and primary reference are unchanged. Partial stress audits are not final dataset validation."
+}
