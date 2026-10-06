@@ -239,9 +239,11 @@
     "status": "PARTIAL",
     "files": [
       "scripts/phase1_stress.py",
-      "scripts/phase1_analyze_stress.py"
+      "scripts/phase1_analyze_stress.py",
+      "data/phase1/l1_stress_prevalence.jsonl",
+      "reports/phase1/l1_stress_prevalence_validation.json"
     ],
-    "evidence": "300-item 270-normal/30-fault design; generation and model evaluations pending."
+    "evidence": "Full 300-case dataset generated and independently validated: 270 normal, 30 faults; no errors; two overlapping necessary symptom screens recorded. All 19 configurations remain queued for model evaluation and precision/recall/false-alarm analysis."
   },
   {
     "section": "2.2.3",
@@ -295,9 +297,10 @@
     "status": "REQUIRES HUMAN REVIEW",
     "files": [
       "scripts/phase1_audit.py",
-      "data/phase1/audit"
+      "data/phase1/audit",
+      "reports/phase1/audit_materials_validation.json"
     ],
-    "evidence": "Blank stratified material and instructions prepared. Validated schema/option disagreements, undefined-kappa handling and complete human-adjudication analysis; all 19-model filtered analysis supported. Actual human annotation remains pending."
+    "evidence": "Actual 120-item seeded sample (40 per difficulty), pinned source/material hashes and both blank rater schemas/memberships independently validated. Schema/option disagreements, undefined kappa, complete human-adjudication analysis and all 19-model filtered analysis supported. Human annotation remains pending; no human judgments fabricated."
   },
   {
     "section": "2.2.9",

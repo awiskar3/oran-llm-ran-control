@@ -1,0 +1,8 @@
+{
+  "split": "prevalence",
+  "attempts": 100,
+  "sampler": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+  "stress_source": "20ba743e63275a5e39306f03da1459ea0701484f8c462505bc827821c1ffbffb",
+  "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "smoke": false
+}
