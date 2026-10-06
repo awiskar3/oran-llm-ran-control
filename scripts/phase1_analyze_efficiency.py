@@ -13,6 +13,11 @@ def load(path):
     return [json.loads(s) for s in path.read_text().splitlines()]
 
 
+def observed_mean(values):
+    measured=[v for v in values if v is not None]
+    return float(np.mean(measured)) if measured else None
+
+
 def main():
     root=Path('reports/phase1');micro=[];tasks=[]
     for path in sorted(Path('results/phase1/efficiency').glob('*/*.jsonl')):
@@ -26,7 +31,9 @@ def main():
                           ttft_median_s=float(np.median(ttft)) if ttft else None,
                           decode_median_tokens_s=float(np.median(decode)) if decode else None,
                           peak_sampled_server_rss_bytes=max(memory) if memory else None,
-                          mean_actual_output_tokens=float(np.mean([r['output_tokens'] or 0 for r in rows])),
+                          mean_actual_output_tokens=observed_mean([r['output_tokens'] for r in rows]),
+                          output_tokens_observed_n=sum(r['output_tokens'] is not None for r in rows),
+                          terminal_only_ttft_payloads=sum(bool(r.get('first_token_payload_terminal')) for r in rows),
                           energy_j=None,peak_vram_bytes=None,
                           semantics='Isolated fixed-token raw-completion microbenchmark; RSS is not whole-system unified GPU memory.'))
     for path in sorted(Path('results/phase1/task_latency').glob('*/*/*.jsonl')):
@@ -39,7 +46,8 @@ def main():
                           mean_task_ci_low=ci[0],mean_task_ci_high=ci[1],
                           inference_mean_s=float(np.mean([r['inference_request_s'] for r in rows])),
                           simulation_mean_s=float(np.mean([r['simulation_s'] for r in rows])),
-                          output_tokens_mean=float(np.mean([r['output_tokens'] or 0 for r in rows])),
+                          output_tokens_mean=observed_mean([r['output_tokens'] for r in rows]),
+                          output_tokens_observed_n=sum(r['output_tokens'] is not None for r in rows),
                           valid_rate=float(np.mean([r['valid'] for r in rows])),
                           success_rate=float(np.mean([r['success'] for r in rows])),
                           simulation_errors=sum(bool(r['simulation_error']) for r in rows),

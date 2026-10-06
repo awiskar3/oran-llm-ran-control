@@ -201,6 +201,24 @@ class EfficiencyResumeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_repeats([row],10,'Apple-Metal-single-stream')
 
+    def test_empty_text_token_still_sets_ttft(self):
+        from types import SimpleNamespace
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_efficiency as efficiency
+        chunks=[dict(tokens=[1],content='',stop=False),dict(tokens=[2],content='A',stop=False),
+                dict(tokens=[],content='',stop=True,tokens_predicted=2,timings={'predicted_per_second':10})]
+        response=SimpleNamespace(raise_for_status=lambda:None,
+                    iter_lines=lambda **kwargs:iter([b'data: '+json.dumps(c).encode() for c in chunks]))
+        process=SimpleNamespace(memory_info=lambda:SimpleNamespace(rss=1024))
+        model=SimpleNamespace(proc=SimpleNamespace(pid=123),url='http://fixture')
+        with patch.object(efficiency.psutil,'Process',return_value=process),patch.object(efficiency.requests,'post',return_value=response) as post:
+            result=efficiency.request(model,[1]*256)
+        self.assertIsNotNone(result['ttft_s'])
+        self.assertGreaterEqual(result['first_text_s'],result['ttft_s'])
+        self.assertFalse(result['first_token_payload_terminal'])
+        self.assertEqual(result['output_tokens'],2)
+        self.assertTrue(post.call_args.kwargs['json']['return_tokens'])
+
 
 class ProviderRegistryTests(unittest.TestCase):
     def test_provider_ids_must_be_explicit(self):

@@ -38,11 +38,11 @@ def request(model,tokens):
                 break
             done.wait(.05)
     monitor=threading.Thread(target=sample); monitor.start()
-    first=None; final={}; text=''
+    first=None;first_text=None;first_token_payload_terminal=None; final={}; text=''
     t0=time.perf_counter()
     try:
         r=requests.post(model.url+'/completion',json=dict(prompt=tokens,n_predict=64,temperature=0,
-                        seed=1234,cache_prompt=False,stream=True),stream=True,timeout=1800)
+                        seed=1234,cache_prompt=False,stream=True,return_tokens=True),stream=True,timeout=1800)
         r.raise_for_status()
         for line in r.iter_lines(chunk_size=1):
             if not line.startswith(b'data: '):
@@ -51,8 +51,11 @@ def request(model,tokens):
             if data==b'[DONE]':
                 break
             chunk=json.loads(data)
+            if chunk.get('tokens') and first is None:
+                first=time.perf_counter()
+                first_token_payload_terminal=bool(chunk.get('stop'))
             if chunk.get('content'):
-                first=first or time.perf_counter()
+                first_text=first_text or time.perf_counter()
                 text+=chunk['content']
             if chunk.get('stop'):
                 final=chunk
@@ -60,7 +63,10 @@ def request(model,tokens):
     finally:
         done.set(); monitor.join()
     return dict(ttft_s=first-t0 if first else None,request_s=elapsed,
+                first_text_s=first_text-t0 if first_text else None,
+                first_token_payload_terminal=first_token_payload_terminal,
                 output_tokens=final.get('tokens_predicted'),timings=final.get('timings'),
+                actual_prompt_tokens=final.get('tokens_evaluated'),
                 peak_server_rss_bytes=max((m for _,m in samples),default=None),
                 raw=text,ram_samples=samples,energy_j=None,peak_vram_bytes=None,
                 limitation='RSS excludes some Metal allocations; no reliable calibrated power sensor')
@@ -87,7 +93,7 @@ def main():
                 continue
             stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             with LocalModel(spec,ctx=8192,log_dir=str(out/'server_logs'/stamp)) as model:
-                r=requests.post(model.url+'/tokenize',json=dict(content=RAW_PROMPT),timeout=30)
+                r=requests.post(model.url+'/tokenize',json=dict(content=RAW_PROMPT,add_special=True),timeout=30)
                 r.raise_for_status(); tokens=r.json()['tokens'][:256]
                 if len(tokens)!=256:
                     raise ValueError('fixed token length unavailable')
@@ -95,8 +101,10 @@ def main():
                 with path.open('a') as f:
                     for i in range(len(rows),args.repeats):
                         result=request(model,tokens)
+                        if result['actual_prompt_tokens'] not in (None,256):
+                            raise ValueError('Server evaluated a different prompt length from the fixed 256-token input')
                         result.update(repeat=i,tier=args.tier,prompt_tokens=256,
-                                      ttft_semantics='Time to first nonempty streamed text chunk',
+                                      ttft_semantics='Time to first streamed generated token-ID payload, including empty-text/special-token output; terminal-only payloads flagged',
                                       timing_semantics='raw completion microbenchmark; excludes model load and L2 simulation')
                         f.write(json.dumps(result)+'\n'); f.flush()
 
