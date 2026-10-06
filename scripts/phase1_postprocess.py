@@ -70,6 +70,11 @@ def verify_measurement(path,items,tier,level=None):
     if any(not isinstance(r.get(k),(int,float)) or not math.isfinite(r[k]) or r[k]<0
            for r in rows for k in fields):
         raise ValueError('Invalid measurement duration: '+str(path))
+    if not micro and any(r['task_s']+1e-6<r['inference_request_s']+r['simulation_s'] for r in rows):
+        raise ValueError('Inconsistent task versus component duration: '+str(path))
+    if micro and any(not isinstance(r.get('output_tokens'),int) or not 0<=r['output_tokens']<=64 or
+                     r.get('actual_prompt_tokens') not in (None,256) for r in rows):
+        raise ValueError('Invalid fixed-token measurement counts: '+str(path))
 
 
 def verify_control_subset(level,main_items):
@@ -165,8 +170,10 @@ def main():
             checks.append(dict(command=command,exit_code=result.returncode,stdout=result.stdout,stderr=result.stderr))
             if result.returncode:
                 raise RuntimeError('Final implementation checks failed')
-        frozen=subprocess.check_output(['git','diff','--name-only','2001bcb','--','data/level1','data/level2',
-                                       'data/sim_cache','results/level1','results/level2'],text=True)
+        # Check every pre-existing artifact, including early scenario directories
+        # and historical reports, rather than only the familiar L1/L2 paths.
+        frozen=subprocess.check_output(['git','diff','--name-only','--diff-filter=MDRT','2001bcb',
+                                       '--','data','results','reports'],text=True)
         if frozen.strip():
             raise RuntimeError('Historical tracked artifacts changed')
         report=dict(checked_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),checks=checks,

@@ -3,6 +3,8 @@
 import json
 import argparse
 import os
+import hashlib
+import subprocess
 from pathlib import Path
 os.environ.setdefault('MPLCONFIGDIR',str(Path('.phase1_runtime/matplotlib').resolve()))
 import matplotlib
@@ -11,12 +13,47 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyBboxPatch
+from matplotlib.transforms import Bbox
+
+
+def label_points(ax,frame,xcolumn,ycolumn,fontsize=7):
+    """Place labels with leader lines without shifting measured observations."""
+    ax.figure.canvas.draw();renderer=ax.figure.canvas.get_renderer();bounds=ax.get_window_extent(renderer)
+    occupied=[text.get_window_extent(renderer) for text in ax.texts]
+    points=[ax.transData.transform((r[xcolumn],r[ycolumn])) for r in frame.to_dict('records')]
+    occupied.extend(Bbox.from_bounds(x-4,y-4,8,8) for x,y in points)
+    legend=ax.get_legend()
+    if legend is not None:
+        occupied.append(legend.get_window_extent(renderer))
+    for r in sorted(frame.to_dict('records'),key=lambda r:r[xcolumn],reverse=True):
+        xy=(r[xcolumn],r[ycolumn]);placement=None
+        for distance in range(4,101,8):
+            for dx,dy in ((4,distance),(4,-distance),(-4,distance),(-4,-distance),(20,distance),(-20,-distance)):
+                ha='left' if dx>0 else 'right'
+                temporary=ax.annotate(r['model'],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize)
+                box=temporary.get_window_extent(renderer).expanded(1.02,1.15);temporary.remove()
+                if (bounds.contains(box.x0,box.y0) and bounds.contains(box.x1,box.y1) and
+                    not any(box.overlaps(previous) for previous in occupied)):
+                    placement=(dx,dy,ha,box);break
+            if placement:
+                break
+        if placement is None:
+            placement=(4,4,'left',box)
+        dx,dy,ha,box=placement;occupied.append(box)
+        ax.annotate(r['model'],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize,
+                    arrowprops=dict(arrowstyle='-',color='gray',lw=.45))
+
+
+def load_levels(root):
+    # Stress analyses share the l1 prefix but have a different scoring schema.
+    return {level:json.loads((root/f'l{level}_analysis.json').read_text())
+            for level in (0,1,2) if (root/f'l{level}_analysis.json').exists()}
 
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--reports-root',default='reports/phase1');args=ap.parse_args()
     root=Path(args.reports_root); out=root/'figures';out.mkdir(parents=True,exist_ok=True)
-    levels={int(p.name[1]):json.loads(p.read_text()) for p in root.glob('l*_analysis.json')}
+    levels=load_levels(root)
     for level,result in levels.items():
         rows=result['models']
         if not rows:
@@ -39,11 +76,11 @@ def main():
         # Measured request latency only: deliberately not labeled E2E task latency.
         fig,ax=plt.subplots(figsize=(8,5))
         ax.scatter(df.inference_request_s,df.headroom)
-        for row in rows:
-            ax.annotate(row['model'],(row['inference_request_s'],row['headroom']),fontsize=7)
         ax.set_xscale('log');ax.set_xlabel('Inference request seconds (Apple Metal; includes competing simulation load)')
         ax.set_ylabel('Headroom');ax.set_title(f'L{level}: descriptive request-latency tradeoff; not isolated efficiency')
-        fig.tight_layout();fig.savefig(out/f'l{level}_request_tradeoff.png',dpi=180);plt.close(fig)
+        ax.margins(x=.18,y=.12)
+        fig.tight_layout();label_points(ax,df,'inference_request_s','headroom')
+        fig.savefig(out/f'l{level}_request_tradeoff.png',dpi=180);plt.close(fig)
         pairs=result['pairs']
         if pairs:
             fig,ax=plt.subplots(figsize=(8,4));ys=np.arange(len(pairs))
@@ -115,14 +152,17 @@ def main():
                     if row.headroom>best:
                         frontier.append(row);best=row.headroom
                     ax.errorbar(row.mean_task_s,row.headroom,xerr=[[row.mean_task_s-row.mean_task_ci_low],[row.mean_task_ci_high-row.mean_task_s]],fmt='o',color='#36798a')
-                    ax.annotate(row.model,(row.mean_task_s,row.headroom),fontsize=6)
                 ax.plot([r.mean_task_s for r in frontier],[r.headroom for r in frontier],color='#a24033',label='empirical Pareto frontier')
                 ax.set_xscale('log');ax.set_xlabel('Observed benchmark task seconds');ax.set_ylabel('Full-set Metal benchmark headroom');ax.set_title(f'L{level}: {tier}');ax.legend(fontsize=8)
                 if 'CPU' in tier:
                     ax.text(.02,.02,'Accuracy axis uses the full Metal run; CPU task-subset scores are reported separately.',transform=ax.transAxes,fontsize=7,wrap=True)
-            fig.tight_layout();fig.savefig(out/f'l{level}_pareto.png',dpi=180);plt.close(fig)
+                ax.margins(x=.18,y=.15)
+            fig.tight_layout()
+            for ax,tier in zip(axes.flat,tiers):
+                label_points(ax,data[data.tier==tier],'mean_task_s','headroom',fontsize=6)
+            fig.savefig(out/f'l{level}_pareto.png',dpi=180);plt.close(fig)
     fig,ax=plt.subplots(figsize=(12,7));ax.set_xlim(0,3);ax.set_ylim(0,4.5);ax.axis('off')
-    columns=[['L0: specification knowledge','Frozen four-option MCQs','Uniform model request\n8-token output cap','Letter extraction','Accuracy; audit sensitivity'],
+    columns=[['L0: specification knowledge','Frozen four-option MCQs','Uniform model request\n8-token output cap','Option-number extraction','Accuracy; audit sensitivity'],
              ['L1: telemetry interpretation','Balanced simulated snapshots','Uniform model request\n128-token output cap','Root-cause extraction','Balanced accuracy / macro-F1\nKPI and count references'],
              ['L2: configuration decisions','Snapshot + intent + current knobs','Uniform model request\n1024-token output cap','JSON / allowed-knob validation','Uncached or identified simulation\nIntent success, guards, gain']]
     for column,labels in enumerate(columns):
@@ -135,6 +175,16 @@ def main():
             if row<3:
                 ax.annotate('',xy=(column+.5,y-.67),xytext=(column+.5,y-.33),arrowprops=dict(arrowstyle='->',color='#36798a'))
     fig.tight_layout();fig.savefig(out/'benchmark_pipeline.png',dpi=180);fig.savefig(out/'benchmark_pipeline.svg');plt.close(fig)
+    inputs=[root/f'l{level}_analysis.json' for level in levels]
+    inputs.extend(p for p in [root/'l1_severity.csv',root/'l2_strata.csv',root/'efficiency_tasks.csv'] if p.exists())
+    inputs.extend(root.glob('l1_confusion_*.csv'))
+    sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    manifest=dict(git_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+        source_sha256=sha(__file__),matplotlib_version=matplotlib.__version__,
+        dataset_sha256={str(level):r['dataset_sha256'] for level,r in levels.items()},
+        inputs={str(p):sha(p) for p in sorted(inputs)},
+        figures={str(p):sha(p) for p in sorted(out.iterdir()) if p.suffix in ('.png','.svg')})
+    (root/'figure_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 
 
 if __name__=='__main__':

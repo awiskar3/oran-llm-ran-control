@@ -551,6 +551,9 @@ class FinalValidationTests(unittest.TestCase):
             row['task_s']=1;row['item_id']='foreign';write()
             with self.assertRaisesRegex(ValueError,'Incomplete/foreign'):
                 final.verify_measurement(path,items,tier,0)
+            row['item_id']='a';row['task_s']=.5;write()
+            with self.assertRaisesRegex(ValueError,'Inconsistent task versus component'):
+                final.verify_measurement(path,items,tier,0)
 
 
 class StressAnalysisTests(unittest.TestCase):
@@ -675,3 +678,33 @@ class HumanAuditInfrastructureTests(unittest.TestCase):
         b.loc[0,'correct_option']=''
         # An erroneous question may have no defensible listed option.
         validate_annotations(b,items)
+
+
+class HeadroomBoundaryTests(unittest.TestCase):
+    def test_zero_l0_accuracy_retains_wilson_headroom_uncertainty(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_analyze import analyze
+        from oranllm.provenance import digest
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);results=root/'results';results.mkdir();out=root/'out';out.mkdir()
+            items=[dict(qid=i,difficulty='easy') for i in (1,2)]
+            data=root/'data.jsonl';data.write_text(''.join(json.dumps(r)+'\n' for r in items))
+            rows=[dict(qid=i,pred=None,correct=False,latency_s=1,finish_reason='length',completion_tokens=8) for i in (1,2)]
+            path=results/'fixture.jsonl';path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            identity=dict(dataset_sha256=digest(items),prompt_sha256='fixture',parser='l0-v1',max_tokens=8,
+                context=2048,temperature=0,seed=1234,model={'key':'fixture'},serving={'ngl':'99'})
+            Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            analyze(0,data,results,out)
+            row=json.loads((out/'l0_analysis.json').read_text())['models'][0]
+            self.assertEqual(row['headroom_interval_method'],'transformed Wilson')
+            self.assertAlmostEqual(row['headroom_ci95'][0],-1/3)
+            self.assertGreater(row['headroom_ci95'][1],row['headroom_ci95'][0])
+
+    def test_stress_figures_cannot_replace_primary_analysis_schema(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_figures import load_levels
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'l1_analysis.json').write_text(json.dumps({'kind':'primary'}))
+            (root/'l1_stress_prevalence_analysis.json').write_text(json.dumps({'kind':'stress'}))
+            self.assertEqual(load_levels(root),{1:{'kind':'primary'}})
