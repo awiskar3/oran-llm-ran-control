@@ -136,6 +136,7 @@ def main():
             items=load(f'data/phase1/l1_stress_{split}.jsonl')
             if len(items)!=n or len({r['id'] for r in items})!=n:
                 raise ValueError('Incomplete stress data: '+split)
+            checks.append(run('scripts/phase1_validate_stress.py','--split',split))
             for key in keys:
                 verify_result(ROOT/f'results/phase1/stress_{split}/{key}.jsonl',items,1)
             checks.append(run('scripts/phase1_analyze_stress.py','--split',split))

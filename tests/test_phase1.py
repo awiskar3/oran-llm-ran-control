@@ -617,3 +617,29 @@ class ControlledIdentityTests(unittest.TestCase):
             alternative['artifact_sha256']='different-weight';write()
             with self.assertRaisesRegex(ValueError,'Uncontrolled experiment identity'):
                 controls.contrast(1,items,selected,a,b,'CPU-vs-Metal')
+
+
+class StressDatasetValidationTests(unittest.TestCase):
+    def test_real_boundary_pilot_and_corrupt_margin(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_validate_stress import validate
+        path=Path('data/phase1/pilots/stress_boundary_v3/borderline.jsonl')
+        items=[json.loads(s) for s in path.read_text().splitlines()]
+        generation=json.loads(Path(str(path)+'.generation.json').read_text())
+        result=validate(items,'borderline',True,generation['attempts'])
+        self.assertEqual(result['errors'],[])
+        items[0]['margin']=.8
+        result=validate(items,'borderline',True,generation['attempts'])
+        self.assertIn('invalid boundary margin: '+items[0]['id'],result['errors'])
+
+    def test_real_combined_counterfactual_pilot(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_validate_stress import validate
+        path=Path('data/phase1/pilots/stress_smoke/combined.jsonl')
+        items=[json.loads(s) for s in path.read_text().splitlines()]
+        generation=json.loads(Path(str(path)+'.generation.json').read_text())
+        result=validate(items,'combined',True,generation['attempts'])
+        self.assertEqual(result['errors'],[])
+        items[0]['counterfactuals']['both_fixed']['visible']=False
+        result=validate(items,'combined',True,generation['attempts'])
+        self.assertIn('invalid counterfactual both_fixed: '+items[0]['id'],result['errors'])
