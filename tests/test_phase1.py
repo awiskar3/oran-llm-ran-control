@@ -272,3 +272,25 @@ class TemplateIdentityTests(unittest.TestCase):
             template.write_text('incompatible format')
             with self.assertRaises(ValueError):
                 bind(output,[{'id':1}],['instruction'],spec,2,128,8192)
+
+
+class PlanningPowerTests(unittest.TestCase):
+    def test_zero_observed_discordance_does_not_imply_zero_mde(self):
+        report=stats.mde_summary(240,0)
+        self.assertIsNone(report['mde_unadjusted'])
+        self.assertIsNone(report['mde_six_pair'])
+        self.assertGreater(report['mde_six_pair_discordance_upper_sensitivity'],0)
+        with self.assertRaises(ValueError):
+            stats.mde_summary(240,241)
+
+
+class GainReferenceTests(unittest.TestCase):
+    def test_harmful_candidate_does_not_define_feasible_reference(self):
+        from oranllm.phase1_metrics import feasible_reference,feasible_reference_gain
+        task=dict(intent={'family':'embb_delivery'},noop={'value':.2},oracle={'best_value':1.},
+                  candidates=[{'value':1.,'harm':['other slice']},{'value':.8,'harm':[]}])
+        self.assertEqual(feasible_reference(task),.8)
+        self.assertAlmostEqual(feasible_reference_gain(task,.8),1.)
+        task['candidates']=task['candidates'][:1]
+        with self.assertRaises(ValueError):
+            feasible_reference(task)

@@ -1,0 +1,26 @@
+[
+  {
+    "repo": "AliMaatouk/Llama-3.2-1B-Tele-it",
+    "revision": "3fea4212e522f4aa43c64178eae871e3739a8cb4",
+    "url": "https://huggingface.co/AliMaatouk/Llama-3.2-1B-Tele-it/raw/3fea4212e522f4aa43c64178eae871e3739a8cb4/README.md",
+    "path": "reports/phase1/external_source/Llama-3.2-1B-Tele-it_card.md",
+    "sha256": "dd4184048d9e63480137975d8d8a9dab245a3bb6341d25f65e5f2f5c9df1551f",
+    "role": "Evidence for documented single instruction plus newline interface; not weight provenance"
+  },
+  {
+    "repo": "AliMaatouk/Gemma-2-2B-Tele-it",
+    "revision": "7a2ad1233280158421ab28e3e652f2628d64d14c",
+    "url": "https://huggingface.co/AliMaatouk/Gemma-2-2B-Tele-it/raw/7a2ad1233280158421ab28e3e652f2628d64d14c/README.md",
+    "path": "reports/phase1/external_source/Gemma-2-2B-Tele-it_card.md",
+    "sha256": "39463c0c4ef80e311237cb374a48ecaa3db78bd2f56b5a93a93f923e71c07bf2",
+    "role": "Evidence for documented single instruction plus newline interface; not weight provenance"
+  },
+  {
+    "repo": "AliMaatouk/LLama-3-8B-Tele-it",
+    "revision": "a472c3923d6ca0e7e1b6dce68e6ff8e9f0fe480b",
+    "url": "https://huggingface.co/AliMaatouk/LLama-3-8B-Tele-it/raw/a472c3923d6ca0e7e1b6dce68e6ff8e9f0fe480b/README.md",
+    "path": "reports/phase1/external_source/LLama-3-8B-Tele-it_card.md",
+    "sha256": "8b63b4da1338284fdeece82e64b7c48dd03ae4d81ace291366faa827cb0797a2",
+    "role": "Evidence for documented single instruction plus newline interface; not weight provenance"
+  }
+]

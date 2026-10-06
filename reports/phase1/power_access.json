@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-10-06T11:17:49.239938+00:00",
+  "command": "sudo -n /usr/bin/powermetrics --samplers cpu_power,gpu_power -n 1 -i 1000",
+  "exit_code": 1,
+  "stderr": "sudo: a password is required",
+  "powermetrics_path": "/usr/bin/powermetrics",
+  "nvml_cli": null,
+  "rapl_sysfs_exists": false,
+  "energy_j": null,
+  "limitation": "No noninteractive administrator access to the Apple sampler or configured external meter. No energy or idle baseline was measured; absence is not zero consumption."
+}

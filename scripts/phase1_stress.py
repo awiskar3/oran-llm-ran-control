@@ -25,15 +25,19 @@ def margin(label,s):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--split',choices=('prevalence','borderline','combined'),required=True)
     ap.add_argument('--workers',type=int,default=4);ap.add_argument('--attempts',type=int,default=100)
-    args=ap.parse_args();path=Path(f'data/phase1/l1_stress_{args.split}.jsonl')
+    ap.add_argument('--smoke',action='store_true',help='Separate pilot output; never replaces a full stress experiment')
+    args=ap.parse_args();path=Path(f'data/phase1/l1_stress_{args.split}.jsonl') if not args.smoke else Path(f'data/phase1/pilots/stress_smoke/{args.split}.jsonl')
+    path.parent.mkdir(parents=True,exist_ok=True)
     identity=dict(split=args.split,attempts=args.attempts,sampler=file_hash('src/oranllm/scenarios.py'),
-                  stress_source=file_hash(__file__),simulator=file_hash(sim.binary()))
+                  stress_source=file_hash(__file__),simulator=file_hash(sim.binary()),smoke=args.smoke)
     meta=Path(str(path)+'.generation.json')
     if meta.exists() and json.loads(meta.read_text())!=identity:
         raise ValueError('stress generation identity mismatch')
     meta.write_text(json.dumps(identity,indent=2))
     done={r['id'] for r in [json.loads(s) for s in path.read_text().splitlines()]} if path.exists() else set()
     n=300 if args.split=='prevalence' else 96 if args.split=='borderline' else 60
+    indices=([0,270,271,272,273] if args.split=='prevalence' else list(range(4 if args.split=='borderline' else 2))) if args.smoke else list(range(n))
+    n=len(indices)
     faults=[c for c in scenarios.CLASSES if c!='normal']
     def job(i):
         tid=f'stress-{args.split}-{i}'
@@ -86,7 +90,7 @@ def main():
         return tid,False
     missing=[]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for tid,row in pool.map(job,range(n)):
+        for tid,row in pool.map(job,indices):
             if row is False:
                 missing.append(tid)
             elif row is not None:
