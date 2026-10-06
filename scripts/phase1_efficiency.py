@@ -12,8 +12,18 @@ import psutil
 import requests
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm.llm import LocalModel
-from oranllm.provenance import bind
+from oranllm.provenance import bind,experiment_lock,file_hash
 from phase1_evaluate import registry
+
+RAW_PROMPT='Explain radio resource management. '+(' network'*400)
+
+
+def validate_repeats(rows,repeats,tier):
+    indices=[r['repeat'] for r in rows]
+    if len(set(indices))!=len(indices) or set(indices)!=set(range(len(rows))) or len(rows)>repeats:
+        raise ValueError('Duplicate, foreign or noncontiguous efficiency repetitions')
+    if any(r.get('tier')!=tier or r.get('prompt_tokens')!=256 for r in rows):
+        raise ValueError('Efficiency rows have incompatible tier or token length')
 
 
 def request(model,tokens):
@@ -66,24 +76,29 @@ def main():
     specs=registry()
     for key in args.models.split(','):
         spec=specs[key]; path=out/f'{key}.jsonl'
-        bind(path,[dict(prompt_tokens=256,repeats=args.repeats)],['raw completion 256 tokens, 64 output cap'],spec,
-             'efficiency-v1',64,8192)
-        if path.exists() and len(path.read_text().splitlines())==args.repeats:
-            continue
-        stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-        with LocalModel(spec,ctx=8192,log_dir=str(out/'server_logs'/stamp)) as model:
-            r=requests.post(model.url+'/tokenize',json=dict(content='Explain radio resource management. '+(' network'*400)),timeout=30)
-            r.raise_for_status(); tokens=r.json()['tokens'][:256]
-            if len(tokens)!=256:
-                raise ValueError('fixed token length unavailable')
-            request(model,tokens) # unscored warmup
-            start=len(path.read_text().splitlines()) if path.exists() else 0
-            with path.open('a') as f:
-                for i in range(start,args.repeats):
-                    result=request(model,tokens)
-                    result.update(repeat=i,tier=args.tier,prompt_tokens=256,
-                                  timing_semantics='raw completion microbenchmark; excludes model load and L2 simulation')
-                    f.write(json.dumps(result)+'\n'); f.flush()
+        identity_spec={**spec,'measurement_source_sha256':file_hash(__file__)}
+        with experiment_lock(path):
+            bind(path,[dict(prompt_tokens=256,repeats=args.repeats,tier=args.tier)],
+                 [RAW_PROMPT,'First 256 tokenizer IDs; raw completion; 64 output cap; one warmup'],identity_spec,
+                 'efficiency-v2',64,8192)
+            rows=[json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
+            validate_repeats(rows,args.repeats,args.tier)
+            if len(rows)==args.repeats:
+                continue
+            stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+            with LocalModel(spec,ctx=8192,log_dir=str(out/'server_logs'/stamp)) as model:
+                r=requests.post(model.url+'/tokenize',json=dict(content=RAW_PROMPT),timeout=30)
+                r.raise_for_status(); tokens=r.json()['tokens'][:256]
+                if len(tokens)!=256:
+                    raise ValueError('fixed token length unavailable')
+                request(model,tokens) # unscored warmup
+                with path.open('a') as f:
+                    for i in range(len(rows),args.repeats):
+                        result=request(model,tokens)
+                        result.update(repeat=i,tier=args.tier,prompt_tokens=256,
+                                      ttft_semantics='Time to first nonempty streamed text chunk',
+                                      timing_semantics='raw completion microbenchmark; excludes model load and L2 simulation')
+                        f.write(json.dumps(result)+'\n'); f.flush()
 
 
 if __name__=='__main__':

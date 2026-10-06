@@ -49,7 +49,7 @@ def prompt(item,level,variant=0):
     return p
 
 
-def registry():
+def registry(provider_config=None):
     r=load_registry()
     p=Path('configs/phase1_controls.yaml')
     if p.exists():
@@ -57,6 +57,15 @@ def registry():
             r[key]={**spec,'key':key}
             if spec.get('path'):
                 r[key]['path']=str(Path(spec['path']).expanduser())
+    if provider_config:
+        for key,spec in yaml.safe_load(Path(provider_config).read_text())['models'].items():
+            if key in r:
+                raise ValueError(f'Provider configuration collides with registered model: {key}')
+            if spec.get('provider') not in ('openai','anthropic','google'):
+                raise ValueError(f'Unsupported provider: {key}')
+            if not isinstance(spec.get('model_id'),str) or not spec['model_id'].strip() or not spec.get('credential_env'):
+                raise ValueError(f'Exact model ID and credential environment variable required: {key}')
+            r[key]={**spec,'key':key}
     return r
 
 
@@ -66,6 +75,7 @@ def main():
     ap.add_argument('--data',required=True)
     ap.add_argument('--out-dir',required=True)
     ap.add_argument('--models',required=True)
+    ap.add_argument('--provider-config',help='Explicit provider registry with pinned model IDs; never inferred from credentials')
     ap.add_argument('--variant',type=int,default=0,choices=(0,1,2))
     ap.add_argument('--workers',type=int,default=6)
     ap.add_argument('--simulate',action='store_true')
@@ -74,7 +84,7 @@ def main():
     idkey='qid' if args.level==0 else 'id'
     if not items or len({i[idkey] for i in items}) != len(items):
         raise ValueError('nonempty unique dataset required')
-    specs=registry()
+    specs=registry(args.provider_config)
     out=Path(args.out_dir); out.mkdir(parents=True,exist_ok=True)
     budget=8 if args.level==0 else MAX_TOKENS_DIRECT if args.level==1 else MAX_TOKENS
     ctx=2048 if args.level==0 else 8192

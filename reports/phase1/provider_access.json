@@ -1,0 +1,11 @@
+{
+  "checked_utc": "2026-10-06T09:19:18.452376+00:00",
+  "environment_variables": {
+    "OPENAI_API_KEY": false,
+    "ANTHROPIC_API_KEY": false,
+    "GOOGLE_API_KEY": false,
+    "GEMINI_API_KEY": false,
+    "LLM_BASE_URL": false
+  },
+  "interpretation": "Presence only; values are never recorded. Absent credentials/endpoints prevent authenticated frontier runs. No paid calls were attempted."
+}
