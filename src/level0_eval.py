@@ -24,6 +24,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from oranllm.provenance import bind
 from oranllm.llm import LocalModel, load_registry  # noqa: E402
 from oranllm.stats import mcnemar_p, wilson  # noqa: E402
 
@@ -72,6 +73,9 @@ def parse_answer(text):
 def evaluate(model_key, questions, registry, threads):
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, f"{model_key}.jsonl")
+    items = json.loads(questions.to_json(orient="records"))
+    bind(path, items, [PROMPT.format(question=q.question, options=format_options(q.choices))
+                       for _, q in questions.iterrows()], registry[model_key], "l0-v1", 8, 2048, threads)
     done = set()
     if os.path.exists(path):
         with open(path) as f:
@@ -156,7 +160,9 @@ def report(questions, registry):
 
 
 def main():
+    global OUT_DIR
     ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", default=OUT_DIR)
     ap.add_argument("--models", default="", help="comma-separated keys from configs/models.yaml")
     ap.add_argument("--per-level", type=int, default=150)
     ap.add_argument("--seed", type=int, default=0)
@@ -164,6 +170,7 @@ def main():
     ap.add_argument("--report", action="store_true", help="only print the summary")
     args = ap.parse_args()
 
+    OUT_DIR = args.out_dir
     registry = load_registry()
     questions = load_questions(args.per_level, args.seed)
     if not args.report:

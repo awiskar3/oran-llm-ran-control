@@ -35,6 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm import kpm  # noqa: E402
+from oranllm.provenance import bind
 from oranllm.llm import LocalModel, load_registry  # noqa: E402
 from oranllm.scenarios import CLASSES  # noqa: E402
 from oranllm.stats import holm, mcnemar_p, wilson  # noqa: E402
@@ -155,6 +156,8 @@ def evaluate(model_key, samples, registry, cot, threads):
     os.makedirs(OUT_DIR, exist_ok=True)
     tag = model_key + ("__cot" if cot else "")
     path = os.path.join(OUT_DIR, f"{tag}.jsonl")
+    bind(path, samples, [build_prompt(s, cot) for s in samples], registry[model_key],
+         PARSER_VERSION, MAX_TOKENS_COT if cot else MAX_TOKENS_DIRECT, 4096, threads)
     done = set()
     if os.path.exists(path):
         done = {json.loads(line)["id"] for line in open(path)}
@@ -173,7 +176,7 @@ def evaluate(model_key, samples, registry, cot, threads):
                                 "prompt_tokens": r["prompt_tokens"],
                                 "completion_tokens": r["completion_tokens"],
                                 "finish_reason": r.get("finish_reason"), "max_tokens": budget,
-                                "error": r.get("error")}) + "\n")
+                                "timings": r.get("timings"), "error": r.get("error")}) + "\n")
             f.flush()
             if n % 25 == 0:
                 print(f"[{tag}] {n}/{len(todo)}", flush=True)
@@ -316,7 +319,10 @@ def report(samples, registry):
 
 
 def main():
+    global DATA, OUT_DIR
     ap = argparse.ArgumentParser()
+    ap.add_argument("--data", default=DATA)
+    ap.add_argument("--out-dir", default=OUT_DIR)
     ap.add_argument("--models", default="")
     ap.add_argument("--cot", action="store_true", help="let the model reason before answering")
     ap.add_argument("--threads", type=int, default=int(os.environ.get("LLM_THREADS", "6")))
@@ -326,6 +332,7 @@ def main():
                     help="re-parse all stored replies with the current parser, then report")
     args = ap.parse_args()
 
+    DATA, OUT_DIR = args.data, args.out_dir
     samples = load_samples()
     if args.show_prompt:
         print(build_prompt(samples[0], args.cot))

@@ -56,6 +56,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm import intents, kpm, sim  # noqa: E402
+from oranllm.provenance import bind, verify_dataset
 from oranllm.llm import LocalModel, load_registry  # noqa: E402
 from oranllm.stats import holm, mcnemar_p, wilson  # noqa: E402
 
@@ -347,6 +348,8 @@ def load_tasks(path):
 
 def answer(model_key, tasks, registry, threads, path):
     """Phase 1: query the LLM for every task not yet answered."""
+    bind(path, tasks, [build_prompt(t) for t in tasks], registry[model_key],
+         PARSER_VERSION, MAX_TOKENS, 8192, threads)
     done = {json.loads(line)["id"] for line in open(path)} if os.path.exists(path) else set()
     todo = [t for t in tasks if t["id"] not in done]
     print(f"[{model_key}] {len(done)} answered, {len(todo)} to go", flush=True)
@@ -359,7 +362,7 @@ def answer(model_key, tasks, registry, threads, path):
                 "id": t["id"], "raw": r["text"], **parse_answer(r["text"], t),
                 "latency_s": r["latency_s"], "prompt_tokens": r["prompt_tokens"],
                 "completion_tokens": r["completion_tokens"], "finish_reason": r.get("finish_reason"),
-                "max_tokens": MAX_TOKENS, "error": r.get("error")}) + "\n")
+                "timings": r.get("timings"), "max_tokens": MAX_TOKENS, "error": r.get("error")}) + "\n")
             f.flush()
             if n % 10 == 0:
                 print(f"[{model_key}] {n}/{len(todo)}", flush=True)
@@ -391,6 +394,7 @@ def score_row(row, task, report=None):
 
 
 def simulate(path, tasks, workers):
+    verify_dataset(path, tasks)
     """Phase 2: re-simulate every valid, unscored proposal and rewrite the file."""
     by_id = {t["id"]: t for t in tasks}
     rows = [json.loads(line) for line in open(path)]

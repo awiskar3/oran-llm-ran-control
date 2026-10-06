@@ -30,7 +30,7 @@ import yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LLAMA_SERVER = os.path.expanduser(os.environ.get(
-    "LLAMA_SERVER", "~/llm/llama-b11270/llama-server"))
+    "LLAMA_SERVER", "/opt/homebrew/bin/llama-server"))
 
 
 def load_registry(path=None):
@@ -159,5 +159,7 @@ class LocalModel:
             "latency_s": round(time.time() - t0, 3),
             "prompt_tokens": j.get("usage", {}).get("prompt_tokens"),
             "completion_tokens": j.get("usage", {}).get("completion_tokens"),
+            "timings": j.get("timings", {}),
+            "latency_kind": "inference_request_wall_clock",
             "finish_reason": choice.get("finish_reason"),  # "length" = cut off at max_tokens
         }
