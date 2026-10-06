@@ -151,6 +151,7 @@ def main():
         if len(keys)!=19:
             raise ValueError('Frozen available roster changed; review protocol before finalization')
         checks=[];datasets={};core_keys=set(load_registry());verified_paths={}
+        checks.append(run('scripts/phase1_audit.py','--validate-materials'))
         for level in (0,1,2):
             data=ROOT/('data/phase1/l0_subset.jsonl' if level==0 else f'data/phase1/l{level}_v2.jsonl')
             items=load(data)

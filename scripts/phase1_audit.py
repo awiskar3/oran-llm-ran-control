@@ -13,6 +13,34 @@ from oranllm.provenance import file_hash,digest
 from oranllm.llm import load_registry
 
 
+def validate_materials(root=Path('data/phase1/audit'),source=Path('data/phase1/l0_subset.jsonl')):
+    """Check actual prepared sample/forms without creating human judgments."""
+    dataset=pd.read_json(source,lines=True)
+    if len(dataset)!=450 or dataset.qid.duplicated().any():
+        raise ValueError('Frozen 450-item evaluated source required')
+    expected=pd.concat([g.sample(40,random_state=1234) for _,g in dataset.groupby('difficulty')]).sort_values('qid')
+    items=[json.loads(s) for s in (root/'items.jsonl').read_text().splitlines()]
+    expected_items=json.loads(expected.to_json(orient='records'))
+    manifest=json.loads((root/'manifest.json').read_text())
+    if (len(items)!=120 or digest(items)!=digest(expected_items) or manifest.get('n')!=120 or
+        manifest.get('seed')!=1234 or manifest.get('source_sha256')!=file_hash(source) or
+        manifest.get('items_sha256')!=file_hash(root/'items.jsonl')):
+        raise ValueError('Audit materials disagree with frozen stratified sample/manifest')
+    forms={}
+    for name in ('rater1','rater2'):
+        path=root/f'{name}.csv';frame=pd.read_csv(path).fillna('')
+        if (not {'qid','verdict','correct_option','evidence','notes'}.issubset(frame.columns) or
+            len(frame)!=120 or frame.qid.duplicated().any() or set(frame.qid)!=set(expected.qid)):
+            raise ValueError('Audit rater form schema/membership mismatch')
+        blank=int((frame.verdict=='').sum())
+        forms[name]=dict(sha256=file_hash(path),blank_verdicts=blank,
+            state='PENDING' if blank else 'POPULATED_REQUIRES_ANNOTATION_ANALYSIS')
+    return dict(materials_validated=True,n=120,difficulty_counts=expected.difficulty.value_counts().to_dict(),
+        source_sha256=file_hash(source),items_sha256=file_hash(root/'items.jsonl'),forms=forms,
+        validator_source_sha256=file_hash(__file__),
+        interpretation='Material/schema validation only; no human annotations or audited accuracy inferred.')
+
+
 def option(value):
     if value=='':
         return None
@@ -71,11 +99,16 @@ def audit_summary(a,b,items):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--analyze', action='store_true')
+    ap.add_argument('--validate-materials',action='store_true')
     ap.add_argument('--results',help='Optional identified L0 results directory for conservative filtered sensitivity tables')
     ap.add_argument('--additional-results',action='append',default=[])
     args=ap.parse_args()
     root=Path('data/phase1/audit')
     root.mkdir(parents=True,exist_ok=True)
+    if args.validate_materials:
+        report=validate_materials(root)
+        Path('reports/phase1/audit_materials_validation.json').write_text(json.dumps(report,indent=2)+'\n')
+        return
     if not args.analyze:
         df=pd.read_json('data/phase1/l0_subset.jsonl',lines=True)
         audit=pd.concat([g.sample(40,random_state=1234) for _,g in df.groupby('difficulty')]).sort_values('qid')

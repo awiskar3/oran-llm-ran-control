@@ -1,0 +1,25 @@
+{
+  "materials_validated": true,
+  "n": 120,
+  "difficulty_counts": {
+    "easy": 40,
+    "hard": 40,
+    "medium": 40
+  },
+  "source_sha256": "9c71236fa847d0bd848b484acf7b110a22c20e609d072306acb83c8869605f05",
+  "items_sha256": "3e549b7bfa1f5795baa4916df0c5b3d50d49566f80bc1a8bc3e440d4751e3388",
+  "forms": {
+    "rater1": {
+      "sha256": "0867e3606a30f9119b0a6e585404cde5130fe4de07de51f78cc7bbefed7977f3",
+      "blank_verdicts": 120,
+      "state": "PENDING"
+    },
+    "rater2": {
+      "sha256": "0867e3606a30f9119b0a6e585404cde5130fe4de07de51f78cc7bbefed7977f3",
+      "blank_verdicts": 120,
+      "state": "PENDING"
+    }
+  },
+  "validator_source_sha256": "ae16dfa2914944c55dbcecabf802e6c016b1b58ba34d49bc79decdf5427acdab",
+  "interpretation": "Material/schema validation only; no human annotations or audited accuracy inferred."
+}
