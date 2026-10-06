@@ -510,6 +510,22 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_final_answer_audit_rejects_changed_scores_gold_and_extraction(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_postprocess import verify_answers
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'fixture.jsonl'
+            items=[dict(id='x',label='coverage')]
+            row=dict(id='x',raw='normal',pred='normal',label='coverage',correct=False)
+            def write(): path.write_text(json.dumps(row)+'\n')
+            write();verify_answers(path,items,1)
+            row['correct']=True;write()
+            with self.assertRaisesRegex(ValueError,'raw reply or frozen gold'): verify_answers(path,items,1)
+            row['correct']=False;row['label']='normal';write()
+            with self.assertRaisesRegex(ValueError,'raw reply or frozen gold'): verify_answers(path,items,1)
+            row['label']='coverage';row['pred']='coverage';write()
+            with self.assertRaisesRegex(ValueError,'raw reply or frozen gold'): verify_answers(path,items,1)
+
     def test_rendered_precision_uses_only_displayed_values(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_rendered_precision import reconstruct_report
