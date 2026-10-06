@@ -6,6 +6,7 @@ import sys
 import time
 import threading
 import os
+import datetime
 from pathlib import Path
 import psutil
 import requests
@@ -33,7 +34,7 @@ def request(model,tokens):
         r=requests.post(model.url+'/completion',json=dict(prompt=tokens,n_predict=64,temperature=0,
                         seed=1234,cache_prompt=False,stream=True),stream=True,timeout=1800)
         r.raise_for_status()
-        for line in r.iter_lines():
+        for line in r.iter_lines(chunk_size=1):
             if not line.startswith(b'data: '):
                 continue
             data=line[6:]
@@ -69,7 +70,8 @@ def main():
              'efficiency-v1',64,8192)
         if path.exists() and len(path.read_text().splitlines())==args.repeats:
             continue
-        with LocalModel(spec,ctx=8192) as model:
+        stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+        with LocalModel(spec,ctx=8192,log_dir=str(out/'server_logs'/stamp)) as model:
             r=requests.post(model.url+'/tokenize',json=dict(content='Explain radio resource management. '+(' network'*400)),timeout=30)
             r.raise_for_status(); tokens=r.json()['tokens'][:256]
             if len(tokens)!=256:

@@ -1,0 +1,42 @@
+# Phase 1 execution and reproduction
+
+Work is confined to the local `phase1-benchmark` branch. Historical datasets and results are frozen. Generated Phase 1 artifacts live under `data/phase1`, `results/phase1`, and `reports/phase1`; model binaries and the isolated simulator build are not committed. No command in the stage driver pushes, merges, rebases, or changes branches.
+
+Use the existing `.venv/bin/python`. The execution driver checks the branch, holds a per-stage lock, serializes local inference, records timestamped command logs, and writes a completion record only after every command in that stage succeeds. A completion record establishes successful execution of that version of the driver; it does not replace dataset validation or the final requirement review.
+
+```sh
+.venv/bin/python -m pyflakes src/ tests/ scripts/
+.venv/bin/python -m unittest discover tests
+.venv/bin/python scripts/phase1_execute.py --stage manifest
+.venv/bin/python scripts/phase1_execute.py --stage generate-l1
+bash scripts/phase1_run_l2_generation.sh
+.venv/bin/python scripts/phase1_execute.py --stage evaluate-l0
+.venv/bin/python scripts/phase1_execute.py --stage evaluate-l1 --wait
+.venv/bin/python scripts/phase1_execute.py --stage evaluate-l2 --wait
+.venv/bin/python scripts/phase1_execute.py --stage public-l0 --wait
+.venv/bin/python scripts/phase1_execute.py --stage public-l1 --wait
+.venv/bin/python scripts/phase1_execute.py --stage public-l2 --wait
+.venv/bin/python scripts/phase1_execute.py --stage controls-l1 --wait
+.venv/bin/python scripts/phase1_execute.py --stage controls-l2 --wait
+.venv/bin/python scripts/phase1_execute.py --stage stress --wait
+```
+
+Run efficiency only after generation and other inference jobs have finished. Concurrent simulator load invalidates the isolated-tier interpretation. The efficiency stage measures CPU and Apple Metal separately, including uncached simulation for L2 task latency; it excludes model startup and does not represent a live RIC control loop.
+
+```sh
+.venv/bin/python scripts/phase1_execute.py --stage efficiency
+.venv/bin/python scripts/phase1_analyze_efficiency.py
+.venv/bin/python scripts/phase1_figures.py
+```
+
+The commands above describe the configured pipeline, not a declaration that every stage has finished. The final handoff and result identities determine which datasets, output versions, and serving configurations constitute the final experiment. Diagnostic and superseded outputs remain separately identifiable.
+
+The simulator uses an isolated copy of ns-3/5G-LENA. `simulator_build.json` records compiler, SDK, upstream revisions, binary and scenario hashes. `simulator_source_manifest.json` and `data/phase1/simulator_source_v2.tar.gz` preserve the copied source, including the pre-existing NR working-tree modifications documented in `frozen_sources/nr_worktree.patch`. Reconstruct from these artifacts rather than assuming a clean checkout of the upstream revisions reproduces the executable. Follow `scripts/phase1_sim_env.sh` for runtime paths. Every final simulation fixes `ns3::NrUeRrc::BwpSwitchHysteresis=1000`; the evidence for this control is in `carrier_routing_validity.md`.
+
+Each result sidecar binds the dataset bytes, prompt/protocol, model configuration and weight hash, parser, token budget, seed, context, serving settings, relevant source files and executable identity. Incompatible resumes fail. Result locks prevent two writers for the same model output. Generation manifests separately bind sampler settings and preserve accepted cases across compatible resumes. Do not copy answers between versions because item IDs happen to match.
+
+L0 reconstruction uses the pinned source revision and parquet hash in `data/phase1/l0_manifest.json`, with seed 0 and 150 items per difficulty. The 120-item audit forms are blank human-annotation material. Only genuine independent annotations may be analyzed; the tooling must never populate them with model judgments represented as human labels.
+
+Statistics use exact paired McNemar tests, a six-pair Holm family, explicitly named paired Bayesian credible intervals, and deterministic 10,000-replicate stratified bootstrap intervals. MDEs are planning approximations, not equivalence bounds. Headroom uses measured reference performance where required. A sampled finite-search oracle is conditional on its candidate set and is not a global optimum.
+
+External provider credentials, a second GPU/cloud host, reliable energy metering, and compatible independently labeled transfer records are separate dependencies. Their absence must remain explicit in the handoff. Source-access diagnostics and adapter validation are not substitutes for external-transfer accuracy results.

@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import datetime
 from pathlib import Path
 import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -23,6 +24,9 @@ def prompt(item,level,variant=0):
     if level==0:
         return L0_PROMPT.format(question=item['question'],options=format_options(item['choices']))
     p=(l1_prompt if level==1 else l2_prompt)(item)
+    p=p.replace('E2SM-KPM measurement report collected from a 5G NR network',
+                'KPM-like static measurement snapshot from a simulated 5G NR network')
+    p=p.replace('E2SM-KPM report, DL','KPM-like static measurement snapshot, DL')
     if level==1 and item.get('split')=='combined':
         p=p.replace('Which single network state best explains this report?',
                     'Which network states jointly explain this report? Select all supported causes.')
@@ -30,6 +34,8 @@ def prompt(item,level,variant=0):
     for old,new in ALIASES.items():
         p=p.replace(old,new)
     p+='\nMeasurement names are proxies: throughput, delay, loss and jitter are end-to-end flow statistics; this is a static KPM-like snapshot.'
+    if level==2:
+        p+=' These are offline configuration proposals, with no live E2SM-RC control path.'
     if variant==1:
         p=p.replace('Which single network state best explains this report?',
                     'Select the one listed network state most consistent with these measurements.')
@@ -89,7 +95,12 @@ def main():
             print(f'{key}: {len(done)} complete; {len(todo)} remaining',flush=True)
             if todo:
                 cls=ProviderModel if 'provider' in spec else LocalModel
-                with cls(spec,ctx=ctx) as model, path.open('a') as f:
+                stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+                server_logs=out/'server_logs'/stamp
+                with cls(spec,ctx=ctx,log_dir=str(server_logs)) as model, path.open('a') as f:
+                    if isinstance(model,LocalModel) and model.proc is not None:
+                        (server_logs/'runtime.json').write_text(json.dumps(dict(model=key,command=model.proc.args,
+                                                                  started_utc=stamp),indent=2))
                     for n,(item,p) in enumerate(todo,1):
                         reply=model.chat(p,max_tokens=budget)
                         if reply.get('error'):

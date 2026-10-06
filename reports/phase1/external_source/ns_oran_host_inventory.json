@@ -1,0 +1,9 @@
+{
+  "platform": "macOS arm64",
+  "available_executables": {
+    "docker": null,
+    "podman": null,
+    "e2sim": null,
+    "qemu-system-aarch64": null
+  }
+}

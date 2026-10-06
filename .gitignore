@@ -48,3 +48,4 @@ data/phase1/models/.cache/
 .phase1_runtime/
 results/phase1/**/*.lock
 data/phase1/**/*.lock
+reports/phase1/runtime/*.lock

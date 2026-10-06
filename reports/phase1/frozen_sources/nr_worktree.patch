@@ -1,0 +1,127 @@
+diff --git a/examples/cttc-nr-demo.cc b/examples/cttc-nr-demo.cc
+index 1660206a..4bb29a1d 100644
+--- a/examples/cttc-nr-demo.cc
++++ b/examples/cttc-nr-demo.cc
+@@ -81,6 +81,8 @@ main(int argc, char* argv[])
+     // Scenario parameters (that we will use inside this script):
+     uint16_t gNbNum = 1;
+     uint16_t ueNumPergNb = 2;
++    double interSiteDistance = 10;
++    double ueSpeed = 0.0;
+     bool logging = false;
+     bool doubleOperationalBand = true;
+ 
+@@ -121,6 +123,12 @@ main(int argc, char* argv[])
+ 
+     cmd.AddValue("gNbNum", "The number of gNbs in multiple-ue topology", gNbNum);
+     cmd.AddValue("ueNumPergNb", "The number of UE per gNb in multiple-ue topology", ueNumPergNb);
++    cmd.AddValue("interSiteDistance",
++             "Horizontal and vertical distance between gNBs in meters",
++             interSiteDistance);
++    cmd.AddValue("ueSpeed",
++             "UE speed in meters per second",
++             ueSpeed);
+     cmd.AddValue("logging", "Enable logging", logging);
+     cmd.AddValue("doubleOperationalBand",
+                  "If true, simulate two operational bands with one CC for each band,"
+@@ -202,8 +210,8 @@ main(int argc, char* argv[])
+     gridScenario.SetRows(1);
+     gridScenario.SetColumns(gNbNum);
+     // All units below are in meters
+-    gridScenario.SetHorizontalBsDistance(10.0);
+-    gridScenario.SetVerticalBsDistance(10.0);
++    gridScenario.SetHorizontalBsDistance(interSiteDistance);
++    gridScenario.SetVerticalBsDistance(interSiteDistance);
+     gridScenario.SetBsHeight(10);
+     gridScenario.SetUtHeight(1.5);
+     // must be set before BS number
+@@ -212,6 +220,7 @@ main(int argc, char* argv[])
+     gridScenario.SetUtNumber(ueNumPergNb * gNbNum);
+     gridScenario.SetScenarioHeight(3); // Create a 3x3 scenario where the UE will
+     gridScenario.SetScenarioLength(3); // be distributed.
++    gridScenario.SetUeSpeed(ueSpeed);
+     gridScenario.CreateScenario();
+ 
+     /*
+diff --git a/helper/grid-scenario-helper.cc b/helper/grid-scenario-helper.cc
+index dd8a859d..a0190a64 100644
+--- a/helper/grid-scenario-helper.cc
++++ b/helper/grid-scenario-helper.cc
+@@ -9,6 +9,7 @@
+ #include "ns3/log.h"
+ #include "ns3/mobility-helper.h"
+ #include "ns3/mobility-model.h"
++#include "ns3/constant-velocity-mobility-model.h"
+ #include "ns3/position-allocator.h"
+ 
+ namespace ns3
+@@ -71,6 +72,12 @@ GridScenarioHelper::SetScenarioHeight(double m)
+     m_height = m;
+ }
+ 
++void
++GridScenarioHelper::SetUeSpeed(double speed)
++{
++    m_ueSpeed = speed;
++}
++
+ void
+ GridScenarioHelper::CreateScenario()
+ {
+@@ -139,13 +146,31 @@ GridScenarioHelper::CreateScenario()
+     }
+ 
+     mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+-    mobility.SetPositionAllocator(bsPos);
+-    mobility.Install(m_bs);
++mobility.SetPositionAllocator(bsPos);
++mobility.Install(m_bs);
+ 
+-    mobility.SetPositionAllocator(utPos);
+-    mobility.Install(m_ut);
++if (m_ueSpeed > 0.0)
++{
++    mobility.SetMobilityModel("ns3::ConstantVelocityMobilityModel");
++}
++else
++{
++    mobility.SetMobilityModel("ns3::ConstantPositionMobilityModel");
+ }
+ 
++mobility.SetPositionAllocator(utPos);
++mobility.Install(m_ut);
++
++if (m_ueSpeed > 0.0)
++{
++    for (uint32_t i = 0; i < m_ut.GetN(); ++i)
++    {
++        Ptr<ConstantVelocityMobilityModel> mob =
++            m_ut.Get(i)->GetObject<ConstantVelocityMobilityModel>();
++        mob->SetVelocity(Vector(m_ueSpeed, 0.0, 0.0));
++    }
++}
++}
+ int64_t
+ GridScenarioHelper::AssignStreams(int64_t stream)
+ {
+diff --git a/helper/grid-scenario-helper.h b/helper/grid-scenario-helper.h
+index 7cc9754f..4a4368f2 100644
+--- a/helper/grid-scenario-helper.h
++++ b/helper/grid-scenario-helper.h
+@@ -61,7 +61,7 @@ class NR_EXPORT GridScenarioHelper : public NodeDistributionScenarioInterface
+     void SetScenarioLength(double m);
+ 
+     void SetScenarioHeight(double m);
+-
++    void SetUeSpeed(double speed);
+     // inherited
+     void CreateScenario() override;
+ 
+@@ -83,6 +83,7 @@ class NR_EXPORT GridScenarioHelper : public NodeDistributionScenarioInterface
+     Vector m_initialPos;                 //!< Initial Position
+     double m_length{0};                  //!< Scenario length
+     double m_height{0};                  //!< Scenario height
++    double m_ueSpeed{0.0};                 //!< UE speed in m/s
+     Ptr<UniformRandomVariable> m_x;      //!< Random variable for X coordinate
+     Ptr<UniformRandomVariable> m_y;      //!< Random variable for Y coordinate
+ };
