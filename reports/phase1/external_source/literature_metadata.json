@@ -1,0 +1,207 @@
+{
+  "sources": [
+    {
+      "arxiv_id": "2411.00640",
+      "url": "https://arxiv.org/abs/2411.00640",
+      "checked_utc": "2026-10-06T17:03:10.666822+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations",
+      "authors": [
+        "Miller, Evan"
+      ],
+      "date": [
+        "2024/11/01"
+      ],
+      "latest_version": 1,
+      "response_sha256": "951cac93eacd8adf7e184896a3ca3fb203e337e5d010dc18a915e1f72e2ac3d2"
+    },
+    {
+      "arxiv_id": "2503.01747",
+      "url": "https://arxiv.org/abs/2503.01747",
+      "checked_utc": "2026-10-06T17:03:10.668144+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints",
+      "authors": [
+        "Bowyer, Sam",
+        "Aitchison, Laurence",
+        "Ivanova, Desi R."
+      ],
+      "date": [
+        "2025/03/03"
+      ],
+      "latest_version": 3,
+      "response_sha256": "8d27bdd2e2f22d8e6b575cbf5c18a6c402f09b9473edba20aa9958648f22cc06"
+    },
+    {
+      "arxiv_id": "2407.06245",
+      "url": "https://arxiv.org/abs/2407.06245",
+      "checked_utc": "2026-10-06T17:03:10.668473+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "ORAN-Bench-13K: An Open Source Benchmark for Assessing LLMs in Open Radio Access Networks",
+      "authors": [
+        "Gajjar, Pranshav",
+        "Shah, Vijay K."
+      ],
+      "date": [
+        "2024/07/08"
+      ],
+      "latest_version": 2,
+      "response_sha256": "9369c5a9efbedef1513fcdd579bd09653ba4d335dcb98ff1aabab4629598550e"
+    },
+    {
+      "arxiv_id": "2503.05200",
+      "url": "https://arxiv.org/abs/2503.05200",
+      "checked_utc": "2026-10-06T17:03:10.668797+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "ORANSight-2.0: Foundational LLMs for O-RAN",
+      "authors": [
+        "Gajjar, Pranshav",
+        "Shah, Vijay K."
+      ],
+      "date": [
+        "2025/03/07"
+      ],
+      "latest_version": 2,
+      "response_sha256": "c399000f009daed7e838457176c12f39e25c1d0b6eef79a8697eed0a41d444e7"
+    },
+    {
+      "arxiv_id": "2512.03024",
+      "url": "https://arxiv.org/abs/2512.03024",
+      "checked_utc": "2026-10-06T17:03:10.959853+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "TokenPowerBench: Benchmarking the Power Consumption of LLM Inference",
+      "authors": [
+        "Niu, Chenxu",
+        "Zhang, Wei",
+        "Li, Jie",
+        "Zhao, Yongjian",
+        "Wang, Tongyang",
+        "Wang, Xi",
+        "Chen, Yong"
+      ],
+      "date": [
+        "2025/12/02"
+      ],
+      "latest_version": 1,
+      "response_sha256": "4a5d49edaa9ba252785997fa1b6d6ce35da94991b8789db27e6b7b0ede4c6a4b"
+    },
+    {
+      "arxiv_id": "2411.02355",
+      "url": "https://arxiv.org/abs/2411.02355",
+      "checked_utc": "2026-10-06T17:03:10.963073+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "\"Give Me BF16 or Give Me Death\"? Accuracy-Performance Trade-Offs in LLM Quantization",
+      "authors": [
+        "Kurtic, Eldar",
+        "Marques, Alexandre",
+        "Pandit, Shubhra",
+        "Kurtz, Mark",
+        "Alistarh, Dan"
+      ],
+      "date": [
+        "2024/11/04"
+      ],
+      "latest_version": 4,
+      "response_sha256": "d7e5d2bb5d5952d2699babd8516f20cd9a306dba6a7a0cb65f1991a841c23da4"
+    },
+    {
+      "arxiv_id": "2504.03360",
+      "url": "https://arxiv.org/abs/2504.03360",
+      "checked_utc": "2026-10-06T17:03:10.996813+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "Sustainable LLM Inference for Edge AI: Evaluating Quantized LLMs for Energy Efficiency, Output Accuracy, and Inference Latency",
+      "authors": [
+        "Husom, Erik Johannes",
+        "Goknil, Arda",
+        "Astekin, Merve",
+        "Shar, Lwin Khin",
+        "K\u00e5sen, Andre",
+        "Sen, Sagar",
+        "Mithassel, Benedikt Andreas",
+        "Soylu, Ahmet"
+      ],
+      "date": [
+        "2025/04/04"
+      ],
+      "latest_version": 1,
+      "response_sha256": "c1f60672c29a9106d2e61a44030a9e13759aa21efe84d6062581f15926b771e6"
+    },
+    {
+      "arxiv_id": "2512.21326",
+      "url": "https://arxiv.org/abs/2512.21326",
+      "checked_utc": "2026-10-06T17:03:11.152266+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "Measuring all the noises of LLM Evals",
+      "authors": [
+        "Wang, Sida"
+      ],
+      "date": [
+        "2025/12/24"
+      ],
+      "latest_version": 2,
+      "response_sha256": "c41160ca5c194aff9a4ad1b05cff28c3bb2b9e04c69e77261744054dd06a72c9"
+    },
+    {
+      "arxiv_id": "2305.06906",
+      "url": "https://arxiv.org/abs/2305.06906",
+      "checked_utc": "2026-10-06T17:03:11.166377+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "ns-O-RAN: Simulating O-RAN 5G Systems in ns-3",
+      "authors": [
+        "Lacava, Andrea",
+        "Bordin, Matteo",
+        "Polese, Michele",
+        "Sivaraj, Rajarajan",
+        "Zugno, Tommaso",
+        "Cuomo, Francesca",
+        "Melodia, Tommaso"
+      ],
+      "date": [
+        "2023/05/11"
+      ],
+      "latest_version": 1,
+      "response_sha256": "1caa378dafbc609c5810c4b56117184a778f4e47d264e3a048aa86cf6d6f6119"
+    },
+    {
+      "arxiv_id": "2409.16217",
+      "url": "https://arxiv.org/abs/2409.16217",
+      "checked_utc": "2026-10-06T17:03:11.238634+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "Twinning Commercial Network Traces on Experimental Open RAN Platforms",
+      "authors": [
+        "Bonati, Leonardo",
+        "Shirkhani, Ravis",
+        "Fiandrino, Claudio",
+        "Maxenti, Stefano",
+        "D'Oro, Salvatore",
+        "Polese, Michele",
+        "Melodia, Tommaso"
+      ],
+      "date": [
+        "2024/09/24"
+      ],
+      "latest_version": 1,
+      "response_sha256": "ee3563a440a8fd09467f980620bb3121be97573fe22a232c85e3319d95736cd2"
+    },
+    {
+      "arxiv_id": "2207.12362",
+      "url": "https://arxiv.org/abs/2207.12362",
+      "checked_utc": "2026-10-06T17:03:11.250002+00:00",
+      "status": "VERIFIED_METADATA",
+      "title": "OpenRAN Gym: AI/ML Development, Data Collection, and Testing for O-RAN on PAWR Platforms",
+      "authors": [
+        "Bonati, Leonardo",
+        "Polese, Michele",
+        "D'Oro, Salvatore",
+        "Basagni, Stefano",
+        "Melodia, Tommaso"
+      ],
+      "date": [
+        "2022/07/25"
+      ],
+      "latest_version": 3,
+      "response_sha256": "ba00c81b779d15257b629ea6a6e392ad64453f9962ac3ac9ae0e9498a909f036"
+    }
+  ],
+  "scope": "Bibliographic metadata verified against primary arXiv pages; this does not independently validate every claim in the authoritative plan. No abstracts/full texts redistributed."
+}

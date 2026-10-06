@@ -50,6 +50,12 @@ OpenRAN Gym/Colosseum. Source links and the original research bibliography are
 in `phase1_benchmark_plan.md`; the final manuscript requires author review of
 the precise related-work and contribution claims.
 
+The primary-source bibliography is pinned in
+`external_source/references.bib`, with retrieval/version records in
+`external_source/literature_metadata.json`. `literature_notes.md` distinguishes
+checked metadata and source scope from quantitative claims still requiring
+author verification, and records the current TNSM format guidance.
+
 ## 3. Benchmark design
 
 ![Three-level evaluation pipeline](figures/benchmark_pipeline.png)
