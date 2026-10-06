@@ -141,10 +141,11 @@ def public_controls(level,wait):
 
 def stress(wait):
     wait_dataset(1,wait)
+    available=','.join(k for k,s in registry().items() if Path(s.get('path','missing')).is_file())
     for split in ('prevalence','borderline','combined'):
         run('scripts/phase1_stress.py','--split',split,'--workers','4')
         run('scripts/phase1_evaluate.py','--level','1','--data',f'data/phase1/l1_stress_{split}.jsonl',
-            '--out-dir',f'results/phase1/stress_{split}','--models',CORE)
+            '--out-dir',f'results/phase1/stress_{split}','--models',available)
         run('scripts/phase1_analyze_stress.py','--split',split)
 
 
