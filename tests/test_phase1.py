@@ -229,3 +229,17 @@ class L2StratumInventoryTests(unittest.TestCase):
         self.assertNotIn(('congestion','embb_delivery'),report['structural_zeros'])
         self.assertIn(('congestion','sinr_coverage'),report['structural_zeros'])
         self.assertEqual(report['sparse_strata'][str(('congestion','embb_delivery'))],0)
+
+
+class SimulatorSourceVerificationTests(unittest.TestCase):
+    def test_rebuild_refuses_changed_source(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_build_sim import verify_sources
+        from oranllm.provenance import file_hash
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'source.cc';path.write_text('original')
+            manifest={'source_files':{'source.cc':file_hash(path)}}
+            verify_sources(root,manifest)
+            path.write_text('changed')
+            with self.assertRaises(ValueError):
+                verify_sources(root,manifest)

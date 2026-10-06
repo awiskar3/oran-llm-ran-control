@@ -39,7 +39,11 @@ def l0():
 
 def simulator():
     source=Path('.phase1_runtime/ns-3-dev');patch=Path('reports/phase1/frozen_sources/nr_worktree.patch')
-    patch.write_text(subprocess.check_output(['git','-C',str(Path.home()/'projects/ns-3-dev/contrib/nr'),'diff'],text=True))
+    patch_text=subprocess.check_output(['git','-C',str(Path.home()/'projects/ns-3-dev/contrib/nr'),'diff'],text=True)
+    if patch.exists() and patch.read_text()!=patch_text:
+        raise ValueError('External NR diff changed; refusing to replace the frozen patch')
+    if not patch.exists():
+        patch.write_text(patch_text)
     changed=['helper/grid-scenario-helper.cc','helper/grid-scenario-helper.h','examples/cttc-nr-demo.cc']
     for name in changed:
         if file_hash(source/'contrib/nr'/name)!=file_hash(Path.home()/'projects/ns-3-dev/contrib/nr'/name):
