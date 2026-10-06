@@ -512,6 +512,10 @@ class FinalValidationTests(unittest.TestCase):
                 path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
             write([dict(id='a',success=False),dict(id='b',success=True)])
             verify_result(path,items,2)
+            write([dict(id='a',valid=False),dict(id='b',valid=True)])
+            verify_result(path,items,2,require_scoring=False)
+            with self.assertRaisesRegex(ValueError,'Unresolved execution error'):
+                verify_result(path,items,2)
             write([dict(id='a',success=False)]*2)
             with self.assertRaisesRegex(ValueError,'Incomplete/duplicate'):
                 verify_result(path,items,2)
@@ -579,3 +583,37 @@ class StressAnalysisTests(unittest.TestCase):
         self.assertEqual(result['micro_recall'],.75)
         with self.assertRaisesRegex(ValueError,'complete unique'):
             summarize(items,[answers[0]]*2,'combined','fixture')
+
+
+class ControlledIdentityTests(unittest.TestCase):
+    def test_only_declared_prompt_or_offload_changes_are_allowed(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_analyze_controls as controls
+        from oranllm.provenance import digest
+        items=[dict(id='a'),dict(id='b')];selected=items[:1]
+        fixture_prompt=lambda item,level,variant=0:f"{item['id']}-{variant}"
+        with tempfile.TemporaryDirectory() as directory,patch.object(controls,'prompt',side_effect=fixture_prompt):
+            a=Path(directory)/'main.jsonl';b=Path(directory)/'alternative.jsonl'
+            identity=dict(dataset_sha256=digest(items),prompt_sha256=digest(['a-0','b-0']),
+                seed=1234,artifact_sha256='fixed',serving={'ngl':'99','threads':6})
+            alternative={**identity,'dataset_sha256':digest(selected),'prompt_sha256':digest(['a-1'])}
+            a.write_text(''.join(json.dumps(dict(id=r['id'],pred='normal',raw='normal',correct=True))+'\n' for r in items))
+            b.write_text(json.dumps(dict(id='a',pred='coverage',raw='coverage',correct=False))+'\n')
+            def write():
+                for path,ident in ((a,identity),(b,alternative)):
+                    Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=ident,identity_sha256=digest(ident),host='fixture',machine='fixture')))
+            write()
+            result=controls.contrast(1,items,selected,a,b,'paraphrase1')
+            self.assertEqual(result['flips'],1)
+            self.assertEqual(result['n'],1)
+            alternative['seed']=999;write()
+            with self.assertRaisesRegex(ValueError,'Uncontrolled experiment identity'):
+                controls.contrast(1,items,selected,a,b,'paraphrase1')
+            alternative['seed']=1234;alternative['prompt_sha256']=digest(['a-0']);write()
+            with self.assertRaisesRegex(ValueError,'Expected CPU versus Metal'):
+                controls.contrast(1,items,selected,a,b,'CPU-vs-Metal')
+            alternative['serving']={'ngl':'0','threads':6};write()
+            self.assertEqual(controls.contrast(1,items,selected,a,b,'CPU-vs-Metal')['flip_rate'],1)
+            alternative['artifact_sha256']='different-weight';write()
+            with self.assertRaisesRegex(ValueError,'Uncontrolled experiment identity'):
+                controls.contrast(1,items,selected,a,b,'CPU-vs-Metal')
