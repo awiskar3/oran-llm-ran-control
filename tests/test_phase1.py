@@ -82,6 +82,18 @@ class ProviderTests(unittest.TestCase):
 
 
 class StatisticsEdgeTests(unittest.TestCase):
+    def test_constant_classification_has_undefined_kappa(self):
+        metrics=stats.classification_metrics(['a','a'],['a','a'],['a'])
+        self.assertIsNone(metrics['kappa'])
+        self.assertEqual(metrics['accuracy'],1)
+        self.assertEqual(metrics['balanced_accuracy'],1)
+
+    def test_classification_taxonomy_and_pairing_validation(self):
+        for truth,pred,labels in [([],[],['a']),(['a'],[],['a']),(['a'],['a'],[]),
+                                (['a'],['a'],['a','a']),(['unknown'],['a'],['a'])]:
+            with self.assertRaises(ValueError):
+                stats.classification_metrics(truth,pred,labels)
+
     def test_wilson_boundaries(self):
         import math
         self.assertTrue(math.isnan(stats.wilson(0,0)[0]))
