@@ -17,6 +17,16 @@ from phase1_controls import subset,load
 from level0_eval import parse_answer as parse_l0
 from level1_eval import parse_reply
 from level2_eval import parse_answer,score_row
+ROOT=Path(__file__).resolve().parents[1]
+
+
+def measurement_cache(tier,model):
+    # use_cache=False still writes a report in sim.run; isolate those fresh
+    # timings so they cannot replace hashed generation/scoring evidence.
+    namespace=ROOT/'data/phase1/sim_cache_task_latency'/tier/model
+    os.environ['SIM_CACHE_DIR']=str(namespace)
+    sim.CACHE_DIR=str(namespace)
+    return namespace
 
 
 def main():
@@ -38,6 +48,8 @@ def main():
     root.mkdir(parents=True,exist_ok=True)
     for key in args.models.split(','):
         path=root/f'{key}.jsonl';spec=specs[key]
+        if args.level==2:
+            measurement_cache(args.tier,key)
         with experiment_lock(path):
             bind(path,data,[prompt(t,args.level) for t in data],
                  {**spec,'measurement_source_sha256':file_hash(__file__),'measurement_tier':args.tier},
