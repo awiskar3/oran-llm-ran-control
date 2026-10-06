@@ -334,3 +334,17 @@ class HistoricalParserTableTests(unittest.TestCase):
             summarize(1,[record,record])
         with self.assertRaises(ValueError):
             summarize(2,[record])
+
+
+class EfficiencyIsolationTests(unittest.TestCase):
+    def test_incomplete_or_competing_runs_fail_before_measurement(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_execute as driver
+        with patch.object(driver.Path,'is_file',return_value=True),patch.object(driver,'active_experiment_workers',return_value=[123]):
+            with self.assertRaisesRegex(RuntimeError,'active workers'):
+                driver.wait_for_isolation(False)
+        with patch.object(driver.Path,'is_file',return_value=False),patch.object(driver,'active_experiment_workers',return_value=[]):
+            with self.assertRaisesRegex(RuntimeError,'prerequisites incomplete'):
+                driver.wait_for_isolation(False)
+        with patch.object(driver.Path,'is_file',return_value=True),patch.object(driver,'active_experiment_workers',return_value=[]):
+            driver.wait_for_isolation(False)

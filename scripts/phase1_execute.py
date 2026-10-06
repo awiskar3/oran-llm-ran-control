@@ -149,6 +149,42 @@ def stress(wait):
         run('scripts/phase1_analyze_stress.py','--split',split)
 
 
+
+def active_experiment_workers():
+    import psutil
+    names=('phase1_generate_l1.py','level2_generate.py','phase1_stress.py',
+           'phase1_evaluate.py','phase1_task_latency.py','phase1_efficiency.py',
+           'llama-server','ns3.48-oran-kpm')
+    workers=[]
+    for process in psutil.process_iter(['pid','cmdline']):
+        if process.pid==os.getpid():
+            continue
+        command=' '.join(process.info['cmdline'] or [])
+        if not any(name in command for name in names):
+            continue
+        try:
+            if Path(process.cwd()).resolve()==ROOT:
+                workers.append(process.pid)
+        except (psutil.NoSuchProcess,psutil.AccessDenied):
+            continue
+    return workers
+
+
+def wait_for_isolation(wait):
+    prerequisites=('generate-l1','evaluate-l0','public-l0','evaluate-l1','public-l1',
+                   'controls-l1','evaluate-l2','public-l2','controls-l2','stress')
+    while True:
+        missing=[stage for stage in prerequisites if not
+                 (ROOT/'reports/phase1/runtime'/f'{stage}.complete.json').is_file()]
+        workers=active_experiment_workers()
+        if not missing and not workers:
+            return
+        if not wait:
+            raise RuntimeError(f'Isolated efficiency prerequisites incomplete: {missing}; active workers {workers}')
+        print(f'WAIT isolated efficiency; unfinished stages={missing}; worker PIDs={workers}',flush=True)
+        time.sleep(30)
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--stage',required=True,choices=(
         'generate-l1','evaluate-l0','evaluate-l1','evaluate-l2','controls-l1','controls-l2','public-l0','public-l1','public-l2','stress','efficiency','manifest','template-probe','host-health','awake-guard'))
@@ -180,7 +216,8 @@ def main():
         elif args.stage=='awake-guard':
             run('scripts/phase1_awake_guard.py')
         else:
-            # Run only when experiment workers have been quiesced by the caller.
+            # Fail safely or wait: competing simulations invalidate this tier.
+            wait_for_isolation(args.wait)
             available=','.join(k for k,s in registry().items() if Path(s.get('path','missing')).is_file())
             for tier,ngl in [('Apple-Metal-single-stream',99),('Apple-CPU-single-stream',0)]:
                 run('scripts/phase1_efficiency.py','--models',available,'--tier',tier,ngl=ngl)
@@ -188,6 +225,9 @@ def main():
                     if level:
                         wait_dataset(level,args.wait)
                     run('scripts/phase1_task_latency.py','--level',level,'--models',available,'--tier',tier,ngl=ngl)
+        if args.stage=='efficiency':
+            run('scripts/phase1_analyze_efficiency.py')
+            run('scripts/phase1_figures.py')
         manifest=ROOT/'reports/phase1/runtime'/f'{args.stage}.complete.json'
         manifest.write_text(json.dumps(dict(stage=args.stage,finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                                           driver_sha256=DRIVER_HASH),indent=2))
