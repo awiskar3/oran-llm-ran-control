@@ -1,0 +1,367 @@
+{
+  "models": [
+    {
+      "level": 1,
+      "model": "gemma2-2b-oransight",
+      "n": 200,
+      "asrun_rate": 0.12,
+      "parser_v2_rate": 0.12,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "gemma2-2b-tele",
+      "n": 200,
+      "asrun_rate": 0.095,
+      "parser_v2_rate": 0.14,
+      "paired_rate_change": 0.045,
+      "changed_answers": 125,
+      "changed_answer_rate": 0.625,
+      "changed_answer_ci95": [
+        0.5561417515728713,
+        0.6891467469475485
+      ]
+    },
+    {
+      "level": 1,
+      "model": "gemma2-2b",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "llama3.1-8b-oransight",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "llama3.1-8b",
+      "n": 200,
+      "asrun_rate": 0.14,
+      "parser_v2_rate": 0.14,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "llama3.2-1b-tele",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "llama3.2-1b",
+      "n": 200,
+      "asrun_rate": 0.12,
+      "parser_v2_rate": 0.12,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "phi3.5-mini-oransight",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "phi3.5-mini",
+      "n": 200,
+      "asrun_rate": 0.235,
+      "parser_v2_rate": 0.215,
+      "paired_rate_change": -0.02,
+      "changed_answers": 16,
+      "changed_answer_rate": 0.08,
+      "changed_answer_ci95": [
+        0.049840155176266415,
+        0.12599048979512315
+      ]
+    },
+    {
+      "level": 1,
+      "model": "qwen2.5-7b-oransight",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "qwen2.5-7b",
+      "n": 200,
+      "asrun_rate": 0.275,
+      "parser_v2_rate": 0.275,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 1,
+      "model": "qwen3-4b",
+      "n": 200,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.018846005918320894
+      ]
+    },
+    {
+      "level": 2,
+      "model": "gemma2-2b-oransight",
+      "n": 60,
+      "asrun_rate": 0.18333333333333332,
+      "parser_v2_rate": 0.18333333333333332,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "gemma2-2b-tele",
+      "n": 60,
+      "asrun_rate": 0.06666666666666667,
+      "parser_v2_rate": 0.06666666666666667,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "gemma2-2b",
+      "n": 60,
+      "asrun_rate": 0.2,
+      "parser_v2_rate": 0.2,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "llama3.1-8b-oransight",
+      "n": 60,
+      "asrun_rate": 0.0,
+      "parser_v2_rate": 0.03333333333333333,
+      "paired_rate_change": 0.03333333333333333,
+      "changed_answers": 16,
+      "changed_answer_rate": 0.26666666666666666,
+      "changed_answer_ci95": [
+        0.17132496487078855,
+        0.39008953601891344
+      ]
+    },
+    {
+      "level": 2,
+      "model": "llama3.1-8b",
+      "n": 60,
+      "asrun_rate": 0.06666666666666667,
+      "parser_v2_rate": 0.08333333333333333,
+      "paired_rate_change": 0.016666666666666666,
+      "changed_answers": 9,
+      "changed_answer_rate": 0.15,
+      "changed_answer_ci95": [
+        0.08097349242295687,
+        0.26114825891159615
+      ]
+    },
+    {
+      "level": 2,
+      "model": "llama3.2-1b-tele",
+      "n": 60,
+      "asrun_rate": 0.0,
+      "parser_v2_rate": 0.0,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "llama3.2-1b",
+      "n": 60,
+      "asrun_rate": 0.0,
+      "parser_v2_rate": 0.0,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "phi3.5-mini-oransight",
+      "n": 60,
+      "asrun_rate": 0.0,
+      "parser_v2_rate": 0.06666666666666667,
+      "paired_rate_change": 0.06666666666666667,
+      "changed_answers": 18,
+      "changed_answer_rate": 0.3,
+      "changed_answer_ci95": [
+        0.19898010252726894,
+        0.4250894696639042
+      ]
+    },
+    {
+      "level": 2,
+      "model": "phi3.5-mini",
+      "n": 60,
+      "asrun_rate": 0.16666666666666666,
+      "parser_v2_rate": 0.1,
+      "paired_rate_change": -0.06666666666666667,
+      "changed_answers": 25,
+      "changed_answer_rate": 0.4166666666666667,
+      "changed_answer_ci95": [
+        0.30064086487871833,
+        0.5427214568676039
+      ]
+    },
+    {
+      "level": 2,
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "asrun_rate": 0.11666666666666667,
+      "parser_v2_rate": 0.11666666666666667,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "asrun_rate": 0.26666666666666666,
+      "parser_v2_rate": 0.26666666666666666,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    },
+    {
+      "level": 2,
+      "model": "qwen3-4b",
+      "n": 60,
+      "asrun_rate": 0.18333333333333332,
+      "parser_v2_rate": 0.18333333333333332,
+      "paired_rate_change": 0.0,
+      "changed_answers": 0,
+      "changed_answer_rate": 0.0,
+      "changed_answer_ci95": [
+        0.0,
+        0.060173930477932895
+      ]
+    }
+  ],
+  "source_sha256": {
+    "results/level1/gemma2-2b-oransight.jsonl": "bceeb6a28ea2e060e73c3122f6e5ca1cae4524f93185b1ee4ccbd42a99325830",
+    "results/level1/gemma2-2b-tele.jsonl": "0bbdf772e216bccf2c99bc47a596cc5c20570a84568400f680669c8720e2d1b2",
+    "results/level1/gemma2-2b.jsonl": "8513114da06ebf0845430db001f15f8663232f57417637318d41937cefe6ca0a",
+    "results/level1/llama3.1-8b-oransight.jsonl": "96b3338c7d17ad7761acb09964edfc3b30cf17a77427563032624ae3d1e7e245",
+    "results/level1/llama3.1-8b.jsonl": "c950f25d7612dcc90d9b129e9c71af8e61b25f520a91ae8ae3c482b31d40a6f7",
+    "results/level1/llama3.2-1b-tele.jsonl": "5f86875fb218ea74bf445a7b168fbb01c548de8e51904d7cc2e213a70e084d1a",
+    "results/level1/llama3.2-1b.jsonl": "61f01e1b5b7130f101b3325345fae69165d20bed99ae84861a34c10c35f245c2",
+    "results/level1/phi3.5-mini-oransight.jsonl": "c613ea6801733eb48f0e4ab8f4faa43b7ccefa664cd3f33db96191a3c31b24f4",
+    "results/level1/phi3.5-mini.jsonl": "4eed35f36a7149ddaf1e5ebfef1465f20035e453f7e6fa16e2eb18253e9ac40e",
+    "results/level1/qwen2.5-7b-oransight.jsonl": "ed990f2e21bcd22694bef9631b796af5bc8dc9de8e11282129cad52bb0e43fe4",
+    "results/level1/qwen2.5-7b.jsonl": "fa08520ca90279a07613a73ab4951658370e771219c9c5cf5a36eddc42e1fdb4",
+    "results/level1/qwen3-4b.jsonl": "b4ad2ad62e46f7e6383078704a9defb88fa1da7101ae394b8589f7ed74c69f96",
+    "results/level2/gemma2-2b-oransight.jsonl": "8aef09e06cde736b97b3352b17708e73af2f7915966bd46e9a07248f83ea29bb",
+    "results/level2/gemma2-2b-tele.jsonl": "dd49fb957546acb8b5c8e148e85ec629dafceff6efb2df44d645244de11179f1",
+    "results/level2/gemma2-2b.jsonl": "b6b99b894c047e78138d3346f1a22440ea7321487d3620b68f59a9b152629ebe",
+    "results/level2/llama3.1-8b-oransight.jsonl": "5634b6e01e53905ff366ed800b7bc1b8090e94d54ebc9b3e9b7239d34a9913b4",
+    "results/level2/llama3.1-8b.jsonl": "df64fc3479104f68e33df97bea1356e70333791a359285ec38133a3d94da1535",
+    "results/level2/llama3.2-1b-tele.jsonl": "39cef1d8c42ff03b1b0bfd8f84e82323d14594f79217842d45bf7ef2b2195dab",
+    "results/level2/llama3.2-1b.jsonl": "8d4891d945df668eb6261b6ef3a77e7d6327082c5ff5d1726a88026732e7a4b4",
+    "results/level2/phi3.5-mini-oransight.jsonl": "98715ebe45e8816d73f9e0b90822d6709a64d5234ce7ad6b4fe619f59a6830da",
+    "results/level2/phi3.5-mini.jsonl": "23d2ce82ce11a78f9af9699ca93177bc5192a1fce606ca2d148cc36657e59001",
+    "results/level2/qwen2.5-7b-oransight.jsonl": "a8e402f3d8e60f482534fe97cc77eac53cbbebe0696d287af86297a0eea0e262",
+    "results/level2/qwen2.5-7b.jsonl": "d9d63dc494d2a339b7ae34d87a0638b1a955b6cf3de7d7888ee701bb7460aff9",
+    "results/level2/qwen3-4b.jsonl": "3258c836eeefd54d716aaca8452171b882da90b51ea22e50e5e7ee359825ce4d"
+  },
+  "note": "Frozen historical v1 answers and stored scoring; no new inference or simulation. Not Phase 1 v2 dataset accuracy."
+}

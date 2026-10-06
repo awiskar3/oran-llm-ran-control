@@ -320,3 +320,17 @@ class StressBoundaryTests(unittest.TestCase):
         self.assertIsNone(found)
         self.assertIsNone(report)
         self.assertEqual(len(history),3)
+
+
+class HistoricalParserTableTests(unittest.TestCase):
+    def test_retained_scores_and_duplicate_rejection(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_parser_sensitivity import summarize
+        record=dict(id='one',asrun_correct=False,correct=True,asrun_pred=None,pred='normal',parser=2)
+        row=summarize(1,[record])
+        self.assertEqual(row['paired_rate_change'],1)
+        self.assertEqual(row['changed_answers'],1)
+        with self.assertRaises(ValueError):
+            summarize(1,[record,record])
+        with self.assertRaises(ValueError):
+            summarize(2,[record])
