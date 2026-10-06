@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Uniform v2 evaluator for local and vendor configurations, safe repeats."""
+import argparse
+import json
+import sys
+from pathlib import Path
+import yaml
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from oranllm.llm import LocalModel,load_registry
+from oranllm.providers import ProviderModel
+from oranllm.provenance import bind
+from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT
+from level2_eval import build_prompt as l2_prompt,parse_answer,MAX_TOKENS,simulate
+
+# Names disclose proxy semantics instead of claiming encoded standards compliance.
+ALIASES={'SINR(dB)':'L1M.RS-SINR-proxy(dB)', 'Thp(Mbps)':'DRB.UEThpDl-proxy(Mbps)',
+         'Delay(ms)':'DRB.RlcSduDelayDl-proxy(ms)'}
+
+
+def prompt(item,level,variant=0):
+    p=(l1_prompt if level==1 else l2_prompt)(item)
+    for old,new in ALIASES.items():
+        p=p.replace(old,new)
+    p+='\nMeasurement names are proxies: throughput, delay, loss and jitter are end-to-end flow statistics; this is a static KPM-like snapshot.'
+    if variant==1:
+        p+='\nReview all measurements before returning the requested answer.'
+    elif variant==2:
+        p+='\nBase your answer on the measured symptoms and the stated task definitions.'
+    return p
+
+
+def registry():
+    r=load_registry()
+    p=Path('configs/phase1_controls.yaml')
+    if p.exists():
+        for key,spec in yaml.safe_load(p.read_text())['models'].items():
+            r[key]={**spec,'key':key}
+            if spec.get('path'):
+                r[key]['path']=str(Path(spec['path']).expanduser())
+    return r
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--level',type=int,choices=(1,2),required=True)
+    ap.add_argument('--data',required=True)
+    ap.add_argument('--out-dir',required=True)
+    ap.add_argument('--models',required=True)
+    ap.add_argument('--variant',type=int,default=0,choices=(0,1,2))
+    ap.add_argument('--workers',type=int,default=6)
+    ap.add_argument('--simulate',action='store_true')
+    args=ap.parse_args()
+    items=[json.loads(s) for s in Path(args.data).read_text().splitlines()]
+    if not items or len({i['id'] for i in items}) != len(items):
+        raise ValueError('nonempty unique dataset required')
+    specs=registry()
+    out=Path(args.out_dir); out.mkdir(parents=True,exist_ok=True)
+    budget=MAX_TOKENS_DIRECT if args.level==1 else MAX_TOKENS
+    prompts=[prompt(t,args.level,args.variant) for t in items]
+    for key in args.models.split(','):
+        spec=specs[key]
+        path=out/f'{key}.jsonl'
+        bind(path,items,prompts,spec,2,budget,8192)
+        previous=[json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
+        if len({r['id'] for r in previous}) != len(previous):
+            raise ValueError('duplicate answers')
+        done={r['id'] for r in previous}
+        if done-set(t['id'] for t in items):
+            raise ValueError('foreign answers')
+        todo=[(t,p) for t,p in zip(items,prompts) if t['id'] not in done]
+        print(f'{key}: {len(done)} complete; {len(todo)} remaining',flush=True)
+        if todo:
+            cls=ProviderModel if 'provider' in spec else LocalModel
+            with cls(spec,ctx=8192) as model, path.open('a') as f:
+                for n,(item,p) in enumerate(todo,1):
+                    reply=model.chat(p,max_tokens=budget)
+                    if reply.get('error'):
+                        raise RuntimeError(f'{key}: transport/model failure: {reply["error"]}')
+                    if args.level==1:
+                        pred,how=parse_reply(reply['text'])
+                        row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
+                    else:
+                        row=dict(id=item['id'],**parse_answer(reply['text'],item))
+                    row.update(raw=reply.pop('text'),**reply,parser=2,max_tokens=budget,prompt_variant=args.variant)
+                    f.write(json.dumps(row)+'\n'); f.flush()
+                    if n%25==0:
+                        print(f'{key}: {n}/{len(todo)}',flush=True)
+        if args.level==2 and args.simulate:
+            simulate(str(path),items,args.workers)
+
+
+if __name__=='__main__':
+    main()

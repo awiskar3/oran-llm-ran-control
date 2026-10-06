@@ -1,0 +1,15 @@
+{
+  "identity": {
+    "per_env": 60,
+    "n_random": 30,
+    "max_seed": 500,
+    "envs": "congestion,coverage,interference,slice_imbalance",
+    "simulator": "ebd6d659c373de86b0008f3e41d6389fd34318f93e267bb363a16789b22fc7e1",
+    "sources": {
+      "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/src/level2_generate.py": "f8b872d6e1587524c6ee0fc01603a7071761db0c9047efe3362c42c7e2a24f80",
+      "src/oranllm/intents.py": "42c75ed774d4e55121a39c0926eee5bbf37e47fa477d8cb5eb49e7c46fc2d299",
+      "src/oranllm/scenarios.py": "ede228800fa4017d551782173bba4acc82a384be75b5b6261a15b29212e30a67"
+    }
+  },
+  "git_commit": "a2acf8cedd2619105357f649687d352ee0464fb1"
+}

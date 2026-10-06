@@ -1,0 +1,15 @@
+# Public controls stored within this worktree. No inference results are implied.
+models:
+  qwen3-4b-thinking:
+    family: general
+    repo: Qwen/Qwen3-4B-GGUF
+    file: Qwen3-4B-Q4_K_M.gguf
+    path: ~/llm/models/Qwen3-4B-Q4_K_M.gguf
+    no_think: false
+    configuration: thinking-enabled-fixed-budget
+  qwen3-8b:
+    family: general
+    repo: Qwen/Qwen3-8B-GGUF
+    file: Qwen3-8B-Q4_K_M.gguf
+    path: data/phase1/models/Qwen3-8B-Q4_K_M.gguf
+    no_think: true

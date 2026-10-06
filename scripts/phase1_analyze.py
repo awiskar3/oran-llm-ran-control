@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Rebuild Phase 1 tables from identified final data; mark partial runs explicitly."""
+import argparse
+import json
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from oranllm import stats
+from oranllm.llm import load_registry
+from oranllm.provenance import digest
+from level1_eval import tree_baseline
+
+
+def load(path):
+    return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
+
+
+def analyze(level, data, directory, out):
+    items=load(data)
+    idkey='qid' if level==0 else 'id'
+    ids=[t[idkey] for t in items]
+    if len(set(ids)) != len(ids):
+        raise ValueError('duplicate dataset IDs')
+    lookup={t[idkey]:t for t in items}
+    strata={t[idkey]:str(t['difficulty'] if level==0 else
+                        (t['label'],t['scenario']['gNbNum']) if level==1 else
+                        (t['env_type'],t['intent']['family'])) for t in items}
+    refs={}
+    floor=.25 if level==0 else .2
+    ceiling=1.
+    if level==1:
+        for name,features in [('decision_tree',None),('cell_count',['n_cells']),('ue_count',['n_ues']),
+                              ('count_joint',['n_cells','n_ues'])]:
+            df=tree_baseline(items) if features is None else tree_baseline(items,features)
+            refs[name]=stats.classification_metrics(df.label.tolist(),df.pred.tolist(),list(dict.fromkeys(t['label'] for t in items)))
+        ceiling=refs['decision_tree']['balanced_accuracy']
+    if level==2:
+        random=np.array([np.mean([c.get('success',False) for c in t['candidates']]) for t in items])
+        floor=float(random.mean())
+        refs['random_candidate']=dict(success=floor,ci95=stats.stratified_bootstrap(random,[strata[i] for i in ids]))
+        ceiling=np.mean([any(c.get('success',False) for c in t['candidates']) for t in items])
+        refs['oracle_feasible_ceiling']=float(ceiling)
+    models={}
+    rows=[]
+    perstratum=[]
+    registry=load_registry()
+    for path in sorted(Path(directory).glob('*.jsonl')):
+        meta=Path(str(path)+'.meta.json')
+        if not meta.exists():
+            raise ValueError(f'unidentified results: {path}')
+        identity=json.loads(meta.read_text())
+        if identity['identity']['dataset_sha256'] != digest(items):
+            raise ValueError(f'incompatible results: {path}')
+        records=load(path)
+        if len({r[idkey] for r in records})!=len(records):
+            raise ValueError('duplicate answer IDs')
+        byid={r[idkey]:r for r in records}
+        extra=set(byid)-set(ids)
+        if extra:
+            raise ValueError('foreign answer IDs')
+        selected=[i for i in ids if i in byid and (level!=2 or 'success' in byid[i])]
+        if not selected:
+            continue
+        rs=[byid[i] for i in selected]
+        correct=[bool(r.get('success' if level==2 else 'correct',False)) for r in rs]
+        models[path.stem]={i:r for i,r in zip(selected,rs)}
+        lo,hi=stats.wilson(sum(correct),len(correct))
+        row=dict(model=path.stem,n=len(rs),expected_n=len(ids),complete=len(rs)==len(ids),
+                 success_or_accuracy=float(np.mean(correct)),wilson_low=lo,wilson_high=hi,
+                 invalid=float(np.mean([not r.get('valid',r.get('pred') is not None) for r in rs])),
+                 cut_off=float(np.mean([r.get('finish_reason')=='length' for r in rs])),
+                 inference_request_s=float(np.mean([r['latency_s'] for r in rs])),
+                 output_tokens=float(np.mean([r.get('completion_tokens') or 0 for r in rs])),
+                 tier='Apple-Metal-single-stream',timing_semantics='request latency; excludes L2 simulation')
+        metric=np.mean(correct)
+        interval=(lo,hi)
+        if level==1:
+            labels=list(dict.fromkeys(t['label'] for t in items))
+            truth=[lookup[i]['label'] for i in selected]
+            pred=[r.get('pred') for r in rs]
+            row.update(stats.classification_metrics(truth,pred,labels))
+            intervals=stats.classification_bootstrap(truth,pred,labels,[strata[i] for i in selected])
+            row.update({f'{k}_ci95':v for k,v in intervals.items()})
+            metric=row['balanced_accuracy']
+            interval=intervals['balanced_accuracy']
+            confusion=pd.crosstab(pd.Series(truth,name='truth'),pd.Series([p or 'INVALID' for p in pred],name='prediction'))
+            confusion.to_csv(out/f'l1_confusion_{path.stem}.csv')
+        if level==2:
+            row.update(gain=float(np.mean([r['gain'] for r in rs])),
+                       robust=float(np.mean([r.get('robust',False) for r in rs])),
+                       harmed=float(np.mean([bool(r.get('harm')) for r in rs])),
+                       copies_example=float(np.mean([r.get('copies_example',False) for r in rs])))
+            row['gain_ci95']=stats.stratified_bootstrap([r['gain'] for r in rs],[strata[i] for i in selected])
+        row.update(headroom=(metric-floor)/(ceiling-floor) if ceiling>floor else None,
+                   headroom_ci95=[(v-floor)/(ceiling-floor) for v in interval] if ceiling>floor else None,
+                   floor=float(floor),ceiling=float(ceiling))
+        rows.append(row)
+        for s in sorted(set(strata[i] for i in selected)):
+            outcomes=[correct[j] for j,i in enumerate(selected) if strata[i]==s]
+            ci=stats.wilson(sum(outcomes),len(outcomes))
+            perstratum.append(dict(model=path.stem,stratum=s,n=len(outcomes),rate=float(np.mean(outcomes)),ci_low=ci[0],ci_high=ci[1]))
+    pairs=[]
+    for ft,spec in registry.items():
+        base=spec.get('base')
+        if ft not in models or base not in models:
+            continue
+        common=[i for i in ids if i in models[ft] and i in models[base]]
+        a=[bool(models[base][i].get('success' if level==2 else 'correct')) for i in common]
+        b=[bool(models[ft][i].get('success' if level==2 else 'correct')) for i in common]
+        p,n01,n10=stats.mcnemar_p(a,b)
+        diff=np.asarray(b,dtype=float)-np.asarray(a,dtype=float)
+        pair=dict(ft=ft,base=base,n=len(common),complete=len(common)==len(ids),delta=float(diff.mean()),
+                  ft_only=n01,base_only=n10,p=p,paired_credible_ci95=stats.paired_bayes(a,b),
+                  stratified_bootstrap_ci95=stats.stratified_bootstrap(diff,[strata[i] for i in common]),
+                  mde_unadjusted=stats.mde(len(common),(n01+n10)/len(common)),
+                  mde_six_pair=stats.mde(len(common),(n01+n10)/len(common),6))
+        if level==2:
+            gain=[models[ft][i]['gain']-models[base][i]['gain'] for i in common]
+            pair.update(gain_delta=float(np.mean(gain)),gain_difference_ci95=stats.stratified_bootstrap(gain,[strata[i] for i in common]))
+        pairs.append(pair)
+    # Fixed preregistered six-pair family, including unavailable comparisons at p=1.
+    adjusted=stats.holm([p['p'] for p in pairs]+[1.]*(6-len(pairs)))
+    for p,q in zip(pairs,adjusted):
+        p['holm_p']=q
+    pd.DataFrame(rows).to_csv(out/f'l{level}_models.csv',index=False)
+    pd.DataFrame(pairs).to_csv(out/f'l{level}_pairs.csv',index=False)
+    pd.DataFrame(perstratum).to_csv(out/f'l{level}_strata.csv',index=False)
+    result=dict(dataset_sha256=digest(items),n=len(items),references=refs,models=rows,pairs=pairs,
+                bootstrap_replicates=10000,seed=1234,
+                interpretation='Non-significance is not equivalence. MDE is a planning approximation.',
+                paired_interval='Jeffreys Dirichlet posterior equal-tail 95% credible interval')
+    (out/f'l{level}_analysis.json').write_text(json.dumps(result,indent=2))
+    (out/f'l{level}_summary.md').write_text(f'# Phase 1 L{level}\n\n'+pd.DataFrame(rows).to_markdown(index=False)+'\n\n'+pd.DataFrame(pairs).to_markdown(index=False)+'\n\n'+result['interpretation']+'\n')
+
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--level',type=int,choices=(0,1,2),required=True)
+    ap.add_argument('--data',required=True)
+    ap.add_argument('--results',required=True)
+    ap.add_argument('--out',default='reports/phase1')
+    args=ap.parse_args()
+    out=Path(args.out); out.mkdir(parents=True,exist_ok=True)
+    analyze(args.level,args.data,args.results,out)
+
+
+if __name__=='__main__':
+    main()

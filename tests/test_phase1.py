@@ -46,3 +46,23 @@ class Phase1Tests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ProviderTests(unittest.TestCase):
+    def test_missing_credentials(self):
+        from oranllm.providers import ProviderModel
+        with patch.dict('os.environ', {}, clear=True), self.assertRaises(RuntimeError):
+            ProviderModel(dict(key='mock',provider='openai',credential_env='TEST_KEY',model_id='pinned')).__enter__()
+
+    def test_vendor_response(self):
+        from oranllm.providers import ProviderModel
+        from unittest.mock import Mock
+        cases=[('openai',dict(choices=[dict(message=dict(content='normal'),finish_reason='stop')],usage=dict(prompt_tokens=4,completion_tokens=1))),
+               ('anthropic',dict(content=[dict(type='text',text='normal')],usage=dict(input_tokens=4,output_tokens=1))),
+               ('google',dict(candidates=[dict(content=dict(parts=[dict(text='normal')]))],usageMetadata=dict(promptTokenCount=4,candidatesTokenCount=1)))]
+        for vendor,response in cases:
+            mock=Mock(); mock.json.return_value=response
+            with patch.dict('os.environ',{'TEST_KEY':'secret'}), patch('oranllm.providers.requests.post',return_value=mock):
+                m=ProviderModel(dict(key='mock',provider=vendor,credential_env='TEST_KEY',model_id='pinned'))
+                self.assertEqual(m.chat('prompt')['text'],'normal')
+                self.assertEqual(m.chat('prompt')['completion_tokens'],1)

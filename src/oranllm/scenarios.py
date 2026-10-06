@@ -113,19 +113,20 @@ def sample_v2(label, seed, cells, load_bin, traffic_mix, severity):
     """
     p = sample(label, seed)
     ues = (4, 8, 12)[load_bin]
-    p.update(gNbNum=cells, ueNumPergNb=ues, ueSpeed=0,
+    p.update(gNbNum=cells, ueNumPergNb=ues, ueSpeed=0, urllcShare=(.25,.75)[traffic_mix],
              packetSizeUll=(100, 200)[traffic_mix],
              packetSizeBe=(1252, 626)[traffic_mix])
     # Two independent offered-load mixes, crossed with every root cause.
     ull_mbps, be_mbps = ((30, 100), (45, 80))[traffic_mix]
-    p.update(lambdaUll=round(ull_mbps * 1e6 / (ues / 2 * p['packetSizeUll'] * 8)),
-             lambdaBe=round(be_mbps * 1e6 / (ues / 2 * p['packetSizeBe'] * 8)))
+    n_ull = round(ues * p['urllcShare'])
+    p.update(lambdaUll=round(ull_mbps * 1e6 / (n_ull * p['packetSizeUll'] * 8)),
+             lambdaBe=round(be_mbps * 1e6 / ((ues - n_ull) * p['packetSizeBe'] * 8)))
     if label == 'normal':
-        p.update(bandwidthBand1=40e6, bandwidthBand2=80e6,
-                 numerologyBwp1=2, numerologyBwp2=1, totalTxPower=43,
-                 ueDistance=8, ueAreaSize=10)
+        p.update(bandwidthBand1=20e6, bandwidthBand2=100e6,
+                 numerologyBwp1=1, numerologyBwp2=1, totalTxPower=46,
+                 ueDistance=3, ueAreaSize=2, interSiteDistance=300)
     elif label == 'congestion':
-        p.update(bandwidthBand1=(20e6, 10e6)[severity], bandwidthBand2=(20e6, 10e6)[severity],
+        p.update(bandwidthBand1=(10e6, 5e6)[severity], bandwidthBand2=(10e6, 5e6)[severity],
                  numerologyBwp1=1, numerologyBwp2=1)
     elif label == 'coverage':
         p.update(totalTxPower=(24, 20)[severity], ueDistance=(160, 190)[severity])
@@ -135,8 +136,8 @@ def sample_v2(label, seed, cells, load_bin, traffic_mix, severity):
         # Both slices have the same offered traffic as all other classes.
         starved = 'urllc' if seed % 2 else 'embb'
         p['_starved_slice'] = starved
-        p.update(bandwidthBand1=10e6 if starved == 'urllc' else 100e6,
-                 bandwidthBand2=100e6 if starved == 'urllc' else 10e6,
+        p.update(bandwidthBand1=(10e6, 5e6)[severity] if starved == 'urllc' else 100e6,
+                 bandwidthBand2=100e6 if starved == 'urllc' else (10e6, 5e6)[severity],
                  numerologyBwp1=1, numerologyBwp2=1)
     p.update(_design='phase1-v2', _load_bin=load_bin, _traffic_mix=traffic_mix,
              _severity=severity)

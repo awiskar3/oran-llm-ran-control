@@ -25,6 +25,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from oranllm.provenance import digest, file_hash, revision
 from oranllm import intents, kpm, scenarios, sim  # noqa: E402
 
 ENV_TYPES = ["congestion", "coverage", "interference", "slice_imbalance"]
@@ -134,7 +135,7 @@ def shift_start(env, ms):
     return {**env, "appStartTime": f"{t + ms}ms"}
 
 
-def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
+def choose_intent(task_id, env_type, starved, noop_report, cand, probes, counts=None):
     """Pick an intent the no-op robustly fails and some candidate robustly meets
     without harm, or None."""
     options = {}
@@ -151,16 +152,20 @@ def choose_intent(task_id, env_type, starved, noop_report, cand, probes):
     if not options:
         return None
     rng = random.Random(f"{task_id}-intent")
-    fam = rng.choice(sorted(options))
+    eligible = sorted(options)
+    if counts is not None:
+        minimum = min(counts.get((env_type, f), 0) for f in eligible)
+        eligible = [f for f in eligible if counts.get((env_type, f), 0) == minimum]
+    fam = rng.choice(eligible)
     return intents.make(fam, rng.choice(options[fam]))
 
 
-def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports, probes):
+def build_task(task_id, env_type, seed, starved, env, base, noop, cand_knobs, cand_reports, probes, counts=None):
     cand = [{"knobs": k, "report": None if "error" in r else r} for k, r in zip(cand_knobs, cand_reports)]
     probes = [p for p in probes if "error" not in p]
     if len(probes) < len(intents.NOISE_SHIFTS_MS):
         return None
-    it = choose_intent(task_id, env_type, starved, noop, cand, probes)
+    it = choose_intent(task_id, env_type, starved, noop, cand, probes, counts)
     if it is None:
         return None
     margin = intents.noise(it["family"], noop, probes)
@@ -208,14 +213,29 @@ def main():
     ap.add_argument("--workers", type=int, default=10)
     ap.add_argument("--envs", default=",".join(ENV_TYPES))
     ap.add_argument("--out", default="data/level2/tasks.jsonl")
+    ap.add_argument("--phase1", action="store_true", help="content-bound v2 generation and complete oracle checks")
     args = ap.parse_args()
     os.makedirs(os.path.dirname(args.out), exist_ok=True)
 
-    done_ids, have = set(), {}
+    if args.phase1:
+        identity = dict(per_env=args.per_env, n_random=args.n_random, max_seed=args.max_seed,
+                        envs=args.envs, simulator=file_hash(sim.binary()),
+                        sources={p: file_hash(p) for p in [__file__, "src/oranllm/intents.py", "src/oranllm/scenarios.py"]})
+        meta_path = args.out + ".generation.json"
+        if os.path.exists(meta_path):
+            if json.load(open(meta_path))["identity"] != identity:
+                raise ValueError("generation identity mismatch")
+        elif os.path.exists(args.out):
+            raise ValueError("unidentified generation")
+        with open(meta_path, "w") as f:
+            json.dump(dict(identity=identity, git_commit=revision()), f, indent=2)
+    done_ids, have, counts = set(), {}, {}
     if os.path.exists(args.out):
         for line in open(args.out):
             t = json.loads(line)
             done_ids.add(t["id"])
+            stratum = (t["env_type"], t["intent"]["family"])
+            counts[stratum] = counts.get(stratum, 0) + 1
             have[t["env_type"]] = have.get(t["env_type"], 0) + 1
     rejected_path = args.out + ".rejected"
     if os.path.exists(rejected_path):
@@ -240,6 +260,8 @@ def main():
                 envs.append((tid, s, p.get("_starved_slice"), env, knobs))
             noops = sim.run_many([{**e[3], **e[4]} for e in envs], workers=args.workers)
 
+            if args.phase1 and any("error" in r for r in noops):
+                raise RuntimeError("transient no-op failure; rerun safely")
             # drop environments that already meet every intent level they could get
             live = []
             for e, r in zip(envs, noops):
@@ -264,6 +286,8 @@ def main():
             print(f"[{time.time() - t0:.0f}s] {env_type}: {len(live)}/{len(batch)} envs degraded, "
                   f"{n_oracle} oracle + {len(flat) - n_oracle} noise sims", flush=True)
             reports = sim.run_many(flat, workers=args.workers)
+            if args.phase1 and any("error" in r for r in reports):
+                raise RuntimeError("incomplete oracle/noise simulations; rerun safely")
             n_sh = len(intents.NOISE_SHIFTS_MS)
             probe_reps = [reports[n_oracle + i * n_sh:n_oracle + (i + 1) * n_sh] for i in range(len(live))]
 
@@ -274,10 +298,14 @@ def main():
                 pos += len(cands)
                 if have.get(env_type, 0) >= args.per_env:
                     break
-                task = build_task(tid, env_type, s, starved, env, knobs, noop, cands, reps, probes)
+                task = build_task(tid, env_type, s, starved, env, knobs, noop, cands, reps, probes, counts if args.phase1 else None)
                 if task is None:
                     reject(rejected_path, tid, "no feasible intent")
                     continue
+                if args.phase1:
+                    task["generation"] = {"version": "phase1-l2-v2", "intent_selection": "least represented feasible family"}
+                    stratum = (env_type, task["intent"]["family"])
+                    counts[stratum] = counts.get(stratum, 0) + 1
                 with open(args.out, "a") as f:
                     f.write(json.dumps(task) + "\n")
                 have[env_type] = have.get(env_type, 0) + 1
@@ -286,6 +314,13 @@ def main():
                       f"best={o['best_value']:.3g}  margin={task['noise']['margin']:.3g}  "
                       f"meet {o['n_meet']}/{o['n_configs']}", flush=True)
         print(f"{env_type}: {have.get(env_type, 0)} tasks", flush=True)
+    if args.phase1:
+        missing = {e: args.per_env - have.get(e, 0) for e in args.envs.split(",") if have.get(e, 0) < args.per_env}
+        rows = [json.loads(s) for s in open(args.out)] if os.path.exists(args.out) else []
+        with open(args.out + ".validation.json", "w") as f:
+            json.dump(dict(n=len(rows), sha256=digest(rows), missing=missing, complete=not missing), f, indent=2)
+        if missing:
+            raise RuntimeError(f"incomplete L2 quotas: {missing}")
     print(f"done in {time.time() - t0:.0f}s: {have}")
 
 
