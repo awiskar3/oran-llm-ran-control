@@ -3,6 +3,8 @@
 import argparse
 import collections
 import json
+import math
+import itertools
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -24,7 +26,16 @@ def validate_l1(rows,expected=600):
     joint={label:collections.Counter(str(tuple(r['scenario'][f] for f in features)) for r in rows if r['label']==label) for label in scenarios.CLASSES}
     if any(c!=joint['normal'] for c in joint.values()):
         errors.append('joint nuisance imbalance')
+    factorial=collections.Counter(tuple(r['stratum']) for r in rows)
+    if expected==600:
+        required=collections.Counter({cell:5 for cell in itertools.product(scenarios.CLASSES,(2,3),range(3),range(2),range(2))})
+        if factorial!=required:
+            errors.append('incorrect factorial/severity quotas')
     for row in rows:
+        p=row['scenario']
+        design=[row['label'],p['gNbNum'],p['_load_bin'],p['_traffic_mix'],p['_severity']]
+        if row['stratum']!=design or p['ueNumPergNb']!=(4,8,12)[p['_load_bin']] or p['urllcShare']!=(.25,.75)[p['_traffic_mix']]:
+            errors.append('inconsistent recorded design: '+row['id'])
         summ=kpm.summary(row['report'])
         if not kpm.symptoms_match(row['label'],summ):
             errors.append('invisible label: '+row['id'])
@@ -35,7 +46,17 @@ def validate_l1(rows,expected=600):
         # composition separately; do not mistake intended topology for attachment.
         row.setdefault('_validation',{})['configured_urllc_ues_per_cell']=configured_per_cell
     return dict(errors=errors,nuisance_tables=tables,joint_nuisance_table=joint,class_counts=labels,
+                factorial_counts={str(k):v for k,v in factorial.items()},
                 note='Intended cell/slice composition is controlled; attachment-induced differences are diagnostic consequences.')
+
+
+def l2_stratum_inventory(strata):
+    supported={e:set(intents.families_for(e,'urllc'))|set(intents.families_for(e,'embb'))
+               for e in intents.FAMILIES_FOR_ENV}
+    return dict(structural_zeros=[(e,f) for e in supported for f in intents.FAMILIES if f not in supported[e]],
+                unobserved_supported_strata=[(e,f) for e in supported for f in sorted(supported[e]) if not strata[(e,f)]],
+                sparse_strata={str((e,f)):strata[(e,f)] for e in supported for f in sorted(supported[e]) if strata[(e,f)]<20},
+                structural_zero_definition='Disallowed by the prespecified environment/intent taxonomy; a missing supported stratum is not evidence of infeasibility.')
 
 
 def validate_l2(rows,expected=240):
@@ -47,15 +68,21 @@ def validate_l2(rows,expected=240):
         fam=row['intent']['family']
         if fam not in intents.families_for(row['env_type'],row['starved_slice']):
             errors.append('unsupported intent: '+row['id'])
-        if row['oracle']['n_errors'] or not any(c.get('robust') for c in row['candidates']):
+        if row['oracle']['n_errors'] or row['oracle']['n_configs']!=len(row['candidates']) or not any(
+                c.get('robust') and c.get('success') and not c.get('harm') for c in row['candidates']):
             errors.append('incomplete/infeasible oracle: '+row['id'])
+        if len(row['noise']['probe_values'])!=len(intents.NOISE_SHIFTS_MS) or row['noise']['shifts_ms']!=intents.NOISE_SHIFTS_MS:
+            errors.append('incomplete noise probes: '+row['id'])
+        if not math.isfinite(row['noise']['margin']) or row['noise']['margin']<=0:
+            errors.append('invalid noise margin: '+row['id'])
         if not intents.robust_fails(row['intent'],row['noop']['report'],row['noise']['margin']):
             errors.append('no-op not robustly degraded: '+row['id'])
         if any(sim.validate_knobs(c['knobs'],row['env']['gNbNum']) for c in row['candidates']):
             errors.append('invalid candidate controls: '+row['id'])
+    if len({r['env']['RngRun'] for r in rows})!=len(rows) or len({digest(r['env']) for r in rows})!=len(rows):
+        errors.append('duplicate environment/RNG run identity')
     return dict(errors=errors,strata={str(k):v for k,v in strata.items()},environment_counts=envs,
-                sparse_strata={str(k):v for k,v in strata.items() if v<20},
-                structural_zeros=[(e,f) for e in envs for f in intents.FAMILIES if (e,f) not in strata])
+                **l2_stratum_inventory(strata))
 
 
 def main():
