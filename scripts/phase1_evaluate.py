@@ -8,7 +8,7 @@ import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm.llm import LocalModel,load_registry
 from oranllm.providers import ProviderModel
-from oranllm.provenance import bind
+from oranllm.provenance import bind,experiment_lock
 from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT
 from level2_eval import build_prompt as l2_prompt,parse_answer,MAX_TOKENS,simulate
 
@@ -23,9 +23,15 @@ def prompt(item,level,variant=0):
         p=p.replace(old,new)
     p+='\nMeasurement names are proxies: throughput, delay, loss and jitter are end-to-end flow statistics; this is a static KPM-like snapshot.'
     if variant==1:
-        p+='\nReview all measurements before returning the requested answer.'
+        p=p.replace('Which single network state best explains this report?',
+                    'Select the one listed network state most consistent with these measurements.')
+        p=p.replace('Choose new settings so that the network meets the intent.',
+                    'Return allowed setting changes that satisfy the operator intent and the side constraint.')
     elif variant==2:
-        p+='\nBase your answer on the measured symptoms and the stated task definitions.'
+        p=p.replace('You are an O-RAN RAN analytics expert working as an rApp in the Non-RT RIC.',
+                    'Act as an O-RAN analyst and infer the network state from the measured downlink indicators.')
+        p=p.replace('You are an O-RAN RAN control expert working as an xApp in the Near-RT RIC.',
+                    'Act as an O-RAN controller and use the measured downlink indicators to select configuration changes.')
     return p
 
 
@@ -60,33 +66,35 @@ def main():
     for key in args.models.split(','):
         spec=specs[key]
         path=out/f'{key}.jsonl'
-        bind(path,items,prompts,spec,2,budget,8192)
-        previous=[json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
-        if len({r['id'] for r in previous}) != len(previous):
-            raise ValueError('duplicate answers')
-        done={r['id'] for r in previous}
-        if done-set(t['id'] for t in items):
-            raise ValueError('foreign answers')
-        todo=[(t,p) for t,p in zip(items,prompts) if t['id'] not in done]
-        print(f'{key}: {len(done)} complete; {len(todo)} remaining',flush=True)
-        if todo:
-            cls=ProviderModel if 'provider' in spec else LocalModel
-            with cls(spec,ctx=8192) as model, path.open('a') as f:
-                for n,(item,p) in enumerate(todo,1):
-                    reply=model.chat(p,max_tokens=budget)
-                    if reply.get('error'):
-                        raise RuntimeError(f'{key}: transport/model failure: {reply["error"]}')
-                    if args.level==1:
-                        pred,how=parse_reply(reply['text'])
-                        row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
-                    else:
-                        row=dict(id=item['id'],**parse_answer(reply['text'],item))
-                    row.update(raw=reply.pop('text'),**reply,parser=2,max_tokens=budget,prompt_variant=args.variant)
-                    f.write(json.dumps(row)+'\n'); f.flush()
-                    if n%25==0:
-                        print(f'{key}: {n}/{len(todo)}',flush=True)
-        if args.level==2 and args.simulate:
-            simulate(str(path),items,args.workers)
+        with experiment_lock(path):
+            bind(path,items,prompts,spec,2,budget,8192)
+            previous=[json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
+            if len({r['id'] for r in previous}) != len(previous):
+                raise ValueError('duplicate answers')
+            done={r['id'] for r in previous}
+            if done-set(t['id'] for t in items):
+                raise ValueError('foreign answers')
+            todo=[(t,p) for t,p in zip(items,prompts) if t['id'] not in done]
+            print(f'{key}: {len(done)} complete; {len(todo)} remaining',flush=True)
+            if todo:
+                cls=ProviderModel if 'provider' in spec else LocalModel
+                with cls(spec,ctx=8192) as model, path.open('a') as f:
+                    for n,(item,p) in enumerate(todo,1):
+                        reply=model.chat(p,max_tokens=budget)
+                        if reply.get('error'):
+                            raise RuntimeError(f'{key}: transport/model failure: {reply["error"]}')
+                        if args.level==1:
+                            pred,how=parse_reply(reply['text'])
+                            row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
+                        else:
+                            row=dict(id=item['id'],**parse_answer(reply['text'],item))
+                        row.update(raw=reply.pop('text'),**reply,parser=2,max_tokens=budget,prompt_variant=args.variant)
+                        f.write(json.dumps(row)+'\n'); f.flush()
+                        if n%25==0:
+                            print(f'{key}: {n}/{len(todo)}',flush=True)
+            if args.level==2 and args.simulate:
+                simulate(str(path),items,args.workers)
+
 
 
 if __name__=='__main__':

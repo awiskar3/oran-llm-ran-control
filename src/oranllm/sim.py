@@ -169,9 +169,10 @@ def run(params, timeout=1800, use_cache=True):
             report = json.load(f)
 
     result = {"params": params, "duration_sec": round(time.time() - t0, 2), **report}
-    with open(cache_path + ".tmp", "w") as f:
+    with tempfile.NamedTemporaryFile(mode="w", dir=CACHE_DIR, suffix=".tmp", delete=False) as f:
         json.dump(result, f)
-    os.replace(cache_path + ".tmp", cache_path)
+        temp_path = f.name
+    os.replace(temp_path, cache_path)
     return result
 
 

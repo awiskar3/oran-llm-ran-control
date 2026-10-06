@@ -104,7 +104,7 @@ def sim_params(p):
     return {k: v for k, v in p.items() if not k.startswith("_")}
 
 
-def sample_v2(label, seed, cells, load_bin, traffic_mix, severity):
+def sample_v2(label, seed, cells, load_bin, traffic_mix, severity, starved_slice=None):
     """Balanced nuisance design; identical traffic distribution in every class.
 
     UE counts are even to retain exact slice composition. Per-cell offered
@@ -117,28 +117,30 @@ def sample_v2(label, seed, cells, load_bin, traffic_mix, severity):
              packetSizeUll=(100, 200)[traffic_mix],
              packetSizeBe=(1252, 626)[traffic_mix])
     # Two independent offered-load mixes, crossed with every root cause.
-    ull_mbps, be_mbps = ((30, 100), (45, 80))[traffic_mix]
+    ull_mbps, be_mbps = ((18, 20), (24, 15))[traffic_mix]
     n_ull = round(ues * p['urllcShare'])
     p.update(lambdaUll=round(ull_mbps * 1e6 / (n_ull * p['packetSizeUll'] * 8)),
              lambdaBe=round(be_mbps * 1e6 / ((ues - n_ull) * p['packetSizeBe'] * 8)))
+    if label in ('normal', 'congestion', 'slice_imbalance'):
+        p.update(totalTxPower=46, ueDistance=3, ueAreaSize=2, interSiteDistance=300)
     if label == 'normal':
-        p.update(bandwidthBand1=20e6, bandwidthBand2=100e6,
-                 numerologyBwp1=1, numerologyBwp2=1, totalTxPower=46,
+        p.update(bandwidthBand1=(40e6,10e6)[severity], bandwidthBand2=(80e6,20e6)[severity],
+                 numerologyBwp1=(4,1)[severity], numerologyBwp2=2, totalTxPower=46,
                  ueDistance=3, ueAreaSize=2, interSiteDistance=300)
     elif label == 'congestion':
-        p.update(bandwidthBand1=(10e6, 5e6)[severity], bandwidthBand2=(10e6, 5e6)[severity],
-                 numerologyBwp1=1, numerologyBwp2=1)
+        p.update(bandwidthBand1=(3.5e6, 2e6)[severity], bandwidthBand2=(3.5e6, 2e6)[severity],
+                 numerologyBwp1=0, numerologyBwp2=0)
     elif label == 'coverage':
         p.update(totalTxPower=(24, 20)[severity], ueDistance=(160, 190)[severity])
     elif label == 'interference':
         p.update(interSiteDistance=(50, 30)[severity], ueDistance=(23, 14)[severity], ueAreaSize=3)
     else:
         # Both slices have the same offered traffic as all other classes.
-        starved = 'urllc' if seed % 2 else 'embb'
+        starved = starved_slice or ('urllc' if seed % 2 else 'embb')
         p['_starved_slice'] = starved
-        p.update(bandwidthBand1=(10e6, 5e6)[severity] if starved == 'urllc' else 100e6,
-                 bandwidthBand2=100e6 if starved == 'urllc' else (10e6, 5e6)[severity],
-                 numerologyBwp1=1, numerologyBwp2=1)
+        p.update(bandwidthBand1=(3.5e6, 2e6)[severity] if starved == 'urllc' else 100e6,
+                 bandwidthBand2=100e6 if starved == 'urllc' else (3.5e6, 2e6)[severity],
+                 numerologyBwp1=0 if starved == 'urllc' else 3, numerologyBwp2=2 if starved == 'urllc' else 0)
     p.update(_design='phase1-v2', _load_bin=load_bin, _traffic_mix=traffic_mix,
              _severity=severity)
     return p

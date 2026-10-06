@@ -71,3 +71,23 @@ def verify_dataset(path, items):
             raise ValueError(f"simulation identity mismatch: {path}")
     if meta['identity']['dataset_sha256'] != digest(items):
         raise ValueError(f'dataset mismatch: {path}')
+
+
+from contextlib import contextmanager
+import fcntl
+
+
+@contextmanager
+def experiment_lock(path):
+    """Single writer per result file; refuse competing inference/simulation jobs."""
+    lock=Path(str(path)+'.lock')
+    lock.parent.mkdir(parents=True,exist_ok=True)
+    with lock.open('a') as f:
+        try:
+            fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError as e:
+            raise RuntimeError(f'experiment already running: {path}') from e
+        try:
+            yield
+        finally:
+            fcntl.flock(f,fcntl.LOCK_UN)

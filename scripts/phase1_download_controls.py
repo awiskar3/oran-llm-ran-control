@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Download feasible public controls into this worktree; pin artifact hashes."""
+import os
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 import json
 from pathlib import Path
 from huggingface_hub import hf_hub_download, model_info

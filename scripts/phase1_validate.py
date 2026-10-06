@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Fail-closed dataset validation with exact nuisance contingency tables."""
+import argparse
+import collections
+import json
+import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from oranllm import kpm,intents,scenarios,sim
+from oranllm.provenance import digest
+
+
+def validate_l1(rows,expected=600):
+    errors=[];labels=collections.Counter(r['label'] for r in rows)
+    if len(rows)!=expected or set(labels)!=set(scenarios.CLASSES) or len(set(labels.values()))!=1:
+        errors.append('incorrect total/class balance')
+    tables={}
+    features=['gNbNum','ueNumPergNb','urllcShare','lambdaUll','lambdaBe','packetSizeUll','packetSizeBe','simTime','appStartTime']
+    for feature in features:
+        counts={label:collections.Counter(str(r['scenario'][feature]) for r in rows if r['label']==label) for label in scenarios.CLASSES}
+        if any(c!=counts['normal'] for c in counts.values()):
+            errors.append('nuisance imbalance: '+feature)
+        tables[feature]=counts
+    joint={label:collections.Counter(str(tuple(r['scenario'][f] for f in features)) for r in rows if r['label']==label) for label in scenarios.CLASSES}
+    if any(c!=joint['normal'] for c in joint.values()):
+        errors.append('joint nuisance imbalance')
+    for row in rows:
+        summ=kpm.summary(row['report'])
+        if not kpm.symptoms_match(row['label'],summ):
+            errors.append('invisible label: '+row['id'])
+        if summ['n_cells'] != row['scenario']['gNbNum']:
+            errors.append('observed cell-count mismatch: '+row['id'])
+        configured_per_cell=round(row['scenario']['ueNumPergNb']*row['scenario']['urllcShare'])
+        # Strongest-cell attachment can redistribute UEs. Record observed slice
+        # composition separately; do not mistake intended topology for attachment.
+        row.setdefault('_validation',{})['configured_urllc_ues_per_cell']=configured_per_cell
+    return dict(errors=errors,nuisance_tables=tables,joint_nuisance_table=joint,class_counts=labels,
+                note='Intended cell/slice composition is controlled; attachment-induced differences are diagnostic consequences.')
+
+
+def validate_l2(rows,expected=240):
+    errors=[];strata=collections.Counter((r['env_type'],r['intent']['family']) for r in rows)
+    envs=collections.Counter(r['env_type'] for r in rows)
+    if len(rows)!=expected or len(envs)!=4 or set(envs.values())!={expected//4}:
+        errors.append('incorrect total/environment quotas')
+    for row in rows:
+        fam=row['intent']['family']
+        if fam not in intents.families_for(row['env_type'],row['starved_slice']):
+            errors.append('unsupported intent: '+row['id'])
+        if row['oracle']['n_errors'] or not any(c.get('robust') for c in row['candidates']):
+            errors.append('incomplete/infeasible oracle: '+row['id'])
+        if not intents.robust_fails(row['intent'],row['noop']['report'],row['noise']['margin']):
+            errors.append('no-op not robustly degraded: '+row['id'])
+        if any(sim.validate_knobs(c['knobs'],row['env']['gNbNum']) for c in row['candidates']):
+            errors.append('invalid candidate controls: '+row['id'])
+    return dict(errors=errors,strata={str(k):v for k,v in strata.items()},environment_counts=envs,
+                sparse_strata={str(k):v for k,v in strata.items() if v<20},
+                structural_zeros=[(e,f) for e in envs for f in intents.FAMILIES if (e,f) not in strata])
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--level',type=int,choices=(1,2),required=True)
+    ap.add_argument('--data',required=True);ap.add_argument('--expected',type=int)
+    args=ap.parse_args();rows=[json.loads(s) for s in Path(args.data).read_text().splitlines()]
+    expected=args.expected or (600 if args.level==1 else 240)
+    original_hash=digest(rows)
+    report=(validate_l1 if args.level==1 else validate_l2)(rows,expected)
+    if len({r['id'] for r in rows})!=len(rows) or len({r['seed'] for r in rows})!=len(rows):
+        # L2 seeds can overlap between environment types, but environment identity cannot.
+        if len({r['id'] for r in rows})!=len(rows) or (args.level==1 and len({r['seed'] for r in rows})!=len(rows)):
+            report['errors'].append('duplicate item/seed identity')
+    report.update(n=len(rows),dataset_sha256=original_hash,complete=not report['errors'])
+    out=Path('reports/phase1')/f'l{args.level}_dataset_validation.json'
+    out.write_text(json.dumps(report,indent=2))
+    print(json.dumps(dict(n=len(rows),complete=report['complete'],errors=report['errors']),indent=2))
+    if report['errors']:
+        raise ValueError('dataset failed validation')
+
+
+if __name__=='__main__':
+    main()
