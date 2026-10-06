@@ -510,6 +510,40 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_frozen_audit_materials_and_forms_cannot_be_substituted(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_audit import validate_materials
+        from oranllm.provenance import file_hash
+        import pandas as pd
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'source.jsonl'
+            dataset=pd.DataFrame([dict(qid=i,difficulty=('easy','medium','hard')[i//150],
+                question='Synthetic fixture '+str(i),choices=['A','B','C','D'],answer=0) for i in range(450)])
+            dataset.to_json(source,orient='records',lines=True)
+            selected=pd.concat([g.sample(40,random_state=1234) for _,g in dataset.groupby('difficulty')]).sort_values('qid')
+            selected.to_json(root/'items.jsonl',orient='records',lines=True)
+            manifest=dict(n=120,seed=1234,source_sha256=file_hash(source),items_sha256=file_hash(root/'items.jsonl'))
+            (root/'manifest.json').write_text(json.dumps(manifest))
+            forms=selected[['qid']].assign(verdict='',correct_option='',evidence='',notes='')
+            for rater in ('rater1','rater2'): forms.to_csv(root/f'{rater}.csv',index=False)
+            verified=validate_materials(root,source)
+            self.assertEqual(verified['forms']['rater1']['blank_verdicts'],120)
+            material=(root/'items.jsonl').read_text()
+            rows=[json.loads(s) for s in material.splitlines()]
+            rows[0]['question']='Substituted question'
+            (root/'items.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            manifest['items_sha256']=file_hash(root/'items.jsonl')
+            (root/'manifest.json').write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError,'frozen stratified sample'):
+                validate_materials(root,source)
+            (root/'items.jsonl').write_text(material)
+            manifest['items_sha256']=file_hash(root/'items.jsonl')
+            (root/'manifest.json').write_text(json.dumps(manifest))
+            forms.iloc[0,forms.columns.get_loc('qid')]=forms.iloc[1].qid
+            forms.to_csv(root/'rater1.csv',index=False)
+            with self.assertRaisesRegex(ValueError,'schema/membership'):
+                validate_materials(root,source)
+
     def test_stress_validation_precedes_expensive_inference(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         import phase1_execute

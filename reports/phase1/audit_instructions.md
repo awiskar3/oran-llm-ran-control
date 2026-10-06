@@ -19,3 +19,5 @@ After complete independent ratings, fill the generated `adjudication.csv` for ev
 ```
 
 The sensitivity table continues to use the conservative union of initial flags for every model; adjudication does not change the benchmark answer key or give model-specific alternate credit.
+
+Before distributing the forms, run `.venv/bin/python scripts/phase1_audit.py --validate-materials`. This checks the exact 120-item seeded sample, source/material hashes, difficulty quotas and both form memberships, and records `reports/phase1/audit_materials_validation.json`. Blank verdicts remain pending; material validation supplies no human judgments or audited model scores. Final postprocessing repeats this check.
