@@ -19,6 +19,8 @@ def mcnemar_p(a, b):
 
     Returns (p, b_only_correct, a_only_correct).
     """
+    if len(a) != len(b):
+        raise ValueError("paired vectors must have equal lengths")
     n01 = sum(1 for x, y in zip(a, b) if not x and y)
     n10 = sum(1 for x, y in zip(a, b) if x and not y)
     n = n01 + n10
@@ -37,3 +39,51 @@ def holm(pvals):
         run = max(run, min(1.0, (len(pvals) - r) * pvals[i]))
         out[i] = run
     return out
+
+
+def paired_bayes(a, b, seed=1234, draws=100000):
+    """Equal-tail 95% paired multinomial posterior interval, Jeffreys prior.
+
+    Delta is b minus a; the four joint outcomes have Dirichlet(1/2) prior.
+    This is a Bayesian credible interval, not an unpaired confidence interval.
+    """
+    import numpy as np
+    if len(a) != len(b) or not len(a):
+        raise ValueError('nonempty aligned pairs required')
+    counts = [sum(bool(x) == u and bool(y) == v for x, y in zip(a, b))
+              for u, v in [(False, False), (False, True), (True, False), (True, True)]]
+    p = np.random.default_rng(seed).dirichlet(np.array(counts) + .5, draws)
+    return tuple(np.quantile(p[:, 1] - p[:, 2], [.025, .975]).tolist())
+
+
+def stratified_bootstrap(values, strata, seed=1234, replicates=10000):
+    """Paired differences resampled within strata, retaining empirical weights."""
+    import numpy as np
+    x = np.asarray(values, dtype=float)
+    if len(x) != len(strata) or not len(x) or not np.isfinite(x).all():
+        raise ValueError('finite nonempty aligned values/strata required')
+    rng = np.random.default_rng(seed)
+    totals = np.zeros(replicates)
+    for s in sorted(set(strata), key=str):
+        g = x[np.array([t == s for t in strata])]
+        totals += rng.choice(g, size=(replicates, len(g)), replace=True).sum(axis=1)
+    return tuple(np.quantile(totals / len(x), [.025, .975]).tolist())
+
+
+def mde(n, discordance, family=1, alpha=.05, power=.8):
+    """Planning approximation, conservative first Holm threshold (Bonferroni)."""
+    from statistics import NormalDist
+    if n <= 0 or not 0 <= discordance <= 1 or family < 1:
+        raise ValueError('invalid MDE parameters')
+    z = NormalDist().inv_cdf(1 - alpha / (2 * family)) + NormalDist().inv_cdf(power)
+    return z * math.sqrt(discordance / n)
+
+
+def classification_metrics(truth, pred, labels):
+    from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score, recall_score
+    pred = [p if p in labels else '__invalid__' for p in pred]
+    return dict(accuracy=accuracy_score(truth, pred),
+                balanced_accuracy=recall_score(truth, pred, labels=labels, average='macro', zero_division=0),
+                macro_f1=f1_score(truth, pred, labels=labels, average='macro', zero_division=0),
+                kappa=cohen_kappa_score(truth, pred),
+                top_label=max(pred.count(p) for p in set(pred)) / len(pred))
