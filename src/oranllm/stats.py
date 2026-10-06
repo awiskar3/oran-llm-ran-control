@@ -83,6 +83,20 @@ def mde(n, discordance, family=1, alpha=.05, power=.8):
     return z * math.sqrt(discordance / n)
 
 
+def mde_summary(n,discordant):
+    """Disclose discordance uncertainty and the zero-discordance degeneracy."""
+    if n<=0 or discordant<0 or discordant>n or int(discordant)!=discordant:
+        raise ValueError('Valid paired sample and discordant counts required')
+    rate=discordant/n;ci=wilson(discordant,n)
+    unadjusted=mde(n,rate) if discordant else None
+    adjusted=mde(n,rate,6) if discordant else None
+    return dict(observed_discordance=rate,discordance_wilson_ci95=ci,
+                mde_unadjusted=unadjusted,mde_six_pair=adjusted,
+                mde_six_pair_discordance_upper_sensitivity=mde(n,ci[1],6),
+                mde_exceeds_assumed_discordance=bool(adjusted is not None and adjusted>rate),
+                mde_note='Planning approximation only; zero observed discordance makes the plug-in estimate degenerate, not proof of zero detectable effect. Upper sensitivity uses the Wilson upper discordance, not an effect bound.' if not discordant else 'Planning approximation conditional on observed discordance; not an equivalence bound.')
+
+
 def classification_metrics(truth, pred, labels):
     from sklearn.metrics import accuracy_score, cohen_kappa_score, f1_score, recall_score
     pred = [p if p in labels else '__invalid__' for p in pred]

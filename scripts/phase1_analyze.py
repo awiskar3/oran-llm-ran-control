@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from oranllm import stats
 from oranllm.llm import load_registry
 from oranllm.provenance import digest
+from oranllm.phase1_metrics import feasible_reference,feasible_reference_gain
 from level1_eval import tree_baseline
 from phase1_evaluate import registry as full_registry
 
@@ -50,6 +51,8 @@ def analyze(level, data, directory, out, additional=None):
         refs['random_candidate']=dict(success=floor,ci95=stats.stratified_bootstrap(random,[strata[i] for i in ids]))
         ceiling=np.mean([any(c.get('success',False) for c in t['candidates']) for t in items])
         refs['oracle_feasible_ceiling']=float(ceiling)
+        refs['gain_reference_note']='Legacy gain uses the best metric value over all candidates, including harmful ones. Additional feasible-reference gain uses the best candidate without guard violations; model harm remains separately reported.'
+        refs['best_metric_differs_from_guard_feasible_n']=sum(feasible_reference(t)!=t['oracle']['best_value'] for t in items)
     models={}
     rows=[]
     perstratum=[]
@@ -113,8 +116,11 @@ def analyze(level, data, directory, out, additional=None):
                        met_but_harmed=float(np.mean([r.get('met',False) and bool(r.get('harm')) for r in rs])),
                        copies_example=float(np.mean([r.get('copies_example',False) for r in rs])))
             row['gain_ci95']=stats.stratified_bootstrap([r['gain'] for r in rs],[strata[i] for i in selected])
+            feasible_values=[feasible_reference_gain(lookup[i],byid[i]['value']) for i in selected]
+            row['feasible_reference_gain']=float(np.mean(feasible_values))
+            row['feasible_reference_gain_ci95']=stats.stratified_bootstrap(feasible_values,[strata[i] for i in selected])
             eligible=[i for i in selected if gain_eligible[i]]
-            row['gain_semantics']='Legacy capped utility; infinite-baseline tasks use binary recovery convention.'
+            row['gain_semantics']='Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.'
             row['finite_baseline_gain_n']=len(eligible)
             row['finite_baseline_gain']=float(np.mean([byid[i]['gain'] for i in eligible])) if eligible else None
             row['finite_baseline_gain_ci95']=stats.stratified_bootstrap([byid[i]['gain'] for i in eligible],
@@ -159,12 +165,15 @@ def analyze(level, data, directory, out, additional=None):
         pair=dict(ft=ft,base=base,n=len(common),complete=len(common)==len(ids),delta=float(diff.mean()),
                   ft_only=n01,base_only=n10,p=p,paired_credible_ci95=stats.paired_bayes(a,b),
                   stratified_bootstrap_ci95=stats.stratified_bootstrap(diff,[strata[i] for i in common]),
-                  mde_unadjusted=stats.mde(len(common),(n01+n10)/len(common)),
-                  mde_six_pair=stats.mde(len(common),(n01+n10)/len(common),6))
+                  **stats.mde_summary(len(common),n01+n10))
         pair['comparison_family']='primary-six' if ft in core_registry else 'exploratory-added-domain-pair'
         if level==2:
             gain=[models[ft][i]['gain']-models[base][i]['gain'] for i in common]
             pair.update(gain_delta=float(np.mean(gain)),gain_difference_ci95=stats.stratified_bootstrap(gain,[strata[i] for i in common]))
+            feasible_diff=[feasible_reference_gain(lookup[i],models[ft][i]['value'])-
+                           feasible_reference_gain(lookup[i],models[base][i]['value']) for i in common]
+            pair.update(feasible_reference_gain_delta=float(np.mean(feasible_diff)),
+                        feasible_reference_gain_difference_ci95=stats.stratified_bootstrap(feasible_diff,[strata[i] for i in common]))
             eligible=[i for i in common if gain_eligible[i]]
             finite_diff=[models[ft][i]['gain']-models[base][i]['gain'] for i in eligible]
             pair.update(finite_baseline_gain_n=len(eligible),

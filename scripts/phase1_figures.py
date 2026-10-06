@@ -49,7 +49,8 @@ def main():
             fig,ax=plt.subplots(figsize=(8,4));ys=np.arange(len(pairs))
             for y,p in zip(ys,pairs):
                 lo,hi=p['paired_credible_ci95'];delta=p['delta'];band=p['mde_six_pair'] if p.get('comparison_family','primary-six')=='primary-six' else p['mde_unadjusted']
-                ax.plot([-band,band],[y,y],lw=12,color='#dedede',zorder=0)
+                if band is not None:
+                    ax.plot([-band,band],[y,y],lw=12,color='#dedede',zorder=0)
                 ax.errorbar(delta,y,xerr=[[max(0,delta-lo)],[max(0,hi-delta)]],fmt='o',color='#36798a')
             ax.axvline(0,color='black',lw=.8);ax.set_yticks(ys,[p['ft'] for p in pairs]);ax.set_xlabel('Fine-tune minus base accuracy/success')
             ax.set_title(f'L{level}: paired 95% credible intervals; gray = planning MDE')

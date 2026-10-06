@@ -13,6 +13,11 @@ The same interface is documented for
 [Llama-3.2-1B-Tele](https://huggingface.co/AliMaatouk/Llama-3.2-1B-Tele-it).
 The downloaded 8B Tele GGUF also lacks a native chat template.
 
+Pinned upstream card revisions and content hashes are recorded in
+`external_source/tele_interface_sources.json`, with the exact local cards.
+These document the interface; they are not claims about the revision from
+which the pre-existing quantized weights were converted.
+
 `configs/phase1_instruction_newline.jinja` restores that documented interface
 for all three Tele artifacts. Every other model retains its artifact's native
 template. This uniform policy uses documented model interfaces with identical

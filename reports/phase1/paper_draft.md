@@ -145,12 +145,23 @@ gain convention assigns binary recovery to infinite-delay baselines; this
 must not be described as ordinary continuous normalized improvement.
 Secondary gain inference also reports a fixed finite-baseline subset.
 
+The legacy gain denominator uses the best candidate metric even if that
+candidate harms a guarded slice. An additional secondary gain uses the best
+guard-feasible candidate as its reference and receives paired bootstrap
+inference. Model-action harm remains separate: normalizing to a feasible
+reference does not turn a harmful action into a success.
+
 Single proportions receive Wilson intervals. Paired comparisons use exact
 McNemar tests, discordant counts, Jeffreys paired posterior credible intervals
 and 10,000 deterministic within-stratum bootstrap replicates. Holm correction
 uses the predeclared six-pair family per level. Planning MDEs use alpha .05,
 80% power and the conservative first Holm threshold. Non-significance is not
 evidence of equivalence or an upper bound on all possible improvements.
+
+With no observed discordant items, the plug-in MDE approximation degenerates.
+Its table entry is null, with a Wilson-discordance sensitivity reported
+separately. Agreement on the observed sample does not imply unlimited power
+or establish equivalence.
 
 Headroom uses empirical current-dataset reference rows: four-way chance and
 one for L0; chance and the cross-validated KPI tree for L1; the expected success
