@@ -1,0 +1,1195 @@
+{
+  "level": 0,
+  "dataset_sha256": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40",
+  "models": [
+    {
+      "model": "gemma3-12b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 139,
+        "invalid": 1
+      },
+      "witnesses": [
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "3\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "2\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "3\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 351,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Please provide the text you are referring to",
+          "raw_chars": 44,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "cc74626044bebdef6b040773ef40114c7af5c33feede048a27d7a0f9f81afc4a",
+      "identity_sha256": "730e29af9fc6399e7fce7fde3f6977f1c4571c1e6c9424ab9571eda2b9642ef8"
+    },
+    {
+      "model": "gemma3-4b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 161,
+        "invalid": 1
+      },
+      "witnesses": [
+        {
+          "item_id": 1009,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "2\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "1\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1034,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 3,
+          "raw_excerpt": "4\n",
+          "raw_chars": 2,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 351,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Please provide the text! I need the",
+          "raw_chars": 35,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "c31340fbf190c904d54ab36b582ce5cba58cb21e01ac5e178fd4f8b79985c0db",
+      "identity_sha256": "95837220ad517d8cd5a55510c261b9a7e90978316259a98f40e43af1eea0982d"
+    },
+    {
+      "model": "llama3-8b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 154,
+        "invalid": 1
+      },
+      "witnesses": [
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "3",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "3",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 583,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 0,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "I'm happy to help! However,",
+          "raw_chars": 27,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "ec92ae6fee84e78830c755f324bae1dea4ed67dcf52bfce463b13f60f73457df",
+      "identity_sha256": "2f5322b0d59b0cee8d2c1104f3486bc5ce24c163ad0ae248d1a24554bf2132cf"
+    },
+    {
+      "model": "phi4-14b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 112,
+        "invalid": 1
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1034,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 3,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "4. A1 is a distributed intelligence",
+          "raw_chars": 35,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "3. Enabling handover to a",
+          "raw_chars": 25,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 351,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "To accurately determine which country's laws govern",
+          "raw_chars": 51,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "e58e520aeeab9d5136cd77c070c9265c468da0c5a0a0c29ef810eb28b0c98e40",
+      "identity_sha256": "65b4c73445e4f0745a8311c69d360e121fd5ea1efdf5c33419b0435c24360d1e"
+    },
+    {
+      "model": "qwen3-4b-thinking",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "invalid": 450
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "",
+          "raw_chars": 0,
+          "reasoning_excerpt": "Okay, let's tackle this",
+          "reasoning_chars": 23
+        },
+        {
+          "item_id": 1001,
+          "category": "invalid",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "",
+          "raw_chars": 0,
+          "reasoning_excerpt": "Okay, so I need to",
+          "reasoning_chars": 18
+        },
+        {
+          "item_id": 1009,
+          "category": "invalid",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "",
+          "raw_chars": 0,
+          "reasoning_excerpt": "Okay, let's tackle this",
+          "reasoning_chars": 23
+        }
+      ],
+      "result_sha256": "91f409b9ae9aa34e91f2d8d7b3dca6be25aa72cf1c98f04fb31fc7edd15e1298",
+      "identity_sha256": "ae12d25fa328c677632b743faa4ca0737b3ede9d7e15abee07474d1a783508cf"
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 148
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1034,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "4",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "3. Enabling handover to a",
+          "raw_chars": 25,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "adfe65df0fd25eeb00839b0ea07bee35a3f18003d8cc15429fd67d044b786b87",
+      "identity_sha256": "ee70c8ff216a401956dc21b2ddc90298bddeb1a96450e5bc6bdf60394668b135"
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 158
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": 1,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Option 2 is the correct answer.",
+          "raw_chars": 31,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 4,
+          "raw_excerpt": "3. Ethernet",
+          "raw_chars": 11,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 1,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Option 2 is the correct answer.",
+          "raw_chars": 31,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "a13d6dcf1d79ae203cd9b175daa054b9d049cc345eadd5652ec707b4174c7a03",
+      "identity_sha256": "d2d152d4c7eaadb21a762385bedbfe9445482e3006d131ad95d98628fd458e82"
+    },
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 171
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1019,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1046,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "3",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "f31a85edf55d770d2ba53ddfc97bc8b233a4e01b0fb34e24738b013de66f5fc9",
+      "identity_sha256": "726641f4ec9d43084f2f159f84bc3a9852512d4cdba7f205965bd6af39d3c60d"
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 232,
+        "invalid": 29
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 5,
+          "raw_excerpt": "1. Information Model",
+          "raw_chars": 20,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The correct option is 3. Ethernet",
+          "raw_chars": 33,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1009,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "1. \"urn:ietf:params",
+          "raw_chars": 19,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1117,
+          "category": "invalid",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The maximum value allowed for the \"gn",
+          "raw_chars": 37,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1185,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The required height of an O-CU",
+          "raw_chars": 30,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "8da0d998d5b01c44bb7d05d6d48f375bade26ce73a61531c166a441dc4acaa42",
+      "identity_sha256": "fd8e61bf6be4fde9ec12bba78c7b11956009f59572a49b90b348d98dad89493a"
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 182,
+        "invalid": 7
+      },
+      "witnesses": [
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 4,
+          "raw_excerpt": "3 \n",
+          "raw_chars": 3,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1012,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Please provide the document you are referring to",
+          "raw_chars": 48,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1046,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 4,
+          "raw_excerpt": "4 \n",
+          "raw_chars": 3,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1087,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 4,
+          "raw_excerpt": "1 \n",
+          "raw_chars": 3,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1419,
+          "category": "invalid",
+          "stratum": "hard",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Please provide the scenario. I need context",
+          "raw_chars": 43,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 197,
+          "category": "invalid",
+          "stratum": "medium",
+          "reference_answer": 3,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Please provide the context or the description of",
+          "raw_chars": 48,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "8a039bb92b5d3adbb36d525c37d7ac3c89657641bbd23286fbda0bf701c34e5e",
+      "identity_sha256": "2b6964d774a61bccf52f2f78a26738136c512f2c8c7a91444bab40dfd03311b5"
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 116,
+        "invalid": 15
+      },
+      "witnesses": [
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 4,
+          "raw_excerpt": "3. Ethernet",
+          "raw_chars": 11,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The primary focus of Chapter 2 in",
+          "raw_chars": 33,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1071,
+          "category": "invalid",
+          "stratum": "hard",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The primary purpose of the \"UC-",
+          "raw_chars": 31,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1117,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The correct option is 2. ",
+          "raw_chars": 25,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1289,
+          "category": "invalid",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The primary method used by an SR-P",
+          "raw_chars": 34,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1298,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The primary goal of Open Radio Access Networks",
+          "raw_chars": 46,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "8dfac5902aecf71232702e7f079ef244e91f056b750f7613b75cb50bd5afbeeb",
+      "identity_sha256": "a32030e0c211715e797db7d5f4c14d37d02588456b8a93ffe3ec735c253f930b"
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 139
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1046,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "4",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1061,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "1bf326ef2545c7e9f64cca5b727241694c8eb0c114728feb6bd20ceb3b5ee953",
+      "identity_sha256": "f5135b07552fcc537e446ffb6901fcab178d113e345260129936086f5deb9c38"
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 202,
+        "invalid": 177
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": 0,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The correct option is 1, which",
+          "raw_chars": 30,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1001,
+          "category": "invalid",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The current version of the O-RAN",
+          "raw_chars": 32,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1008,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The correct answer is 1. SSH",
+          "raw_chars": 28,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1009,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 0,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The correct option is 1, which",
+          "raw_chars": 30,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1045,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The purpose of O-RAN Alliance Technical",
+          "raw_chars": 39,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 105,
+          "category": "invalid",
+          "stratum": "hard",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "The \"OR.RRCCONSA",
+          "raw_chars": 16,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "1408af1dab0c9d24e70984936bcce40722ee9a8d0c09f79d1cc62adff7f8fc02",
+      "identity_sha256": "cded8dda8827901fa9094f47d43cb2e0f2629a75f86deebaa98da43b720d6c15"
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 235
+      },
+      "witnesses": [
+        {
+          "item_id": 10,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 3,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1009,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1028,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "b19d6d58d91d5fbdbfda21d01603fbdcb902d60d2e05c31697ea8008065e2868",
+      "identity_sha256": "3de646dd88817ef4858ec6a7c474bfd51f464fbdfda0a30078308d73785cc770"
+    },
+    {
+      "model": "phi3.5-mini-oransight",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 240
+      },
+      "witnesses": [
+        {
+          "item_id": 1001,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "3. Ethernet\n\nThis",
+          "raw_chars": 17,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1016,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 1,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "3. Synchronization input source selection",
+          "raw_chars": 41,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1089,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": 3,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "4. OLT PON port e",
+          "raw_chars": 17,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "1e86c18e09ac036c9cbf3dbac1c66f7a37d9fd7415ce02f7d7391f13873aa1cf",
+      "identity_sha256": "ece6e4afa9265de2056c0b7d697d45aca539c20141590de1e666a64ce6fe9d99"
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 170,
+        "invalid": 1
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "2. Outlining the scope of",
+          "raw_chars": 25,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1034,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 2,
+          "prediction": 3,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "4. A1 is a distributed intelligence",
+          "raw_chars": 35,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "3. Enabling handover to a",
+          "raw_chars": 25,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 351,
+          "category": "invalid",
+          "stratum": "easy",
+          "reference_answer": 1,
+          "prediction": null,
+          "finish_reason": "length",
+          "output_tokens": 8,
+          "raw_excerpt": "Without the provided text, I cannot",
+          "raw_chars": 35,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "742cdaa34f826ad67e030d074a509cdd14be9df7117163b7280101a68df1895d",
+      "identity_sha256": "525ebfeb0347c3e7ca248c632894af4f54b88a6604f39afc7d3691b475b6dfc8"
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 106
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1019,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1041,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "16171b6ae09ae57fdb8212a71ae44e2f16c658381e381bcbd1278933a49cc995",
+      "identity_sha256": "d1f03ad3eaf0c21b81ba2676451d3beb707a5a9fb93b377eb7c6f839f7fa503c"
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 128
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 1,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "2",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "3",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1059,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 0,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "4",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "f0d1427de1811fe7ca7c6b1e481a0aaf99300d92773e1757950e71e5b2d920e4",
+      "identity_sha256": "4550dba8145fe0991702baf9124fe6ab545e1d20119eea6cbb95fa3ef308c702"
+    },
+    {
+      "model": "qwen3-4b",
+      "n": 450,
+      "complete": true,
+      "error_counts": {
+        "valid_incorrect": 139
+      },
+      "witnesses": [
+        {
+          "item_id": 1012,
+          "category": "valid_incorrect",
+          "stratum": "easy",
+          "reference_answer": 2,
+          "prediction": 3,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "4",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1019,
+          "category": "valid_incorrect",
+          "stratum": "medium",
+          "reference_answer": 1,
+          "prediction": 0,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "1",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        },
+        {
+          "item_id": 1036,
+          "category": "valid_incorrect",
+          "stratum": "hard",
+          "reference_answer": 0,
+          "prediction": 2,
+          "finish_reason": "stop",
+          "output_tokens": 2,
+          "raw_excerpt": "3",
+          "raw_chars": 1,
+          "reasoning_excerpt": "",
+          "reasoning_chars": 0
+        }
+      ],
+      "result_sha256": "fcaa4f66b4820bdee10d67c5e7d0b25063d82b0452eeabd466b419905af6194a",
+      "identity_sha256": "731eca24532f2f5e1f6265d9c12a546db7d769811f8717c419d2f4f405eccf74"
+    }
+  ],
+  "skipped_incomplete": [],
+  "selection": "First lexicographic item ID per error category and stratum. Examples are illustrative; category counts use all completed records.",
+  "limitation": "Automated extraction of observed errors, not human annotation, causal explanation, or independent validation of gold labels."
+}
