@@ -35,6 +35,7 @@ models:
     path: data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf
     base: llama3-8b
     comparison_family: exploratory-added-pair
+    chat_template_file: configs/phase1_instruction_newline.jinja
   llama3-8b:
     family: general
     repo: bartowski/Meta-Llama-3-8B-Instruct-GGUF

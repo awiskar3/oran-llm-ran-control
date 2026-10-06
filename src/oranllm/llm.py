@@ -35,7 +35,8 @@ LLAMA_SERVER = os.path.expanduser(os.environ.get(
 
 def load_registry(path=None):
     path = path or os.path.join(REPO, "configs", "models.yaml")
-    cfg = yaml.safe_load(open(path))
+    with open(path) as stream:
+        cfg = yaml.safe_load(stream)
     model_dir = os.path.expanduser(cfg["model_dir"])
     for k, m in cfg["models"].items():
         m["key"] = k
@@ -109,6 +110,11 @@ class LocalModel:
         cmd = [LLAMA_SERVER, "-m", self.spec["path"], "--port", str(self.port),
                "-c", str(self.ctx), "-t", str(self.threads), "--jinja",
                "--no-webui", "-np", "1", "-ngl", os.environ.get("LLM_NGL", "0")]
+        if self.spec.get('chat_template_file'):
+            template=os.path.join(REPO,self.spec['chat_template_file'])
+            if not os.path.isfile(template):
+                raise FileNotFoundError(template)
+            cmd.extend(['--chat-template-file',template])
         self.proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
         deadline = time.time() + 600
         while time.time() < deadline:

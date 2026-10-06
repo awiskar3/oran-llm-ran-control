@@ -67,11 +67,11 @@ def wait_dataset(level,wait):
 
 def evaluate(level,wait):
     data=ROOT/'data/phase1/l0_subset.jsonl' if level==0 else wait_dataset(level,wait)
-    target='results/phase1/l0_v3' if level==0 else f'results/phase1/l{level}_v2'
+    target='results/phase1/l0_v4' if level==0 else f'results/phase1/l{level}_v2'
     run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,
         '--models',CORE,*(['--simulate','--workers','4'] if level==2 else []))
     run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',target,
-        *(['--additional-results','results/phase1/l0_controls'] if level==0 else []))
+        *(['--additional-results','results/phase1/l0_controls_v4'] if level==0 else []))
     run('scripts/phase1_figures.py')
 
 
@@ -130,11 +130,12 @@ def public_controls(level,wait):
             print('WAIT model',model,flush=True);time.sleep(30)
         # L0 default primary files were created by the original client; keep them
         # frozen and write all added configurations into their own directory.
-        target=f'results/phase1/l{level}_controls' if level==0 else f'results/phase1/l{level}_v2'
+        target='results/phase1/l0_controls_v4' if level==0 else f'results/phase1/l{level}_v2'
         run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,'--models',model,
             *(['--simulate','--workers','4'] if level==2 else []))
-    run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',f'results/phase1/l{level}_v2',
-        *(['--additional-results','results/phase1/l0_controls'] if level==0 else []))
+    run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',
+        'results/phase1/l0_v4' if level==0 else f'results/phase1/l{level}_v2',
+        *(['--additional-results','results/phase1/l0_controls_v4'] if level==0 else []))
     run('scripts/phase1_figures.py')
 
 
