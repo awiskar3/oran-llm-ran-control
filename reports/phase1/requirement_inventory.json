@@ -90,7 +90,9 @@
     "files": [
       "src/oranllm/provenance.py",
       "reports/phase1/model_manifest.json",
-      "reports/phase1/simulator_build.json"
+      "reports/phase1/simulator_build.json",
+      "src/oranllm/provider_provenance.py",
+      "scripts/phase1_postprocess.py"
     ],
     "evidence": "Dataset/prompt/model/artifact/parser/template/server/simulation identities; locks and incompatible-resume regression tests."
   },
@@ -111,9 +113,10 @@
     "files": [
       "scripts/phase1_controls.py",
       "scripts/phase1_execute.py",
-      "data/phase1/l1_control60.jsonl"
+      "data/phase1/l1_control60.jsonl",
+      "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Fixed stratified 60-item subset prepared; runs pending primary results."
+    "evidence": "Fixed 60-item subset prepared. Independent analyzer verifies exact prompts, unchanged subset membership and all identity fields except the intended prompt/offload factor; parsed/raw flips have source hashes. Actual runs remain queued."
   },
   {
     "section": "1.4",
@@ -247,9 +250,11 @@
     "files": [
       "scripts/phase1_stress.py",
       "data/phase1/pilots/stress_smoke",
-      "data/phase1/pilots/stress_boundary_v2"
+      "data/phase1/pilots/stress_boundary_v2",
+      "data/phase1/pilots/stress_boundary_v3",
+      "scripts/phase1_validate_stress.py"
     ],
-    "evidence": "Failed initial pilot preserved. Fixed-seed threshold search pilots in progress; full 96-item experiment not yet executed."
+    "evidence": "All four v3 pilot classes passed fixed-seed threshold search and independent dataset checks; failed earlier pilots preserved. Full 96-item generation/evaluation still pending."
   },
   {
     "section": "2.2.3",
@@ -292,7 +297,7 @@
       "scripts/phase1_audit.py",
       "data/phase1/audit"
     ],
-    "evidence": "Blank stratified material, instructions, annotation/adjudication schema and analysis prepared. Genuine human annotation cannot be completed autonomously."
+    "evidence": "Blank stratified material and instructions prepared. Validated schema/option disagreements, undefined-kappa handling and complete human-adjudication analysis; all 19-model filtered analysis supported. Actual human annotation remains pending."
   },
   {
     "section": "2.2.9",
@@ -420,5 +425,36 @@
       "reports/phase1/execution_checkpoint.md"
     ],
     "evidence": "Every substantive section mapped here; local experiments ongoing. This inventory is a checkpoint, not a final handoff."
+  },
+  {
+    "section": "4 venue choice",
+    "requirement": "Check current venue guidance and preserve source-linked bibliography",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/literature_notes.md",
+      "reports/phase1/external_source/references.bib",
+      "reports/phase1/external_source/literature_metadata.json"
+    ],
+    "evidence": "Eleven arXiv metadata/version records checked against primary sources, plus author-hosted Dietterich and original nondeterminism report. TNSM current format verified; INFOCOM 2027 pages inaccessible. Final claim mappings/venue decision require authors."
+  },
+  {
+    "section": "2.2.9;4.9",
+    "requirement": "Resolve release licensing and underlying source redistribution rights",
+    "status": "REQUIRES HUMAN REVIEW",
+    "files": [
+      "reports/phase1/datasheet.md"
+    ],
+    "evidence": "Pinned source-license evidence retained; no root release license selected and no remote publication. Authors must review standard-derived question rights and code/dataset redistribution."
+  },
+  {
+    "section": "5; final validation",
+    "requirement": "Independently verify every available experiment before final handoff",
+    "status": "PARTIAL",
+    "files": [
+      "scripts/phase1_postprocess.py",
+      "scripts/phase1_validate_stress.py",
+      "scripts/phase1_analyze_controls.py"
+    ],
+    "evidence": "Strict complete coverage, identities, control membership, stress mechanisms, measurement protocols and final checks implemented/tested. Waiting on actual experiment completion; manual evidence/figure review and final handoff remain required."
   }
 ]
