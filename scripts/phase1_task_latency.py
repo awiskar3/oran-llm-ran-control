@@ -72,6 +72,13 @@ def main():
                                 report={'error':str(error)}
                             simulation_s=time.perf_counter()-t0
                         score_row(scored,task,report);success=scored['success'];errors=scored.get('sim_error')
+                    if errors:
+                        diagnostic=root/'diagnostics';diagnostic.mkdir(exist_ok=True)
+                        failure_stamp=datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
+                        (diagnostic/f'{key}_{failure_stamp}.json').write_text(json.dumps(dict(
+                            item_id=task[idkey],simulation_error=errors,raw=reply['text'],
+                            scenario={**task['env'],**scored['knobs']}),indent=2))
+                        raise RuntimeError('Task-latency simulation failed after retries; diagnostic preserved; resume required')
                     elapsed=time.perf_counter()-start
                     row=dict(item_id=task[idkey],tier=args.tier,level=args.level,task_s=elapsed,
                              inference_request_s=reply['latency_s'],simulation_s=simulation_s,valid=valid,

@@ -80,6 +80,8 @@ def analyze(level, data, directory, out, additional=None):
         if not meta.exists():
             raise ValueError(f'unidentified results: {path}')
         identity=json.loads(meta.read_text())
+        if digest(identity['identity'])!=identity['identity_sha256']:
+            raise ValueError(f'Identity checksum mismatch: {path}')
         if identity['identity']['dataset_sha256'] != digest(items):
             raise ValueError(f'incompatible results: {path}')
         fields=('dataset_sha256','prompt_sha256','parser','max_tokens','context','temperature','seed')

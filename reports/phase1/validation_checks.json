@@ -40,5 +40,27 @@
       }
     ],
     "scope": "Intermediate checkpoint: full L1 dataset and all 19 L0 configurations complete; L1/L2/stress/control/efficiency experiments remain unfinished. Includes pending isolation-guard edits committed with this record."
+  },
+  {
+    "checked_utc": "2026-10-06T16:10:20.192789+00:00",
+    "git_commit": "cc04d673a9e0d6039e01aa3b285890f3840183ee",
+    "checks": [
+      {
+        "command": ".venv/bin/python -m unittest discover tests",
+        "exit_code": 0,
+        "tests": 55
+      },
+      {
+        "command": ".venv/bin/python -m pyflakes src/ tests/ scripts/",
+        "exit_code": 0
+      },
+      {
+        "command": ".venv/bin/python scripts/phase1_validate.py --level 1 --data data/phase1/l1_v2.jsonl",
+        "exit_code": 0,
+        "n": 600,
+        "complete": true
+      }
+    ],
+    "scope": "Intermediate simulation/API/measurement integrity fixes; pending edits committed with this record. Experiments remain active."
   }
 ]

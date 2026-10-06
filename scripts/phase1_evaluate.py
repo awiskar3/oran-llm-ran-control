@@ -9,6 +9,7 @@ import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm.llm import LocalModel,load_registry
 from oranllm.providers import ProviderModel
+from oranllm.provider_provenance import bind_provider
 from oranllm.provenance import bind,experiment_lock,file_hash
 from level0_eval import PROMPT as L0_PROMPT,format_options,parse_answer as l0_parse
 from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT,DIRECT
@@ -69,6 +70,22 @@ def registry(provider_config=None):
     return r
 
 
+
+def simulate_complete(path,items,workers,rounds=3):
+    """Retry only unscored/error rows; never call a failed simulation a task error."""
+    pending=[]
+    for attempt in range(rounds):
+        simulate(str(path),items,workers)
+        rows=[json.loads(s) for s in Path(path).read_text().splitlines()]
+        if len(rows)!=len(items) or {r['id'] for r in rows}!={t['id'] for t in items}:
+            raise ValueError('Complete unique proposals required for simulation recovery')
+        pending=[r['id'] for r in rows if 'success' not in r or r.get('sim_error')]
+        if not pending:
+            return
+        print(f'Simulation recovery round {attempt+1}: {len(pending)} unfinished proposals',flush=True)
+    raise RuntimeError(f'Unfinished simulations preserved for safe resume: {pending}')
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--level',type=int,choices=(0,1,2),required=True)
@@ -97,7 +114,10 @@ def main():
                   parser_source_sha256=file_hash('src/oranllm/stress.py'))}
         path=out/f'{key}.jsonl'
         with experiment_lock(path):
-            bind(path,items,prompts,spec,parser,budget,ctx)
+            if spec.get('provider'):
+                bind_provider(path,items,prompts,spec,parser,budget)
+            else:
+                bind(path,items,prompts,spec,parser,budget,ctx)
             previous=[json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
             if len({r[idkey] for r in previous}) != len(previous):
                 raise ValueError('duplicate answers')
@@ -137,7 +157,7 @@ def main():
                         if n%25==0:
                             print(f'{key}: {n}/{len(todo)}',flush=True)
             if args.level==2 and args.simulate:
-                simulate(str(path),items,args.workers)
+                simulate_complete(path,items,args.workers)
 
 
 

@@ -57,12 +57,17 @@ class ProviderModel:
             text=''.join(p.get('text','') for p in c.get('content',{}).get('parts',[]) if not p.get('thought'))
             finish=c.get('finishReason'); usage=j.get('usageMetadata',{})
             input_tokens=usage.get('promptTokenCount'); output_tokens=usage.get('candidatesTokenCount')
+        returned_model=j.get('model',j.get('modelVersion'))
+        allowed=self.spec.get('allowed_response_model_ids',[model])
+        if returned_model is not None and returned_model not in allowed:
+            raise RuntimeError(f'Unexpected provider model identity: {returned_model!r}; expected {allowed!r}')
         provider_finish=finish
         if finish in ('max_tokens','MAX_TOKENS'):
             finish='length'
         return dict(provider_finish_reason=provider_finish,text=text,latency_s=time.perf_counter()-t0,prompt_tokens=input_tokens,
                     completion_tokens=output_tokens,finish_reason=finish,provider=self.provider,
-                    response_model_id=j.get('model',j.get('modelVersion',model)),usage=usage,
+                    configured_model_id=model,response_model_id=returned_model,usage=usage,
+                    reasoning_tokens=usage.get('thoughtsTokenCount',usage.get('completion_tokens_details',{}).get('reasoning_tokens')),
                     access_date=datetime.now(timezone.utc).isoformat(),
                     timing_semantics='API request wall-clock; not hardware-comparable',
                     decoding=dict(requested_temperature=temperature,applied_temperature=body.get('temperature',body.get('generationConfig',{}).get('temperature'))))

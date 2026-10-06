@@ -348,3 +348,113 @@ class EfficiencyIsolationTests(unittest.TestCase):
                 driver.wait_for_isolation(False)
         with patch.object(driver.Path,'is_file',return_value=True),patch.object(driver,'active_experiment_workers',return_value=[]):
             driver.wait_for_isolation(False)
+
+
+class SimulationRecoveryTests(unittest.TestCase):
+    def test_transient_scoring_failure_resumes_only_pending_rows(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_evaluate as evaluator
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'answers.jsonl';calls=[]
+            def simulate(output,items,workers):
+                calls.append(output)
+                row=dict(id='one',success=len(calls)>1)
+                if len(calls)==1:
+                    row['sim_error']='transient'
+                path.write_text(json.dumps(row)+'\n')
+            with patch.object(evaluator,'simulate',side_effect=simulate):
+                evaluator.simulate_complete(path,[{'id':'one'}],1)
+            self.assertEqual(len(calls),2)
+            self.assertTrue(json.loads(path.read_text())['success'])
+
+    def test_persistent_failure_is_preserved_and_not_complete(self):
+        import phase1_evaluate as evaluator
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'answers.jsonl'
+            path.write_text(json.dumps(dict(id='one',success=False,sim_error='persistent'))+'\n')
+            with patch.object(evaluator,'simulate') as simulate:
+                with self.assertRaisesRegex(RuntimeError,'Unfinished simulations'):
+                    evaluator.simulate_complete(path,[{'id':'one'}],1,rounds=2)
+            self.assertEqual(simulate.call_count,2)
+            self.assertEqual(json.loads(path.read_text())['sim_error'],'persistent')
+
+
+class ProviderIdentityTests(unittest.TestCase):
+    def test_api_identity_is_independent_of_local_server_and_rejects_endpoint_change(self):
+        from oranllm.provider_provenance import bind_provider
+        with tempfile.TemporaryDirectory() as directory,patch.dict('os.environ',{},clear=True):
+            path=Path(directory)/'answers.jsonl'
+            spec=dict(provider='openai',model_id='pinned-fixture',credential_env='FIXTURE_KEY')
+            bind_provider(path,[{'qid':1}],['prompt'],spec,'fixture-parser',8)
+            identity=json.loads(Path(str(path)+'.meta.json').read_text())['identity']
+            self.assertEqual(identity['serving']['kind'],'external-api')
+            self.assertNotIn('server_sha256',identity['serving'])
+            self.assertIsNone(identity['seed'])
+            self.assertEqual(identity['context'],'provider-managed')
+            with self.assertRaisesRegex(ValueError,'incompatible provider'):
+                bind_provider(path,[{'qid':1}],['prompt'],{**spec,'endpoint':'https://fixture.invalid'},'fixture-parser',8)
+
+    def test_missing_returned_identity_is_not_fabricated(self):
+        from oranllm.providers import ProviderModel
+        from unittest.mock import Mock
+        response=Mock();response.json.return_value=dict(choices=[dict(message=dict(content='normal'),finish_reason='stop')])
+        spec=dict(key='fixture',provider='openai',credential_env='FIXTURE_KEY',model_id='pinned')
+        with patch.dict('os.environ',{'FIXTURE_KEY':'fixture-only'}),patch('oranllm.providers.requests.post',return_value=response):
+            result=ProviderModel(spec).chat('fixture')
+            self.assertEqual(result['configured_model_id'],'pinned')
+            self.assertIsNone(result['response_model_id'])
+            response.json.return_value['model']='unexpected'
+            with self.assertRaisesRegex(RuntimeError,'Unexpected provider model identity'):
+                ProviderModel(spec).chat('fixture')
+
+
+class StreamingCompletionTests(unittest.TestCase):
+    def test_incomplete_stream_is_not_a_completed_measurement(self):
+        from types import SimpleNamespace
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_efficiency as efficiency
+        response=SimpleNamespace(raise_for_status=lambda:None,
+            iter_lines=lambda **kwargs:iter([b'data: {"tokens":[1],"content":"A","stop":false}']))
+        process=SimpleNamespace(memory_info=lambda:SimpleNamespace(rss=1024))
+        model=SimpleNamespace(proc=SimpleNamespace(pid=123),url='http://fixture')
+        with patch.object(efficiency.psutil,'Process',return_value=process),patch.object(efficiency.requests,'post',return_value=response):
+            with self.assertRaisesRegex(RuntimeError,'Incomplete streamed completion'):
+                efficiency.request(model,[1]*256)
+
+
+class ProviderRepeatSummaryTests(unittest.TestCase):
+    def test_three_runs_keep_item_count_and_validate_provenance(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_provider_repeats import summarize
+        from oranllm.provenance import digest
+        with tempfile.TemporaryDirectory() as directory:
+            items=[dict(qid=1)];paths=[]
+            identity=dict(serving={'kind':'external-api'},dataset_sha256=digest(items))
+            for i in range(3):
+                path=Path(directory)/f'repeat{i}.jsonl';paths.append(path)
+                path.write_text(json.dumps(dict(qid=1,correct=i!=0,pred=0,latency_s=i+1,response_model_id='fixture'))+'\n')
+                Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            r=summarize(0,items,paths)
+            self.assertEqual(r['n_items_per_repeat'],1)
+            self.assertAlmostEqual(r['summary']['success_or_accuracy']['mean'],2/3)
+            self.assertEqual(r['summary']['mean_api_request_s']['maximum'],3)
+            with self.assertRaisesRegex(ValueError,'Three distinct'):
+                summarize(0,items,[paths[0]]*3)
+            paths[2].write_text(paths[1].read_text())
+            with self.assertRaisesRegex(ValueError,'copied result'):
+                summarize(0,items,paths)
+
+
+class RealizedTrafficBalanceTests(unittest.TestCase):
+    def test_observed_load_shortcut_is_detected_on_cached_fixtures(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_validate import validate_l1
+        rows=[json.loads(s) for s in Path('data/phase1/l1_v2.jsonl').read_text().splitlines()]
+        selected=[]
+        for label in scenarios.CLASSES:
+            selected.extend([r for r in rows if r['label']==label][:2])
+        report=validate_l1(selected,expected=10)
+        self.assertEqual(report['errors'],[])
+        selected[0]['report']['ues'][0]['offered_mbps']+=.00001
+        report=validate_l1(selected,expected=10)
+        self.assertIn('realized traffic joint nuisance imbalance',report['errors'])

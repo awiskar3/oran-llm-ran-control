@@ -31,6 +31,7 @@ def validate_l1(rows,expected=600):
         required=collections.Counter({cell:5 for cell in itertools.product(scenarios.CLASSES,(2,3),range(3),range(2),range(2))})
         if factorial!=required:
             errors.append('incorrect factorial/severity quotas')
+    observed_traffic={label:collections.Counter() for label in scenarios.CLASSES}
     for row in rows:
         p=row['scenario']
         design=[row['label'],p['gNbNum'],p['_load_bin'],p['_traffic_mix'],p['_severity']]
@@ -46,11 +47,24 @@ def validate_l1(rows,expected=600):
         observed_urllc=sum(u['traffic']=='urllc' for u in row['report']['ues'])
         if observed_urllc!=p['gNbNum']*round(p['ueNumPergNb']*p['urllcShare']):
             errors.append('observed slice-count mismatch: '+row['id'])
+        observed=[summ['n_cells'],summ['n_ues']]
+        if not all(isinstance(u.get('offered_mbps'),(int,float)) and math.isfinite(u['offered_mbps'])
+                   and u['offered_mbps']>0 for u in row['report']['ues']):
+            errors.append('invalid realized offered load: '+row['id'])
+        else:
+            for traffic in ('urllc','embb'):
+                ues=[u for u in row['report']['ues'] if u['traffic']==traffic]
+                observed.extend([len(ues),round(sum(u['offered_mbps'] for u in ues),6)])
+            observed_traffic[row['label']][str(tuple(observed))]+=1
         configured_per_cell=round(row['scenario']['ueNumPergNb']*row['scenario']['urllcShare'])
         # Strongest-cell attachment can redistribute UEs. Record observed slice
         # composition separately; do not mistake intended topology for attachment.
         row.setdefault('_validation',{})['configured_urllc_ues_per_cell']=configured_per_cell
-    return dict(errors=errors,nuisance_tables=tables,joint_nuisance_table=joint,class_counts=labels,
+    if any(c!=observed_traffic['normal'] for c in observed_traffic.values()):
+        errors.append('realized traffic joint nuisance imbalance')
+    return dict(errors=errors,observed_traffic_joint_table=observed_traffic,
+                observed_traffic_fields=['observed_cells','observed_ues','urllc_count','urllc_offered_mbps','embb_count','embb_offered_mbps'],
+                offered_load_comparison_precision_mbps=1e-6,nuisance_tables=tables,joint_nuisance_table=joint,class_counts=labels,
                 factorial_counts={str(k):v for k,v in factorial.items()},
                 note='Intended cell/slice composition is controlled; attachment-induced differences are diagnostic consequences.')
 
