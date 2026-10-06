@@ -5,6 +5,7 @@ import json
 import sys
 import time
 import threading
+import os
 from pathlib import Path
 import psutil
 import requests
@@ -56,8 +57,11 @@ def request(model,tokens):
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--models',required=True); ap.add_argument('--repeats',type=int,default=10)
+    ap.add_argument('--tier',choices=('Apple-Metal-single-stream','Apple-CPU-single-stream'),required=True)
     args=ap.parse_args()
-    out=Path('results/phase1/efficiency'); out.mkdir(parents=True,exist_ok=True)
+    if (int(os.environ.get('LLM_NGL','0'))>0)!=(args.tier=='Apple-Metal-single-stream'):
+        raise ValueError('Tier label conflicts with configured GPU offload')
+    out=Path('results/phase1/efficiency')/args.tier; out.mkdir(parents=True,exist_ok=True)
     specs=registry()
     for key in args.models.split(','):
         spec=specs[key]; path=out/f'{key}.jsonl'
@@ -75,7 +79,7 @@ def main():
             with path.open('a') as f:
                 for i in range(start,args.repeats):
                     result=request(model,tokens)
-                    result.update(repeat=i,tier='Apple-Metal-single-stream',prompt_tokens=256,
+                    result.update(repeat=i,tier=args.tier,prompt_tokens=256,
                                   timing_semantics='raw completion microbenchmark; excludes model load and L2 simulation')
                     f.write(json.dumps(result)+'\n'); f.flush()
 

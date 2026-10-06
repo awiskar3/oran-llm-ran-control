@@ -10,7 +10,8 @@ from oranllm.llm import LocalModel,load_registry
 from oranllm.providers import ProviderModel
 from oranllm.provenance import bind,experiment_lock
 from level0_eval import PROMPT as L0_PROMPT,format_options,parse_answer as l0_parse
-from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT
+from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT,DIRECT
+from oranllm.stress import parse_multiple
 from level2_eval import build_prompt as l2_prompt,parse_answer,MAX_TOKENS,simulate
 
 # Names disclose proxy semantics instead of claiming encoded standards compliance.
@@ -22,6 +23,10 @@ def prompt(item,level,variant=0):
     if level==0:
         return L0_PROMPT.format(question=item['question'],options=format_options(item['choices']))
     p=(l1_prompt if level==1 else l2_prompt)(item)
+    if level==1 and item.get('split')=='combined':
+        p=p.replace('Which single network state best explains this report?',
+                    'Which network states jointly explain this report? Select all supported causes.')
+        p=p.replace(DIRECT,'Respond with only a JSON array of the exact listed state names. Use ["normal"] only for a healthy network.')
     for old,new in ALIASES.items():
         p=p.replace(old,new)
     p+='\nMeasurement names are proxies: throughput, delay, loss and jitter are end-to-end flow statistics; this is a static KPM-like snapshot.'
@@ -94,8 +99,13 @@ def main():
                             row=dict(qid=item['qid'],difficulty=item['difficulty'],answer=item['answer'],
                                      pred=pred,correct=pred==item['answer'])
                         elif args.level==1:
-                            pred,how=parse_reply(reply['text'])
-                            row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
+                            if item.get('split')=='combined':
+                                pred=parse_multiple(reply['text'])
+                                row=dict(id=item['id'],labels=item['labels'],pred=pred,parse='multi-cause-json-v1',
+                                         correct=pred==sorted(item['labels']))
+                            else:
+                                pred,how=parse_reply(reply['text'])
+                                row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
                         else:
                             row=dict(id=item['id'],**parse_answer(reply['text'],item))
                         row.update(raw=reply.pop('text'),**reply,parser=parser,max_tokens=budget,prompt_variant=args.variant)

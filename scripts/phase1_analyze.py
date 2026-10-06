@@ -11,6 +11,7 @@ from oranllm import stats
 from oranllm.llm import load_registry
 from oranllm.provenance import digest
 from level1_eval import tree_baseline
+from phase1_evaluate import registry as full_registry
 
 
 def load(path):
@@ -52,7 +53,10 @@ def analyze(level, data, directory, out):
     models={}
     rows=[]
     perstratum=[]
-    registry=load_registry()
+    severity_rows=[]
+    factorial_rows=[]
+    core_registry=load_registry()
+    registry=full_registry()
     for path in sorted(Path(directory).glob('*.jsonl')):
         meta=Path(str(path)+'.meta.json')
         if not meta.exists():
@@ -120,6 +124,19 @@ def analyze(level, data, directory, out):
             outcomes=[correct[j] for j,i in enumerate(selected) if strata[i]==s]
             ci=stats.wilson(sum(outcomes),len(outcomes))
             perstratum.append(dict(model=path.stem,stratum=s,n=len(outcomes),rate=float(np.mean(outcomes)),ci_low=ci[0],ci_high=ci[1]))
+        if level==1:
+            designs={i:tuple(lookup[i].get('stratum',[lookup[i]['label'],lookup[i]['scenario']['gNbNum'],
+                          lookup[i]['scenario']['_load_bin'],lookup[i]['scenario']['_traffic_mix'],lookup[i]['scenario']['_severity']])) for i in selected}
+            for design in sorted(set(designs.values())):
+                outcomes=[correct[j] for j,i in enumerate(selected) if designs[i]==design]
+                ci=stats.wilson(sum(outcomes),len(outcomes))
+                factorial_rows.append(dict(model=path.stem,label=design[0],cells=design[1],load_bin=design[2],
+                      traffic_mix=design[3],severity=design[4],n=len(outcomes),rate=float(np.mean(outcomes)),ci_low=ci[0],ci_high=ci[1]))
+            for label,severity in sorted({(d[0],d[4]) for d in designs.values()}):
+                outcomes=[correct[j] for j,i in enumerate(selected) if designs[i][0]==label and designs[i][4]==severity]
+                ci=stats.wilson(sum(outcomes),len(outcomes))
+                severity_rows.append(dict(model=path.stem,label=label,severity=severity,n=len(outcomes),
+                      rate=float(np.mean(outcomes)),ci_low=ci[0],ci_high=ci[1]))
     pairs=[]
     for ft,spec in registry.items():
         base=spec.get('base')
@@ -137,6 +154,7 @@ def analyze(level, data, directory, out):
                   stratified_bootstrap_ci95=stats.stratified_bootstrap(diff,[strata[i] for i in common]),
                   mde_unadjusted=stats.mde(len(common),(n01+n10)/len(common)),
                   mde_six_pair=stats.mde(len(common),(n01+n10)/len(common),6))
+        pair['comparison_family']='primary-six' if ft in core_registry else 'exploratory-added-domain-pair'
         if level==2:
             gain=[models[ft][i]['gain']-models[base][i]['gain'] for i in common]
             pair.update(gain_delta=float(np.mean(gain)),gain_difference_ci95=stats.stratified_bootstrap(gain,[strata[i] for i in common]))
@@ -148,12 +166,19 @@ def analyze(level, data, directory, out):
                                    [strata[i] for i in eligible]) if eligible else None)
         pairs.append(pair)
     # Fixed preregistered six-pair family, including unavailable comparisons at p=1.
-    adjusted=stats.holm([p['p'] for p in pairs]+[1.]*(6-len(pairs)))
-    for p,q in zip(pairs,adjusted):
+    primary=[p for p in pairs if p['comparison_family']=='primary-six']
+    adjusted=stats.holm([p['p'] for p in primary]+[1.]*(6-len(primary)))
+    for p,q in zip(primary,adjusted):
+        p['holm_p']=q
+    exploratory=[p for p in pairs if p['comparison_family']!='primary-six']
+    for p,q in zip(exploratory,stats.holm([p['p'] for p in exploratory])):
         p['holm_p']=q
     pd.DataFrame(rows).to_csv(out/f'l{level}_models.csv',index=False)
     pd.DataFrame(pairs).to_csv(out/f'l{level}_pairs.csv',index=False)
     pd.DataFrame(perstratum).to_csv(out/f'l{level}_strata.csv',index=False)
+    if level==1:
+        pd.DataFrame(severity_rows).to_csv(out/'l1_severity.csv',index=False)
+        pd.DataFrame(factorial_rows).to_csv(out/'l1_factorial_strata.csv',index=False)
     result=dict(dataset_sha256=digest(items),n=len(items),references=refs,models=rows,pairs=pairs,
                 bootstrap_replicates=10000,seed=1234,
                 interpretation='Non-significance is not equivalence. MDE is a planning approximation.',

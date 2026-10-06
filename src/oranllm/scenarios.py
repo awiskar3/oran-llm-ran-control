@@ -128,7 +128,7 @@ def sample_v2(label, seed, cells, load_bin, traffic_mix, severity, starved_slice
     if label in ('normal', 'congestion', 'slice_imbalance'):
         p.update(totalTxPower=46, ueDistance=3, ueAreaSize=2, interSiteDistance=300)
     if label == 'normal':
-        p.update(bandwidthBand1=(40e6,10e6)[severity], bandwidthBand2=(80e6,20e6)[severity],
+        p.update(bandwidthBand1=(40e6,10e6)[severity], bandwidthBand2=(80e6,10e6)[severity],
                  numerologyBwp1=(4,1)[severity], numerologyBwp2=2, totalTxPower=46,
                  ueDistance=3, ueAreaSize=2, interSiteDistance=300)
     elif label == 'congestion':

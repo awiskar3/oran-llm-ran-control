@@ -158,3 +158,12 @@ class HeadroomTests(unittest.TestCase):
         self.assertEqual(interval,(1.,1.))
         with self.assertRaises(ValueError):
             stats.headroom_bootstrap([1],[1],[1],['a'])
+
+
+class MultiCauseTests(unittest.TestCase):
+    def test_explicit_schema(self):
+        from oranllm.stress import parse_multiple
+        self.assertEqual(parse_multiple('Answer: ["coverage", "congestion"]'),['congestion','coverage'])
+        self.assertIsNone(parse_multiple('["normal","congestion"]'))
+        self.assertIsNone(parse_multiple('["coverage","coverage"]'))
+        self.assertIsNone(parse_multiple('["coverage"] or ["congestion"]'))

@@ -19,8 +19,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
       "headroom_ci95": [
-        0.4324206488026549,
-        0.5515373371260627
+        0.43407407407407406,
+        0.5525925925925926
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -41,8 +41,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": -0.2622222222222222,
       "headroom_ci95": [
-        -0.28520215629615037,
-        -0.22915997651259468
+        -0.28888888888888886,
+        -0.2325925925925926
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -63,8 +63,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.43999999999999995,
       "headroom_ci95": [
-        0.3785449541150882,
-        0.499649258726279
+        0.38074074074074077,
+        0.5022222222222222
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -85,8 +85,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6118518518518519,
       "headroom_ci95": [
-        0.5537180308781292,
-        0.6652705619113669
+        0.5555555555555556,
+        0.6651851851851852
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -107,8 +107,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
       "headroom_ci95": [
-        0.5292717892381775,
-        0.6427106821791629
+        0.5318518518518518,
+        0.6444444444444445
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -129,8 +129,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": -0.1051851851851852,
       "headroom_ci95": [
-        -0.1478208857645467,
-        -0.05512569295366687
+        -0.14962962962962964,
+        -0.057777777777777775
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -151,8 +151,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.30370370370370375,
       "headroom_ci95": [
-        0.24267899637919865,
-        0.3652300185722737
+        0.2414814814814815,
+        0.36592592592592593
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -173,8 +173,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.2888888888888889,
       "headroom_ci95": [
-        0.2280647852363368,
-        0.35046540385753805
+        0.22666666666666666,
+        0.3511111111111111
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -195,8 +195,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
       "headroom_ci95": [
-        0.4324206488026549,
-        0.5515373371260627
+        0.4311111111111111,
+        0.5525925925925926
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -217,8 +217,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6859259259259259,
       "headroom_ci95": [
-        0.6308008898410487,
-        0.7350818322364341
+        0.6325925925925926,
+        0.7362962962962963
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -239,8 +239,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6207407407407407,
       "headroom_ci95": [
-        0.5629114522106128,
-        0.6737044360934413
+        0.5644444444444444,
+        0.677037037037037
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -261,8 +261,8 @@
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
       "headroom_ci95": [
-        0.5292717892381775,
-        0.6427106821791629
+        0.5318518518518518,
+        0.6444444444444445
       ],
       "floor": 0.25,
       "ceiling": 1.0
