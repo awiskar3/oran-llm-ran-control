@@ -1,6 +1,7 @@
 # Model registry for the evaluation.
-# Models are grouped as (specialized, base) pairs so the effect of O-RAN/telecom
-# fine-tuning can be isolated from the effect of the base architecture.
+# Models are grouped as (specialized, general-instruct baseline) artifact pairs.
+# Matching architecture does not isolate training-recipe effects; in particular,
+# the Tele baseline is not necessarily its exact pretraining parent.
 #
 # family:  oran     -> ORANSight-2.0 (arXiv 2503.05200), fine-tuned on RANSTRUCT
 #          telecom  -> Tele-LLMs (arXiv 2409.05314), continually pretrained on Tele-Data

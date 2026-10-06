@@ -217,3 +217,15 @@ class ProviderRegistryTests(unittest.TestCase):
             path.write_text(json.dumps(spec))
             with self.assertRaises(ValueError):
                 registry(path)
+
+
+class L2StratumInventoryTests(unittest.TestCase):
+    def test_missing_supported_is_not_structural_zero(self):
+        import collections
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_validate import l2_stratum_inventory
+        report=l2_stratum_inventory(collections.Counter({('congestion','urllc_delay'):30}))
+        self.assertIn(('congestion','embb_delivery'),report['unobserved_supported_strata'])
+        self.assertNotIn(('congestion','embb_delivery'),report['structural_zeros'])
+        self.assertIn(('congestion','sinr_coverage'),report['structural_zeros'])
+        self.assertEqual(report['sparse_strata'][str(('congestion','embb_delivery'))],0)
