@@ -495,3 +495,55 @@ class ScreenSensitivityTests(unittest.TestCase):
             path.write_text(json.dumps(dict(identity=wrong,identity_sha256=digest(wrong))))
             with self.assertRaisesRegex(ValueError,'Incompatible paired'):
                 analyze(items,directory)
+
+
+class FinalValidationTests(unittest.TestCase):
+    def test_result_completeness_identity_and_simulation_errors(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_postprocess import verify_result
+        from oranllm.provenance import digest
+        items=[dict(id='a'),dict(id='b')]
+        identity=dict(dataset_sha256=digest(items))
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'result.jsonl'
+            meta=Path(str(path)+'.meta.json')
+            meta.write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            def write(rows):
+                path.write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            write([dict(id='a',success=False),dict(id='b',success=True)])
+            verify_result(path,items,2)
+            write([dict(id='a',success=False)]*2)
+            with self.assertRaisesRegex(ValueError,'Incomplete/duplicate'):
+                verify_result(path,items,2)
+            write([dict(id='a',success=False),dict(id='b',success=False,sim_error='transient')])
+            with self.assertRaisesRegex(ValueError,'Unresolved execution error'):
+                verify_result(path,items,2)
+            identity['dataset_sha256']='wrong'
+            meta.write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            with self.assertRaisesRegex(ValueError,'Invalid final result identity'):
+                verify_result(path,items,2)
+
+    def test_measurements_reject_wrong_tier_nonfinite_and_foreign_tasks(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_postprocess as final
+        from oranllm.provenance import digest,file_hash
+        items=[dict(qid='a')];tier='Apple-CPU-single-stream'
+        identity=dict(dataset_sha256=digest(items),parser='observed-task-latency-v2',
+            temperature=0,seed=1234,max_tokens=8,context=2048,serving={'ngl':'0'},
+            model={'measurement_source_sha256':file_hash(final.ROOT/'scripts/phase1_task_latency.py')})
+        row=dict(item_id='a',tier=tier,level=0,task_s=1,inference_request_s=.9,simulation_s=0)
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'measurement.jsonl'
+            def write():
+                path.write_text(json.dumps(row)+'\n')
+                Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            write();final.verify_measurement(path,items,tier,0)
+            identity['serving']['ngl']='99';write()
+            with self.assertRaisesRegex(ValueError,'tier conflicts'):
+                final.verify_measurement(path,items,tier,0)
+            identity['serving']['ngl']='0';row['task_s']=float('nan');write()
+            with self.assertRaisesRegex(ValueError,'Invalid measurement duration'):
+                final.verify_measurement(path,items,tier,0)
+            row['task_s']=1;row['item_id']='foreign';write()
+            with self.assertRaisesRegex(ValueError,'Incomplete/foreign'):
+                final.verify_measurement(path,items,tier,0)
