@@ -15,7 +15,9 @@
 #
 # Environment:
 #   LLAMA_SERVER  llama-server binary; use a CUDA build (default ~/llm/llama-b11270/llama-server)
-#   LLM_NGL       GPU layers (default: 99 if nvidia-smi works, else 0 = CPU)
+#   LLM_NGL       GPU layers (default: auto if nvidia-smi works, else 0 = CPU).
+#                 auto lets llama-server's --fit pick the most layers that fit
+#                 in VRAM, per model (needed when 7B/8B models exceed the GPU).
 #   LLM_THREADS   CPU threads (default 6)
 #   PORT          listen port (default 8080)
 #   L2_API_KEY    clients must send this key; defaults to the contents of
@@ -44,7 +46,7 @@ fi
 [ -x "$LLAMA_SERVER" ] || { echo "llama-server not found at $LLAMA_SERVER (set LLAMA_SERVER)"; exit 1; }
 
 if [ -z "${LLM_NGL:-}" ]; then
-    if nvidia-smi >/dev/null 2>&1; then LLM_NGL=99; else LLM_NGL=0; fi
+    if nvidia-smi >/dev/null 2>&1; then LLM_NGL=auto; else LLM_NGL=0; fi
 fi
 if [ "$LLM_NGL" = 0 ]; then
     echo "WARNING: no usable NVIDIA GPU detected, models will run on the CPU (slow)."
@@ -63,7 +65,10 @@ sys.path.insert(0, "src")
 from oranllm.llm import load_registry
 out, ngl, threads = sys.argv[1:]
 lines = ["[*]", "ctx-size = 8192", "jinja = true", "parallel = 1",
-         f"n-gpu-layers = {ngl}", f"threads = {threads}", ""]
+         f"threads = {threads}"]
+if ngl != "auto":  # an explicit value disables --fit's per-model choice
+    lines.append(f"n-gpu-layers = {ngl}")
+lines.append("")
 have, missing = [], []
 for key, m in load_registry().items():
     if os.path.exists(m["path"]):
