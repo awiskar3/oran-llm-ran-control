@@ -83,6 +83,10 @@ def verify_measurement(path,items,tier,level=None):
         raise ValueError('Incompatible measurement protocol: '+str(path))
     if (int(identity['serving']['ngl'])>0)!=(tier=='Apple-Metal-single-stream'):
         raise ValueError('Measurement tier conflicts with provenance: '+str(path))
+    if not micro and level==2:
+        expected_cache=str(ROOT/'data/phase1/sim_cache_task_latency'/tier/path.stem)
+        if identity.get('simulation',{}).get('cache_namespace')!=expected_cache:
+            raise ValueError('L2 measurement must preserve benchmark cache evidence: '+str(path))
     rows=load(path)
     if micro:
         validate_repeats(rows,10,tier)

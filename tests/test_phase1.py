@@ -510,6 +510,27 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_uncached_latency_runs_preserve_benchmark_cache_bytes(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_task_latency as latency
+        from types import SimpleNamespace
+        def run(arguments,**kwargs):
+            output=next(a.split('=',1)[1] for a in arguments if a.startswith('--outputDir='))
+            (Path(output)/'kpm.json').write_text(json.dumps({'ues':[]}))
+            return SimpleNamespace(returncode=0)
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);benchmark=root/'benchmark';benchmark.mkdir()
+            original=benchmark/'fixed.json';original.write_bytes(b'Preserved benchmark evidence')
+            with patch.object(latency,'ROOT',root),patch.object(latency.sim,'CACHE_DIR',str(benchmark)),\
+                    patch.dict('os.environ',{'SIM_CACHE_DIR':str(benchmark)}),\
+                    patch.object(latency.sim,'binary',return_value='/not-executed'),\
+                    patch.object(latency.sim,'key',return_value='fixed'),\
+                    patch.object(latency.sim.subprocess,'run',side_effect=run):
+                namespace=latency.measurement_cache('Apple-CPU-single-stream','fixture')
+                latency.sim.run({'RngRun':1},use_cache=False)
+                self.assertEqual(original.read_bytes(),b'Preserved benchmark evidence')
+                self.assertTrue((namespace/'fixed.json').is_file())
+
     def test_l2_cached_evidence_rejects_changed_candidate_noise_and_noop(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         import phase1_cache_manifest as cache_manifest
