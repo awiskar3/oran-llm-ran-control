@@ -510,6 +510,20 @@ class ScreenSensitivityTests(unittest.TestCase):
 
 
 class FinalValidationTests(unittest.TestCase):
+    def test_stress_validation_precedes_expensive_inference(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import phase1_execute
+        called=[]
+        def run(script,*args):
+            called.append(script)
+            if script=='scripts/phase1_validate_stress.py':
+                raise ValueError('Synthetic invalid dataset')
+        with patch.object(phase1_execute,'wait_dataset'),patch.object(phase1_execute,'registry',
+                return_value={'fixture':{'path':__file__}}),patch.object(phase1_execute,'run',side_effect=run):
+            with self.assertRaisesRegex(ValueError,'Synthetic invalid dataset'):
+                phase1_execute.stress(True)
+        self.assertEqual(called,['scripts/phase1_stress.py','scripts/phase1_validate_stress.py'])
+
     def test_primary_protocol_rejects_uncontrolled_output_budget(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_postprocess import verify_task_protocol
