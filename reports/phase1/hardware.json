@@ -1,0 +1,22 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "hardware": {
+    "machine_model": "Mac17,3",
+    "chip_type": "Apple M5",
+    "physical_memory": "16 GB",
+    "number_processors": "proc 10:4:6:0"
+  },
+  "gpus": [
+    {
+      "sppci_model": "Apple M5",
+      "spdisplays_cores": null,
+      "spdisplays_metal": null
+    }
+  ],
+  "tier": "Apple-Metal-single-stream",
+  "threads": 6,
+  "ngl": 99,
+  "parallel_slots": 1,
+  "energy": "unavailable: no calibrated idle-subtracted sensor",
+  "vram": "unified memory; no independent peak VRAM sensor"
+}

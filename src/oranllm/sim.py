@@ -176,6 +176,17 @@ def run(params, timeout=1800, use_cache=True):
     return result
 
 
+def run_retry(params, attempts=3, **kwargs):
+    """Retry transient execution failures without changing scenario identity."""
+    for attempt in range(attempts):
+        try:
+            return run(params, **kwargs)
+        except (RuntimeError, subprocess.TimeoutExpired, OSError):
+            if attempt == attempts - 1:
+                raise
+            time.sleep(attempt + 1)
+
+
 def run_many(param_list, workers=None, on_done=None):
     """Run simulations concurrently (processes are external, so threads suffice)."""
     workers = workers or max(1, (os.cpu_count() or 2) - 2)
@@ -183,14 +194,7 @@ def run_many(param_list, workers=None, on_done=None):
 
     def job(i):
         try:
-            for attempt in range(3):
-                try:
-                    results[i] = run(param_list[i])
-                    break
-                except (RuntimeError, subprocess.TimeoutExpired, OSError):
-                    if attempt == 2:
-                        raise
-                    time.sleep(attempt + 1)
+            results[i] = run_retry(param_list[i])
         except Exception as e:  # keep going; caller decides what to do
             results[i] = {"params": param_list[i], "error": str(e)}
         if on_done:

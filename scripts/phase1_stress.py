@@ -2,6 +2,7 @@
 """Independent low-prevalence, borderline and counterfactual combined-fault sets."""
 import argparse
 import json
+import random
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -45,14 +46,22 @@ def main():
             if args.split=='borderline':
                 old=scenarios.sample(label,seed)
                 # Scan near original visibility boundaries; preserve balanced nuisances.
-                for key in ('totalTxPower','ueDistance','ueAreaSize','interSiteDistance','bandwidthBand1','bandwidthBand2'):
-                    p[key]=old[key]
+                if label in ('coverage','interference'):
+                    for key in ('totalTxPower','ueDistance','ueAreaSize','interSiteDistance','bandwidthBand1','bandwidthBand2'):
+                        p[key]=old[key]
+                else:
+                    rng=random.Random(seed)
+                    if label=='congestion':
+                        p.update(bandwidthBand1=rng.uniform(3.5e6,8e6),bandwidthBand2=rng.uniform(3.5e6,8e6))
+                    else:
+                        key='bandwidthBand1' if p['_starved_slice']=='urllc' else 'bandwidthBand2'
+                        p[key]=rng.uniform(3.5e6,8e6)
             labels=[label]
             counterfactuals={}
             if args.split=='combined':
                 labels=['coverage','congestion']
                 p=scenarios.sample_v2('coverage',seed,2+i%2,(i//2)%3,(i//6)%2,1)
-                p.update(bandwidthBand1=5e6,bandwidthBand2=5e6,numerologyBwp1=0,numerologyBwp2=0)
+                p.update(bandwidthBand1=3.5e6,bandwidthBand2=3.5e6,numerologyBwp1=0,numerologyBwp2=0)
                 radio_fixed={**p,'ueDistance':3,'ueAreaSize':2,'totalTxPower':46,'interSiteDistance':300}
                 capacity_fixed={**p,'bandwidthBand1':40e6,'bandwidthBand2':80e6}
                 both_fixed={**radio_fixed,'bandwidthBand1':40e6,'bandwidthBand2':80e6}
@@ -65,7 +74,7 @@ def main():
                 if not all(c['visible'] for c in counterfactuals.values()):
                     continue
             else:
-                r=sim.run(scenarios.sim_params(p))
+                r=sim.run_retry(scenarios.sim_params(p))
             s=kpm.summary(r)
             visible=kpm.symptoms_match('coverage' if args.split=='combined' else label,s)
             if not visible or (args.split=='borderline' and not 0<=margin(label,s)<=.25):

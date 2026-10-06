@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from oranllm.llm import LocalModel,load_registry
 from oranllm.providers import ProviderModel
 from oranllm.provenance import bind,experiment_lock
+from level0_eval import PROMPT as L0_PROMPT,format_options,parse_answer as l0_parse
 from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT
 from level2_eval import build_prompt as l2_prompt,parse_answer,MAX_TOKENS,simulate
 
@@ -18,6 +19,8 @@ ALIASES={'SINR(dB)':'L1M.RS-SINR-proxy(dB)', 'Thp(Mbps)':'DRB.UEThpDl-proxy(Mbps
 
 
 def prompt(item,level,variant=0):
+    if level==0:
+        return L0_PROMPT.format(question=item['question'],options=format_options(item['choices']))
     p=(l1_prompt if level==1 else l2_prompt)(item)
     for old,new in ALIASES.items():
         p=p.replace(old,new)
@@ -48,7 +51,7 @@ def registry():
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--level',type=int,choices=(1,2),required=True)
+    ap.add_argument('--level',type=int,choices=(0,1,2),required=True)
     ap.add_argument('--data',required=True)
     ap.add_argument('--out-dir',required=True)
     ap.add_argument('--models',required=True)
@@ -57,38 +60,45 @@ def main():
     ap.add_argument('--simulate',action='store_true')
     args=ap.parse_args()
     items=[json.loads(s) for s in Path(args.data).read_text().splitlines()]
-    if not items or len({i['id'] for i in items}) != len(items):
+    idkey='qid' if args.level==0 else 'id'
+    if not items or len({i[idkey] for i in items}) != len(items):
         raise ValueError('nonempty unique dataset required')
     specs=registry()
     out=Path(args.out_dir); out.mkdir(parents=True,exist_ok=True)
-    budget=MAX_TOKENS_DIRECT if args.level==1 else MAX_TOKENS
+    budget=8 if args.level==0 else MAX_TOKENS_DIRECT if args.level==1 else MAX_TOKENS
+    ctx=2048 if args.level==0 else 8192
+    parser='l0-v1' if args.level==0 else 2
     prompts=[prompt(t,args.level,args.variant) for t in items]
     for key in args.models.split(','):
         spec=specs[key]
         path=out/f'{key}.jsonl'
         with experiment_lock(path):
-            bind(path,items,prompts,spec,2,budget,8192)
+            bind(path,items,prompts,spec,parser,budget,ctx)
             previous=[json.loads(s) for s in path.read_text().splitlines()] if path.exists() else []
-            if len({r['id'] for r in previous}) != len(previous):
+            if len({r[idkey] for r in previous}) != len(previous):
                 raise ValueError('duplicate answers')
-            done={r['id'] for r in previous}
-            if done-set(t['id'] for t in items):
+            done={r[idkey] for r in previous}
+            if done-set(t[idkey] for t in items):
                 raise ValueError('foreign answers')
-            todo=[(t,p) for t,p in zip(items,prompts) if t['id'] not in done]
+            todo=[(t,p) for t,p in zip(items,prompts) if t[idkey] not in done]
             print(f'{key}: {len(done)} complete; {len(todo)} remaining',flush=True)
             if todo:
                 cls=ProviderModel if 'provider' in spec else LocalModel
-                with cls(spec,ctx=8192) as model, path.open('a') as f:
+                with cls(spec,ctx=ctx) as model, path.open('a') as f:
                     for n,(item,p) in enumerate(todo,1):
                         reply=model.chat(p,max_tokens=budget)
                         if reply.get('error'):
                             raise RuntimeError(f'{key}: transport/model failure: {reply["error"]}')
-                        if args.level==1:
+                        if args.level==0:
+                            pred=l0_parse(reply['text'])
+                            row=dict(qid=item['qid'],difficulty=item['difficulty'],answer=item['answer'],
+                                     pred=pred,correct=pred==item['answer'])
+                        elif args.level==1:
                             pred,how=parse_reply(reply['text'])
                             row=dict(id=item['id'],label=item['label'],pred=pred,parse=how,correct=pred==item['label'])
                         else:
                             row=dict(id=item['id'],**parse_answer(reply['text'],item))
-                        row.update(raw=reply.pop('text'),**reply,parser=2,max_tokens=budget,prompt_variant=args.variant)
+                        row.update(raw=reply.pop('text'),**reply,parser=parser,max_tokens=budget,prompt_variant=args.variant)
                         f.write(json.dumps(row)+'\n'); f.flush()
                         if n%25==0:
                             print(f'{key}: {n}/{len(todo)}',flush=True)

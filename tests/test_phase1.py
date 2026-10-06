@@ -30,6 +30,19 @@ class Phase1Tests(unittest.TestCase):
                     ps = [scenarios.sample_v2(c, 100, cells, load, mix, 0) for c in scenarios.CLASSES]
                     for key in ('gNbNum','ueNumPergNb','lambdaUll','lambdaBe','packetSizeUll','packetSizeBe'):
                         self.assertEqual(len({p[key] for p in ps}), 1)
+                    for p in ps:
+                        self.assertEqual(p['ns3::NrUeRrc::BwpSwitchHysteresis'],1000)
+
+    def test_legacy_sampler_has_no_new_routing_override(self):
+        from oranllm import scenarios_legacy
+        for label in scenarios.CLASSES:
+            self.assertEqual(scenarios.sample(label,42),scenarios_legacy.sample(label,42))
+            self.assertNotIn('ns3::NrUeRrc::BwpSwitchHysteresis',scenarios.sample(label,42))
+
+    def test_simulator_transient_retry(self):
+        from oranllm import sim
+        with patch.object(sim,'run',side_effect=[RuntimeError('transient'),{'ues':[]}]),patch.object(sim.time,'sleep'):
+            self.assertEqual(sim.run_retry({'RngRun':1}),{'ues':[]})
 
     def test_identity(self):
         with tempfile.TemporaryDirectory() as d, patch('oranllm.provenance.revision', return_value='test'):

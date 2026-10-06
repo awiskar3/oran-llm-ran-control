@@ -13,3 +13,30 @@ models:
     file: Qwen3-8B-Q4_K_M.gguf
     path: data/phase1/models/Qwen3-8B-Q4_K_M.gguf
     no_think: true
+  gemma3-4b:
+    family: general
+    repo: bartowski/google_gemma-3-4b-it-GGUF
+    file: google_gemma-3-4b-it-Q4_K_M.gguf
+    path: data/phase1/models/google_gemma-3-4b-it-Q4_K_M.gguf
+  gemma3-12b:
+    family: general
+    repo: bartowski/google_gemma-3-12b-it-GGUF
+    file: google_gemma-3-12b-it-Q4_K_M.gguf
+    path: data/phase1/models/google_gemma-3-12b-it-Q4_K_M.gguf
+  phi4-14b:
+    family: general
+    repo: bartowski/phi-4-GGUF
+    file: phi-4-Q4_K_M.gguf
+    path: data/phase1/models/phi-4-Q4_K_M.gguf
+  tele-llama3-8b:
+    family: telecom
+    repo: mradermacher/LLama-3-8B-Tele-it-GGUF
+    file: LLama-3-8B-Tele-it.Q4_K_M.gguf
+    path: data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf
+    base: llama3-8b
+    comparison_family: exploratory-added-pair
+  llama3-8b:
+    family: general
+    repo: bartowski/Meta-Llama-3-8B-Instruct-GGUF
+    file: Meta-Llama-3-8B-Instruct-Q4_K_M.gguf
+    path: data/phase1/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf

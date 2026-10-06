@@ -1,0 +1,27 @@
+{
+  "access_date": "2026-10-06T07:11:37.828969+00:00",
+  "resources": [
+    {
+      "url": "https://api.github.com/repos/wineslab/open-ran-commercial-traffic-twinning-dataset/commits/main",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": 6305
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wineslab/open-ran-commercial-traffic-twinning-dataset/main/README.md",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 5654
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wineslab/open-ran-commercial-traffic-twinning-dataset/main/LICENSE",
+      "status": 200,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 20139
+    },
+    {
+      "url": "https://repository.library.northeastern.edu/collections/neu:h989sz017",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
+    }
+  ]
+}

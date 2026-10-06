@@ -25,7 +25,8 @@ def main():
     meta = Path(str(path) + '.generation.json')
     if meta.exists() and json.loads(meta.read_text())['design'] != design:
         raise ValueError('generation identity mismatch')
-    meta.write_text(json.dumps(dict(design=design, git_commit=revision()), indent=2))
+    if not meta.exists():
+        meta.write_text(json.dumps(dict(design=design, git_commit=revision()), indent=2))
     done = {json.loads(s)['id'] for s in path.read_text().splitlines()} if path.exists() else set()
     failures = []
     design_cells = list(itertools.product(scenarios.CLASSES, (2, 3), range(3), range(2), range(2), range(args.replicates)))
@@ -40,7 +41,7 @@ def main():
             p = scenarios.sample_v2(label, seed, cells, load, mix, severity,
                                     starved_slice=('urllc','embb')[(cells+load+mix+severity+rep)%2])
             try:
-                r = sim.run(scenarios.sim_params(p))
+                r = sim.run_retry(scenarios.sim_params(p))
             except Exception as e:
                 raise RuntimeError(f'{tid} simulation failed; resume after diagnosis') from e
             summ = kpm.summary(r)
