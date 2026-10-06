@@ -3,13 +3,14 @@
 import argparse
 import json
 import sys
+import subprocess
 from pathlib import Path
 import numpy as np
 import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from oranllm import stats
 from oranllm.llm import load_registry
-from oranllm.provenance import digest
+from oranllm.provenance import digest,file_hash,revision
 from oranllm.phase1_metrics import feasible_reference,feasible_reference_gain
 from level1_eval import tree_baseline
 from phase1_evaluate import registry as full_registry
@@ -35,6 +36,7 @@ def analyze(level, data, directory, out, additional=None):
     refs={}
     reference_predictions={}
     protocol_identities={}
+    input_records={}
     floor=.25 if level==0 else .2
     ceiling=1.
     if level==1:
@@ -87,6 +89,8 @@ def analyze(level, data, directory, out, additional=None):
         fields=('dataset_sha256','prompt_sha256','parser','max_tokens','context','temperature','seed')
         protocol_identities[path.stem]={k:identity['identity'][k] for k in fields}
         records=load(path)
+        input_records[path.stem]=dict(path=str(path),records_sha256=digest(records),
+                                     identity_sha256=identity['identity_sha256'])
         if len({r[idkey] for r in records})!=len(records):
             raise ValueError('duplicate answer IDs')
         byid={r[idkey]:r for r in records}
@@ -141,11 +145,13 @@ def analyze(level, data, directory, out, additional=None):
                                         [strata[i] for i in eligible]) if eligible else None
         row.update(headroom=(metric-floor)/(ceiling-floor) if ceiling>floor else None,
                    headroom_ci95=[(v-floor)/(ceiling-floor) for v in interval] if ceiling>floor else None,
-                   floor=float(floor),ceiling=float(ceiling))
-        if row['complete']:
+                   floor=float(floor),ceiling=float(ceiling),
+                   headroom_interval_method='transformed Wilson' if level==0 else 'conditional reference / metric interval')
+        if row['complete'] and level!=0:
             floor_vector=[floor]*len(ids) if level!=2 else random
             ceiling_vector=[reference_predictions[i] for i in ids] if level==1 else [ceiling]*len(ids)
             row['headroom_ci95']=stats.headroom_bootstrap(correct,floor_vector,ceiling_vector,[strata[i] for i in ids])
+            row['headroom_interval_method']='joint within-stratum empirical bootstrap; fixed observed reference predictions'
         rows.append(row)
         for s in sorted(set(strata[i] for i in selected)):
             outcomes=[correct[j] for j,i in enumerate(selected) if strata[i]==s]
@@ -212,7 +218,13 @@ def analyze(level, data, directory, out, additional=None):
     result=dict(dataset_sha256=digest(items),n=len(items),references=refs,models=rows,pairs=pairs,
                 bootstrap_replicates=10000,seed=1234,
                 interpretation='Non-significance is not equivalence. MDE is a planning approximation.',
-                paired_interval='Jeffreys Dirichlet posterior equal-tail 95% credible interval')
+                paired_interval='Jeffreys Dirichlet posterior equal-tail 95% credible interval',
+                analysis_provenance=dict(git_commit=revision(),
+                    code_worktree_dirty=bool(subprocess.check_output(['git','status','--porcelain','--','src','scripts','configs','sim'],text=True).strip()),
+                    result_inputs=input_records,
+                    sources={p:file_hash(p) for p in ['scripts/phase1_analyze.py','src/oranllm/stats.py',
+                        'src/oranllm/phase1_metrics.py','src/level1_eval.py','scripts/phase1_screen_sensitivity.py',
+                        'configs/models.yaml','configs/phase1_controls.yaml']}))
     if level==1:
         from phase1_screen_sensitivity import analyze as screen_sensitivity
         sensitivity=screen_sensitivity(items,directory)
