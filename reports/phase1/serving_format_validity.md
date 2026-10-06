@@ -39,3 +39,7 @@ use `l0_v4` and `l0_controls_v4`. Their identities bind the exact template
 file contents and parser source hashes. No prior answer is copied into the
 new experiments. A native-format correction may improve, worsen or leave
 scores unchanged; all results will be reported as observed.
+
+## Executed paired L0 diagnostic
+
+On the same frozen items/weights/task text/cap/parser/server, native formatting changed Tele-Llama-1B accuracy from 17.11% to 15.78%, Tele-Gemma-2B from 5.33% to 42.00%, and Tele-Llama-8B from 51.33% to 64.89%. Thus the interface defect materially affected two artifacts but does not explain every weak domain result. `l0_template_effect.md` supplies aligned discordant counts, paired credible/bootstrap intervals and a separate three-contrast Holm family. This diagnostic is not pooled into the six primary domain comparisons. Host runtime load differed, so its latency is not a causal serving-efficiency contrast.

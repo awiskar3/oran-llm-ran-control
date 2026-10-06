@@ -1,0 +1,83 @@
+{
+  "models": [
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 450,
+      "fallback_accuracy": 0.1711111111111111,
+      "native_accuracy": 0.15777777777777777,
+      "delta": -0.013333333333333336,
+      "fallback_invalid": 0.4088888888888889,
+      "native_invalid": 0.3933333333333333,
+      "native_only": 29,
+      "fallback_only": 35,
+      "p": 0.5323087760278421,
+      "paired_credible_ci95": [
+        -0.048456229312046,
+        0.021564985017537733
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.04888888888888889,
+        0.022222222222222223
+      ],
+      "holm_three_format_comparisons_p": 0.5323087760278421
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 450,
+      "fallback_accuracy": 0.05333333333333334,
+      "native_accuracy": 0.42,
+      "delta": 0.36666666666666664,
+      "fallback_invalid": 0.8888888888888888,
+      "native_invalid": 0.06444444444444444,
+      "native_only": 178,
+      "fallback_only": 13,
+      "p": 3.270599751145354e-38,
+      "paired_credible_ci95": [
+        0.3154381253685944,
+        0.4149101470255763
+      ],
+      "stratified_bootstrap_ci95": [
+        0.31777777777777777,
+        0.41555555555555557
+      ],
+      "holm_three_format_comparisons_p": 9.811799253436062e-38
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 450,
+      "fallback_accuracy": 0.5133333333333333,
+      "native_accuracy": 0.6488888888888888,
+      "delta": 0.13555555555555554,
+      "fallback_invalid": 0.26222222222222225,
+      "native_invalid": 0.0,
+      "native_only": 88,
+      "fallback_only": 27,
+      "p": 9.925611878636328e-09,
+      "paired_credible_ci95": [
+        0.09029835368972351,
+        0.18011235460513506
+      ],
+      "stratified_bootstrap_ci95": [
+        0.09111111111111111,
+        0.18
+      ],
+      "holm_three_format_comparisons_p": 1.9851223757272656e-08
+    }
+  ],
+  "source_sha256": {
+    "results/phase1/l0_v3/llama3.2-1b-tele.jsonl": "b1b318d1fcc5a956b2daaece8747ae8a904202fd3ba19833b4855edc2aeaf69b",
+    "results/phase1/l0_v3/llama3.2-1b-tele.jsonl.meta.json": "8482eb80b4fe8264c59c1f977d4eea6abc2a5499b1a524196981780682a00c08",
+    "results/phase1/l0_v4/llama3.2-1b-tele.jsonl": "1408af1dab0c9d24e70984936bcce40722ee9a8d0c09f79d1cc62adff7f8fc02",
+    "results/phase1/l0_v4/llama3.2-1b-tele.jsonl.meta.json": "7f4c37b633c87ae973f784acf372408005e7a2f4e448e7380769cd5e761f438f",
+    "results/phase1/l0_v3/gemma2-2b-tele.jsonl": "48187913fab30da348dd9d437d30d838df11c6235825b99e962ee09e3b4463cb",
+    "results/phase1/l0_v3/gemma2-2b-tele.jsonl.meta.json": "4e6e0ef38a9c48f67fca0d4078d8b707c483f82e5b94821a3cce050a531d6b80",
+    "results/phase1/l0_v4/gemma2-2b-tele.jsonl": "8da0d998d5b01c44bb7d05d6d48f375bade26ce73a61531c166a441dc4acaa42",
+    "results/phase1/l0_v4/gemma2-2b-tele.jsonl.meta.json": "1fda000202dc756a6cb0785cd69047c69311b570d2ebe4b43a1c5cd460560fe1",
+    "results/phase1/l0_controls/tele-llama3-8b.jsonl": "8b989043073095c5b5e8238e3058b7772a925ccb41403f9453afb759655db59c",
+    "results/phase1/l0_controls/tele-llama3-8b.jsonl.meta.json": "a04817d43ec0eefacd10499645af6e7f3dc1e36dfd2b2e8191e47f0631bf623a",
+    "results/phase1/l0_controls_v4/tele-llama3-8b.jsonl": "a13d6dcf1d79ae203cd9b175daa054b9d049cc345eadd5652ec707b4174c7a03",
+    "results/phase1/l0_controls_v4/tele-llama3-8b.jsonl.meta.json": "f52bd76b5225393abf7af37cc74eb0304cf5158c22307e191223c01d72eb533e"
+  },
+  "comparison_family": "Three diagnostic serving-format contrasts, separate from six primary domain pairs",
+  "note": "Upstream native-format correction was chosen before scores; host runtime load is not controlled across these retained runs."
+}

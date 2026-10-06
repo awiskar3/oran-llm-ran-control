@@ -1,0 +1,35 @@
+{
+  "identity": {
+    "dataset_sha256": "3e7c19f00860b2824a5129ef5219b4af97182c3bcccc6bae154eb6ac3e765b40",
+    "prompt_sha256": "a91851355e72d8f94e5ce071eee85158d36a61d5e2948aee393db8c7fa5c9068",
+    "model": {
+      "family": "oran",
+      "base": "phi3.5-mini",
+      "repo": "mradermacher/ORANSight_Phi_Mini_Instruct-GGUF",
+      "file": "ORANSight_Phi_Mini_Instruct.Q4_K_M.gguf",
+      "key": "phi3.5-mini-oransight"
+    },
+    "artifact_sha256": "881253de69f9d082a40a2d1246ee419858abdd9fb132c6d5c23e445d0a703d17",
+    "parser": "l0-v1",
+    "max_tokens": 8,
+    "context": 2048,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "394e92af2078e58808cd06dcf81285027831e9206227231beb249316292249fd",
+      "ngl": "99",
+      "threads": 6
+    },
+    "sources": {
+      "src/oranllm/llm.py": "85598fa8fdbdcc808d3c23be048813a209c8cda8c00c6d382fc77d38e65b0b8a",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b"
+    }
+  },
+  "identity_sha256": "4c0563bc0779ff02e08114d7db7e9414331f71e4fdc5f046238a6aaaa2a3f8ad",
+  "git_commit": "829b1924f38ae8332b45b01f225c76580948aa80",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+}

@@ -1,0 +1,9 @@
+# L0 serving-format diagnostic
+
+Paired fallback versus documented native format on the same items, weights, task text, parser, decoding, cap and server binary/configuration. Three diagnostic contrasts form their own Holm family. Host runtime load differs; request latency is not a causal efficiency contrast. The correction followed source evidence, not scores.
+
+| model            |   n |   fallback_accuracy |   native_accuracy |      delta |   fallback_invalid |   native_invalid |   native_only |   fallback_only |           p | paired_credible_ci95                       | stratified_bootstrap_ci95                    |   holm_three_format_comparisons_p |
+|:-----------------|----:|--------------------:|------------------:|-----------:|-------------------:|-----------------:|--------------:|----------------:|------------:|:-------------------------------------------|:---------------------------------------------|----------------------------------:|
+| llama3.2-1b-tele | 450 |           0.171111  |          0.157778 | -0.0133333 |           0.408889 |        0.393333  |            29 |              35 | 0.532309    | (-0.048456229312046, 0.021564985017537733) | (-0.04888888888888889, 0.022222222222222223) |                       0.532309    |
+| gemma2-2b-tele   | 450 |           0.0533333 |          0.42     |  0.366667  |           0.888889 |        0.0644444 |           178 |              13 | 3.2706e-38  | (0.3154381253685944, 0.4149101470255763)   | (0.31777777777777777, 0.41555555555555557)   |                       9.8118e-38  |
+| tele-llama3-8b   | 450 |           0.513333  |          0.648889 |  0.135556  |           0.262222 |        0         |            88 |              27 | 9.92561e-09 | (0.09029835368972351, 0.18011235460513506) | (0.09111111111111111, 0.18)                  |                       1.98512e-08 |
