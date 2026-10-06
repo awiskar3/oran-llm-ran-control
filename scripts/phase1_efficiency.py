@@ -59,6 +59,8 @@ def request(model,tokens):
                 text+=chunk['content']
             if chunk.get('stop'):
                 final=chunk
+        if not final:
+            raise RuntimeError('Incomplete streamed completion; no terminal payload, repetition not recorded')
         elapsed=time.perf_counter()-t0
     finally:
         done.set(); monitor.join()

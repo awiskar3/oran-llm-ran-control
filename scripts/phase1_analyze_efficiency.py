@@ -24,11 +24,12 @@ def main():
         rows=load(path)
         if not rows:
             continue
-        ttft=[r['ttft_s'] for r in rows if r['ttft_s'] is not None]
+        ttft=[r['ttft_s'] for r in rows if r['ttft_s'] is not None and not r.get('first_token_payload_terminal')]
         decode=[r['timings']['predicted_per_second'] for r in rows if r.get('timings') and r['timings'].get('predicted_per_second') is not None]
         memory=[r['peak_server_rss_bytes'] for r in rows if r['peak_server_rss_bytes'] is not None]
         micro.append(dict(model=path.stem,tier=path.parent.name,n=len(rows),prompt_tokens=256,
                           ttft_median_s=float(np.median(ttft)) if ttft else None,
+                          nonterminal_ttft_observed_n=len(ttft),
                           decode_median_tokens_s=float(np.median(decode)) if decode else None,
                           peak_sampled_server_rss_bytes=max(memory) if memory else None,
                           mean_actual_output_tokens=observed_mean([r['output_tokens'] for r in rows]),
@@ -49,6 +50,10 @@ def main():
                           output_tokens_mean=observed_mean([r['output_tokens'] for r in rows]),
                           output_tokens_observed_n=sum(r['output_tokens'] is not None for r in rows),
                           valid_rate=float(np.mean([r['valid'] for r in rows])),
+                          valid_task_n=sum(r['valid'] for r in rows),
+                          valid_mean_task_s=observed_mean([r['task_s'] for r in rows if r['valid']]),
+                          successful_task_n=sum(r['success'] for r in rows),
+                          successful_mean_task_s=observed_mean([r['task_s'] for r in rows if r['success']]),
                           success_rate=float(np.mean([r['success'] for r in rows])),
                           simulation_errors=sum(bool(r['simulation_error']) for r in rows),
                           energy_j=None,semantics=rows[0]['semantics']))
