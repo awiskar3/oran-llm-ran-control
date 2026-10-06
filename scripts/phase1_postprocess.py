@@ -32,12 +32,12 @@ def verify_identity(path,items):
     return identity
 
 
-def verify_result(path,items,level):
+def verify_result(path,items,level,require_scoring=True):
     verify_identity(path,items)
     rows=load(path);idkey='qid' if level==0 else 'id'
     if len(rows)!=len(items) or {r[idkey] for r in rows}!={r[idkey] for r in items}:
         raise ValueError('Incomplete/duplicate final result: '+str(path))
-    if any(r.get('error') or (level==2 and ('success' not in r or r.get('sim_error'))) for r in rows):
+    if any(r.get('error') or (level==2 and ((require_scoring and 'success' not in r) or r.get('sim_error'))) for r in rows):
         raise ValueError('Unresolved execution error: '+str(path))
 
 
@@ -145,7 +145,8 @@ def main():
             for condition in ('repeat1','repeat2','cpu','paraphrase1','paraphrase2'):
                 items=datasets[level] if level==1 and condition in ('repeat1','repeat2','cpu') else controls[level]
                 for key in CONTROL.split(','):
-                    verify_result(ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl',items,level)
+                    verify_result(ROOT/f'results/phase1/l{level}_{condition}/{key}.jsonl',items,level,require_scoring=False)
+            checks.append(run('scripts/phase1_analyze_controls.py','--level',level))
         for tier in ('Apple-Metal-single-stream','Apple-CPU-single-stream'):
             for key in keys:
                 verify_measurement(ROOT/f'results/phase1/efficiency/{tier}/{key}.jsonl',
