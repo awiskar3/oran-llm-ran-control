@@ -236,3 +236,26 @@ datasheet, source/data/model manifests, exact commands, raw model replies,
 simulation caches, analysis scripts, generated figures and final handoff.
 The local branch has not been published; release licensing and author review
 remain separate decisions.
+
+## Executed result checkpoint
+
+All 19 local configurations completed the frozen 450-item L0 subset.
+Qwen2.5-7B-ORANSight scored 76.44%, versus 71.56% for its comparison base;
+the +4.89-point paired difference had Holm-adjusted p=.0641 across six
+primary comparisons. Three primary artifact pairs had significant negative
+differences: Tele-Llama-1B -32.00 points, Tele-Gemma-2B -16.00, and
+Phi-3.5-ORANSight -15.33. Non-significance is not equivalence. Full intervals,
+discordant counts and MDEs appear in `l0_pairs.csv`.
+
+The thinking configuration produced no valid answers under the eight-token
+cap. This measures the strict-answer protocol, not unrestricted reasoning.
+Native Tele format correction did not improve the 1B result; fallback evidence
+is preserved. Human audit remains pending. Read-only historical parser
+comparisons are reproduced in `historical_parser_sensitivity.md` and must not
+be pooled with the new datasets.
+
+The complete 600-item corrected L1 dataset passed factorial and observed-count
+checks. The fixed five-fold KPI tree reached .9883 balanced accuracy;
+nuisance-only count/traffic controls did not exceed .20. This validates
+solvability within the selected synthetic distribution, not external validity.
+Final L1/L2 model and stress conclusions remain pending.

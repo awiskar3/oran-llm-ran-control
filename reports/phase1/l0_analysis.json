@@ -4,6 +4,160 @@
   "references": {},
   "models": [
     {
+      "model": "gemma3-12b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6888888888888889,
+      "wilson_low": 0.6446672077715032,
+      "wilson_high": 0.7299128219128624,
+      "invalid": 0.0022222222222222222,
+      "cut_off": 0.0022222222222222222,
+      "inference_request_s": 1.69862,
+      "output_tokens": 3.011111111111111,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5851851851851851,
+      "headroom_ci95": [
+        0.5288888888888889,
+        0.6414814814814814
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "gemma3-4b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.64,
+      "wilson_low": 0.5946374186372834,
+      "wilson_high": 0.6829924857170112,
+      "invalid": 0.0022222222222222222,
+      "cut_off": 0.0022222222222222222,
+      "inference_request_s": 0.4972022222222222,
+      "output_tokens": 3.011111111111111,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.52,
+      "headroom_ci95": [
+        0.46074074074074073,
+        0.5792592592592593
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "llama3-8b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6555555555555556,
+      "wilson_low": 0.6105002086926606,
+      "wilson_high": 0.6979774628121111,
+      "invalid": 0.0022222222222222222,
+      "cut_off": 0.0022222222222222222,
+      "inference_request_s": 0.5032377777777778,
+      "output_tokens": 2.013333333333333,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5407407407407407,
+      "headroom_ci95": [
+        0.48148148148148145,
+        0.597037037037037
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "phi4-14b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.7488888888888889,
+      "wilson_low": 0.7068290629400885,
+      "wilson_high": 0.7867352114675464,
+      "invalid": 0.0022222222222222222,
+      "cut_off": 0.6622222222222223,
+      "inference_request_s": 1.665582222222222,
+      "output_tokens": 6.553333333333334,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.6651851851851852,
+      "headroom_ci95": [
+        0.6118518518518519,
+        0.7185185185185186
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "qwen3-4b-thinking",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.0,
+      "wilson_low": 8.600198441367685e-19,
+      "wilson_high": 0.008464627306090936,
+      "invalid": 1.0,
+      "cut_off": 1.0,
+      "inference_request_s": 0.6518955555555556,
+      "output_tokens": 8.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": -0.3333333333333333,
+      "headroom_ci95": [
+        -0.3333333333333333,
+        -0.3333333333333333
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6711111111111111,
+      "wilson_low": 0.6264143813493322,
+      "wilson_high": 0.7129110573059166,
+      "invalid": 0.0,
+      "cut_off": 0.0044444444444444444,
+      "inference_request_s": 0.5633466666666668,
+      "output_tokens": 2.1066666666666665,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5614814814814815,
+      "headroom_ci95": [
+        0.5022222222222222,
+        0.6177777777777778
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 450,
+      "expected_n": 450,
+      "complete": true,
+      "success_or_accuracy": 0.6488888888888888,
+      "wilson_low": 0.6036956722757486,
+      "wilson_high": 0.6915615275931043,
+      "invalid": 0.0,
+      "cut_off": 0.7888888888888889,
+      "inference_request_s": 0.95658,
+      "output_tokens": 7.148888888888889,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "headroom": 0.5318518518518518,
+      "headroom_ci95": [
+        0.4725925925925926,
+        0.5881481481481482
+      ],
+      "floor": 0.25,
+      "ceiling": 1.0
+    },
+    {
       "model": "gemma2-2b-oransight",
       "n": 450,
       "expected_n": 450,
@@ -13,8 +167,8 @@
       "wilson_high": 0.663653002844547,
       "invalid": 0.0,
       "cut_off": 0.0,
-      "inference_request_s": 0.2551777777777778,
-      "output_tokens": 0.0,
+      "inference_request_s": 0.28652,
+      "output_tokens": 2.0,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
@@ -30,19 +184,19 @@
       "n": 450,
       "expected_n": 450,
       "complete": true,
-      "success_or_accuracy": 0.05333333333333334,
-      "wilson_low": 0.03609838277788725,
-      "wilson_high": 0.078130017615554,
-      "invalid": 0.8888888888888888,
-      "cut_off": 0.0,
-      "inference_request_s": 0.46587555555555554,
-      "output_tokens": 0.0,
+      "success_or_accuracy": 0.42,
+      "wilson_low": 0.3752630559552908,
+      "wilson_high": 0.46609128441368386,
+      "invalid": 0.06444444444444444,
+      "cut_off": 0.7222222222222222,
+      "inference_request_s": 0.41107777777777776,
+      "output_tokens": 7.497777777777777,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
-      "headroom": -0.2622222222222222,
+      "headroom": 0.22666666666666666,
       "headroom_ci95": [
-        -0.28888888888888886,
-        -0.2325925925925926
+        0.1674074074074074,
+        0.28888888888888886
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -56,9 +210,9 @@
       "wilson_low": 0.5339087155863161,
       "wilson_high": 0.6247369440447093,
       "invalid": 0.015555555555555555,
-      "cut_off": 0.0,
-      "inference_request_s": 0.31748,
-      "output_tokens": 0.0,
+      "cut_off": 0.015555555555555555,
+      "inference_request_s": 0.4025955555555556,
+      "output_tokens": 4.062222222222222,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.43999999999999995,
@@ -78,9 +232,9 @@
       "wilson_low": 0.6652885231585969,
       "wilson_high": 0.7489529214335252,
       "invalid": 0.03333333333333333,
-      "cut_off": 0.0,
-      "inference_request_s": 1.1533755555555556,
-      "output_tokens": 0.0,
+      "cut_off": 0.8555555555555555,
+      "inference_request_s": 1.0729933333333335,
+      "output_tokens": 7.788888888888889,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6118518518518519,
@@ -101,8 +255,8 @@
       "wilson_high": 0.7320330116343722,
       "invalid": 0.0,
       "cut_off": 0.0,
-      "inference_request_s": 0.5155622222222221,
-      "output_tokens": 0.0,
+      "inference_request_s": 0.5978311111111111,
+      "output_tokens": 2.0,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
@@ -118,19 +272,19 @@
       "n": 450,
       "expected_n": 450,
       "complete": true,
-      "success_or_accuracy": 0.1711111111111111,
-      "wilson_low": 0.13913433567658998,
-      "wilson_high": 0.20865573028474985,
-      "invalid": 0.4088888888888889,
-      "cut_off": 0.0,
-      "inference_request_s": 0.1725977777777778,
-      "output_tokens": 0.0,
+      "success_or_accuracy": 0.15777777777777777,
+      "wilson_low": 0.12701145881438133,
+      "wilson_high": 0.1943376638751209,
+      "invalid": 0.3933333333333333,
+      "cut_off": 1.0,
+      "inference_request_s": 0.23080666666666666,
+      "output_tokens": 8.0,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
-      "headroom": -0.1051851851851852,
+      "headroom": -0.12296296296296298,
       "headroom_ci95": [
-        -0.14962962962962964,
-        -0.057777777777777775
+        -0.1674074074074074,
+        -0.07555555555555556
       ],
       "floor": 0.25,
       "ceiling": 1.0
@@ -144,9 +298,9 @@
       "wilson_low": 0.432009247284399,
       "wilson_high": 0.5239225139292053,
       "invalid": 0.0,
-      "cut_off": 0.0,
-      "inference_request_s": 0.10664222222222224,
-      "output_tokens": 0.0,
+      "cut_off": 0.19111111111111112,
+      "inference_request_s": 0.15005555555555558,
+      "output_tokens": 3.2066666666666666,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.30370370370370375,
@@ -166,9 +320,9 @@
       "wilson_low": 0.4210485889272526,
       "wilson_high": 0.5128490528931535,
       "invalid": 0.0,
-      "cut_off": 0.0,
-      "inference_request_s": 0.6433311111111112,
-      "output_tokens": 0.0,
+      "cut_off": 0.9311111111111111,
+      "inference_request_s": 0.6592244444444445,
+      "output_tokens": 7.764444444444444,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.2888888888888889,
@@ -188,9 +342,9 @@
       "wilson_low": 0.5743154866019912,
       "wilson_high": 0.663653002844547,
       "invalid": 0.0022222222222222222,
-      "cut_off": 0.0,
-      "inference_request_s": 0.5489333333333333,
-      "output_tokens": 0.0,
+      "cut_off": 0.5711111111111111,
+      "inference_request_s": 0.5191511111111111,
+      "output_tokens": 5.4511111111111115,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.49333333333333335,
@@ -211,8 +365,8 @@
       "wilson_high": 0.8013113741773256,
       "invalid": 0.0,
       "cut_off": 0.0,
-      "inference_request_s": 0.44802888888888887,
-      "output_tokens": 0.0,
+      "inference_request_s": 0.5673244444444444,
+      "output_tokens": 2.0,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6859259259259259,
@@ -233,8 +387,8 @@
       "wilson_high": 0.755278327070081,
       "invalid": 0.0,
       "cut_off": 0.0,
-      "inference_request_s": 0.4435622222222222,
-      "output_tokens": 0.0,
+      "inference_request_s": 0.48937555555555556,
+      "output_tokens": 2.0,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.6207407407407407,
@@ -254,9 +408,9 @@
       "wilson_low": 0.6469538419286331,
       "wilson_high": 0.7320330116343722,
       "invalid": 0.0,
-      "cut_off": 0.0,
-      "inference_request_s": 0.2771733333333333,
-      "output_tokens": 0.0,
+      "cut_off": 0.051111111111111114,
+      "inference_request_s": 0.3440022222222222,
+      "output_tokens": 2.448888888888889,
       "tier": "Apple-Metal-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
       "headroom": 0.5881481481481482,
@@ -274,21 +428,30 @@
       "base": "llama3.2-1b",
       "n": 450,
       "complete": true,
-      "delta": -0.30666666666666664,
-      "ft_only": 34,
-      "base_only": 172,
-      "p": 2.1463821304874877e-23,
+      "delta": -0.32,
+      "ft_only": 36,
+      "base_only": 180,
+      "p": 3.1723084838552403e-24,
       "paired_credible_ci95": [
-        -0.3603116693052503,
-        -0.2495473736859218
+        -0.37442343843696585,
+        -0.2619980794182294
       ],
       "stratified_bootstrap_ci95": [
-        -0.3622222222222222,
-        -0.2511111111111111
+        -0.37777777777777777,
+        -0.26222222222222225
       ],
-      "mde_unadjusted": 0.08935624983222257,
-      "mde_six_pair": 0.11099033905923944,
-      "holm_p": 1.073191065243744e-22
+      "observed_discordance": 0.48,
+      "discordance_wilson_ci95": [
+        0.434204092279328,
+        0.5261344928129157
+      ],
+      "mde_unadjusted": 0.09149939007067584,
+      "mde_six_pair": 0.11365235612199728,
+      "mde_six_pair_discordance_upper_sensitivity": 0.11898883491011716,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.903385090313144e-23
     },
     {
       "ft": "gemma2-2b-oransight",
@@ -307,8 +470,17 @@
         -0.0044444444444444444,
         0.08222222222222222
       ],
+      "observed_discordance": 0.2311111111111111,
+      "discordance_wilson_ci95": [
+        0.19453700477016972,
+        0.2722373059144392
+      ],
       "mde_unadjusted": 0.06349038976067164,
       "mde_six_pair": 0.07886208183279277,
+      "mde_six_pair_discordance_upper_sensitivity": 0.0855916983535037,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
       "holm_p": 0.19008734959881615
     },
     {
@@ -316,21 +488,30 @@
       "base": "gemma2-2b",
       "n": 450,
       "complete": true,
-      "delta": -0.5266666666666666,
-      "ft_only": 7,
-      "base_only": 244,
-      "p": 6.511305825299427e-63,
+      "delta": -0.16,
+      "ft_only": 43,
+      "base_only": 115,
+      "p": 9.028801681530523e-09,
       "paired_credible_ci95": [
-        -0.57261173535798,
-        -0.47511497531386854
+        -0.21220560966855206,
+        -0.10674656503736651
       ],
       "stratified_bootstrap_ci95": [
-        -0.5755555555555556,
-        -0.4777777777777778
+        -0.2111111111111111,
+        -0.10666666666666667
       ],
-      "mde_unadjusted": 0.09863434939513006,
-      "mde_six_pair": 0.12251476424769601,
-      "holm_p": 3.906783495179656e-62
+      "observed_discordance": 0.3511111111111111,
+      "discordance_wilson_ci95": [
+        0.30843847240689565,
+        0.39630432772425145
+      ],
+      "mde_unadjusted": 0.07825640029919867,
+      "mde_six_pair": 0.09720309904536184,
+      "mde_six_pair_discordance_upper_sensitivity": 0.10326953756472732,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 3.611520672612209e-08
     },
     {
       "ft": "phi3.5-mini-oransight",
@@ -349,9 +530,18 @@
         -0.2,
         -0.10666666666666667
       ],
+      "observed_discordance": 0.2733333333333333,
+      "discordance_wilson_ci95": [
+        0.23420390916211786,
+        0.31630005521664334
+      ],
       "mde_unadjusted": 0.06904685141621969,
       "mde_six_pair": 0.08576382137845293,
-      "holm_p": 1.1649422640625622e-09
+      "mde_six_pair_discordance_upper_sensitivity": 0.09225872717412313,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.4561778300782028e-09
     },
     {
       "ft": "qwen2.5-7b-oransight",
@@ -370,8 +560,17 @@
         0.008888888888888889,
         0.08888888888888889
       ],
+      "observed_discordance": 0.18666666666666668,
+      "discordance_wilson_ci95": [
+        0.1533723874137422,
+        0.22526544569807483
+      ],
       "mde_unadjusted": 0.057059894790542416,
       "mde_six_pair": 0.07087469630135562,
+      "mde_six_pair_discordance_upper_sensitivity": 0.07785833537747765,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
       "holm_p": 0.06414956981143377
     },
     {
@@ -391,9 +590,48 @@
         -0.02666666666666667,
         0.06222222222222222
       ],
+      "observed_discordance": 0.22666666666666666,
+      "discordance_wilson_ci95": [
+        0.19039136723636152,
+        0.2675692956909682
+      ],
       "mde_unadjusted": 0.06287694165683137,
       "mde_six_pair": 0.07810011148188478,
+      "mde_six_pair_discordance_upper_sensitivity": 0.08485471175701347,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
       "holm_p": 0.48843446453263284
+    },
+    {
+      "ft": "tele-llama3-8b",
+      "base": "llama3-8b",
+      "n": 450,
+      "complete": true,
+      "delta": -0.006666666666666667,
+      "ft_only": 55,
+      "base_only": 58,
+      "p": 0.8508699225134496,
+      "paired_credible_ci95": [
+        -0.05299268891804028,
+        0.039461840269794185
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.05333333333333334,
+        0.04
+      ],
+      "observed_discordance": 0.2511111111111111,
+      "discordance_wilson_ci95": [
+        0.21326478853245373,
+        0.29317093705991165
+      ],
+      "mde_unadjusted": 0.06618057638965079,
+      "mde_six_pair": 0.08220359097897624,
+      "mde_six_pair_discordance_upper_sensitivity": 0.08882153665026077,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "exploratory-added-domain-pair",
+      "holm_p": 0.8508699225134496
     }
   ],
   "bootstrap_replicates": 10000,
