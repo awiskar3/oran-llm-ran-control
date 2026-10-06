@@ -643,3 +643,35 @@ class StressDatasetValidationTests(unittest.TestCase):
         items[0]['counterfactuals']['both_fixed']['visible']=False
         result=validate(items,'combined',True,generation['attempts'])
         self.assertIn('invalid counterfactual both_fixed: '+items[0]['id'],result['errors'])
+
+
+class HumanAuditInfrastructureTests(unittest.TestCase):
+    def test_synthetic_unanimous_ratings_have_undefined_kappa(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import pandas as pd
+        from phase1_audit import audit_summary
+        items=[dict(qid=i,choices=['A','B','C','D'],answer=0) for i in (1,2)]
+        frame=pd.DataFrame([dict(qid=i,verdict='correct',correct_option=0,evidence='synthetic test evidence',notes='fixture only') for i in (1,2)])
+        _,_,result=audit_summary(frame,frame.copy(),items)
+        self.assertIsNone(result['kappa'])
+        self.assertEqual(result['agreement'],1)
+        self.assertEqual(result['flagged_rate'],0)
+        self.assertEqual(result['disagreement_qids'],[])
+
+    def test_same_wrong_verdict_different_options_requires_adjudication(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        import pandas as pd
+        from phase1_audit import audit_summary,validate_annotations
+        items=[dict(qid=1,choices=['A','B','C','D'],answer=0)]
+        a=pd.DataFrame([dict(qid=1,verdict='wrong',correct_option=1,evidence='synthetic test evidence',notes='fixture only')])
+        b=a.copy();b.loc[0,'correct_option']=2
+        _,_,result=audit_summary(a,b,items)
+        self.assertEqual(result['disagreement_qids'],[1])
+        self.assertEqual(result['flagged_rate'],1)
+        b.loc[0,'correct_option']=0
+        with self.assertRaisesRegex(ValueError,'different defensible option'):
+            validate_annotations(b,items)
+        b['correct_option']=b['correct_option'].astype(object)
+        b.loc[0,'correct_option']=''
+        # An erroneous question may have no defensible listed option.
+        validate_annotations(b,items)

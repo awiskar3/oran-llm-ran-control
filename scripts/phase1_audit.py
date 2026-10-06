@@ -2,6 +2,7 @@
 """Prepare blind two-rater audit; analyze only actual, complete human labels."""
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 import pandas as pd
@@ -12,10 +13,66 @@ from oranllm.provenance import file_hash,digest
 from oranllm.llm import load_registry
 
 
+def option(value):
+    if value=='':
+        return None
+    try:
+        parsed=float(value)
+    except (TypeError,ValueError):
+        raise ValueError('Human correct_option must be a 0-based integer') from None
+    if not math.isfinite(parsed) or not parsed.is_integer():
+        raise ValueError('Human correct_option must be a 0-based integer')
+    return int(parsed)
+
+
+def validate_annotations(frame,items):
+    ids=[r['qid'] for r in items];lookup={r['qid']:r for r in items}
+    required={'qid','verdict','correct_option','evidence','notes'}
+    if not items or not required.issubset(frame.columns) or frame.qid.duplicated().any() or set(frame.qid)!=set(ids):
+        raise ValueError('Unique complete human annotation IDs and schema required')
+    if not frame.verdict.isin(['correct','wrong','ambiguous']).all():
+        raise ValueError('Complete actual human verdicts required')
+    if not frame.evidence.astype(str).str.strip().str.len().ge(5).all():
+        raise ValueError('Each human verdict requires supporting evidence')
+    result=frame[['qid','verdict','correct_option','evidence','notes']].copy().set_index('qid').loc[ids]
+    result['correct_option']=result['correct_option'].astype(object)
+    for qid,r in result.iterrows():
+        item=lookup[qid];selected=option(r.correct_option)
+        if selected is not None and not 0<=selected<len(item['choices']):
+            raise ValueError('Human correct_option is outside the item choices')
+        if r.verdict=='correct' and selected is None:
+            raise ValueError('Correct human verdict requires correct_option')
+        if r.verdict=='correct' and selected!=item['answer']:
+            raise ValueError('Correct verdict conflicts with the supplied benchmark option')
+        if r.verdict=='wrong' and selected==item['answer']:
+            raise ValueError('Wrong verdict must identify a different defensible option; use ambiguous for unresolved cases')
+    return result
+
+
+def audit_summary(a,b,items):
+    a=validate_annotations(a,items);b=validate_annotations(b,items)
+    flags=(a.verdict!='correct')|(b.verdict!='correct')
+    disagreement=[i for i in a.index if a.loc[i,'verdict']!=b.loc[i,'verdict'] or
+                  option(a.loc[i,'correct_option'])!=option(b.loc[i,'correct_option'])]
+    # Kappa is undefined when both raters use the same single category.
+    constant=len(set(a.verdict)|set(b.verdict))==1
+    kappa=None if constant else float(cohen_kappa_score(a.verdict,b.verdict))
+    out=dict(n=len(items),flagged_qids=a.index[flags].tolist(),flagged_rate=float(flags.mean()),
+        flagged_wilson=wilson(int(flags.sum()),len(items)),agreement=float((a.verdict==b.verdict).mean()),
+        kappa=kappa,kappa_note='Undefined: no variation in either rater' if constant else None,
+        policy='conservative union; verdict or proposed-option disagreements require adjudication; unaudited items retained',
+        disagreement_qids=disagreement,rater_rates={})
+    for name,frame in [('rater1',a),('rater2',b)]:
+        out['rater_rates'][name]={v:dict(n=int((frame.verdict==v).sum()),rate=float((frame.verdict==v).mean()),
+            ci95=wilson(int((frame.verdict==v).sum()),len(items))) for v in ('correct','wrong','ambiguous')}
+    return a,b,out
+
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--analyze', action='store_true')
     ap.add_argument('--results',help='Optional identified L0 results directory for conservative filtered sensitivity tables')
+    ap.add_argument('--additional-results',action='append',default=[])
     args=ap.parse_args()
     root=Path('data/phase1/audit')
     root.mkdir(parents=True,exist_ok=True)
@@ -33,38 +90,46 @@ def main():
         return
     a=pd.read_csv(root/'rater1.csv').fillna('')
     b=pd.read_csv(root/'rater2.csv').fillna('')
-    ids=pd.read_json(root/'items.jsonl',lines=True).qid.tolist()
-    for df in (a,b):
-        if df.qid.duplicated().any() or set(df.qid)!=set(ids) or not df.verdict.isin(['correct','wrong','ambiguous']).all():
-            raise ValueError('120 unique, complete actual human annotations required for each rater')
-        if not df.evidence.astype(str).str.strip().str.len().ge(5).all():
-            raise ValueError('Each human verdict requires supporting evidence')
-        df.set_index('qid',inplace=True)
-    a,b=a.loc[ids],b.loc[ids]
-    flag=(a.verdict!='correct') | (b.verdict!='correct')
-    out=dict(n=len(ids),flagged_qids=a.index[flag].tolist(),flagged_rate=float(flag.mean()),
-             flagged_wilson=wilson(int(flag.sum()),len(ids)),
-             agreement=float((a.verdict==b.verdict).mean()),kappa=cohen_kappa_score(a.verdict,b.verdict),
-             policy='conservative union; disagreements require adjudication; unaudited items retained')
-    out['rater_rates']={}
-    for name,df in [('rater1',a),('rater2',b)]:
-        out['rater_rates'][name]={verdict:dict(n=int((df.verdict==verdict).sum()),
-                     rate=float((df.verdict==verdict).mean()),ci95=wilson(int((df.verdict==verdict).sum()),len(ids)))
-                     for verdict in ('correct','wrong','ambiguous')}
-    disagreements=a.index[a.verdict!=b.verdict].tolist()
-    out['disagreement_qids']=disagreements
+    items=[json.loads(s) for s in (root/'items.jsonl').read_text().splitlines()]
+    manifest=json.loads((root/'manifest.json').read_text())
+    if manifest['n']!=len(items) or len(items)!=120 or manifest['items_sha256']!=file_hash(root/'items.jsonl') or manifest['source_sha256']!=file_hash('data/phase1/l0_subset.jsonl'):
+        raise ValueError('Audit material or source identity mismatch')
+    a,b,out=audit_summary(a,b,items)
+    out['provenance']={str(path):file_hash(path) for path in [root/'items.jsonl',root/'rater1.csv',root/'rater2.csv',Path(__file__)]}
+    disagreements=out['disagreement_qids']
     adjudication=root/'adjudication.csv'
     if not adjudication.exists():
         pd.DataFrame(dict(qid=disagreements,verdict='',correct_option='',evidence='',notes='')).to_csv(adjudication,index=False)
+    out['provenance'][str(adjudication)]=file_hash(adjudication)
+    out['adjudication_status']='PENDING' if disagreements else 'NOT_REQUIRED_UNANIMOUS'
+    final=a.copy()
+    if disagreements:
+        adjudicated=pd.read_csv(adjudication).fillna('')
+        if not adjudicated.empty and (adjudicated.verdict.astype(str).str.strip()!='').any():
+            subset=[r for r in items if r['qid'] in disagreements]
+            try:
+                resolved=validate_annotations(adjudicated,subset)
+            except ValueError as error:
+                out['adjudication_validation_error']=str(error)
+            else:
+                final.loc[disagreements]=resolved.loc[disagreements]
+                out['adjudication_status']='COMPLETE'
+    if out['adjudication_status']!='PENDING':
+        out['final_audit_rates']={v:dict(n=int((final.verdict==v).sum()),rate=float((final.verdict==v).mean()),
+            wilson95=wilson(int((final.verdict==v).sum()),len(items))) for v in ('correct','wrong','ambiguous')}
+        out['final_audit_policy']='Unanimous independent ratings plus human adjudication of verdict/option disagreements; wrong is the estimated item-error rate, ambiguous remains separate.'
     if args.results:
         flagged=set(out['flagged_qids']); tables=[]; runs={}
         dataset=[json.loads(s) for s in Path('data/phase1/l0_subset.jsonl').read_text().splitlines()]
         expected_ids={r['qid'] for r in dataset}
         retained_ids=[r['qid'] for r in dataset if r['qid'] not in flagged]
         strata={r['qid']:str(r['difficulty']) for r in dataset}
-        for path in sorted(Path(args.results).glob('*.jsonl')):
+        paths=[p for directory in [args.results,*args.additional_results] for p in sorted(Path(directory).glob('*.jsonl'))]
+        if len({p.stem for p in paths})!=len(paths):
+            raise ValueError('Duplicate model configurations across audit result directories')
+        for path in paths:
             meta=json.loads(Path(str(path)+'.meta.json').read_text())
-            if meta['identity']['dataset_sha256']!=digest(dataset):
+            if digest(meta['identity'])!=meta['identity_sha256'] or meta['identity']['dataset_sha256']!=digest(dataset):
                 raise ValueError('Audit and evaluated dataset identity mismatch')
             records=[json.loads(s) for s in path.read_text().splitlines() if s.strip()]
             if len(records)!=len(expected_ids) or {r['qid'] for r in records}!=expected_ids:
