@@ -1,0 +1,37 @@
+[
+  {
+    "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+    "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+    "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+    "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/google_gemma-3-4b-it-Q4_K_M.gguf",
+    "sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94"
+  },
+  {
+    "repo": "bartowski/google_gemma-3-12b-it-GGUF",
+    "file": "google_gemma-3-12b-it-Q4_K_M.gguf",
+    "revision": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4",
+    "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/google_gemma-3-12b-it-Q4_K_M.gguf",
+    "sha256": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b"
+  },
+  {
+    "repo": "bartowski/phi-4-GGUF",
+    "file": "phi-4-Q4_K_M.gguf",
+    "revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+    "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/phi-4-Q4_K_M.gguf",
+    "sha256": "009aba717c09d4a35890c7d35eb59d54e1dba884c7c526e7197d9c13ab5911d9"
+  },
+  {
+    "repo": "mradermacher/LLama-3-8B-Tele-it-GGUF",
+    "file": "LLama-3-8B-Tele-it.Q4_K_M.gguf",
+    "revision": "af6d30b6228cd1b0333552fc8f78701d27dadc4f",
+    "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf",
+    "sha256": "b81d54d029ca96f9570a04851dab04254fdb3fcda9e5abfdb3a19d8d7419d029"
+  },
+  {
+    "repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+    "file": "Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+    "revision": "4ebc4aa83d60a5d6f9e1e1e9272a4d6306d770c1",
+    "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+    "sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f"
+  }
+]
