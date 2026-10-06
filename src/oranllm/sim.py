@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 NS3_DIR = os.path.expanduser(os.environ.get("NS3_DIR", "~/projects/ns-3-dev"))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CACHE_DIR = os.path.join(REPO, "data", "sim_cache")
+CACHE_DIR = os.environ.get("SIM_CACHE_DIR", os.path.join(REPO, "data", "sim_cache"))
 
 # Knobs an O-RAN controller (RIC/SMO) can actually change. Everything else in a
 # scenario (UE count, positions, traffic, topology) describes the environment.
@@ -133,7 +133,7 @@ def _canon(params):
 
 def _sim_version():
     """Hash of the simulator source, so editing it invalidates cached results."""
-    with open(os.path.join(REPO, "sim", "oran-kpm-scenario.cc"), "rb") as f:
+    with open(os.environ.get("SIM_SOURCE", os.path.join(REPO, "sim", "oran-kpm-scenario.cc")), "rb") as f:
         return hashlib.sha1(f.read()).hexdigest()[:8]
 
 
@@ -141,7 +141,11 @@ SIM_VERSION = _sim_version()
 
 
 def key(params):
-    blob = json.dumps(_canon(params), sort_keys=True) + SIM_VERSION
+    version = SIM_VERSION
+    if os.environ.get("PHASE1_SIM"):
+        from .provenance import file_hash
+        version += file_hash(binary())
+    blob = json.dumps(_canon(params), sort_keys=True) + version
     return hashlib.sha1(blob.encode()).hexdigest()[:16]
 
 
@@ -178,7 +182,14 @@ def run_many(param_list, workers=None, on_done=None):
 
     def job(i):
         try:
-            results[i] = run(param_list[i])
+            for attempt in range(3):
+                try:
+                    results[i] = run(param_list[i])
+                    break
+                except (RuntimeError, subprocess.TimeoutExpired, OSError):
+                    if attempt == 2:
+                        raise
+                    time.sleep(attempt + 1)
         except Exception as e:  # keep going; caller decides what to do
             results[i] = {"params": param_list[i], "error": str(e)}
         if on_done:

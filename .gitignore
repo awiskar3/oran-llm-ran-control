@@ -43,3 +43,6 @@ results/logs/
 L2_RUN_CHECKLIST.md
 
 !data/phase1/
+data/phase1/models/*.gguf
+data/phase1/models/.cache/
+.phase1_runtime/

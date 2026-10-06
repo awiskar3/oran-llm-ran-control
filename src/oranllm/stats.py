@@ -87,3 +87,26 @@ def classification_metrics(truth, pred, labels):
                 macro_f1=f1_score(truth, pred, labels=labels, average='macro', zero_division=0),
                 kappa=cohen_kappa_score(truth, pred),
                 top_label=max(pred.count(p) for p in set(pred)) / len(pred))
+
+
+def classification_bootstrap(truth, pred, labels, strata, seed=1234, replicates=10000):
+    """Vectorized stratified multinomial bootstrap of empirical confusion cells."""
+    import numpy as np
+    if not (len(truth) == len(pred) == len(strata)) or not len(truth):
+        raise ValueError('nonempty aligned classifications required')
+    lookup = {k: i for i, k in enumerate(labels)}
+    nlab = len(labels)
+    codes = np.array([lookup[y] * (nlab + 1) + lookup.get(p, nlab) for y, p in zip(truth, pred)])
+    rng = np.random.default_rng(seed)
+    matrices = np.zeros((replicates, nlab * (nlab + 1)))
+    for s in sorted(set(strata), key=str):
+        group = codes[np.array([t == s for t in strata])]
+        counts = np.bincount(group, minlength=nlab * (nlab + 1))
+        matrices += rng.multinomial(len(group), counts / len(group), size=replicates)
+    m = matrices.reshape(replicates, nlab, nlab + 1)
+    actual, predicted = m.sum(axis=2), m.sum(axis=1)[:, :nlab]
+    tp = np.stack([m[:, i, i] for i in range(nlab)], axis=1)
+    recall = np.divide(tp, actual, out=np.zeros_like(tp), where=actual != 0)
+    f1 = np.divide(2 * tp, actual + predicted, out=np.zeros_like(tp), where=actual + predicted != 0)
+    return {key: tuple(np.quantile(x, [.025, .975]).tolist()) for key, x in
+            [('balanced_accuracy', recall.mean(axis=1)), ('macro_f1', f1.mean(axis=1))]}

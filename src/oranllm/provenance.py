@@ -39,6 +39,11 @@ def bind(path, items, prompts, spec, parser, budget, ctx, threads=None):
                                  threads=threads or int(os.environ.get('LLM_THREADS', '6'))),
                     sources={p: file_hash(p) for p in ['src/oranllm/llm.py', 'src/oranllm/kpm.py',
                                                       'sim/oran-kpm-scenario.cc']})
+    if os.environ.get("PHASE1_SIM"):
+        from . import sim
+        identity["simulation"] = dict(binary_sha256=file_hash(sim.binary()),
+                                      source_sha256=file_hash(os.environ["SIM_SOURCE"]),
+                                      cache_namespace=os.environ.get("SIM_CACHE_DIR"))
     meta = Path(str(path) + '.meta.json')
     expected = digest(identity)
     if meta.exists():
@@ -57,5 +62,12 @@ def bind(path, items, prompts, spec, parser, budget, ctx, threads=None):
 
 def verify_dataset(path, items):
     meta = json.loads(Path(str(path) + '.meta.json').read_text())
+    if "simulation" in meta["identity"]:
+        from . import sim
+        actual = dict(binary_sha256=file_hash(sim.binary()),
+                      source_sha256=file_hash(os.environ["SIM_SOURCE"]),
+                      cache_namespace=os.environ.get("SIM_CACHE_DIR"))
+        if meta["identity"]["simulation"] != actual:
+            raise ValueError(f"simulation identity mismatch: {path}")
     if meta['identity']['dataset_sha256'] != digest(items):
         raise ValueError(f'dataset mismatch: {path}')

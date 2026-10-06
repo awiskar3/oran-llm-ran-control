@@ -398,7 +398,7 @@ def simulate(path, tasks, workers):
     """Phase 2: re-simulate every valid, unscored proposal and rewrite the file."""
     by_id = {t["id"]: t for t in tasks}
     rows = [json.loads(line) for line in open(path)]
-    todo = [r for r in rows if "success" not in r and r["id"] in by_id]
+    todo = [r for r in rows if ("success" not in r or r.get("sim_error")) and r["id"] in by_id]
     if not todo:
         return
     runs = [r for r in todo if r["valid"]]

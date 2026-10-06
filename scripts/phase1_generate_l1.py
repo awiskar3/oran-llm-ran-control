@@ -20,7 +20,7 @@ def main():
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
     design = dict(replicates=args.replicates, attempts=args.attempts, sampler=file_hash('src/oranllm/scenarios.py'),
-                  simulator=file_hash('sim/oran-kpm-scenario.cc'), version='phase1-v2')
+                  simulator=file_hash(sim.binary()), simulator_source=file_hash(__import__('os').environ.get('SIM_SOURCE','sim/oran-kpm-scenario.cc')), version='phase1-v2')
     meta = Path(str(path) + '.generation.json')
     if meta.exists() and json.loads(meta.read_text())['design'] != design:
         raise ValueError('generation identity mismatch')
