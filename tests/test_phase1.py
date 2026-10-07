@@ -10,6 +10,25 @@ from oranllm.provenance import bind
 
 
 class Phase1Tests(unittest.TestCase):
+    def test_supervisor_matches_only_authorized_entrypoints(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_supervise import owned_job
+        self.assertEqual(owned_job(['python','scripts/phase1_execute.py','--stage','stress','--wait']),'stress')
+        self.assertEqual(owned_job(['python','src/level2_generate.py','--phase1']),'generate-l2')
+        self.assertIsNone(owned_job(['zsh','-c','python scripts/phase1_execute.py --stage stress']))
+        self.assertIsNone(owned_job(['python','scripts/phase1_execute.py','--stage','manifest']))
+        self.assertIsNone(owned_job(['python','scripts/phase1_execute.py','--stage']))
+
+    def test_supervisor_refuses_wrong_branch_and_source_drift(self):
+        import phase1_supervise as supervisor
+        with patch.object(supervisor.subprocess,'check_output',return_value='main\n'):
+            with self.assertRaisesRegex(RuntimeError,'only in phase1-benchmark'):
+                supervisor.check_sources({})
+        with patch.object(supervisor.subprocess,'check_output',return_value='phase1-benchmark\n'),\
+             patch.object(supervisor,'file_hash',return_value='changed'):
+            with self.assertRaisesRegex(RuntimeError,'source mismatch'):
+                supervisor.check_sources({'src/fixture.py':'frozen'})
+
     def test_figure_interval_endpoint_roundoff(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_figures import interval_errors
