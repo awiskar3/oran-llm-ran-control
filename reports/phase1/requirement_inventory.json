@@ -243,7 +243,7 @@
       "data/phase1/l1_stress_prevalence.jsonl",
       "reports/phase1/l1_stress_prevalence_validation.json"
     ],
-    "evidence": "Full 300-case dataset generated and independently validated: 270 normal, 30 faults; no errors; two overlapping necessary symptom screens recorded. All 19 configurations remain queued for model evaluation and precision/recall/false-alarm analysis."
+    "evidence": "Full 300-item generation and independent validation complete; 270 normal and 30 faults. Model evaluations progressing. Precision/recall, Wilson uncertainty, abstention and false-alarm denominators implemented."
   },
   {
     "section": "2.2.3",
@@ -254,9 +254,12 @@
       "data/phase1/pilots/stress_smoke",
       "data/phase1/pilots/stress_boundary_v2",
       "data/phase1/pilots/stress_boundary_v3",
-      "scripts/phase1_validate_stress.py"
+      "scripts/phase1_validate_stress.py",
+      "data/phase1/l1_stress_borderline.jsonl",
+      "reports/phase1/l1_stress_borderline_validation.json",
+      "scripts/phase1_analyze_stress.py"
     ],
-    "evidence": "All four v3 pilot classes passed fixed-seed threshold search and independent dataset checks; failed earlier pilots preserved. Full 96-item generation/evaluation still pending."
+    "evidence": "Full 96-item generation and independent validation complete. Six necessary-screen overlaps and two display-rounding losses preserved; uniform 94-case post-hoc sensitivity implemented. All-model evaluation remains pending."
   },
   {
     "section": "2.2.3",
@@ -265,9 +268,11 @@
     "files": [
       "src/oranllm/stress.py",
       "scripts/phase1_stress.py",
-      "data/phase1/pilots/stress_smoke/combined.jsonl"
+      "data/phase1/pilots/stress_smoke/combined.jsonl",
+      "data/phase1/l1_stress_combined.jsonl",
+      "reports/phase1/l1_stress_combined_validation.json"
     ],
-    "evidence": "Two-item counterfactual smoke passed; full 60-case experiment and uniform multi-cause evaluation pending."
+    "evidence": "Full 60-item generation and independent validation complete, including three actual counterfactual removal simulations per item. Model evaluations remain pending."
   },
   {
     "section": "2.2.4",
