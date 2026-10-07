@@ -1,0 +1,45 @@
+{
+  "identity": {
+    "dataset_sha256": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e",
+    "prompt_sha256": "6f6e90d8a133498ea446d3049cabd12518f4512a5c16263a9fd7f9c1d4dc7b59",
+    "model": {
+      "family": "telecom",
+      "base": "llama3.2-1b",
+      "repo": "ka-oh/Llama-3.2-1B-Tele-it-Q4_K_M-GGUF",
+      "file": "llama-3.2-1b-tele-it-q4_k_m.gguf",
+      "chat_template_file": "configs/phase1_instruction_newline.jinja",
+      "key": "llama3.2-1b-tele"
+    },
+    "artifact_sha256": "2338512c206383a07e4f1b924b773e58ea1f78c3ab1acf4c8c06e919bed144bc",
+    "parser": 2,
+    "max_tokens": 128,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "394e92af2078e58808cd06dcf81285027831e9206227231beb249316292249fd",
+      "ngl": "99",
+      "threads": 6,
+      "chat_template_file_sha256": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932"
+    },
+    "sources": {
+      "src/oranllm/llm.py": "f32ee054530f5f648f31740f9828eca8732600a956b3f613b9b79404915c3f51",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b",
+      "src/level0_eval.py": "dc372e4f9798838594dadf7c7363ecebfeec6335711d60488d9015b9fa784323",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4"
+    },
+    "simulation": {
+      "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+      "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+      "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
+    }
+  },
+  "identity_sha256": "391722b5d22514d42545c6b8d5a7ec78b35627955ff13dee1953da812e3bf49e",
+  "git_commit": "d41523bc9822810c712b9d61706e55bd8f625a0b",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+}
