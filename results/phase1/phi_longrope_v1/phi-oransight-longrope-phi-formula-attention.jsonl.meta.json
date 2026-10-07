@@ -1,0 +1,47 @@
+{
+  "identity": {
+    "dataset_sha256": "9f5df6082fd69d2b22ec4e11143897c8c0049faa27ec607c46c68dd783193e0e",
+    "prompt_sha256": "bb97dd381f3b5a52fa9d921284e3bf7d2001977f59d6bccac3b01f90378360b2",
+    "model": {
+      "family": "oran",
+      "base": "phi3.5-mini",
+      "repo": "mradermacher/ORANSight_Phi_Mini_Instruct-GGUF",
+      "file": "ORANSight_Phi_Mini_Instruct.Q4_K_M.gguf",
+      "key": "phi-oransight-longrope-phi-formula-attention",
+      "artifact_diagnostic": {
+        "protocol_sha256": "26429e91a036615a23a344c244cc53c8be7593b9b2123598d80ffe866473048b",
+        "variant": "phi-formula-attention"
+      }
+    },
+    "artifact_sha256": "34634458588fb9752e8719694d573ed8f0657d7775178a4e2d9957c7b8d0fb51",
+    "parser": 2,
+    "max_tokens": 128,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "394e92af2078e58808cd06dcf81285027831e9206227231beb249316292249fd",
+      "ngl": "99",
+      "threads": 6
+    },
+    "sources": {
+      "src/oranllm/llm.py": "f32ee054530f5f648f31740f9828eca8732600a956b3f613b9b79404915c3f51",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b",
+      "src/level0_eval.py": "dc372e4f9798838594dadf7c7363ecebfeec6335711d60488d9015b9fa784323",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4"
+    },
+    "simulation": {
+      "binary_sha256": "ebd6d659c373de86b0008f3e41d6389fd34318f93e267bb363a16789b22fc7e1",
+      "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+      "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
+    }
+  },
+  "identity_sha256": "ecbaddad8a66c23f3b814ca835dcf17616431e69ee44ceb81f43aa79de0ebd9a",
+  "git_commit": "d41523bc9822810c712b9d61706e55bd8f625a0b",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64"
+}
