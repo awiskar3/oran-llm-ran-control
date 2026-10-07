@@ -45,8 +45,8 @@ L2 changes power, spectrum allocation, numerology, scheduler and cell-power
 offsets in an offline simulator; these are configuration proposals rather than
 a demonstrated standards-compliant per-UE RC action path.
 
-Relevant work includes ORAN-Bench-13K, ORANSight-2.0, Tele-LLMs, ns-O-RAN and
-OpenRAN Gym/Colosseum. Source links and the original research bibliography are
+Relevant work includes ORAN-Bench-13K, ORANSight-2.0, Tele-LLMs, ns-O-RAN,
+OpenRAN Gym/Colosseum, 6G-Bench and its small-model scaling follow-up. Source links and the original research bibliography are
 in `phase1_benchmark_plan.md`; the final manuscript requires author review of
 the precise related-work and contribution claims.
 
@@ -55,6 +55,8 @@ The primary-source bibliography is pinned in
 `external_source/literature_metadata.json`. `literature_notes.md` distinguishes
 checked metadata and source scope from quantitative claims still requiring
 author verification, and records the current TNSM format guidance.
+
+[6G-Bench](https://arxiv.org/html/2602.08675v1) evaluates network-level decisions through task-conditioned multiple-choice questions. Its [small-model follow-up](https://arxiv.org/abs/2603.02156v2) also studies edge efficiency. Telecom reasoning, network-decision benchmarking, size scaling and edge profiling are therefore established neighboring directions; this work cannot claim that prior benchmarks assess only factual knowledge. Our proposed distinction is the combination of nuisance-controlled per-UE telemetry diagnosis, six paired domain/general artifact comparisons and one-step configuration proposals scored by ns-3/5G-LENA re-simulation, with explicit intent and harm constraints. This distinction is relative to the inspected methods, not a claim of first-of-its-kind coverage across all literature. We do not execute multi-turn policy or UAV missions. Final claims depend on completing L2, robustness controls and independent validity checks. See `6g_bench_comparison.md` and the recorded primary-source retrievals.
 
 ## 3. Benchmark design
 
