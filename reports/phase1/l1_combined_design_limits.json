@@ -1,0 +1,20 @@
+{
+  "dataset_file": "data/phase1/l1_stress_combined.jsonl",
+  "dataset_file_sha256": "92cea0984e03f128296f5ffdf3ff64b7cd2ef25aa7518f236cecc5e2784d3704",
+  "n": 60,
+  "label_set_counts": {
+    "congestion;coverage": 60
+  },
+  "constant_pair_reference": {
+    "prediction": [
+      "congestion",
+      "coverage"
+    ],
+    "exact_accuracy": 1.0,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0
+  },
+  "interpretation": "Design-derived reference, not a model run. Every combined item has the same target pair; constant prediction is perfect. Physical removal-of-cause counterfactuals validate both mechanisms, but this split alone cannot establish discrimination among multi-fault combinations or report-dependent joint diagnosis. Keep separate from main single-label accuracy and do not claim general multi-cause reasoning from a high score.",
+  "reproduction": "Read data/phase1/l1_stress_combined.jsonl, count tuple(sorted(item[\"labels\"])), and compare every target to [\"congestion\", \"coverage\"]."
+}
