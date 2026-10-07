@@ -1,0 +1,22 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7fe450e19/conversion/llama.py",
+    "status": 200,
+    "sha256": "6739a507a74d54a0fb884374da57f6f7844495f233cd1a4d9183cf1a15577eb2"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7fe450e19/conversion/phi.py",
+    "status": 200,
+    "sha256": "c8b05d9c91db3a60496b38ffdc2e085e67dec226d15047ab7b1fcf9c0890498c"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7fe450e19/src/models/llama.cpp",
+    "status": 200,
+    "sha256": "10af5226730900378be77318691f4acbfccb46809c41a81a195a0ca0d5d48109"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/7fe450e19/src/llama-model.cpp",
+    "status": 200,
+    "sha256": "530dff0cd544382346cc18520cbdb7d7a6f6743c35f7af52aae0bec11d18992a"
+  }
+]

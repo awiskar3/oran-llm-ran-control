@@ -1,0 +1,56 @@
+{
+  "n": 600,
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "result_sha256": "1fa174e00401ec840d280bd687f795a2fd5f4374d00527c6cc5d87e35162c1f5",
+  "stratum_cells_ues": {
+    "(2, 4)": {
+      "n": 100,
+      "invalid": 0,
+      "truncated": 0,
+      "prompt_min": 1217,
+      "prompt_max": 1271
+    },
+    "(2, 8)": {
+      "n": 100,
+      "invalid": 0,
+      "truncated": 0,
+      "prompt_min": 1849,
+      "prompt_max": 1938
+    },
+    "(2, 12)": {
+      "n": 100,
+      "invalid": 100,
+      "truncated": 100,
+      "prompt_min": 2462,
+      "prompt_max": 2598
+    },
+    "(3, 4)": {
+      "n": 100,
+      "invalid": 0,
+      "truncated": 0,
+      "prompt_min": 1531,
+      "prompt_max": 1605
+    },
+    "(3, 8)": {
+      "n": 100,
+      "invalid": 100,
+      "truncated": 100,
+      "prompt_min": 2490,
+      "prompt_max": 2605
+    },
+    "(3, 12)": {
+      "n": 100,
+      "invalid": 100,
+      "truncated": 100,
+      "prompt_min": 3360,
+      "prompt_max": 3595
+    }
+  },
+  "prompt_token_difference_to_base": {
+    "-3": 600
+  },
+  "all_requests_fit_configured_context": true,
+  "maximum_valid_prompt_tokens": 1938,
+  "minimum_invalid_prompt_tokens": 2462,
+  "inference": "Input-length-associated failure and a missing-factor configuration discrepancy motivate a separate diagnostic; no causal explanation or corrected-model result is inferred."
+}

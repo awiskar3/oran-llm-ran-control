@@ -1,0 +1,16 @@
+[
+  {
+    "repo": "microsoft/Phi-3.5-mini-instruct",
+    "revision": "2fe192450127e6a83f7441aef6e3ca586c338b77",
+    "config_url": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct/raw/2fe192450127e6a83f7441aef6e3ca586c338b77/config.json",
+    "config_sha256": "224de4f6a15b9d2a89695ec04b7f7ab2dd93a008a506979925e5a88cb5804974",
+    "checked_utc": "2026-10-07T05:10:01.490161+00:00"
+  },
+  {
+    "repo": "NextGLab/ORANSight_Phi_Mini_Instruct",
+    "revision": "36cf0b7185ea0d0ebb8787237f6f16b50d9763b5",
+    "config_url": "https://huggingface.co/NextGLab/ORANSight_Phi_Mini_Instruct/raw/36cf0b7185ea0d0ebb8787237f6f16b50d9763b5/config.json",
+    "config_sha256": "93f945740f591d5647a344d905caec3b82e585ff4dcdf8067947bb70032e7e0a",
+    "checked_utc": "2026-10-07T05:10:02.177263+00:00"
+  }
+]
