@@ -236,14 +236,17 @@
   {
     "section": "2.2.3",
     "requirement": "Low-prevalence split with precision/recall/false alarms",
-    "status": "PARTIAL",
+    "status": "COMPLETE",
     "files": [
       "scripts/phase1_stress.py",
       "scripts/phase1_analyze_stress.py",
       "data/phase1/l1_stress_prevalence.jsonl",
-      "reports/phase1/l1_stress_prevalence_validation.json"
+      "reports/phase1/l1_stress_prevalence_validation.json",
+      "reports/phase1/l1_stress_prevalence_analysis.json",
+      "reports/phase1/l1_prevalence_findings.md",
+      "scripts/phase1_prevalence_figure.py"
     ],
-    "evidence": "Full 300-item generation and independent validation complete; 270 normal and 30 faults. Model evaluations progressing. Precision/recall, Wilson uncertainty, abstention and false-alarm denominators implemented."
+    "evidence": "All 19 configurations completed 300 cases. Raw replies, score/identity/source/model bindings independently checked; precision/recall/false alarms and Wilson/10k bootstrap uncertainty recomputed. Invalid outputs documented as abstentions; detection distinguished from root-cause accuracy."
   },
   {
     "section": "2.2.3",
@@ -470,7 +473,7 @@
   {
     "section": "1.4;3.1;4.7",
     "requirement": "Investigate newly observed Phi artifact positional-configuration discrepancy",
-    "status": "PARTIAL",
+    "status": "COMPLETE",
     "files": [
       "reports/phase1/phi_artifact_validity.md",
       "src/oranllm/gguf_longrope.py",
@@ -478,6 +481,6 @@
       "reports/phase1/diagnostics/phi_longrope_v1",
       "reports/phase1/external_source/phi_context_audit"
     ],
-    "evidence": "Context-associated invalidity quantified; pinned source configurations and actual tensor inventories retained. Two independently identified, byte-preserving configuration diagnostics prepared and queued on the existing fixed 60-item subset. Original primary artifacts and negative results preserved; diagnostic outcomes and causal interpretation remain pending."
+    "evidence": "Both prespecified 60-case byte-preserving diagnostics executed and independently checked. Declared-attention: 60 invalid, 0 correct; Phi-formula: 0 invalid, 12 correct. Original primary results preserved. Configuration sensitivity established; exact historical export/training configuration and faithful reconstruction remain unresolved limitations, with no causal fine-tuning claim."
   }
 ]
