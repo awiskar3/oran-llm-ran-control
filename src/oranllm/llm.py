@@ -22,7 +22,9 @@ Environment variables:
 Registry entries with `provider: anthropic` go to the Claude API instead
 (`AnthropicModel`, chosen by `open_model`): the same single user turn, with
 no system prompt, no tools and no other context. The key comes from
-ANTHROPIC_API_KEY or the git-ignored file `.anthropic_api_key`.
+ANTHROPIC_API_KEY or the git-ignored file `.anthropic_api_key`. Entries with
+`provider: claude-cli` use the Claude Code CLI on the user's login instead
+(`ClaudeCLIModel`; no key, but less control, see its docstring).
 """
 
 import os
@@ -239,7 +241,82 @@ class AnthropicModel:
         }
 
 
+class ClaudeCLIModel:
+    """Claude through the Claude Code CLI (`claude -p`), on the user's own login.
+
+    Used when there is no API key. Each prompt is a fresh one-turn session run
+    from an empty directory with the default system prompt replaced by an empty
+    one, no tools, no skills, no settings files, no MCP servers, no session
+    saved and thinking off. What still reaches the model is a short generic
+    harness context (about 500 tokens: working directory, OS, date, model name;
+    nothing about this study). Differences from LocalModel / AnthropicModel,
+    recorded per row and reported:
+      * max_tokens cannot be enforced: replies longer than the budget are kept
+        whole and flagged with finish_reason "over_budget";
+      * temperature cannot be set (the model's default sampling);
+      * thinking is requested off; the thinking tokens actually used are recorded.
+    Registry field: cli_model (model ID passed to --model).
+    """
+
+    def __init__(self, spec, **_):
+        import tempfile
+        self.spec = spec
+        self.key = spec["key"]
+        self.cwd = tempfile.mkdtemp(prefix="oranllm-blank-")
+        self.cmd = [os.environ.get("CLAUDE_CLI", "claude"), "-p", "--model", spec["cli_model"],
+                    "--system-prompt", "", "--tools", "", "--disable-slash-commands",
+                    "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence",
+                    "--settings", '{"alwaysThinkingEnabled": false}', "--output-format", "json"]
+        self.env = {**os.environ, "MAX_THINKING_TOKENS": "0"}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        import shutil
+        shutil.rmtree(self.cwd, ignore_errors=True)
+
+    def _run(self, prompt):
+        """One CLI call; retry outages and usage limits instead of recording errors."""
+        import json
+        deadline = time.time() + float(os.environ.get("LLM_RETRY_S", "21600"))
+        wait = 30
+        while True:
+            p = subprocess.run(self.cmd, input=prompt, cwd=self.cwd, env=self.env,
+                               capture_output=True, text=True, timeout=1800)
+            try:
+                j = json.loads(p.stdout)
+            except ValueError:
+                j = {"is_error": True, "result": (p.stdout + p.stderr)[:300]}
+            if not j.get("is_error"):
+                return j
+            if time.time() > deadline:
+                raise RuntimeError(f"claude CLI keeps failing: {j.get('result')}")
+            print(f"[{self.key}] CLI error ({str(j.get('result'))[:150]}); retrying in {wait}s", flush=True)
+            time.sleep(wait)
+            wait = min(wait * 2, 900)
+
+    def chat(self, prompt, max_tokens=16, temperature=0.0, stop=None):
+        t0 = time.time()
+        j = self._run(prompt)
+        u = j.get("usage", {})
+        out = u.get("output_tokens", 0)
+        finish = {"max_tokens": "length", "end_turn": "stop"}.get(j.get("stop_reason"), j.get("stop_reason"))
+        if out > max_tokens:
+            finish = "over_budget"
+        return {
+            "text": j.get("result") or "",
+            "latency_s": round(time.time() - t0, 3),
+            "prompt_tokens": u.get("input_tokens", 0) + u.get("cache_read_input_tokens", 0)
+                             + u.get("cache_creation_input_tokens", 0),
+            "completion_tokens": out,
+            "thinking_tokens": (u.get("output_tokens_details") or {}).get("thinking_tokens"),
+            "finish_reason": finish,
+            "api_model": ",".join(j.get("modelUsage", {})),
+        }
+
+
 def open_model(spec, **kw):
-    """LocalModel for GGUF entries, AnthropicModel for `provider: anthropic`."""
-    cls = AnthropicModel if spec.get("provider") == "anthropic" else LocalModel
+    """LocalModel for GGUF entries; AnthropicModel or ClaudeCLIModel by `provider`."""
+    cls = {"anthropic": AnthropicModel, "claude-cli": ClaudeCLIModel}.get(spec.get("provider"), LocalModel)
     return cls(spec, **kw)

@@ -359,7 +359,7 @@ def answer(model_key, tasks, registry, threads, path):
                 "id": t["id"], "raw": r["text"], **parse_answer(r["text"], t),
                 "latency_s": r["latency_s"], "prompt_tokens": r["prompt_tokens"],
                 "completion_tokens": r["completion_tokens"], "finish_reason": r.get("finish_reason"),
-                "max_tokens": MAX_TOKENS, "error": r.get("error"), "api_model": r.get("api_model")}) + "\n")
+                "max_tokens": MAX_TOKENS, "error": r.get("error"), "api_model": r.get("api_model"), "thinking_tokens": r.get("thinking_tokens")}) + "\n")
             f.flush()
             if n % 10 == 0:
                 print(f"[{model_key}] {n}/{len(todo)}", flush=True)

@@ -33,6 +33,10 @@ scripts/setup.sh                                     # full setup: ns-3.48 + 5G-
 scripts/l2_host_models.sh                          # GPU host: download all models, serve them via a llama-server router
 scripts/l2_run_eval.sh http://HOST:8080 [keys...]  # simulator machine: run L2 on every model the host offers (--list to browse)
 
+# Claude reference models (claude-*-cli keys) via the Claude Code CLI on the user's login: L1, L2 answers, L2 simulation, reports
+systemd-run --user --unit=oran-claude -p Restart=on-failure -p RestartSec=10min --setenv=CLAUDE_CLI=$(which claude) --working-directory=$PWD \
+    /bin/bash -c "exec systemd-inhibit --what=sleep:idle:handle-lid-switch scripts/run_claude_cli.sh >> results/logs/claude_cli.out 2>&1"
+
 # re-score stored replies after a parser change (no model calls; L2 then re-simulates changed answers)
 .venv/bin/python src/level1_eval.py --rescore
 .venv/bin/python src/level2_eval.py --phase rescore && .venv/bin/python src/level2_eval.py --phase simulate --models <keys>
@@ -74,6 +78,7 @@ Evaluation runs append results to `results/level<N>/<model>[__cot].jsonl` and re
   - `LLM_BASE_URL`: use an existing OpenAI-compatible server instead of spawning one. The request's model name is the registry key, which selects the model on a llama-server router; the evaluator stops early if the server doesn't list it, and retries outages for up to `LLM_RETRY_S` seconds.
   - `LLM_API_KEY`: bearer token for a remote server.
   - `LLM_THREADS`: CPU threads.
+- **Claude models.** `open_model` picks the backend from `provider:` in `configs/models.yaml`. `claude-cli` (`ClaudeCLIModel`) runs `claude -p` from an empty directory with an empty system prompt, no tools, skills, settings or MCP, and thinking off; about 500 tokens of generic harness context remain, sampling is the default, and the token budget is only flagged (`over_budget`). `anthropic` (`AnthropicModel`, needs an API key) is the fully controlled route. Report Claude rows apart from the local models.
 - **`stats.py`** holds the Wilson CI, the exact McNemar test and the Holm correction (across the fine-tune/base pairs). The reports pair each model with the `base:` it declares in `configs/models.yaml`.
 
 ## Invariants and gotchas

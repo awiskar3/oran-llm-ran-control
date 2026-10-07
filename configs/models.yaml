@@ -73,60 +73,46 @@ models:
     repo: mradermacher/ORANSight_LLama_8B_Instruct-GGUF
     file: ORANSight_LLama_8B_Instruct.Q4_K_M.gguf
 
-  # --- Claude API (frontier reference; not GGUF, see AnthropicModel in llm.py) ---
-  # Same single user turn, no system prompt, no tools, same token budget and parser
-  # as the local models. thinking: off wherever the API allows it; temperature 0
-  # where the model accepts it (sampling: false = the model's fixed default).
-  claude-haiku-4.5:
+  # --- Claude via the Claude Code CLI (frontier reference; ClaudeCLIModel in llm.py) ---
+  # Same prompt text as a single user turn, same parser, no tools, no project
+  # context, thinking off. Unlike the local models: about 500 tokens of generic
+  # harness context, default sampling, and the token budget is only flagged
+  # (finish_reason "over_budget"), not enforced. Report these rows apart.
+  # For a fully controlled run use the API instead: provider: anthropic +
+  # api_model (+ thinking_param / sampling, see AnthropicModel).
+  claude-haiku-4.5-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-haiku-4-5
-  claude-sonnet-4.5:
+    provider: claude-cli
+    cli_model: claude-haiku-4-5
+  claude-sonnet-4.5-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-sonnet-4-5
-  claude-sonnet-4.6:
+    provider: claude-cli
+    cli_model: claude-sonnet-4-5
+  claude-sonnet-4.6-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-sonnet-4-6
-  claude-opus-4.6:
+    provider: claude-cli
+    cli_model: claude-sonnet-4-6
+  claude-opus-4.6-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-opus-4-6
-  claude-opus-4.8:
+    provider: claude-cli
+    cli_model: claude-opus-4-6
+  claude-opus-4.8-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-opus-4-8
-    sampling: false
-  claude-sonnet-5:
+    provider: claude-cli
+    cli_model: claude-opus-4-8
+  claude-sonnet-5-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-sonnet-5
-    thinking_param: disabled          # thinks by default; this switches it off
-    sampling: false
-  claude-opus-5:
+    provider: claude-cli
+    cli_model: claude-sonnet-5
+  claude-opus-5-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-opus-5
-    thinking_param: disabled
-    sampling: false
-  claude-sonnet-5.5:
+    provider: claude-cli
+    cli_model: claude-opus-5
+  claude-sonnet-5.5-cli:
     family: frontier
-    provider: anthropic
-    api_model: claude-sonnet-5-5
-    thinking_param: between_tools     # its thinking-off form ("disabled" is rejected)
-    sampling: false
-  # These two cannot switch thinking off: a separate reasoning configuration
-  # (low effort, 16k thinking tokens on top of the answer budget). Report apart.
-  claude-opus-5.5-think:
-    family: frontier-reasoning
-    provider: anthropic
-    api_model: claude-opus-5-5
-    thinking: "on"
-    sampling: false
-  claude-fable-5.1-think:
-    family: frontier-reasoning
-    provider: anthropic
-    api_model: claude-fable-5-1
-    thinking: "on"
-    sampling: false
+    provider: claude-cli
+    cli_model: claude-sonnet-5-5
+  claude-opus-5.5-cli:
+    family: frontier
+    provider: claude-cli
+    cli_model: claude-opus-5-5

@@ -173,7 +173,7 @@ def evaluate(model_key, samples, registry, cot, threads):
                                 "prompt_tokens": r["prompt_tokens"],
                                 "completion_tokens": r["completion_tokens"],
                                 "finish_reason": r.get("finish_reason"), "max_tokens": budget,
-                                "error": r.get("error"), "api_model": r.get("api_model")}) + "\n")
+                                "error": r.get("error"), "api_model": r.get("api_model"), "thinking_tokens": r.get("thinking_tokens")}) + "\n")
             f.flush()
             if n % 25 == 0:
                 print(f"[{tag}] {n}/{len(todo)}", flush=True)
