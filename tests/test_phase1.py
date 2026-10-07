@@ -771,6 +771,38 @@ class FinalValidationTests(unittest.TestCase):
 
 
 class StressAnalysisTests(unittest.TestCase):
+    def test_borderline_macro_metrics_use_four_present_fault_classes(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_analyze_stress import summarize
+        labels=['congestion','coverage','interference','slice_imbalance']
+        items=[dict(id=label,label=label) for label in labels]
+        answers=[dict(id=label,pred=label,correct=True) for label in labels]
+        result=summarize(items,answers,'borderline','fixture')
+        self.assertEqual(result['balanced_accuracy'],1)
+        self.assertEqual(result['macro_f1'],1)
+        self.assertNotIn('normal',result['metric_labels'])
+        for answer in answers:
+            answer.update(pred='normal',correct=False)
+        result=summarize(items,answers,'borderline','fixture')
+        self.assertEqual(result['balanced_accuracy'],0)
+        self.assertEqual(result['top_label'],1)
+
+    def test_rounded_stress_exclusions_are_independent_of_model_answers(self):
+        from phase1_analyze_stress import rendered_sensitivity
+        items=[dict(id='a',label='coverage',report={'visible':True}),
+               dict(id='b',label='coverage',report={'visible':False})]
+        a=[dict(id=r['id'],pred='coverage',correct=True) for r in items]
+        b=[dict(id=r['id'],pred='normal',correct=False) for r in items]
+        with patch('phase1_rendered_precision.reconstruct_report',side_effect=lambda r:r),\
+             patch('oranllm.kpm.summary',side_effect=lambda r:r),\
+             patch('oranllm.kpm.symptoms_match',side_effect=lambda label,r:r['visible']):
+            first=rendered_sensitivity(items,a,'first');second=rendered_sensitivity(items,b,'second')
+        self.assertEqual(first['excluded_ids'],['b'])
+        self.assertEqual(first['excluded_ids'],second['excluded_ids'])
+        self.assertEqual(first['retained_dataset_sha256'],second['retained_dataset_sha256'])
+        self.assertEqual(first['score']['exact_accuracy'],1)
+        self.assertEqual(second['score']['exact_accuracy'],0)
+
     def test_abstentions_do_not_appear_as_operational_success(self):
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
         from phase1_analyze_stress import summarize

@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 import pandas as pd
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-from oranllm.provenance import digest
-from oranllm.stats import wilson,classification_metrics
+from oranllm.provenance import digest,file_hash,revision
+from oranllm.stats import wilson,classification_metrics,classification_bootstrap
 from oranllm.scenarios import CLASSES
 
 
@@ -40,7 +40,15 @@ def summarize(items,answers,split,model):
                    label_counts=dict(tp=tp,fp=fp,fn=fn),
                    note='Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1.')
     else:
-        row.update(classification_metrics([r['label'] for r in truth],[r['pred'] for r in answers],list(CLASSES)))
+        gold=[r['label'] for r in truth];predicted=[r['pred'] for r in answers]
+        labels=[label for label in CLASSES if label in gold]
+        # Preserve output-bias diagnostics over the entire allowed taxonomy,
+        # but average recall/F1 only over classes represented in this split.
+        row.update(classification_metrics(gold,predicted,list(CLASSES)))
+        active=classification_metrics(gold,predicted,labels)
+        intervals=classification_bootstrap(gold,predicted,labels,gold)
+        row.update(balanced_accuracy=active['balanced_accuracy'],macro_f1=active['macro_f1'],
+                   metric_labels=labels,**{key+'_ci95':value for key,value in intervals.items()})
         row['per_class']={}
         for label in CLASSES:
             selected=[c for item,c in zip(truth,correct) if item['label']==label]
@@ -70,6 +78,19 @@ def summarize(items,answers,split,model):
     return row
 
 
+def rendered_sensitivity(items,answers,model):
+    """Uniform post-hoc diagnostic; never replace the original stress score."""
+    from phase1_rendered_precision import reconstruct_report
+    from oranllm import kpm
+    retained=[item for item in items if kpm.symptoms_match(item['label'],
+              kpm.summary(reconstruct_report(item['report'])))]
+    ids={item['id'] for item in retained}
+    return dict(retained_n=len(retained),excluded_ids=sorted(item['id'] for item in items if item['id'] not in ids),
+        retained_dataset_sha256=digest(retained),
+        score=summarize(retained,[answer for answer in answers if answer['id'] in ids],'borderline',model) if retained else None,
+        policy='Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication.')
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--split',choices=('prevalence','borderline','combined'),required=True)
     args=ap.parse_args();data=Path(f'data/phase1/l1_stress_{args.split}.jsonl')
@@ -80,9 +101,17 @@ def main():
         if digest(meta['identity'])!=meta['identity_sha256'] or meta['identity']['dataset_sha256']!=digest(items):
             raise ValueError('stress dataset identity mismatch')
         answers=[json.loads(s) for s in path.read_text().splitlines()]
-        rows.append(summarize(items,answers,args.split,path.stem))
+        row=summarize(items,answers,args.split,path.stem)
+        if args.split=='borderline':
+            row['rendered_visibility_sensitivity']=rendered_sensitivity(items,answers,path.stem)
+        rows.append(row)
     root=Path('reports/phase1');pd.DataFrame(rows).to_csv(root/f'l1_stress_{args.split}.csv',index=False)
-    (root/f'l1_stress_{args.split}_analysis.json').write_text(json.dumps(dict(dataset_sha256=digest(items),models=rows),indent=2))
+    (root/f'l1_stress_{args.split}_analysis.json').write_text(json.dumps(dict(dataset_sha256=digest(items),models=rows,
+        bootstrap_replicates=10000,bootstrap_seed=1234,git_commit=revision(),
+        source_sha256={str(p):file_hash(p) for p in [Path(__file__),Path('scripts/phase1_rendered_precision.py'),
+            Path('src/oranllm/kpm.py'),Path('src/oranllm/stats.py')]},
+        input_files_sha256={str(p):file_hash(p) for p in
+            [data,*sorted(Path(f'results/phase1/stress_{args.split}').glob('*.jsonl*'))]}),indent=2))
 
 
 if __name__=='__main__':
