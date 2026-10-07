@@ -1,3 +1,20 @@
+# Current Phase 1 execution snapshot
+
+Checked 2026-10-07 05:33 UTC. **In progress; not the final handoff.**
+
+- L0: all 19 local configurations completed 450 items each.
+- L1 main: corrected 600-item dataset validated; 13/19 configurations completed, including all six core artifact pairs.
+- Stress generation: all 456 cases independently validated (300 prevalence, 96 borderline, 60 combined). Prevalence inference: 12/19 full configurations saved; remaining stress runs continue.
+- L2 generation: 60/240 accepted tasks. The 60-case congestion quota is complete; coverage search is active. No partial dataset substitutes for 240 tasks.
+- Tests: latest suite passed 85 tests; pyflakes clean. Historical tracked artifacts unchanged against `2001bcb`.
+- Additional Phi validity diagnostic: two byte-preserving LongRoPE configurations prepared, fixed 60-item control subset/protocol recorded; inference queued separately from primary results. No diagnostic result is inferred from preparation.
+- Recovery: bounded source-checked supervisor active; final postprocessor and isolated measurements wait for actual prerequisites. These processes do not replace final agent review.
+- Git: local `phase1-benchmark` only; no push or other remote write.
+
+Human annotations, compatible licensed external traces, vendor credentials/endpoints, second-host/frontier resources and calibrated energy instrumentation remain separate dependencies. Continue independent local work.
+
+## Earlier checkpoints and recovery history
+
 # In-progress execution checkpoint
 
 This is a recovery note, **not the final Phase 1 handoff or a completion claim**. Work remains active on the local `phase1-benchmark` branch; no remote write has occurred.
