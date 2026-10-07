@@ -1,0 +1,58 @@
+{
+  "errors": [
+    "incorrect total/environment quotas"
+  ],
+  "strata": {
+    "('congestion', 'urllc_delay')": 30,
+    "('congestion', 'embb_delivery')": 30,
+    "('coverage', 'sinr_coverage')": 30,
+    "('coverage', 'embb_delivery')": 30,
+    "('interference', 'sinr_coverage')": 24,
+    "('interference', 'urllc_delay')": 5
+  },
+  "environment_counts": {
+    "congestion": 60,
+    "coverage": 60,
+    "interference": 29
+  },
+  "structural_zeros": [
+    [
+      "congestion",
+      "sinr_coverage"
+    ],
+    [
+      "coverage",
+      "urllc_delay"
+    ],
+    [
+      "interference",
+      "embb_delivery"
+    ],
+    [
+      "slice_imbalance",
+      "sinr_coverage"
+    ]
+  ],
+  "unobserved_supported_strata": [
+    [
+      "slice_imbalance",
+      "embb_delivery"
+    ],
+    [
+      "slice_imbalance",
+      "urllc_delay"
+    ]
+  ],
+  "sparse_strata": {
+    "('interference', 'urllc_delay')": 5,
+    "('slice_imbalance', 'embb_delivery')": 0,
+    "('slice_imbalance', 'urllc_delay')": 0
+  },
+  "structural_zero_definition": "Disallowed by the prespecified environment/intent taxonomy; a missing supported stratum is not evidence of infeasibility.",
+  "status": "PARTIAL: 149 accepted tasks of required 240",
+  "checkpoint": "data/phase1/checkpoints/l2_149_20261007T221613Z.jsonl",
+  "checkpoint_file_sha256": "82432ac1b7fe4443057f70fb8bccb6a1248fb5611cebf02568fe50d28d9f6ba1",
+  "validation_source_sha256": "4dcb21dd256e96444f6c22670c3b884a3e0854a37076d13caaac11a532694185",
+  "independent_simulator_evidence_manifest": "reports/phase1/cache_snapshots/20261007T221613Z.json",
+  "interpretation": "All accepted checkpoint tasks pass supported-intent, robust baseline/candidate feasibility, complete candidate/noise, valid controls and unique environment/RNG checks. Full quota validation intentionally fails. Congestion and coverage each have 30 cases per observed supported family; the current interference prefix has only five URLLC-delay cases and 24 SINR-coverage cases. These are conditional feasible-sampling counts, not a promise of equal intent counts or evidence that currently missing supported strata are impossible. Slice generation has not started. No model L2 success estimates exist yet."
+}
