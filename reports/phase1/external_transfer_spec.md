@@ -24,3 +24,5 @@ and independent measurement-validation protocol. Then adapt 50 held-out records,
 validate units and missingness, freeze hashes, and evaluate all configurations
 without changing the primary prompts or visibility thresholds. Report the
 external test separately and distinguish independent simulation from field data.
+
+A read-only retry on 2026-10-07 at 05:05 UTC, after the network-availability update, reached the same Northeastern collection but returned HTTP 403 (10-byte response). The exact response and SHA256 are retained in `external_source/northeastern_retry_20261007.json` and its `.body` file. Network connectivity therefore does not resolve trace access or the independent root-cause-label requirement. Local simulation and model work continues independently.
