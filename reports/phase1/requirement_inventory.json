@@ -428,9 +428,12 @@
     "status": "PARTIAL",
     "files": [
       "scripts/phase1_screen_sensitivity.py",
-      "reports/phase1/l1_dataset_validation.json"
+      "reports/phase1/l1_dataset_validation.json",
+      "scripts/phase1_l1_expert_materials.py",
+      "data/phase1/l1_expert_audit_v1",
+      "reports/phase1/l1_expert_instructions.md"
     ],
-    "evidence": "29/600 overlaps recorded without changing primary labels; uniform post-hoc 571-case class-weighted sensitivity implemented/tested. Final model sensitivity and independent expert adjudication pending."
+    "evidence": "29/600 overlaps recorded without changing primary labels; uniform post-hoc 571-case class-weighted sensitivity implemented/tested. Blinded targeted 152-case two-rater expert packet prepared and validated; both annotation forms remain blank. Final model sensitivity and independent human adjudication pending."
   },
   {
     "section": "5.1-5.8",

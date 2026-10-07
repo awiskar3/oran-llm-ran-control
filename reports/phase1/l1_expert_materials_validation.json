@@ -1,0 +1,20 @@
+{
+  "materials": "PASS",
+  "raters": {
+    "rater1.csv": {
+      "n": 152,
+      "completed": 0,
+      "status": "PENDING"
+    },
+    "rater2.csv": {
+      "n": 152,
+      "completed": 0,
+      "status": "PENDING"
+    }
+  },
+  "interpretation": "Material validation supplies no human judgments.",
+  "identical_resume_preserves_all_materials": true,
+  "analysis_without_human_annotations": "REFUSED as required",
+  "tests": "88 unittest tests pass; pyflakes src/ tests/ scripts/ passes",
+  "primary_dataset_sha256": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25"
+}
