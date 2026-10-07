@@ -50,6 +50,15 @@ def load_levels(root):
             for level in (0,1,2) if (root/f'l{level}_analysis.json').exists()}
 
 
+def interval_errors(values, lower, upper):
+    """Discard floating-point endpoint noise without hiding invalid intervals."""
+    errors=np.asarray([np.asarray(values)-np.asarray(lower),
+                       np.asarray(upper)-np.asarray(values)],dtype=float)
+    if np.any(errors < -1e-12):
+        raise ValueError('Interval does not contain its plotted point estimate')
+    return np.maximum(errors,0)
+
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--reports-root',default='reports/phase1');args=ap.parse_args()
     root=Path(args.reports_root); out=root/'figures';out.mkdir(parents=True,exist_ok=True)
@@ -98,7 +107,7 @@ def main():
         for ax,label in zip(axes.flat,('congestion','coverage','interference','slice_imbalance')):
             for model,group in severity[severity.label==label].groupby('model'):
                 group=group.sort_values('severity');ax.errorbar(group.severity,group.rate,
-                    yerr=[group.rate-group.ci_low,group.ci_high-group.rate],marker='o',label=model,alpha=.65,capsize=2)
+                    yerr=interval_errors(group.rate,group.ci_low,group.ci_high),marker='o',label=model,alpha=.65,capsize=2)
             ax.set_title(label);ax.set_xticks([0,1],['less severe','more severe']);ax.set_ylim(0,1.02);ax.set_ylabel('Correct classification rate')
         handles,labels=axes.flat[0].get_legend_handles_labels();fig.legend(handles,labels,loc='center right',fontsize=7)
         fig.tight_layout(rect=(0,0,.8,1));fig.savefig(out/'l1_severity.png',dpi=180);plt.close(fig)
