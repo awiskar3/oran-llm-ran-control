@@ -72,3 +72,61 @@ models:
     base: llama3.1-8b
     repo: mradermacher/ORANSight_LLama_8B_Instruct-GGUF
     file: ORANSight_LLama_8B_Instruct.Q4_K_M.gguf
+
+  # --- Claude API (frontier reference; not GGUF, see AnthropicModel in llm.py) ---
+  # Same single user turn, no system prompt, no tools, same token budget and parser
+  # as the local models. thinking: off wherever the API allows it; temperature 0
+  # where the model accepts it (sampling: false = the model's fixed default).
+  claude-haiku-4.5:
+    family: frontier
+    provider: anthropic
+    api_model: claude-haiku-4-5
+  claude-sonnet-4.5:
+    family: frontier
+    provider: anthropic
+    api_model: claude-sonnet-4-5
+  claude-sonnet-4.6:
+    family: frontier
+    provider: anthropic
+    api_model: claude-sonnet-4-6
+  claude-opus-4.6:
+    family: frontier
+    provider: anthropic
+    api_model: claude-opus-4-6
+  claude-opus-4.8:
+    family: frontier
+    provider: anthropic
+    api_model: claude-opus-4-8
+    sampling: false
+  claude-sonnet-5:
+    family: frontier
+    provider: anthropic
+    api_model: claude-sonnet-5
+    thinking_param: disabled          # thinks by default; this switches it off
+    sampling: false
+  claude-opus-5:
+    family: frontier
+    provider: anthropic
+    api_model: claude-opus-5
+    thinking_param: disabled
+    sampling: false
+  claude-sonnet-5.5:
+    family: frontier
+    provider: anthropic
+    api_model: claude-sonnet-5-5
+    thinking_param: between_tools     # its thinking-off form ("disabled" is rejected)
+    sampling: false
+  # These two cannot switch thinking off: a separate reasoning configuration
+  # (low effort, 16k thinking tokens on top of the answer budget). Report apart.
+  claude-opus-5.5-think:
+    family: frontier-reasoning
+    provider: anthropic
+    api_model: claude-opus-5-5
+    thinking: "on"
+    sampling: false
+  claude-fable-5.1-think:
+    family: frontier-reasoning
+    provider: anthropic
+    api_model: claude-fable-5-1
+    thinking: "on"
+    sampling: false

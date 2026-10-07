@@ -18,6 +18,8 @@ def main():
     os.makedirs(model_dir, exist_ok=True)
     only = set(args.only.split(",")) if args.only else None
     for key, m in cfg["models"].items():
+        if "file" not in m:  # API models (provider: anthropic) have nothing to download
+            continue
         if only and key not in only:
             continue
         dest = os.path.join(model_dir, m["file"])

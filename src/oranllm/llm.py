@@ -18,6 +18,11 @@ Environment variables:
                  selects the model. Connection errors and 5xx replies are retried
                  for up to LLM_RETRY_S seconds (default 3600).
   LLM_API_KEY    bearer token for a remote server started with --api-key
+
+Registry entries with `provider: anthropic` go to the Claude API instead
+(`AnthropicModel`, chosen by `open_model`): the same single user turn, with
+no system prompt, no tools and no other context. The key comes from
+ANTHROPIC_API_KEY or the git-ignored file `.anthropic_api_key`.
 """
 
 import os
@@ -39,7 +44,8 @@ def load_registry(path=None):
     model_dir = os.path.expanduser(cfg["model_dir"])
     for k, m in cfg["models"].items():
         m["key"] = k
-        m["path"] = os.path.join(model_dir, m["file"])
+        if "file" in m:
+            m["path"] = os.path.join(model_dir, m["file"])
     return cfg["models"]
 
 
@@ -161,3 +167,79 @@ class LocalModel:
             "completion_tokens": j.get("usage", {}).get("completion_tokens"),
             "finish_reason": choice.get("finish_reason"),  # "length" = cut off at max_tokens
         }
+
+
+class AnthropicModel:
+    """Claude through the Messages API, with the same interface as LocalModel.
+
+    Registry fields:
+      api_model   model ID sent to the API
+      thinking    "off": no reasoning before the answer, like the local models
+                  (how to switch it off differs per model, see `thinking_param`);
+                  "on": the model cannot switch it off, so it runs adaptive
+                  thinking at low effort and gets `think_tokens` on top of the
+                  answer budget. Such rows are a separate reasoning configuration.
+      thinking_param  request field that switches thinking off: "omit" (default;
+                  models that don't think unless asked), "disabled" or
+                  "between_tools" (thinking-off form on models that think by default)
+      sampling    false for models that reject temperature (Opus 4.7 and later,
+                  Sonnet 5 and later); they run at their fixed default sampling
+    """
+
+    def __init__(self, spec, **_):
+        import anthropic
+        self.spec = spec
+        self.key = spec["key"]
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        path = os.path.join(REPO, ".anthropic_api_key")
+        if not key and os.path.exists(path):
+            key = open(path).read().strip()
+        if not key:
+            raise RuntimeError("no Anthropic API key: set ANTHROPIC_API_KEY or write .anthropic_api_key")
+        self.client = anthropic.Anthropic(api_key=key, max_retries=8, timeout=600)
+
+    def __enter__(self):
+        self.client.models.retrieve(self.spec["api_model"])  # fail fast on an unknown model ID
+        return self
+
+    def __exit__(self, *exc):
+        self.client.close()
+
+    def chat(self, prompt, max_tokens=16, temperature=0.0, stop=None):
+        import anthropic
+        spec = self.spec
+        body = {"model": spec["api_model"], "max_tokens": max_tokens,
+                "messages": [{"role": "user", "content": prompt}]}
+        if spec.get("thinking", "off") == "on":
+            # thinking tokens count against max_tokens; give them their own allowance
+            body["max_tokens"] = max_tokens + spec.get("think_tokens", 16000)
+            body["output_config"] = {"effort": spec.get("effort", "low")}
+        elif spec.get("thinking_param", "omit") != "omit":
+            body["thinking"] = {"type": spec["thinking_param"]}
+        if spec.get("sampling", True):
+            body["temperature"] = temperature
+        if stop:
+            body["stop_sequences"] = stop
+        t0 = time.time()
+        try:
+            r = self.client.messages.create(**body)
+        except anthropic.BadRequestError as e:
+            return {"text": "", "error": str(e)[:500], "latency_s": time.time() - t0,
+                    "prompt_tokens": None, "completion_tokens": 0, "finish_reason": None}
+        text = "".join(b.text for b in r.content if b.type == "text")
+        finish = {"max_tokens": "length", "end_turn": "stop", "stop_sequence": "stop"}.get(
+            r.stop_reason, r.stop_reason)  # "refusal" is kept as is
+        return {
+            "text": text,
+            "latency_s": round(time.time() - t0, 3),
+            "prompt_tokens": r.usage.input_tokens,
+            "completion_tokens": r.usage.output_tokens,
+            "finish_reason": finish,
+            "api_model": r.model,
+        }
+
+
+def open_model(spec, **kw):
+    """LocalModel for GGUF entries, AnthropicModel for `provider: anthropic`."""
+    cls = AnthropicModel if spec.get("provider") == "anthropic" else LocalModel
+    return cls(spec, **kw)

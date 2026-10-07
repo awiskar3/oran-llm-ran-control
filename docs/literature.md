@@ -67,3 +67,27 @@ Other knowledge benchmarks:
 - Also: **WirelessAgent** (2409.07964), **NetLLM** (2402.02338), **AutORAN** (2603.18604), multi-scale agentic O-RAN (2602.14117).
 - **LLM + ns-3 simulation generation:** 2503.13402 (5G-LENA), GenOnet (2408.13781), SIMCODE (2507.11014).
 - **Common closed-loop metrics:** KPI or SLA targets met, compared against heuristic/RL/static baselines; valid-action rate; inference cost.
+
+## Update 2026-10-07: newer and closer work
+
+From a literature search on 2026-10-07; every arXiv ID below was opened and checked unless marked.
+
+**Interpreting RAN telemetry (closest to L1)**
+- **TeleCom-Bench** (2605.18025, KDD'26): 22.7k ZTE samples, knowledge then application (intent, entities, tool calls, RCA, solution). Text only, no simulator. RCA among large general models ranges from 26.6% (GLM-4.7) to 71.5% (Qwen3-235B).
+- **QoEReasoner** (2606.01925): agentic QoE diagnosis on real RAN KPIs. It reports raw general LLMs as "not accurate nor stable" on numeric diagnosis; tools, a knowledge base and case retrieval add 18–40 points.
+- **Structured-reasoning RCA** (2609.02805): evaluated on TeleLogs and TelecomTS.
+- **Free-text 5G fault analysis with LLM-as-judge** (2608.21021): small frontier models reach at least 90% on fault diagnosis but stay under 60% on spec recall.
+- **TN-AutoRCA** (2507.18190): alarm-based RCA for transport networks. **DAST** (2606.06261): anomaly detection on O-RAN KPIs.
+- **TeleLogsAgent** (HF `netop/TeleLogsAgent`): a tool-use version of TeleLogs. Its README cites 2506.10674, which is TeleMath; the real paper ID is unverified.
+
+**Control decisions in a loop (closest to L2)**
+- **6GAgentGym / 6GAgentBench** (2603.29656): 42 tools, an environment calibrated on ns-3, L1–L3 tasks. GPT-5 succeeds on 72/51/34%; base Qwen3-VL-8B on 42/25/13%. SFT+RL brings the 8B model to GPT-5's level. The closest benchmark in spirit.
+- **WirelessBench** (2603.21251): knowledge, then intent-driven allocation, then multi-step decisions. Answers are computed, not re-simulated. GPT-4o scores 68% direct and 84.6% with tools.
+- **WirelessAgent++** (2603.00501), **ORION** (2603.03667, intent to O-RAN policy via MCP), **intent-based RAN management** (2507.14230, Globecom'25), **MX-AI** (2508.09197, live OAI testbed, GPT-4.1 only), **Agentic AI-RAN** (2602.24115), **NIKA** (2512.16381, IP/datacenter troubleshooting).
+
+**Domain fine-tunes vs. general models**
+- **Threat modelling with domain-adapted LMs** (2605.10808): "domain-adapted models do not consistently outperform their general-purpose counterparts."
+- **GSMA Open Telco leaderboard** (HF `GSMA/leaderboard`, no paper): on TeleLogs RCA, small general models score 0.00–0.14 (Qwen2.5-7B 0.14) and frontier models 0.70–0.86 (Gemini-3-pro 0.86, GPT-5 0.78, Claude-Opus-4.6 0.70). ORANBench separates models much less (0.62–0.90). Fine-tunes that win on TeleLogs (OTel-8.3B 0.963, netLLM 0.954) were trained on that task, while NetoAI TSLAM-30B/150B (0.44/0.39) were not. Several 0.0 scores (Qwen3-32B, DeepSeek-R1) look like format or truncation failures.
+- **TeleLogs paper** (2507.21974) pass@1: Qwen2.5-7B 12.1%, QwQ-32B 33.6%; SFT+RL lifts 7B to 87.0%.
+
+**Positioning.** No benchmark found spans knowledge, KPM interpretation and simulator-verified control on one network model, and none tests public O-RAN/telecom fine-tunes against their exact base with paired statistics.

@@ -35,7 +35,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from oranllm import kpm  # noqa: E402
-from oranllm.llm import LocalModel, load_registry  # noqa: E402
+from oranllm.llm import load_registry, open_model  # noqa: E402
 from oranllm.scenarios import CLASSES  # noqa: E402
 from oranllm.stats import holm, mcnemar_p, wilson  # noqa: E402
 
@@ -162,7 +162,7 @@ def evaluate(model_key, samples, registry, cot, threads):
     print(f"[{tag}] {len(done)} done, {len(todo)} to go", flush=True)
     if not todo:
         return
-    with LocalModel(registry[model_key], ctx=4096, threads=threads) as m, open(path, "a") as f:
+    with open_model(registry[model_key], ctx=4096, threads=threads) as m, open(path, "a") as f:
         for n, s in enumerate(todo, 1):
             budget = MAX_TOKENS_COT if cot else MAX_TOKENS_DIRECT
             r = m.chat(build_prompt(s, cot), max_tokens=budget)
@@ -173,7 +173,7 @@ def evaluate(model_key, samples, registry, cot, threads):
                                 "prompt_tokens": r["prompt_tokens"],
                                 "completion_tokens": r["completion_tokens"],
                                 "finish_reason": r.get("finish_reason"), "max_tokens": budget,
-                                "error": r.get("error")}) + "\n")
+                                "error": r.get("error"), "api_model": r.get("api_model")}) + "\n")
             f.flush()
             if n % 25 == 0:
                 print(f"[{tag}] {n}/{len(todo)}", flush=True)

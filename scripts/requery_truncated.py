@@ -34,7 +34,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "src"))
 import level1_eval as l1  # noqa: E402
 import level2_eval as l2  # noqa: E402
-from oranllm.llm import LocalModel, load_registry  # noqa: E402
+from oranllm.llm import load_registry, open_model  # noqa: E402
 
 OLD_CAP = {1: 12, 2: 256}
 
@@ -76,7 +76,7 @@ def process(level, key, registry, items, threads, dry_run):
         return 0
     cap, hit = OLD_CAP[level], 0
     ctx = 4096 if level == 1 else 8192
-    with LocalModel(registry[key], ctx=ctx, threads=threads) as m:
+    with open_model(registry[key], ctx=ctx, threads=threads) as m:
         for r in old:
             # >= cap - 1 leaves a token of slack for whitespace the server strips
             if r.get("error") or n_tokens(m, r["raw"] or "") < cap - 1:

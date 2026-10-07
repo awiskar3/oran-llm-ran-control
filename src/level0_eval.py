@@ -24,7 +24,7 @@ import sys
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from oranllm.llm import LocalModel, load_registry  # noqa: E402
+from oranllm.llm import load_registry, open_model  # noqa: E402
 from oranllm.stats import mcnemar_p, wilson  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -80,7 +80,7 @@ def evaluate(model_key, questions, registry, threads):
     print(f"[{model_key}] {len(done)} done, {len(todo)} to go", flush=True)
     if todo.empty:
         return
-    with LocalModel(registry[model_key], ctx=2048, threads=threads) as m, open(path, "a") as f:
+    with open_model(registry[model_key], ctx=2048, threads=threads) as m, open(path, "a") as f:
         for n, (_, q) in enumerate(todo.iterrows(), 1):
             prompt = PROMPT.format(question=q.question, options=format_options(q.choices))
             r = m.chat(prompt, max_tokens=8)

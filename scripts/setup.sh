@@ -128,7 +128,7 @@ echo ""
 echo "=== Python env + llama.cpp + model weights ==="
 cd "$REPO_DIR"
 python3 -m venv .venv
-.venv/bin/pip install -q pandas pyyaml requests scikit-learn huggingface_hub matplotlib tqdm
+.venv/bin/pip install -q pandas pyyaml requests scikit-learn huggingface_hub matplotlib tqdm anthropic
 mkdir -p "$HOME/llm" && cd "$HOME/llm"
 if [ ! -x llama-b11270/llama-server ]; then
     curl -sL -o llama.tgz https://github.com/ggml-org/llama.cpp/releases/download/b11270/llama-b11270-bin-ubuntu-x64.tar.gz

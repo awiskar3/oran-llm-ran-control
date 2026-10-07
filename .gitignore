@@ -41,3 +41,6 @@ results/logs/
 .l2_api_key
 # local run checklist (not shared)
 L2_RUN_CHECKLIST.md
+
+# Anthropic API key for the Claude reference runs (src/oranllm/llm.py)
+.anthropic_api_key

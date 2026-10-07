@@ -71,6 +71,8 @@ if ngl != "auto":  # an explicit value disables --fit's per-model choice
 lines.append("")
 have, missing = [], []
 for key, m in load_registry().items():
+    if "path" not in m:  # API models (provider: anthropic) are not served here
+        continue
     if os.path.exists(m["path"]):
         lines += [f"[{key}]", f"model = {m['path']}", ""]
         have.append(key)
