@@ -1,14 +1,14 @@
 # Current Phase 1 execution snapshot
 
-Checked 2026-10-07 05:33 UTC. **In progress; not the final handoff.**
+Checked 2026-10-07 16:12 UTC. **In progress; not the final handoff.**
 
 - L0: all 19 local configurations completed 450 items each.
-- L1 main: corrected 600-item dataset validated; 13/19 configurations completed, including all six core artifact pairs.
-- Stress generation: all 456 cases independently validated (300 prevalence, 96 borderline, 60 combined). Prevalence inference: 12/19 full configurations saved; remaining stress runs continue.
-- L2 generation: 60/240 accepted tasks. The 60-case congestion quota is complete; coverage search is active. No partial dataset substitutes for 240 tasks.
-- Tests: latest suite passed 85 tests; pyflakes clean. Historical tracked artifacts unchanged against `2001bcb`.
-- Additional Phi validity diagnostic: two byte-preserving LongRoPE configurations prepared, fixed 60-item control subset/protocol recorded; inference queued separately from primary results. No diagnostic result is inferred from preparation.
-- Recovery: bounded source-checked supervisor active; final postprocessor and isolated measurements wait for actual prerequisites. These processes do not replace final agent review.
+- L1 main: corrected 600-item dataset validated; 14/19 configurations completed, including all six core artifact pairs and Qwen-3-8B.
+- Stress generation: all 456 cases independently validated. All 19 prevalence configurations completed 300 answers each; raw/score/source/model bindings checked and uncertainty recomputed. Borderline inference is active; combined inference remains queued.
+- L2 generation: 108/240 accepted tasks at the latest checkpoint (60 congestion, 48 coverage). Full target remains required; generation continues.
+- Additional Phi validity diagnostic: both prespecified 60-case configurations completed and independently checked. Declared attention yields all invalid outputs; Phi-formula yields zero invalid outputs and 20% accuracy. Both results and original primary results preserved; no causal fine-tuning or faithful-reconstruction claim.
+- Analysis: complete prevalence findings and reproducible Wilson figure prepared and visually inspected. Core main L1 findings remain preliminary with respect to the full 19-model/control study.
+- Recovery: source-checked supervisor active, with no recorded restarts or blocked jobs. Final postprocessor and isolated measurements wait for actual prerequisites. These processes do not replace final agent review.
 - Git: local `phase1-benchmark` only; no push or other remote write.
 
 Human annotations, compatible licensed external traces, vendor credentials/endpoints, second-host/frontier resources and calibrated energy instrumentation remain separate dependencies. Continue independent local work.
