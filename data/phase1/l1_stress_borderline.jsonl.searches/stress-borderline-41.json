@@ -1,0 +1,52 @@
+[
+  {
+    "seed": 5104100,
+    "proposals": [
+      {
+        "axis_value": 33.0,
+        "summary": {
+          "n_cells": 2,
+          "n_ues": 24,
+          "urllc_thr_ratio": 0.7291593624916002,
+          "urllc_loss": 27.084994444444447,
+          "urllc_delay": 25.301138888888893,
+          "embb_thr_ratio": 0.935665137614679,
+          "embb_loss": 6.433333333333333,
+          "embb_delay": 31.488799999999998,
+          "rsrp": -119.23880000000001,
+          "sinr": 9.274212499999999,
+          "mcs": 13.206470833333332,
+          "bler": 0.21179166666666668,
+          "nbr_gap": 25.581695833333338
+        },
+        "visible": true,
+        "margin": 0.0725787500000001,
+        "simulation_params": {
+          "totalTxPower": 33.0,
+          "cellPowerOffsets": "",
+          "bandwidthBand1": 40000000.0,
+          "bandwidthBand2": 50000000.0,
+          "numerologyBwp1": 4,
+          "numerologyBwp2": 2,
+          "scheduler": "RR",
+          "RngRun": 5104100,
+          "ueSpeed": 0,
+          "simTime": "800ms",
+          "appStartTime": "300ms",
+          "packetSizeUll": 200,
+          "packetSizeBe": 626,
+          "gNbNum": 2,
+          "interSiteDistance": 593,
+          "ueNumPergNb": 12,
+          "ueDistance": 158,
+          "ueAreaSize": 25,
+          "lambdaUll": 1667,
+          "lambdaBe": 998,
+          "ns3::NrUeRrc::BwpSwitchHysteresis": 1000,
+          "urllcShare": 0.75
+        }
+      }
+    ],
+    "accepted": true
+  }
+]
