@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2602.08675v1",
+      "resolved_url": "https://arxiv.org/html/2602.08675v1",
+      "http_status": 200,
+      "response_sha256": "f7a3b813f02803015779d00491513bf0d0aa5e0525cab8a7015cd137dc3a8e30",
+      "retrieved_utc": "2026-10-07T17:07:33.865721+00:00",
+      "bytes": 780646
+    },
+    {
+      "url": "https://arxiv.org/abs/2603.02156v2",
+      "resolved_url": "https://arxiv.org/abs/2603.02156v2",
+      "http_status": 200,
+      "response_sha256": "916c30ebf216026291ada2066e2f27b764866f6fa9175854e0353f41c513f0af",
+      "retrieved_utc": "2026-10-07T17:07:34.406155+00:00",
+      "bytes": 44079
+    },
+    {
+      "url": "https://khazna.ku.ac.ae/en/publications/6g-bench-an-open-benchmark-for-semantic-communication-and-network/",
+      "resolved_url": "https://khazna.ku.ac.ae/en/publications/6g-bench-an-open-benchmark-for-semantic-communication-and-network/",
+      "http_status": 200,
+      "response_sha256": "67ea5f4c5c5a2b3fc87d7352f12e0b688bd207c4d763e71253ebaa784c1e13b5",
+      "retrieved_utc": "2026-10-07T17:07:35.516398+00:00",
+      "bytes": 58047
+    }
+  ],
+  "note": "Read-only primary-source retrieval. Full paper text not redistributed. Main methods compared against arXiv v1; journal publication metadata verified separately; no assertion that final journal text was fully inspected."
+}
