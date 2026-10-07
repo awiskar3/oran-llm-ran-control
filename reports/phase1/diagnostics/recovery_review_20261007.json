@@ -1,0 +1,33 @@
+{
+  "utc": "20261007T161752Z",
+  "kind": "reviewed_additive_source_resnapshot",
+  "old_state_archive": "reports/phase1/runtime/supervisor_state_before_reviewed_additions_20261007T161752Z.json",
+  "old_state_sha256": "2e8901179965a4a7424934d509d4103f4d0336446692885c6a39b15c784240a9",
+  "added_sources": {
+    "scripts/phase1_phi_diagnostic.py": "7f46df87e5705120286a373f067a89fddcfb13da1ddedf7f021b51dd76fe1c41",
+    "scripts/phase1_prevalence_figure.py": "e9a391104ca9f62860348f7d67494bbab3b81fff36aa1912e03ed8b24b34845d",
+    "src/oranllm/gguf_longrope.py": "908cf2fee3f5790e14667a7338cd9c53ef9dffc51187d65e46358c8963e2e97b"
+  },
+  "existing_frozen_sources_changed": [],
+  "retained_restarts": {
+    "evaluate-l2": 1
+  },
+  "retained_blocked": {},
+  "new_source_identity": "b34a7546acbd68523743623e6978b7e6a3badd2a4f1741abc3e7bab5e027c753",
+  "reason": "Daemon restart stopped waiting observers. New isolated Phi diagnostic and plot sources were deliberately added; active primary inference/generator sources are unchanged. Resume existing authorized jobs only.",
+  "restored_waiting_stages": [
+    "evaluate-l2",
+    "public-l2",
+    "controls-l2",
+    "efficiency",
+    "postprocess"
+  ],
+  "active_inference_and_generation_untouched": true,
+  "generator_recovery": {
+    "utc": "2026-10-07T16:20:57.802599+00:00",
+    "pid": 80718,
+    "restart_attempt": 1,
+    "accepted_tasks_preserved": 108,
+    "resume_log": "reports/phase1/runtime/20261007T162057797175Z_supervisor_generate-l2.log"
+  }
+}
