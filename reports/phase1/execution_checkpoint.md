@@ -1,17 +1,17 @@
 # Current Phase 1 execution snapshot
 
-Checked 2026-10-07 16:12 UTC. **In progress; not the final handoff.**
+Checked 2026-10-07 22:15 UTC. **In progress; not the final handoff.**
 
-- L0: all 19 local configurations completed 450 items each.
-- L1 main: corrected 600-item dataset validated; 14/19 configurations completed, including all six core artifact pairs and Qwen-3-8B.
-- Stress generation: all 456 cases independently validated. All 19 prevalence configurations completed 300 answers each; raw/score/source/model bindings checked and uncertainty recomputed. Borderline inference is active; combined inference remains queued.
-- L2 generation: 108/240 accepted tasks at the latest checkpoint (60 congestion, 48 coverage). Full target remains required; generation continues.
-- Additional Phi validity diagnostic: both prespecified 60-case configurations completed and independently checked. Declared attention yields all invalid outputs; Phi-formula yields zero invalid outputs and 20% accuracy. Both results and original primary results preserved; no causal fine-tuning or faithful-reconstruction claim.
-- Analysis: complete prevalence findings and reproducible Wilson figure prepared and visually inspected. Core main L1 findings remain preliminary with respect to the full 19-model/control study.
-- Recovery: source-checked supervisor active. After a daemon restart, five stopped waiting stages and the subsequently stopped generator were restored using preserved retry counts; no experiment is currently marked blocked. Active simulation generation and stress inference were left untouched. Final postprocessor and isolated measurements wait for actual prerequisites. These processes do not replace final agent review.
-- Git: local `phase1-benchmark` only; no push or other remote write.
+- L0: all 19 configurations completed 450 items each.
+- Main L1: 14/19 configurations completed 600 cases; active partial outputs are {'gemma3-4b': 347}.
+- Stress: all 19 prevalence configurations completed 300 cases; all 19 borderline configurations completed 96 cases. Both complete splits passed independent raw/gold/protocol/model checks and uncertainty analysis. Combined 60-case inference remains queued.
+- L2: 149/240 accepted tasks, current environment counts {'congestion': 60, 'coverage': 60, 'interference': 29}. Generation remains active; full quota remains required.
+- Phi diagnostic: both prespecified 60-case configurations complete, independently checked and preserved separately from original primary results.
+- Latest implementation checks: 85 unit tests and pyflakes passed. Historical tracked artifacts remain unchanged against `2001bcb`.
+- Recovery: detached source-checked supervisor active; stopped stress and L1-control wrappers were restored overnight. No jobs currently marked blocked. Remaining controls, full L2 evaluation and isolated efficiency remain waiting/running according to prerequisites.
+- Results: complete prevalence and borderline raw records, statistics, failure witnesses and limitations are committed locally. No remote write occurred.
 
-Human annotations, compatible licensed external traces, vendor credentials/endpoints, second-host/frontier resources and calibrated energy instrumentation remain separate dependencies. Continue independent local work.
+Human annotation, compatible external labeled traces, unavailable vendor/frontier/cross-host resources, calibrated energy and release-rights review remain separate limitations. Full final repository and figure review remains pending.
 
 ## Earlier checkpoints and recovery history
 
