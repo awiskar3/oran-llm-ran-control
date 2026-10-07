@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-10-07T05:05:05.423877+00:00",
+  "url": "https://repository.library.northeastern.edu/collections/neu:h989sz017",
+  "purpose": "Read-only retry after network availability update; no credentials or trace labels inferred.",
+  "status_code": 403,
+  "response_sha256": "c029d1c560ecb35bbb632f9f7102907b41a289e258055d477f92e21884f9ab79",
+  "response_bytes": 10,
+  "final_url": "https://repository.library.northeastern.edu/collections/neu:h989sz017"
+}
