@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "26429e91a036615a23a344c244cc53c8be7593b9b2123598d80ffe866473048b",
+  "artifact_sha256": "1fe35bbb614889976a531d5fa9f78547cec965148e70ba2d8ddff20cfd6ac8d8",
+  "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/phi-oransight-longrope-declared-attention.gguf",
+  "original_payload_sha256": "65edd8587ec5c68782963a9d5ccfeeb12e8ba4ee4fd7119d7de7c6c7a8c148e1",
+  "original_payload_bytes": 2318175744,
+  "old_data_offset": 744832,
+  "new_data_offset": 745088,
+  "learned_payload_unchanged": true,
+  "added_tensors": 2,
+  "attention_factor": 32.0,
+  "original_context": 4096,
+  "note": "Experimental configuration sensitivity, not a validated faithful reconstruction or a replacement primary model. No learned tensors requantized or trained."
+}

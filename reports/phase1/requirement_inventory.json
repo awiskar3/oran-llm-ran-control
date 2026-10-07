@@ -466,5 +466,18 @@
       "scripts/phase1_analyze_controls.py"
     ],
     "evidence": "Strict complete coverage, identities, control membership, stress mechanisms, measurement protocols and final checks implemented/tested. Waiting on actual experiment completion; manual evidence/figure review and final handoff remain required."
+  },
+  {
+    "section": "1.4;3.1;4.7",
+    "requirement": "Investigate newly observed Phi artifact positional-configuration discrepancy",
+    "status": "PARTIAL",
+    "files": [
+      "reports/phase1/phi_artifact_validity.md",
+      "src/oranllm/gguf_longrope.py",
+      "scripts/phase1_phi_diagnostic.py",
+      "reports/phase1/diagnostics/phi_longrope_v1",
+      "reports/phase1/external_source/phi_context_audit"
+    ],
+    "evidence": "Context-associated invalidity quantified; pinned source configurations and actual tensor inventories retained. Two independently identified, byte-preserving configuration diagnostics prepared and queued on the existing fixed 60-item subset. Original primary artifacts and negative results preserved; diagnostic outcomes and causal interpretation remain pending."
   }
 ]
