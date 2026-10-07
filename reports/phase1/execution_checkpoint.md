@@ -1,17 +1,19 @@
 # Current Phase 1 execution snapshot
 
-Checked 2026-10-07 22:15 UTC. **In progress; not the final handoff.**
+Checked 2026-10-07 22:29 UTC. **In progress; not the final handoff.**
 
 - L0: all 19 configurations completed 450 items each.
-- Main L1: 14/19 configurations completed 600 cases; active partial outputs are {'gemma3-4b': 347}.
+- Main L1: 14/19 configurations completed 600 cases; active partial outputs are {'gemma3-4b': 538}.
 - Stress: all 19 prevalence configurations completed 300 cases; all 19 borderline configurations completed 96 cases. Both complete splits passed independent raw/gold/protocol/model checks and uncertainty analysis. Combined 60-case inference remains queued.
-- L2: 149/240 accepted tasks, current environment counts {'congestion': 60, 'coverage': 60, 'interference': 29}. Generation remains active; full quota remains required.
+- L2: 149/240 accepted tasks, current environment counts {'congestion': 60, 'coverage': 60, 'interference': 29}. Generation remains active; full quota remains required. Independent 149-task feasibility/strata review records a sparse five-case interference/URLLC-delay stratum without claiming it is infeasible or powered.
 - Phi diagnostic: both prespecified 60-case configurations complete, independently checked and preserved separately from original primary results.
-- Latest implementation checks: 85 unit tests and pyflakes passed. Historical tracked artifacts remain unchanged against `2001bcb`.
-- Recovery: detached source-checked supervisor active; stopped stress and L1-control wrappers were restored overnight. No jobs currently marked blocked. Remaining controls, full L2 evaluation and isolated efficiency remain waiting/running according to prerequisites.
-- Results: complete prevalence and borderline raw records, statistics, failure witnesses and limitations are committed locally. No remote write occurred.
+- Expert review: blinded targeted 152-case L1 packet prepared and validated; both human forms are blank. Existing L0 human audit remains pending.
+- Latest implementation checks: 88 unit tests and pyflakes passed. Historical tracked artifacts remain unchanged against `2001bcb`.
+- Recovery: detached source-checked supervisor active; reviewed addition of the expert-material helper preserved all existing source hashes, active workers and recovery budgets. No jobs currently marked blocked. Remaining controls, full L2 evaluation and isolated efficiency remain waiting/running according to prerequisites.
+- Scientific limitation: all combined cases have the same coverage/congestion pair. A constant pair reference is perfect; this targeted split cannot establish discrimination among different multi-fault combinations.
+- Git: local commits only on `phase1-benchmark`; no push. Live L2 dataset/cache and partial model outputs remain untracked until validated checkpoints or completion.
 
-Human annotation, compatible external labeled traces, unavailable vendor/frontier/cross-host resources, calibrated energy and release-rights review remain separate limitations. Full final repository and figure review remains pending.
+Final full-roster comparisons, isolated efficiency, complete L2 simulations, final figures/tables and the requirement-by-requirement handoff remain outstanding. Human annotation and unavailable external resources are explicitly separate blockers.
 
 ## Earlier checkpoints and recovery history
 
