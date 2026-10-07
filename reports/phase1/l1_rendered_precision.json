@@ -1,7 +1,7 @@
 {
   "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
   "n": 600,
-  "git_commit": "6c5705970c5cff28511b58884fb248f980915ae4",
+  "git_commit": "3f6629eb9e0ad1b658da43ccaee771d2ac2ea71b",
   "references": {
     "full_precision_tree": {
       "accuracy": 0.9883333333333333,
@@ -43,11 +43,28 @@
       "note": "Necessary screens are not disjoint causal labels; these diagnostics do not alter labels or scoring."
     },
     "borderline": {
-      "n": 2,
+      "n": 96,
       "expected_n": 96,
-      "complete": false,
-      "dataset_sha256": "942431b6f528f90b46c6e3a54c9781ec9c9efae28d2a221a576c3907243330bb",
-      "rounded_necessary_screen_failures": [],
+      "complete": true,
+      "dataset_sha256": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e",
+      "rounded_necessary_screen_failures": [
+        {
+          "id": "stress-borderline-43",
+          "label": "slice_imbalance",
+          "raw_screens": [
+            "slice_imbalance"
+          ],
+          "rendered_screens": []
+        },
+        {
+          "id": "stress-borderline-91",
+          "label": "slice_imbalance",
+          "raw_screens": [
+            "slice_imbalance"
+          ],
+          "rendered_screens": []
+        }
+      ],
       "note": "Necessary screens are not disjoint causal labels; these diagnostics do not alter labels or scoring."
     }
   },

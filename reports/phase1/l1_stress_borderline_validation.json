@@ -1,0 +1,73 @@
+{
+  "n": 96,
+  "expected_n": 96,
+  "complete": true,
+  "errors": [],
+  "dataset_sha256": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e",
+  "class_counts": {
+    "congestion": 24,
+    "coverage": 24,
+    "interference": 24,
+    "slice_imbalance": 24
+  },
+  "symptom_screen_overlaps": [
+    {
+      "id": "stress-borderline-6",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "stress-borderline-38",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "stress-borderline-58",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "stress-borderline-62",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "stress-borderline-74",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "stress-borderline-78",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    }
+  ],
+  "attachment_count_changes": [],
+  "note": "Visibility screens need not be mutually exclusive gold mechanisms. Counterfactual removal checks support the controlled combined mechanism; they are not independent human labels. Unlike main L1, stress selection does not condition on observed cell count; strongest-cell attachment changes are recorded rather than silently discarded.",
+  "generation_identity": {
+    "split": "borderline",
+    "attempts": 100,
+    "sampler": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+    "stress_source": "20ba743e63275a5e39306f03da1459ea0701484f8c462505bc827821c1ffbffb",
+    "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "smoke": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "n": 60,
+  "expected_n": 60,
+  "complete": true,
+  "errors": [],
+  "dataset_sha256": "303afe08d3d0af79e26585df4a2ae6372308071b22d21a4a547f06044b078dec",
+  "class_counts": {
+    "combined": 60
+  },
+  "symptom_screen_overlaps": [],
+  "attachment_count_changes": [],
+  "note": "Visibility screens need not be mutually exclusive gold mechanisms. Counterfactual removal checks support the controlled combined mechanism; they are not independent human labels. Unlike main L1, stress selection does not condition on observed cell count; strongest-cell attachment changes are recorded rather than silently discarded.",
+  "generation_identity": {
+    "split": "combined",
+    "attempts": 100,
+    "sampler": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+    "stress_source": "20ba743e63275a5e39306f03da1459ea0701484f8c462505bc827821c1ffbffb",
+    "simulator": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "smoke": false
+  }
+}
