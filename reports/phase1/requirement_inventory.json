@@ -399,9 +399,11 @@
     "files": [
       "reports/phase1/l0_findings.md",
       "reports/phase1/l1_dataset_findings.md",
-      "reports/phase1/paper_draft.md"
+      "reports/phase1/paper_draft.md",
+      "reports/phase1/l1_model_findings.md",
+      "reports/phase1/diagnostics/l1_failures_core_checkpoint.json"
     ],
-    "evidence": "Executed L0 and L1-reference findings recorded, including negative results. Final all-level conclusions await experiments."
+    "evidence": "All 19 L0 and all six core L1 comparisons executed, including two significant negative L1 artifact differences. Identified failure witnesses and interim prevalence false alarms preserved. Public L1, controls, L2 and efficiency remain unfinished."
   },
   {
     "section": "4.7-4.9",

@@ -275,3 +275,9 @@ paired balanced-accuracy bootstrap inference; its McNemar tests ordinary
 accuracy and forms a separate exploratory six-pair family. Alternate labels
 receive no extra credit. Independent causal/diagnostic adjudication remains
 a limitation, alongside the high conditional KPI-tree solvability score.
+
+## Completed core L1 checkpoint (2026-10-07)
+
+All six primary domain/base comparisons now have full 600-item evaluations. Qwen-2.5-7B base scores .3233 balanced accuracy and .2661 macro-F1, versus .20 and .0667 for its ORANSight artifact. Phi base scores .20 balanced accuracy versus .10 for its domain artifact, which has 50% invalid outputs. These two paired accuracy differences are negative after six-pair Holm correction (−12.33 points, p≈6.95e−9; −10 points, p≈4.57e−5 respectively). The other four primary comparisons are non-significant; this does not establish equivalence. The six remaining public configurations and prompt/offload/repeat controls are unfinished, so scale and robustness conclusions remain pending. The separate thinking configuration exhausts the 128-token L1 contract without a valid label in all 600 cases. `l1_model_findings.md` and identified raw replies support these statements.
+
+The full 96-case near-boundary stress split passes physical-generation validation. Two slice-imbalance cases lose their necessary symptom screen after display rounding. Their original targets and full-split scoring remain frozen; a uniform supplemental analysis excludes the same two cases for every model, retaining 94 cases. This diagnostic is post-hoc, not human adjudication. Macro metrics for the boundary split average over its four represented fault classes rather than an absent normal class. Completed low-prevalence configurations already exhibit both pervasive false alarms and all-normal missed detection; final all-model stress conclusions await the remaining runs.
