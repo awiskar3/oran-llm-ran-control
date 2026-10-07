@@ -1,0 +1,44 @@
+{
+  "n": 152,
+  "main_n": 150,
+  "main_per_class": 30,
+  "overlap_n": 29,
+  "borderline_n": 2,
+  "seed": 1234,
+  "shuffle_seed": 20261008,
+  "source_datasets_sha256": {
+    "data/phase1/l1_v2.jsonl": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+    "data/phase1/l1_stress_borderline.jsonl": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e"
+  },
+  "source_files_sha256": {
+    "data/phase1/l1_v2.jsonl": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25",
+    "data/phase1/l1_stress_borderline.jsonl": "186347efc43a25a4b31866f61ef24904ed0ddfcbe0b1a72fa91a9a8e7f378bce",
+    "reports/phase1/l1_dataset_validation.json": "7bde79d26a0bb043e79a8a8f9c36be77604eddd10bde6feb184adf10edc90351",
+    "scripts/phase1_l1_expert_materials.py": "39ef4d7545dc068458d684370fa71f5a96e9dc5937028de060156df6b1459d1f",
+    "scripts/phase1_evaluate.py": "4b6c614379f3ad825e629c06d983b89f8feea3d643b8b1b1488c78019aae065e",
+    "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+    "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f"
+  },
+  "protected_material_sha256": {
+    "blind_items.jsonl": "2c62e541c320bd7bce723eddf2ea1fa72b5e1f5eb0eceb0ec5baf1b8c310c237",
+    "private_reference.jsonl": "57798fbc0b2d8e47a824eec973f6f628be337961501a16ee95d0d876b9f91980"
+  },
+  "annotation_fields": [
+    "audit_id",
+    "diagnosis",
+    "plausible_causes",
+    "confidence",
+    "well_posed",
+    "rationale"
+  ],
+  "diagnoses": [
+    "normal",
+    "congestion",
+    "coverage",
+    "interference",
+    "slice_imbalance",
+    "indeterminate"
+  ],
+  "selection": "30 main cases per gold class, including all 29 necessary-screen overlaps; two targeted rounding sentinels. Targeted sample, not a prevalence or unbiased population-error estimate.",
+  "status": "Human review pending; no human diagnoses or adjudication generated."
+}
