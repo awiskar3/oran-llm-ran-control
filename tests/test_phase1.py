@@ -10,6 +10,15 @@ from oranllm.provenance import bind
 
 
 class Phase1Tests(unittest.TestCase):
+    def test_figure_interval_endpoint_roundoff(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+        from phase1_figures import interval_errors
+        errors=interval_errors([0.,1.],[1e-17,.9],[.1,1.-1e-16])
+        self.assertEqual(errors[0,0],0)
+        self.assertEqual(errors[1,1],0)
+        with self.assertRaises(ValueError):
+            interval_errors([.5],[.6],[.8])
+
     def test_pair_validation(self):
         with self.assertRaises(ValueError):
             stats.mcnemar_p([True], [])
