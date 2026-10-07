@@ -251,7 +251,7 @@
   {
     "section": "2.2.3",
     "requirement": "Near-boundary severity stress split",
-    "status": "PARTIAL",
+    "status": "COMPLETE",
     "files": [
       "scripts/phase1_stress.py",
       "data/phase1/pilots/stress_smoke",
@@ -260,9 +260,12 @@
       "scripts/phase1_validate_stress.py",
       "data/phase1/l1_stress_borderline.jsonl",
       "reports/phase1/l1_stress_borderline_validation.json",
-      "scripts/phase1_analyze_stress.py"
+      "scripts/phase1_analyze_stress.py",
+      "reports/phase1/l1_stress_borderline_analysis.json",
+      "reports/phase1/l1_borderline_findings.md",
+      "reports/phase1/l1_borderline_failure_examples.json"
     ],
-    "evidence": "Full 96-item generation and independent validation complete. Six necessary-screen overlaps and two display-rounding losses preserved; uniform 94-case post-hoc sensitivity implemented. All-model evaluation remains pending."
+    "evidence": "All 19 configurations completed 96 cases and passed independent raw/gold/protocol/model checks. Four represented-class macro metrics and deterministic 10k uncertainty computed. Six necessary-screen overlaps preserved; identical two rounding-sensitive exclusions applied in the supplemental 94-case analysis. Independent expert review remains a separate pending requirement."
   },
   {
     "section": "2.2.3",

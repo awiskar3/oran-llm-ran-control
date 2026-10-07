@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-10-07T22:14:09.544909+00:00",
+  "n_models": 19,
+  "n_cases": 96,
+  "checks": [
+    "Raw reparse and frozen gold correctness",
+    "Unique complete rows; no execution errors",
+    "Dataset/prompt/parser/source identity",
+    "Model-manifest artifact/config/native-template identity",
+    "Analysis input/source hashes",
+    "Same 94-case rendered-visibility sensitivity for all 19 models"
+  ],
+  "dataset_sha256": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e",
+  "analysis_sha256": "8ef9bb63619cee2712e67595aeb233919460afbdf5dce173b50491bd2ab21233",
+  "failure_examples_sha256": "8f2650d5db3b014ea41c253f88a8aee0005c2694fd3f4987d865003421ec9ef0",
+  "remaining": "Combined stress, remaining main L1 and full L2, controls, efficiency and final review remain unfinished."
+}

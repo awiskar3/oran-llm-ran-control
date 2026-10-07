@@ -1,0 +1,2867 @@
+{
+  "dataset_sha256": "a46be857ab6ae71d45269e61a4be49e929bd156cf24f1260451b975bb55f860e",
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "gemma2-2b-oransight",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.2553191489361702,
+          "exact_accuracy_ci95": [
+            0.1779922418978549,
+            0.3518600908522227
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.2553191489361702,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.1016949152542373,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.1016949152542373,
+            0.1016949152542373
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 24,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8620194241710247,
+                1.0
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.28125,
+      "exact_accuracy_ci95": [
+        0.20107282637501533,
+        0.3782608381495917
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.28125,
+      "balanced_accuracy": 0.28125,
+      "macro_f1": 0.15458178703968029,
+      "kappa": 0.04166666666666663,
+      "top_label": 0.9270833333333334,
+      "top_output_share": 0.9270833333333334,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.3125
+      ],
+      "macro_f1_ci95": [
+        0.10344827586206896,
+        0.20296888381387382
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 3,
+          "accuracy": 0.125,
+          "wilson95": [
+            0.043442550393155845,
+            0.3100428814785757
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "gemma2-2b-tele",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.2872340425531915,
+          "exact_accuracy_ci95": [
+            0.20554230330818626,
+            0.38563363821362046
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.2872340425531915,
+          "balanced_accuracy": 0.28125,
+          "macro_f1": 0.15649520488230168,
+          "kappa": 0.042857142857142816,
+          "top_label": 0.925531914893617,
+          "top_output_share": 0.925531914893617,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.3125
+          ],
+          "macro_f1_ci95": [
+            0.10526315789473684,
+            0.2048823016564952
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 3,
+              "accuracy": 0.125,
+              "wilson95": [
+                0.043442550393155845,
+                0.3100428814785757
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 24,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8620194241710247,
+                1.0
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "kappa": -0.0026109660574411553,
+      "top_label": 0.9895833333333334,
+      "top_output_share": 0.9895833333333334,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "gemma2-2b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.0,
+          "exact_accuracy_ci95": [
+            3.3332244513953138e-18,
+            0.03926346257624568
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "macro_f1": 0.0,
+          "kappa": -0.002723558783477076,
+          "top_label": 0.9893617021276596,
+          "top_output_share": 0.9893617021276596,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_f1_ci95": [
+            0.0,
+            0.0
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "gemma3-12b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.23958333333333334,
+      "exact_accuracy_ci95": [
+        0.16528105536529172,
+        0.3339256881163833
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.23958333333333334,
+      "balanced_accuracy": 0.23958333333333334,
+      "macro_f1": 0.09663865546218488,
+      "kappa": -0.01388888888888884,
+      "top_label": 0.9895833333333334,
+      "top_output_share": 0.9895833333333334,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.21875,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.08974358974358974,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 23,
+          "accuracy": 0.9583333333333334,
+          "wilson95": [
+            0.7975777375115778,
+            0.9926067346451949
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "gemma3-12b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.22340425531914893,
+          "exact_accuracy_ci95": [
+            0.15101805114456934,
+            0.3175106728337793
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.22340425531914893,
+          "balanced_accuracy": 0.23863636363636365,
+          "macro_f1": 0.09130434782608696,
+          "kappa": -0.014188590008867852,
+          "top_label": 0.9893617021276596,
+          "top_output_share": 0.9893617021276596,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.2159090909090909,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.084070796460177,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 21,
+              "accuracy": 0.9545454545454546,
+              "wilson95": [
+                0.7820151050048196,
+                0.9919307806988523
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "gemma3-4b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "gemma3-4b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.23404255319148937,
+          "exact_accuracy_ci95": [
+            0.1599410529376495,
+            0.32902887396460884
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.23404255319148937,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.09482758620689655,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.09482758620689655,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 22,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8513404742740388,
+                1.0
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "llama3-8b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.19791666666666666,
+      "exact_accuracy_ci95": [
+        0.13052631601888467,
+        0.2885535064198583
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.19791666666666666,
+      "balanced_accuracy": 0.19791666666666666,
+      "macro_f1": 0.08260869565217391,
+      "kappa": -0.05119453924914685,
+      "top_label": 0.9479166666666666,
+      "top_output_share": 0.9479166666666666,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.15625,
+        0.22916666666666666
+      ],
+      "macro_f1_ci95": [
+        0.06756756756756757,
+        0.09322033898305085
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 19,
+          "accuracy": 0.7916666666666666,
+          "wilson95": [
+            0.5952915551476453,
+            0.9075531089521192
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "llama3-8b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.18085106382978725,
+          "exact_accuracy_ci95": [
+            0.1160924487313244,
+            0.27067146355138566
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.18085106382978725,
+          "balanced_accuracy": 0.19318181818181818,
+          "macro_f1": 0.07657657657657657,
+          "kappa": -0.052340796743239215,
+          "top_label": 0.9468085106382979,
+          "top_output_share": 0.9468085106382979,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.14772727272727273,
+            0.22727272727272727
+          ],
+          "macro_f1_ci95": [
+            0.06074766355140187,
+            0.08771929824561403
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 17,
+              "accuracy": 0.7727272727272727,
+              "wilson95": [
+                0.5655964393704065,
+                0.8987710920517965
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.03125,
+      "exact_accuracy_ci95": [
+        0.010683876777878005,
+        0.08788826148913695
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.03125,
+      "balanced_accuracy": 0.03125,
+      "macro_f1": 0.05,
+      "kappa": 0.015873015873015928,
+      "top_label": 0.9375,
+      "top_output_share": 0.9375,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0625
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0967741935483871
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 3,
+          "accuracy": 0.125,
+          "wilson95": [
+            0.043442550393155845,
+            0.3100428814785757
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "llama3.1-8b-oransight",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.031914893617021274,
+          "exact_accuracy_ci95": [
+            0.01091242972824407,
+            0.0896746416197306
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.031914893617021274,
+          "balanced_accuracy": 0.03125,
+          "macro_f1": 0.05,
+          "kappa": 0.01587666820064415,
+          "top_label": 0.9361702127659575,
+          "top_output_share": 0.9361702127659575,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0,
+            0.0625
+          ],
+          "macro_f1_ci95": [
+            0.0,
+            0.0967741935483871
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 3,
+              "accuracy": 0.125,
+              "wilson95": [
+                0.043442550393155845,
+                0.3100428814785757
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.2604166666666667,
+      "exact_accuracy_ci95": [
+        0.18305777843717666,
+        0.35621242556596444
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.2604166666666667,
+      "balanced_accuracy": 0.2604166666666667,
+      "macro_f1": 0.13421052631578947,
+      "kappa": 0.01388888888888884,
+      "top_label": 0.9375,
+      "top_output_share": 0.9375,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.22916666666666666,
+        0.2916666666666667
+      ],
+      "macro_f1_ci95": [
+        0.09565217391304348,
+        0.18153342070773246
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 23,
+          "accuracy": 0.9583333333333334,
+          "wilson95": [
+            0.7975777375115778,
+            0.9926067346451949
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 2,
+          "accuracy": 0.08333333333333333,
+          "wilson95": [
+            0.023158327842973492,
+            0.258492152014506
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "llama3.1-8b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.26595744680851063,
+          "exact_accuracy_ci95": [
+            0.1871148582279006,
+            0.36317867744608673
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.26595744680851063,
+          "balanced_accuracy": 0.2623106060606061,
+          "macro_f1": 0.13839285714285715,
+          "kappa": 0.016080097087378564,
+          "top_label": 0.9361702127659575,
+          "top_output_share": 0.9361702127659575,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.22916666666666666,
+            0.29640151515151514
+          ],
+          "macro_f1_ci95": [
+            0.09821428571428571,
+            0.1892504708372163
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 23,
+              "accuracy": 0.9583333333333334,
+              "wilson95": [
+                0.7975777375115778,
+                0.9926067346451949
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 2,
+              "accuracy": 0.09090909090909091,
+              "wilson95": [
+                0.025294896282837778,
+                0.2781538065838578
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "llama3.2-1b-tele",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.0,
+          "exact_accuracy_ci95": [
+            3.3332244513953138e-18,
+            0.03926346257624568
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "macro_f1": 0.0,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_f1_ci95": [
+            0.0,
+            0.0
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "llama3.2-1b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.23404255319148937,
+          "exact_accuracy_ci95": [
+            0.1599410529376495,
+            0.32902887396460884
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.23404255319148937,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.09482758620689655,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.09482758620689655,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 22,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8513404742740388,
+                1.0
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "phi3.5-mini-oransight",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.125,
+      "exact_accuracy_ci95": [
+        0.07297128992395067,
+        0.2058864206896613
+      ],
+      "invalid": 0.5,
+      "accuracy": 0.125,
+      "balanced_accuracy": 0.125,
+      "macro_f1": 0.08333333333333333,
+      "kappa": 0.0,
+      "top_label": 0.5,
+      "top_output_share": 0.5,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.07291666666666667,
+        0.17708333333333334
+      ],
+      "macro_f1_ci95": [
+        0.05384615384615385,
+        0.11194029850746269
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 12,
+          "accuracy": 0.5,
+          "wilson95": [
+            0.3142713162776308,
+            0.6857286837223692
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "phi3.5-mini-oransight",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.1276595744680851,
+          "exact_accuracy_ci95": [
+            0.07455740366811686,
+            0.21000049399504478
+          ],
+          "invalid": 0.48936170212765956,
+          "accuracy": 0.1276595744680851,
+          "balanced_accuracy": 0.125,
+          "macro_f1": 0.08333333333333333,
+          "kappa": -0.003123373243102412,
+          "top_label": 0.5106382978723404,
+          "top_output_share": 0.5106382978723404,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.07291666666666667,
+            0.17708333333333334
+          ],
+          "macro_f1_ci95": [
+            0.05384615384615385,
+            0.11184456009426548
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 12,
+              "accuracy": 0.5,
+              "wilson95": [
+                0.3142713162776308,
+                0.6857286837223692
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "phi3.5-mini",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.23404255319148937,
+          "exact_accuracy_ci95": [
+            0.1599410529376495,
+            0.32902887396460884
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.23404255319148937,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.09482758620689655,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.09482758620689655,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 22,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8513404742740388,
+                1.0
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "phi4-14b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.16666666666666666,
+      "exact_accuracy_ci95": [
+        0.10527292644504677,
+        0.25371170521149716
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.16666666666666666,
+      "balanced_accuracy": 0.16666666666666669,
+      "macro_f1": 0.16513070447496678,
+      "kappa": -0.03896103896103886,
+      "top_label": 0.3854166666666667,
+      "top_output_share": 0.3854166666666667,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.10416666666666666,
+        0.23958333333333331
+      ],
+      "macro_f1_ci95": [
+        0.1020830841307815,
+        0.22953510446435654
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 3,
+          "accuracy": 0.125,
+          "wilson95": [
+            0.043442550393155845,
+            0.3100428814785757
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 10,
+          "accuracy": 0.4166666666666667,
+          "wilson95": [
+            0.24467347246538232,
+            0.6116566235061137
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 3,
+          "accuracy": 0.125,
+          "wilson95": [
+            0.043442550393155845,
+            0.3100428814785757
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "phi4-14b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.1595744680851064,
+          "exact_accuracy_ci95": [
+            0.09915526347591294,
+            0.24672624295897772
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.1595744680851064,
+          "balanced_accuracy": 0.15814393939393942,
+          "macro_f1": 0.159822736177416,
+          "kappa": -0.04122265844082995,
+          "top_label": 0.3829787234042553,
+          "top_output_share": 0.3829787234042553,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0946969696969697,
+            0.22348484848484848
+          ],
+          "macro_f1_ci95": [
+            0.09810973165440483,
+            0.22275688976086253
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 3,
+              "accuracy": 0.125,
+              "wilson95": [
+                0.043442550393155845,
+                0.3100428814785757
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 10,
+              "accuracy": 0.4166666666666667,
+              "wilson95": [
+                0.24467347246538232,
+                0.6116566235061137
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 2,
+              "accuracy": 0.09090909090909091,
+              "wilson95": [
+                0.025294896282837778,
+                0.2781538065838578
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "qwen2.5-7b-oransight",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.0,
+          "exact_accuracy_ci95": [
+            3.3332244513953138e-18,
+            0.03926346257624568
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "macro_f1": 0.0,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_f1_ci95": [
+            0.0,
+            0.0
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.125,
+      "exact_accuracy_ci95": [
+        0.07297128992395067,
+        0.2058864206896613
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.125,
+      "balanced_accuracy": 0.125,
+      "macro_f1": 0.10425101214574899,
+      "kappa": -0.10891089108910901,
+      "top_label": 0.6979166666666666,
+      "top_output_share": 0.6979166666666666,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0625,
+        0.1875
+      ],
+      "macro_f1_ci95": [
+        0.053209434243917005,
+        0.15632754342431762
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 5,
+          "accuracy": 0.20833333333333334,
+          "wilson95": [
+            0.09244689104788088,
+            0.40470844485235474
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 7,
+          "accuracy": 0.2916666666666667,
+          "wilson95": [
+            0.14914460334164278,
+            0.49168063658709704
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "qwen2.5-7b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.11702127659574468,
+          "exact_accuracy_ci95": [
+            0.06661294284952521,
+            0.1975037518897268
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.11702127659574468,
+          "balanced_accuracy": 0.12026515151515152,
+          "macro_f1": 0.09988038277511961,
+          "kappa": -0.10698070374574353,
+          "top_label": 0.7021276595744681,
+          "top_output_share": 0.7021276595744681,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.06439393939393939,
+            0.1856060606060606
+          ],
+          "macro_f1_ci95": [
+            0.04956492072201354,
+            0.1517100647689592
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 5,
+              "accuracy": 0.20833333333333334,
+              "wilson95": [
+                0.09244689104788088,
+                0.40470844485235474
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 6,
+              "accuracy": 0.2727272727272727,
+              "wilson95": [
+                0.13150582015814438,
+                0.48152123699001975
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "qwen3-4b-thinking",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.03847694748481595
+      ],
+      "invalid": 1.0,
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "kappa": 0.0,
+      "top_label": 0.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "qwen3-4b-thinking",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.0,
+          "exact_accuracy_ci95": [
+            3.3332244513953138e-18,
+            0.03926346257624568
+          ],
+          "invalid": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "macro_f1": 0.0,
+          "kappa": 0.0,
+          "top_label": 0.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.0,
+            0.0
+          ],
+          "macro_f1_ci95": [
+            0.0,
+            0.0
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                1.1814722454179233e-17,
+                0.14865952572596122
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "qwen3-4b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "qwen3-4b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.23404255319148937,
+          "exact_accuracy_ci95": [
+            0.1599410529376495,
+            0.32902887396460884
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.23404255319148937,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.09482758620689655,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.09482758620689655,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 22,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8513404742740388,
+                1.0
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.21875,
+      "exact_accuracy_ci95": [
+        0.1477623624877523,
+        0.3113809204724567
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.21875,
+      "balanced_accuracy": 0.21875,
+      "macro_f1": 0.09051724137931035,
+      "kappa": -0.027397260273972712,
+      "top_label": 0.9583333333333334,
+      "top_output_share": 0.9583333333333334,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.1875,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.07894736842105263,
+        0.10084033613445378
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 21,
+          "accuracy": 0.875,
+          "wilson95": [
+            0.6899571185214244,
+            0.9565574496068442
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "qwen3-8b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.20212765957446807,
+          "exact_accuracy_ci95": [
+            0.13339378292301518,
+            0.29425253520751415
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.20212765957446807,
+          "balanced_accuracy": 0.2159090909090909,
+          "macro_f1": 0.08482142857142858,
+          "kappa": -0.028296382730454983,
+          "top_label": 0.9574468085106383,
+          "top_output_share": 0.9574468085106383,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.18181818181818182,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.07272727272727272,
+            0.09565217391304348
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 19,
+              "accuracy": 0.8636363636363636,
+              "wilson95": [
+                0.6666458812053,
+                0.9525108273576373
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 96,
+      "split": "borderline",
+      "exact_accuracy": 0.25,
+      "exact_accuracy_ci95": [
+        0.17413849417796742,
+        0.3450999795644406
+      ],
+      "invalid": 0.0,
+      "accuracy": 0.25,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "metric_labels": [
+        "congestion",
+        "coverage",
+        "interference",
+        "slice_imbalance"
+      ],
+      "balanced_accuracy_ci95": [
+        0.25,
+        0.25
+      ],
+      "macro_f1_ci95": [
+        0.1,
+        0.1
+      ],
+      "per_class": {
+        "congestion": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "coverage": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "interference": {
+          "n": 24,
+          "correct": 0,
+          "accuracy": 0.0,
+          "wilson95": [
+            0.0,
+            0.13798057582897535
+          ]
+        },
+        "slice_imbalance": {
+          "n": 24,
+          "correct": 24,
+          "accuracy": 1.0,
+          "wilson95": [
+            0.8620194241710247,
+            1.0
+          ]
+        }
+      },
+      "rendered_visibility_sensitivity": {
+        "retained_n": 94,
+        "excluded_ids": [
+          "stress-borderline-43",
+          "stress-borderline-91"
+        ],
+        "retained_dataset_sha256": "fda392ea06b1d1f519d5a2c9fca9bb7b4cc26d518df3439917332bec892d9e2a",
+        "score": {
+          "model": "tele-llama3-8b",
+          "n": 94,
+          "split": "borderline",
+          "exact_accuracy": 0.23404255319148937,
+          "exact_accuracy_ci95": [
+            0.1599410529376495,
+            0.32902887396460884
+          ],
+          "invalid": 0.0,
+          "accuracy": 0.23404255319148937,
+          "balanced_accuracy": 0.25,
+          "macro_f1": 0.09482758620689655,
+          "kappa": 0.0,
+          "top_label": 1.0,
+          "top_output_share": 1.0,
+          "metric_labels": [
+            "congestion",
+            "coverage",
+            "interference",
+            "slice_imbalance"
+          ],
+          "balanced_accuracy_ci95": [
+            0.25,
+            0.25
+          ],
+          "macro_f1_ci95": [
+            0.09482758620689655,
+            0.09482758620689655
+          ],
+          "per_class": {
+            "congestion": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "coverage": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "interference": {
+              "n": 24,
+              "correct": 0,
+              "accuracy": 0.0,
+              "wilson95": [
+                0.0,
+                0.13798057582897535
+              ]
+            },
+            "slice_imbalance": {
+              "n": 22,
+              "correct": 22,
+              "accuracy": 1.0,
+              "wilson95": [
+                0.8513404742740388,
+                1.0
+              ]
+            }
+          }
+        },
+        "policy": "Post-hoc model-independent necessary-screen check on the exact displayed rounded table. Apply identical exclusions to every model. Original full-split scores remain primary; this is not a relabeling or human adjudication."
+      }
+    }
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 1234,
+  "git_commit": "2003b946e741ac5b8ab569dc834e8dc58af3d1a9",
+  "source_sha256": {
+    "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_analyze_stress.py": "6b4d153da89d67a8e7ea0588db2afab61848a5fcda9be761012e1d13481326d7",
+    "scripts/phase1_rendered_precision.py": "65092697548a1f3b7fc251fa47a7499b8d0849c240c03a11e5e53f42516bf70c",
+    "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+    "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c"
+  },
+  "input_files_sha256": {
+    "data/phase1/l1_stress_borderline.jsonl": "186347efc43a25a4b31866f61ef24904ed0ddfcbe0b1a72fa91a9a8e7f378bce",
+    "results/phase1/stress_borderline/gemma2-2b-oransight.jsonl": "3b65ccfcf1a2bc38b135b59298cad07117f3525ff46c34f7b370dad06d98c414",
+    "results/phase1/stress_borderline/gemma2-2b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/gemma2-2b-oransight.jsonl.meta.json": "d22ad3e6b0a628eb1d724bcd7046ff3b5d4f5f2e497f5eba7dc90b5991eeb7b1",
+    "results/phase1/stress_borderline/gemma2-2b-tele.jsonl": "7ef6e495489ece051950c8341007ad2aeb89975cab3fd9da31b7a6db6a129cf0",
+    "results/phase1/stress_borderline/gemma2-2b-tele.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/gemma2-2b-tele.jsonl.meta.json": "76215eed00348fdc09e560e8ff6f0dead8edf84d8bb4feab82595255c7cb18a5",
+    "results/phase1/stress_borderline/gemma2-2b.jsonl": "4a7842fb69b2d48603a3ec0a1196f70dfb4bf52110e906866389502a7233f475",
+    "results/phase1/stress_borderline/gemma2-2b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/gemma2-2b.jsonl.meta.json": "c16a705c0e05c21b92e291e3ae745ba20cd61c14feb1d9bc82354d7913dd0888",
+    "results/phase1/stress_borderline/gemma3-12b.jsonl": "e7f28a345d66902e2ee602374456f137e1c7562d49c73fc15017e02b521acc05",
+    "results/phase1/stress_borderline/gemma3-12b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/gemma3-12b.jsonl.meta.json": "27564806bf989280f501d188e1b6f72b99785f76b919e7614f8d60aca02c577c",
+    "results/phase1/stress_borderline/gemma3-4b.jsonl": "c4107cc95491b3a9b27053e2859c73097058a9026b6043160c35349ad71f5f59",
+    "results/phase1/stress_borderline/gemma3-4b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/gemma3-4b.jsonl.meta.json": "dd40fe06638395df8824cceaca2179ac12d2c4c9f0fedee66c86559351defdf9",
+    "results/phase1/stress_borderline/llama3-8b.jsonl": "9aacf95898de5b84cb387eed04bd4e66cb6abf67a968f8c7e3708dd6417ca812",
+    "results/phase1/stress_borderline/llama3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/llama3-8b.jsonl.meta.json": "ed0354517ccb9a938be7bf52f77b9ec78ddddbbf6cf5c871d548fc41069c1cb0",
+    "results/phase1/stress_borderline/llama3.1-8b-oransight.jsonl": "112074ba13be13cc1cecd076850091c376157b1fe187380175ad0df72e94a631",
+    "results/phase1/stress_borderline/llama3.1-8b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/llama3.1-8b-oransight.jsonl.meta.json": "0f1c6c0fc8ec6578e027d3ddb5f1ba099681e39038f9917a152132bbbbb270d4",
+    "results/phase1/stress_borderline/llama3.1-8b.jsonl": "9775ab4f5a0b1437ef1d712d7e1f68fefd070389337c1e4886832f1dd66b1318",
+    "results/phase1/stress_borderline/llama3.1-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/llama3.1-8b.jsonl.meta.json": "a81b41149b77b9d3e47bf0fa9eb7c9a5cc781bca25d82e83ea8cee22a75b799c",
+    "results/phase1/stress_borderline/llama3.2-1b-tele.jsonl": "529df4ec30967949ecac5a0eafb17be7a5acad3c2624fc151234f00b6e58ac70",
+    "results/phase1/stress_borderline/llama3.2-1b-tele.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/llama3.2-1b-tele.jsonl.meta.json": "a1f1e48f9026514eeceb2178df59120a042062a9096219e9b3f1b6fa20f5954b",
+    "results/phase1/stress_borderline/llama3.2-1b.jsonl": "dacc30a145c31855606dfe53ce042a810d39407a131a90ad327f4d6c544db60a",
+    "results/phase1/stress_borderline/llama3.2-1b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/llama3.2-1b.jsonl.meta.json": "64baa7cce7c48034ccc89c53574bba623520d9ffcada3113fb812b763a289544",
+    "results/phase1/stress_borderline/phi3.5-mini-oransight.jsonl": "2b173381099ff06cc5032a0e5be3e3b1bf632609a676a2d6e992b3799801e023",
+    "results/phase1/stress_borderline/phi3.5-mini-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/phi3.5-mini-oransight.jsonl.meta.json": "c72c94011bee8c9aae41c8abf5bc15fb247380f929a75d3d3953f70ca0636500",
+    "results/phase1/stress_borderline/phi3.5-mini.jsonl": "3497410fc56d1a27cbb330241416a35cea08c782268d392b5d48a314cb99d521",
+    "results/phase1/stress_borderline/phi3.5-mini.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/phi3.5-mini.jsonl.meta.json": "8a98f6622dfbd78a47e466a0f521131860c8a1aad0d9c491a702f700d750787f",
+    "results/phase1/stress_borderline/phi4-14b.jsonl": "13ffdf23c0326a14dd22189a1e3d64d5befadd3e1a5c05b9de5390e37b7d0f64",
+    "results/phase1/stress_borderline/phi4-14b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/phi4-14b.jsonl.meta.json": "5626f09aa8682e0ec0f1f5893b78ca415a80a0f26ab8e1bd222fb260e7a70cdf",
+    "results/phase1/stress_borderline/qwen2.5-7b-oransight.jsonl": "60988b4e3007e66e2486dadd0d8b30f7970d0e82de93ee2538bd7926756bb7a7",
+    "results/phase1/stress_borderline/qwen2.5-7b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/qwen2.5-7b-oransight.jsonl.meta.json": "ea53d398bfdc2a0138b81af3d171c8ea7d12a33f2a5b98c499dbb7a0854b3159",
+    "results/phase1/stress_borderline/qwen2.5-7b.jsonl": "563fb4e34c8f84119b75c97592836699f22857e5c20e9df02ab3b4cdb9724bb9",
+    "results/phase1/stress_borderline/qwen2.5-7b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/qwen2.5-7b.jsonl.meta.json": "0ea02c1839ad768f4b6fa08a4b258a627d9b6789f6750657ead5d8333cb0cea7",
+    "results/phase1/stress_borderline/qwen3-4b-thinking.jsonl": "eac8d20a23b3b03c93d0d646f7f1d165090d007ddf2c434d1df441b8e7803284",
+    "results/phase1/stress_borderline/qwen3-4b-thinking.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/qwen3-4b-thinking.jsonl.meta.json": "c8ccf892848649b1d3615ba6984e79490683ed9651ad742dadd0a2cfaa9000f0",
+    "results/phase1/stress_borderline/qwen3-4b.jsonl": "c0026ff5f81a781b78bbb5f86e0b77d50729e9b543756d5f14e60cb996d4a61c",
+    "results/phase1/stress_borderline/qwen3-4b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/qwen3-4b.jsonl.meta.json": "54362e3d834bbdd25619ac160483596d4dadf91fb7ccfb814a33f340a28b377d",
+    "results/phase1/stress_borderline/qwen3-8b.jsonl": "a6cdee961a56bfa69d35bf7d8e83fbd92cec4b189ed5b925f8d2c18af008782c",
+    "results/phase1/stress_borderline/qwen3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/qwen3-8b.jsonl.meta.json": "88ca1b3a9bc57370d70de8561d48ef95199454a1a3e0ddfc22c6a9ab113a81e1",
+    "results/phase1/stress_borderline/tele-llama3-8b.jsonl": "f68cb835e6d8e08155e74f77210573f97950a1cdd4bc963f0fce7958c67931d6",
+    "results/phase1/stress_borderline/tele-llama3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_borderline/tele-llama3-8b.jsonl.meta.json": "aa9d16dace145bb3ebaed15ef152a5080880d8875b65b91fd1fa03983194c505"
+  }
+}
