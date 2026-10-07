@@ -386,6 +386,17 @@
       "top_label": 1.0,
       "top_output_share": 1.0,
       "result_sha256": "9fcf32af12f991601b743d7d0a011892e90cefba0c740db44a5fd403850cd7c3"
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 571,
+      "accuracy": 0.29422066549912435,
+      "balanced_accuracy": 0.27999999999999997,
+      "macro_f1": 0.18837582259580823,
+      "kappa": 0.10643015521064303,
+      "top_label": 0.9141856392294221,
+      "top_output_share": 0.9141856392294221,
+      "result_sha256": "8e6f5c41f1c799878c56605976f431f83ff4e62d26faefc3703a14b75c4bb9e0"
     }
   ],
   "pairs": [

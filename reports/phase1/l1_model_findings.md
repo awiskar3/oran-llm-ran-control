@@ -1,8 +1,8 @@
 # In-progress corrected L1 model findings
 
-All six core domain/base comparisons have completed the same corrected 600-item dataset. The separate Qwen thinking configuration has also completed; five larger public configurations and robustness controls remain unfinished; Qwen-3-8B has additionally completed all 600 cases. These are full core runs, not the final all-model Phase 1 conclusion.
+All six core domain/base comparisons have completed the same corrected 600-item dataset. The separate Qwen thinking configuration has also completed; five larger public configurations and robustness controls remain unfinished; Qwen-3-8B has additionally completed all 600 cases. These are full completed runs, not the final all-model Phase 1 conclusion. The table includes the completed Qwen-3-8B public control.
 
-| Configuration | Balanced accuracy | Macro-F1 | Kappa | Dominant valid label share |
+| Configuration | Balanced accuracy | Macro-F1 | Kappa | Dominant label share of all outputs |
 |---|---:|---:|---:|---:|
 | gemma2-2b-oransight | 0.2000 | 0.0667 | 0.0000 | 1.0000 |
 | gemma2-2b-tele | 0.2100 | 0.0859 | 0.0133 | 0.9633 |
@@ -17,6 +17,9 @@ All six core domain/base comparisons have completed the same corrected 600-item 
 | qwen2.5-7b | 0.3233 | 0.2661 | 0.1542 | 0.6767 |
 | qwen3-4b-thinking | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
 | qwen3-4b | 0.2000 | 0.0667 | 0.0000 | 1.0000 |
+| qwen3-8b | 0.2800 | 0.1851 | 0.1000 | 0.9183 |
+
+Dominant label share is the largest allowed-label count divided by all answers, including invalid answers; invalid outputs are separately reported. It differs from the largest output-category share when invalid replies dominate.
 
 Qwen-2.5-7B base performs above the balanced 0.20 chance reference but remains well below the fixed KPI tree (0.9883 balanced accuracy). Its ORANSight artifact scores 0.20. Phi ORANSight scores 0.10 versus its base at 0.20; half its responses are invalid. Exact paired accuracy tests, corrected across the six prespecified core comparisons, find negative differences for these two artifact pairs: Qwen −12.33 percentage points, Holm p≈6.95e−9; Phi −10 points, Holm p≈4.57e−5. The other four core pairs are non-significant, not equivalent. Paired credible intervals, discordant counts, planning MDEs, and deterministic class/cell-stratified bootstrap intervals appear in `l1_pairs.csv`. Balanced-accuracy and macro-F1 uncertainty appear in `l1_models.csv`.
 
