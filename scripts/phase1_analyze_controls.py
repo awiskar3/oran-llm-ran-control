@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from phase1_postprocess import ROOT,load,verify_result,verify_control_subset
 from phase1_evaluate import prompt
-from phase1_execute import CONTROL
+from phase1_execute import CONTROL,control_reference
 from oranllm.provenance import digest,file_hash
 from oranllm.stats import wilson
 
@@ -56,13 +56,17 @@ def contrast(level,main,selected,reference,alternative,condition,require_referen
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--level',type=int,choices=(1,2),required=True);args=ap.parse_args()
     level=args.level;items=load(ROOT/f'data/phase1/l{level}_v2.jsonl');small=verify_control_subset(level,items);rows=[]
+    reference_dir=control_reference(level)
+    separate=reference_dir != f'results/phase1/l{level}_v2'
+    reference_items=small if separate else items
     for model in CONTROL.split(','):
-        reference=ROOT/f'results/phase1/l{level}_v2/{model}.jsonl'
+        reference=ROOT/reference_dir/f'{model}.jsonl'
         for suffix,condition in [('repeat1','same-host-repeat1'),('repeat2','same-host-repeat2'),
                                  ('cpu','CPU-vs-Metal'),('paraphrase1','paraphrase1'),('paraphrase2','paraphrase2')]:
             selected=items if level==1 and suffix in ('repeat1','repeat2','cpu') else small
             alternative=ROOT/f'results/phase1/l{level}_{suffix}/{model}.jsonl'
-            rows.append(dict(model=model,**contrast(level,items,selected,reference,alternative,condition)))
+            rows.append(dict(model=model,**contrast(level,reference_items,selected,reference,alternative,condition,
+                require_reference_scoring=not separate)))
         selected=items if level==1 else small
         # Repeat1 is a full L1 run or a fixed L2 subset; compare its complete item set.
         a=ROOT/f'results/phase1/l{level}_repeat1/{model}.jsonl'
