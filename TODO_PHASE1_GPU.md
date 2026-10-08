@@ -24,6 +24,123 @@ run `scripts/setup.sh`. Read this entire file before launching inference.
   whether the Mac has delegated ownership. A draft package without that release
   file permits preparation and smoke tests only, not full assigned runs.
 
+## Completed work: do not repeat it
+
+Checkpoint: 2026-10-08. Counts below are progress evidence, not permission to
+adopt unrelated answer files. Validate the sidecar/dataset/artifact identity
+before resuming any run. The outer repository TODO is the current coordination
+ledger; the TODO inside `gpu-v1` is frozen with its snapshot and retains the
+original setup/run instructions. Do not edit that frozen inner copy.
+
+| Work | Completed | Owner / instruction |
+|---|---|---|
+| Corrected primary L1 dataset | 600 cases, generated and validated | Reuse unchanged; neither machine regenerates it |
+| L0 primary evaluations | 19 configurations, 450 questions each | Mac done; collaborator does not repeat |
+| L1 primary evaluations | 15 configurations, 600 cases each | Mac done; collaborator runs only the four missing keys below |
+| L1 prevalence stress | 19 configurations, 300 cases each | Done; collaborator does not repeat |
+| L1 borderline stress | 19 configurations, 96 cases each | Done; collaborator does not repeat |
+| L1 combined stress | 19 configurations, 60 cases each | Done; fixed-pair limitation documented; do not repeat |
+| L1 same-host repeat 1 and repeat 2 | Three control models, 600 cases each in both repeats | Done; Mac resumes past them rather than regenerating answers |
+| L1 CPU control: llama3.2-1b | 600 cases | Done; Mac resumes past it |
+| Statistics, parser/provenance, generation infrastructure | Implemented and tested | Reuse; final result-dependent analysis still pending |
+| Historical 200-case Claude evaluations | Existing historical evidence | Preserve; not a completed evaluation on the new 600 cases |
+
+Completed L1 primary keys are `llama3.2-1b`, `llama3.2-1b-tele`, `gemma2-2b`,
+`gemma2-2b-oransight`, `gemma2-2b-tele`, `phi3.5-mini`,
+`phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking`, `qwen2.5-7b`,
+`qwen2.5-7b-oransight`, `llama3.1-8b`, `llama3.1-8b-oransight`, `qwen3-8b`,
+`gemma3-4b`. None is assigned to the collaborator for primary L1.
+
+## Exact remaining queue on the collaborator laptop
+
+1. Detect actual NVIDIA GPU/VRAM/OS, prepare Linux/WSL2 and the pinned CUDA
+   server, and obtain checksum-matching artifacts. Reuse existing matching
+   weights/builds where possible; setup on this new host is necessary.
+2. Shortest/longest two-case smoke per configuration, then full **600-case L1**
+   for `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`: four unfinished
+   primary runs, 2,400 final answers total. Smoke outputs are separate diagnostics.
+3. Commit/return each completed model immediately with its sidecar, receipt,
+   logs, hardware/build record and checksums. Resume compatible partial runs;
+   never rerun a complete verified file just because the agent restarts.
+4. **WAIT for a new full L2 READY release.** Then run **240-case L2** inference
+   for `gemma2-2b`, `gemma2-2b-oransight`, `gemma2-2b-tele`, `phi3.5-mini`,
+   `phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking`: seven runs, 1,680
+   final proposals total. Return unscored proposals. This version has no L2 data.
+5. No L0, stress-split, dataset generation, simulator scoring, or Mac repeat/CPU
+   control work is assigned to this laptop in the released manifest.
+
+## Exact remaining queue on the Mac
+
+1. Finish L2 generation from its compatible checkpoint to **240 tasks**. At
+   this checkpoint 212 exist, so 28 remain; the live count can advance. Validate
+   feasibility, strata, candidate/noise evidence and simulator provenance, then
+   publish a new immutable complete L2 handoff. Never replace `gpu-v1`.
+2. Finish the in-progress **L1 CPU** control for `qwen2.5-7b` (146/600 at this
+   checkpoint), then run `qwen2.5-7b-oransight` (600). Keep these on the Mac so
+   CPU versus Metal comparisons share the same host. The completed Llama CPU
+   run and both completed repeat rounds are safely resumed/skipped.
+3. Run two L1 prompt paraphrases on the frozen 60-case subset for each of the
+   three controls (`llama3.2-1b`, `qwen2.5-7b`, `qwen2.5-7b-oransight`): 360
+   additional control answers. Compute parsed/raw flip rates and uncertainty.
+4. Run full **240-case L2** primary inference for the other twelve keys:
+   `llama3.2-1b`, `llama3.2-1b-tele`, `qwen2.5-7b`, `qwen2.5-7b-oransight`,
+   `llama3.1-8b`, `llama3.1-8b-oransight`, `qwen3-8b`, `gemma3-4b`,
+   `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`: 2,880 proposals.
+   L1 and L2 are different tasks; a key appearing in both queues is not a
+   duplicate experiment. The Mac driver excludes the seven delegated L2 keys.
+5. Import all collaborator outputs with receipt/hash/protocol validation;
+   preserve their CUDA raw bytes and inference provenance. Score all nineteen
+   configurations' L2 proposals with the pinned Mac simulator, recover transient
+   failures safely, and retain simulation provenance separately from CUDA.
+6. Run L2 control repeats, CPU/offload control, and two paraphrases on the
+   fixed 60-task subset for the same three controls: 900 control answers total.
+   These test reproducibility; they do not replace primary 240-task results.
+7. After competing inference/simulation workers finish, run isolated CPU and
+   Metal efficiency measurements: fixed-prompt TTFT/decode/RAM and observed
+   task latency/output-token measurements at each level. Keep inference-only
+   time distinct from end-to-end L2 time including fresh simulation. Do not
+   invent energy, VRAM or API costs when measurement is unavailable.
+8. Recompute final L1/L2 success/accuracy/gain and headroom references, paired
+   differences/intervals, exact McNemar/Holm, deterministic 10k stratified
+   bootstrap, per-stratum uncertainty and MDE; regenerate tables, figures,
+   failure examples, sensitivity analyses, datasheets and reproducibility docs.
+9. Run final tests/static checks, inspect figures and evidence, audit every
+   authoritative-plan requirement, record local commits/Git state and produce
+   the final Phase 1 handoff. Preserve all historical artifacts.
+
+The Mac queue remains active independently of the collaborator. Neither agent
+should launch a second local supervisor or duplicate an active worker. Stage
+completion waits for validated imported GPU outputs rather than marking them
+complete at delegation time.
+
+## Remaining conditional or human work: not assigned primary runs
+
+- **Cross-host reproducibility:** the plan calls for matched reruns. The new GPU
+  host makes this potentially possible, but `gpu-v1` assigns primary inference
+  only. GPU hardware/build must first be established. The owner will release
+  a separate matched-data control protocol/manifest before these deliberate
+  additional experiments; the collaborator must not improvise them or reuse
+  primary files as controls. CPU/Metal controls alone do not satisfy this item.
+- **Optional Q8/FP16 and CUDA efficiency/energy controls:** depend on actual VRAM,
+  available artifacts and reliable sensors. Require a separate reviewed release;
+  do not change the current Q4 primary weights or call request latency energy.
+- **Additional vendor/frontier models:** unavailable API/artifact access remains
+  an external dependency. Old Claude CLI runs do not satisfy the new protocol.
+  New controlled runs need their own pinned provider configuration and dataset
+  identity, identical budgets/rules, and recorded cost/latency semantics.
+- **Human annotation:** independent raters must complete the prepared L0 audit
+  and L1 expert-review forms. Neither agent may fill them as human judgments.
+- **External transfer/realism:** the compatible labeled source, access and rights
+  still need resolution; adapter/specification work exists. Do not force an
+  incompatible taxonomy or fabricate a 50-case transfer result.
+- **Release rights and paper review:** authors must review licensing/redistribution,
+  scientific claims, limitations and venue submission. The private handoff push
+  is not permission to make data public, merge main, or submit a paper.
+
+The full Phase 1 requirement inventory is maintained on the Mac. This ledger
+makes conditional work visible; it does not declare it finished or assign tasks
+that the current worker manifest cannot execute.
+
 ## 1. Prepare an isolated checkout and snapshot
 
 Fetch `phase1-gpu-handoff` from the project repository. Create your own working
