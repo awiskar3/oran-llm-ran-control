@@ -2,6 +2,7 @@ import json
 import sys
 import tempfile
 import unittest
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -9,11 +10,71 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 import phase1_gpu_worker as worker
 import phase1_gpu_package as package
+import phase1_publish_milestone as publication
+from phase1_publish_l2 import complete_membership
 from phase1_gpu_import import copy_once
 from oranllm.provenance import digest,file_hash
 
 
 class GPUHandoffTests(unittest.TestCase):
+    def test_l2_release_does_not_repeat_l1(self):
+        self.assertEqual(package.assignments(False)['1'],package.L1)
+        self.assertEqual(package.assignments(True)['1'],[])
+        self.assertEqual(package.assignments(True)['2'],package.L2)
+
+    def test_l2_publication_requires_all_environment_quotas(self):
+        rows=[{'id':f'{env}-{i}','env_type':env} for env in
+              ('congestion','coverage','interference','slice_imbalance') for i in range(60)]
+        self.assertTrue(complete_membership(rows))
+        self.assertFalse(complete_membership(rows[:-1]))
+        duplicated=rows.copy();duplicated[-1]=duplicated[0]
+        self.assertFalse(complete_membership(duplicated))
+        wrong=[dict(row) for row in rows];wrong[-1]['env_type']='congestion'
+        self.assertFalse(complete_membership(wrong))
+
+    def test_publication_scope_rejects_historical_and_outside_paths(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory).resolve();(root/'handoff').mkdir();(root/'handoff'/'safe').write_text('release')
+            (root/'data').mkdir();(root/'data'/'historical').write_text('old')
+            with patch.object(publication,'ROOT',root):
+                self.assertEqual(publication.check_paths(['handoff/safe']),['handoff/safe'])
+                with self.assertRaises(ValueError):
+                    publication.check_paths(['data/historical'])
+                with self.assertRaises(ValueError):
+                    publication.check_paths(['../outside'])
+
+    def test_publication_wrong_branch_precedes_any_network_write(self):
+        with patch.object(publication,'git',return_value='main\n') as mocked:
+            with self.assertRaises(RuntimeError):
+                publication.publish(['TODO_PHASE1_GPU.md'],'Do not publish')
+            self.assertEqual(mocked.call_count,1)
+
+    def test_publication_rejects_remote_advance_before_push(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory).resolve();(root/'handoff').mkdir();(root/'handoff'/'new').write_text('new')
+            def fake_git(*args,**kwargs):
+                if args==('branch','--show-current'):return 'phase1-benchmark\n'
+                if args==('rev-parse',publication.REF):return 'known\n'
+                if args[0]=='ls-remote':return 'main refs/heads/main\n'
+                if args==('rev-parse','FETCH_HEAD'):return 'someone-else\n'
+                return ''
+            with patch.object(publication,'ROOT',root),patch.object(publication,'git',side_effect=fake_git) as mocked:
+                with self.assertRaises(RuntimeError):publication.publish(['handoff/new'],'milestone')
+                self.assertFalse(any(call.args[0]=='push' for call in mocked.call_args_list))
+
+    def test_publication_preserves_old_immutable_release(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory).resolve();(root/'handoff').mkdir();(root/'handoff'/'old').write_text('replacement')
+            def fake_git(*args,**kwargs):
+                if args==('branch','--show-current'):return 'phase1-benchmark\n'
+                if args in [('rev-parse',publication.REF),('rev-parse','FETCH_HEAD')]:return 'known\n'
+                if args[0]=='ls-remote':return 'main refs/heads/main\n'
+                if args[0]=='show':return b'original'
+                return ''
+            with patch.object(publication,'ROOT',root),patch.object(publication,'git',side_effect=fake_git) as mocked,patch.object(publication.subprocess,'run',return_value=subprocess.CompletedProcess([],0)):
+                with self.assertRaises(ValueError):publication.publish(['handoff/old'],'milestone')
+                self.assertFalse(any(call.args[0]=='push' for call in mocked.call_args_list))
+
     def test_archive_deterministic(self):
         self.assertEqual(package.archive({'b':b'two','a':b'one'}),
                          package.archive({'a':b'one','b':b'two'}))
