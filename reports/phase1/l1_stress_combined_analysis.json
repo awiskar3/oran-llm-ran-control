@@ -1,0 +1,454 @@
+{
+  "dataset_sha256": "303afe08d3d0af79e26585df4a2ae6372308071b22d21a4a547f06044b078dec",
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.05,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 57,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.7,
+      "micro_precision": 0.05263157894736842,
+      "micro_recall": 0.008333333333333333,
+      "micro_f1": 0.014388489208633094,
+      "label_counts": {
+        "tp": 1,
+        "fp": 18,
+        "fn": 119
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "gemma3-12b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.016666666666666666,
+      "exact_accuracy_ci95": [
+        0.002948083860873681,
+        0.08855338226779479
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.6358024691358025,
+      "micro_recall": 0.8583333333333333,
+      "micro_f1": 0.7304964539007093,
+      "label_counts": {
+        "tp": 103,
+        "fp": 59,
+        "fn": 17
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "gemma3-4b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.4666666666666667,
+      "micro_precision": 0.5,
+      "micro_recall": 0.26666666666666666,
+      "micro_f1": 0.34782608695652173,
+      "label_counts": {
+        "tp": 32,
+        "fp": 32,
+        "fn": 88
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "llama3-8b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.3505747126436782,
+      "micro_recall": 0.5083333333333333,
+      "micro_f1": 0.41496598639455784,
+      "label_counts": {
+        "tp": 61,
+        "fp": 113,
+        "fn": 59
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.3333333333333333,
+      "micro_recall": 0.5,
+      "micro_f1": 0.4,
+      "label_counts": {
+        "tp": 60,
+        "fp": 120,
+        "fn": 60
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "phi3.5-mini-oransight",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.5,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 30,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.27710843373493976,
+      "micro_recall": 0.19166666666666668,
+      "micro_f1": 0.22660098522167488,
+      "label_counts": {
+        "tp": 23,
+        "fp": 60,
+        "fn": 97
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "phi4-14b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.08333333333333333,
+      "micro_precision": 0.3333333333333333,
+      "micro_recall": 0.4583333333333333,
+      "micro_f1": 0.38596491228070173,
+      "label_counts": {
+        "tp": 55,
+        "fp": 110,
+        "fn": 65
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.3870967741935484,
+      "micro_recall": 0.5,
+      "micro_f1": 0.43636363636363634,
+      "label_counts": {
+        "tp": 60,
+        "fp": 95,
+        "fn": 60
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "qwen3-4b-thinking",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 1.0,
+      "micro_precision": null,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "label_counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 120
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "qwen3-4b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.3630573248407643,
+      "micro_recall": 0.475,
+      "micro_f1": 0.41155234657039713,
+      "label_counts": {
+        "tp": 57,
+        "fp": 100,
+        "fn": 63
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.44155844155844154,
+      "micro_recall": 0.5666666666666667,
+      "micro_f1": 0.49635036496350365,
+      "label_counts": {
+        "tp": 68,
+        "fp": 86,
+        "fn": 52
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 60,
+      "split": "combined",
+      "exact_accuracy": 0.0,
+      "exact_accuracy_ci95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "invalid": 0.0,
+      "micro_precision": 0.3333333333333333,
+      "micro_recall": 0.5,
+      "micro_f1": 0.4,
+      "label_counts": {
+        "tp": 60,
+        "fp": 120,
+        "fn": 60
+      },
+      "note": "Controlled multi-cause prompt and JSON-array schema; separate from primary single-label L1."
+    }
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 1234,
+  "git_commit": "799559553e4c42d9ecee463dd4ba8baaff30e2a6",
+  "source_sha256": {
+    "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_analyze_stress.py": "6b4d153da89d67a8e7ea0588db2afab61848a5fcda9be761012e1d13481326d7",
+    "scripts/phase1_rendered_precision.py": "65092697548a1f3b7fc251fa47a7499b8d0849c240c03a11e5e53f42516bf70c",
+    "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+    "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c"
+  },
+  "input_files_sha256": {
+    "data/phase1/l1_stress_combined.jsonl": "92cea0984e03f128296f5ffdf3ff64b7cd2ef25aa7518f236cecc5e2784d3704",
+    "results/phase1/stress_combined/gemma2-2b-oransight.jsonl": "f6733021f65b736201fa46173d957efcbb7e6a858dcf6fedc1a53f999564cbd5",
+    "results/phase1/stress_combined/gemma2-2b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/gemma2-2b-oransight.jsonl.meta.json": "48bfb7c717b75be5cb382c845112f9ae9ce6e03b216d46ee313e07d9dd616581",
+    "results/phase1/stress_combined/gemma2-2b-tele.jsonl": "994fec3cba7c953b1ca7b238b7288435889187dbc06d9f6bc28312260f6be1ed",
+    "results/phase1/stress_combined/gemma2-2b-tele.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/gemma2-2b-tele.jsonl.meta.json": "cb4c49d711d7f42eb03f91e7878c4bca3d7734325e631ac111029204d627a860",
+    "results/phase1/stress_combined/gemma2-2b.jsonl": "e0a0bd84356c30ac4d08ade697359767b73cf93b66308e75cce80ec05f79bfd8",
+    "results/phase1/stress_combined/gemma2-2b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/gemma2-2b.jsonl.meta.json": "d3b4fff2013c0b22a943d57d8d1a81835d33ce52d9338bf994f22220d477b8c7",
+    "results/phase1/stress_combined/gemma3-12b.jsonl": "85a659d191b15f3c97e647197ae29bd1bfac5b638208b3bc33a834c56b9105b1",
+    "results/phase1/stress_combined/gemma3-12b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/gemma3-12b.jsonl.meta.json": "e819a4965226a64cadf4719bd0b3eec48718a5e137e1146f1eb373f8fbbd14aa",
+    "results/phase1/stress_combined/gemma3-4b.jsonl": "5f2a931d39d6de458598df29e93216f8dada9cdb40f23da9d747eeb63c2c11f7",
+    "results/phase1/stress_combined/gemma3-4b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/gemma3-4b.jsonl.meta.json": "95f6ff1d021b4cf0c904c28085189098f04dc4d23e6fe52a9f08ff8f532e625d",
+    "results/phase1/stress_combined/llama3-8b.jsonl": "a6f7522fa22efb0e2308d590b52062efa4d1414ad44eb03e7ba0e71af3378284",
+    "results/phase1/stress_combined/llama3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/llama3-8b.jsonl.meta.json": "69c5cc242b3ab53cdda6a84a50a097e5e1a13bb7e5e6c41cef4f6cd0e8ce6417",
+    "results/phase1/stress_combined/llama3.1-8b-oransight.jsonl": "9f8d030bfc9a016a670bfec1734f53c373e4d8a30133578a994644d322decd3c",
+    "results/phase1/stress_combined/llama3.1-8b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/llama3.1-8b-oransight.jsonl.meta.json": "084514bdb94a0b1e653128a6a20f908d319cfb25a52a680cfe6a33f37c523e83",
+    "results/phase1/stress_combined/llama3.1-8b.jsonl": "0c92c599b8f3eb25e660188f0ac9bf33740f5f158170ba8a0618c74bb363f35f",
+    "results/phase1/stress_combined/llama3.1-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/llama3.1-8b.jsonl.meta.json": "f178009ed12ce14876d965b878d329cd3eccd511087c65c0b20a2bd511499c16",
+    "results/phase1/stress_combined/llama3.2-1b-tele.jsonl": "93969b85cabb843efd2afed2391188965755b4dbb30dd44d3c40a68c0d6da615",
+    "results/phase1/stress_combined/llama3.2-1b-tele.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/llama3.2-1b-tele.jsonl.meta.json": "7f7bebe87629a8f0bef7742da832bfe5ea8b36b48de17af0b4c3372e4df4768e",
+    "results/phase1/stress_combined/llama3.2-1b.jsonl": "b2063c4c8e2cf55d0ac5326fc6f1b3236104d2034368b0c84aa3322bcffa46c5",
+    "results/phase1/stress_combined/llama3.2-1b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/llama3.2-1b.jsonl.meta.json": "20df353ca7e6cfc28c1908e56de96f1a9ce55c25e9617f09d4c2c823ed378580",
+    "results/phase1/stress_combined/phi3.5-mini-oransight.jsonl": "7a360a4175865e4ca8b0b7dd9ee4fdc861b68653c37afbd2a320868c6d04cd15",
+    "results/phase1/stress_combined/phi3.5-mini-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/phi3.5-mini-oransight.jsonl.meta.json": "260c1a16301ed9767be4a9991dad8387b052eb86936f0f77f26d0a1963ca44d9",
+    "results/phase1/stress_combined/phi3.5-mini.jsonl": "87ddc6e56396d109ebbc72a221612f3e911e238b89fd7c2d124e8d8d1e972cff",
+    "results/phase1/stress_combined/phi3.5-mini.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/phi3.5-mini.jsonl.meta.json": "21e8841eb581050c5635e8465a5c7b7ee16adbd83e6caa393439280e9cc68dc6",
+    "results/phase1/stress_combined/phi4-14b.jsonl": "0070b8af954a614b68ab712749be573dbc54dc415acac229b605951e7903b424",
+    "results/phase1/stress_combined/phi4-14b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/phi4-14b.jsonl.meta.json": "cbc24bd60de9eaed6803343b9d07699fc03c664c78851cca93f21c7cee929dce",
+    "results/phase1/stress_combined/qwen2.5-7b-oransight.jsonl": "895e63e0d08a7ce51e61bf2629b12f06387d35bfa27bbbae5d171bcb44271adb",
+    "results/phase1/stress_combined/qwen2.5-7b-oransight.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/qwen2.5-7b-oransight.jsonl.meta.json": "5857c8a63363b51d5487c9c9a16388bd590cef7db65b6d89d274dcc007b5be97",
+    "results/phase1/stress_combined/qwen2.5-7b.jsonl": "232fd7fc2b9128d24ca867a8df19a3db09810850477eca0ffc288c522694047d",
+    "results/phase1/stress_combined/qwen2.5-7b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/qwen2.5-7b.jsonl.meta.json": "927acb323b4798e1aaf5b25cbfd309465ff437256e6011dce97105db6d24ff60",
+    "results/phase1/stress_combined/qwen3-4b-thinking.jsonl": "68a14fccbccead9902b7145ea626b42aab86f0258a3217da1f9e36399eb02058",
+    "results/phase1/stress_combined/qwen3-4b-thinking.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/qwen3-4b-thinking.jsonl.meta.json": "09bc189690a687b438851a695c0463840f2f61d938cba568c8af2f220fd0da72",
+    "results/phase1/stress_combined/qwen3-4b.jsonl": "9aea6fba5b5c6169330270d760a542adace5f323bbadb8da85fdda9eed62ee92",
+    "results/phase1/stress_combined/qwen3-4b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/qwen3-4b.jsonl.meta.json": "414717905dc8e072de35cee649000ce17e0335be908192d0155a80351b3376a4",
+    "results/phase1/stress_combined/qwen3-8b.jsonl": "b6c662fbe5aabd72bf2242061b3d9fa9c1587582da8494cc2c0b9fadee5ca313",
+    "results/phase1/stress_combined/qwen3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/qwen3-8b.jsonl.meta.json": "3157e4f4cdd36b26941356a680ebe7190c4ee0e0901ecfb3635fe69d4010cdee",
+    "results/phase1/stress_combined/tele-llama3-8b.jsonl": "0db1434f7408a02eb71f0be59eafb6501c636ece9767cd77752b1d03ab49896f",
+    "results/phase1/stress_combined/tele-llama3-8b.jsonl.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "results/phase1/stress_combined/tele-llama3-8b.jsonl.meta.json": "88614d18b44930f3e37adc02b20c56ac162a946ebfdfdff991847068058e628d"
+  }
+}
