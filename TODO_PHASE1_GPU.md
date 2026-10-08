@@ -5,6 +5,18 @@ datasets, and Claude results. This handoff is an inference snapshot, not a merge
 of `phase1-benchmark` into main. Do not merge, rebase, overwrite old results, or
 run `scripts/setup.sh`. Read this entire file before launching inference.
 
+## Latest release: gpu-v2 L2 is READY
+
+For the seven assigned L2 models, verify `handoff/gpu-v2/SHA256SUMS`,
+extract `handoff/gpu-v2/phase1_gpu_snapshot.tar.gz` into `worker/gpu-v2`,
+prepare its environment, and follow `handoff/gpu-v2/READY.md`. Run
+`phase1_gpu_worker.py --level 2` with the model/server/offload arguments
+documented below. Use gpu-v2 only for L2. Continue any unfinished four
+L1 assignments in the immutable gpu-v1 snapshot; do not rerun them in gpu-v2.
+
+Earlier counts below are dated checkpoints; this release supersedes the
+L2 waiting condition and the 212/240 generation count, not the completed-work exclusions.
+
 ## Ownership and start conditions
 
 - Mac: all dataset generation, all ns-3 scoring, statistical analysis, reports,

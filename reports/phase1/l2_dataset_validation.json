@@ -1,0 +1,45 @@
+{
+  "errors": [],
+  "strata": {
+    "('congestion', 'urllc_delay')": 30,
+    "('congestion', 'embb_delivery')": 30,
+    "('coverage', 'sinr_coverage')": 30,
+    "('coverage', 'embb_delivery')": 30,
+    "('interference', 'sinr_coverage')": 43,
+    "('interference', 'urllc_delay')": 17,
+    "('slice_imbalance', 'urllc_delay')": 34,
+    "('slice_imbalance', 'embb_delivery')": 26
+  },
+  "environment_counts": {
+    "congestion": 60,
+    "coverage": 60,
+    "interference": 60,
+    "slice_imbalance": 60
+  },
+  "structural_zeros": [
+    [
+      "congestion",
+      "sinr_coverage"
+    ],
+    [
+      "coverage",
+      "urllc_delay"
+    ],
+    [
+      "interference",
+      "embb_delivery"
+    ],
+    [
+      "slice_imbalance",
+      "sinr_coverage"
+    ]
+  ],
+  "unobserved_supported_strata": [],
+  "sparse_strata": {
+    "('interference', 'urllc_delay')": 17
+  },
+  "structural_zero_definition": "Disallowed by the prespecified environment/intent taxonomy; a missing supported stratum is not evidence of infeasibility.",
+  "n": 240,
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "complete": true
+}
