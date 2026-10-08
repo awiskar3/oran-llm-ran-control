@@ -249,8 +249,16 @@ def main():
                 verify_task_protocol(path,items,1);verified_paths[path]=key
             checks.append(run('scripts/phase1_analyze_stress.py','--split',split))
         controls={level:verify_control_subset(level,datasets[level]) for level in (1,2)}
-        from phase1_execute import CONTROL
+        from phase1_execute import CONTROL,control_reference
         for level in (1,2):
+            reference_dir=control_reference(level)
+            if reference_dir != f'results/phase1/l{level}_v2':
+                for key in CONTROL.split(','):
+                    path=ROOT/reference_dir/f'{key}.jsonl'
+                    verify_result(path,controls[level],level,require_scoring=False)
+                    verify_answers(path,controls[level],level)
+                    verify_task_protocol(path,controls[level],level)
+                    verified_paths[path]=key
             for condition in ('repeat1','repeat2','cpu','paraphrase1','paraphrase2'):
                 items=datasets[level] if level==1 and condition in ('repeat1','repeat2','cpu') else controls[level]
                 for key in CONTROL.split(','):

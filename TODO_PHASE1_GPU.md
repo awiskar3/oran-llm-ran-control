@@ -1,134 +1,122 @@
 # Phase 1 collaborator GPU handoff
 
-This is the new Phase 1 work queue. Preserve the existing `TODO.md`, historical
-datasets, and Claude results. This handoff is an inference snapshot, not a merge
-of `phase1-benchmark` into main. Do not merge, rebase, overwrite old results, or
-run `scripts/setup.sh`. Read this entire file before launching inference.
+## Latest assignment: gpu-v3 replaces the unstarted gpu-v1/gpu-v2 queues
 
-## Latest release: gpu-v2 L2 is READY
+Updated 2026-10-09 on the owner's instruction: collaborator has **not started**
+the previous queue. Use only the new **gpu-v3 READY** snapshot for new work.
+The older releases remain byte-for-byte preserved for provenance; do not start
+or combine their result folders. If any earlier run actually exists, report it
+before starting its duplicate; the Mac will validate it rather than discard it.
 
-For the seven assigned L2 models, verify `handoff/gpu-v2/SHA256SUMS`,
-extract `handoff/gpu-v2/phase1_gpu_snapshot.tar.gz` into `worker/gpu-v2`,
-prepare its environment, and follow `handoff/gpu-v2/READY.md`. Run
-`phase1_gpu_worker.py --level 2` with the model/server/offload arguments
-documented below. Use gpu-v2 only for L2. Continue any unfinished four
-L1 assignments in the immutable gpu-v1 snapshot; do not rerun them in gpu-v2.
+This is the current coordination ledger. Preserve `TODO.md`, historical datasets
+and Claude results. Do not merge/rebase, overwrite old outputs, or run setup.sh.
+The archive contains full validated L1 (600) and L2 (240), exact artifacts and
+protocol identities, protected source hashes and safe resume checks.
 
-Earlier counts below are dated checkpoints; this release supersedes the
-L2 waiting condition and the 212/240 generation count, not the completed-work exclusions.
+## Ownership: GPU inference on collaborator, CPU/scoring on Mac
 
-## Ownership and start conditions
+- **Collaborator:** four unfinished primary L1 runs (2,400 answers) and **all 19
+  primary L2 configurations ×240 tasks (4,560 proposals)**.
+- **Mac:** CPU controls, dataset/provenance checks, all ns-3 scoring, all statistics,
+  figures, failure analysis, documentation and final review. Bulk L2 primary
+  inference is disabled locally by the ownership file.
+- **Necessary Mac measurements:** same-host Metal/CPU/prompt controls and isolated
+  Metal efficiency remain local, separate from bulk primary inference. For L2,
+  a new 60-task Metal reference ×3 controls (180 diagnostic proposals) preserves
+  valid same-host comparisons; never call primary CUDA vs Mac a same-host repeat.
+- Keep each base/domain primary pair together on the collaborator GPU host.
+  CUDA hardware/offload/build evidence is separate from Apple Metal/CPU data.
+- No GPU results are claimed yet. GPU model/VRAM/OS must be detected before runs.
+  Large models may need fixed partial offload. Continue fitting models if another
+  requires unavailable memory/artifacts; preserve and report exact failures.
 
-- Mac: all dataset generation, all ns-3 scoring, statistical analysis, reports,
-  same-host repeat/prompt/CPU controls, and the other primary model runs.
-- NVIDIA collaborator: remaining L1 primary runs for `gemma3-12b`, `phi4-14b`,
-  `tele-llama3-8b`, `llama3-8b`, on the **new frozen 600-case L1 dataset**.
-- NVIDIA collaborator after the full L2 release: primary L2 inference for
-  `gemma2-2b`, `gemma2-2b-oransight`, `gemma2-2b-tele`, `phi3.5-mini`,
-  `phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking` on **all 240 L2 tasks**.
-- Those groups preserve base/domain comparisons on one host. CUDA inference is
-  recorded separately from Apple Metal and CPU. It is not a new efficiency tier
-  measurement or end-to-end task latency experiment.
-- Version `gpu-v1` contains complete L1. L2 is deliberately absent while its
-  generation is unfinished. A worker rejects L2 until a later immutable snapshot
-  explicitly includes the full validated 240 tasks. Never run a partial L2 prefix.
-- Follow the release `READY.md` in `handoff/<version>/`: it records validation and
-  whether the Mac has delegated ownership. A draft package without that release
-  file permits preparation and smoke tests only, not full assigned runs.
+## Already completed: do not repeat
 
-## Completed work: do not repeat it
+- Corrected L1 dataset: 600 generated/validated cases.
+- L2 dataset: **240 generated/validated tasks**, 60 per environment; feasible/noise
+  evidence independently recomputed from pinned cache. Interference delay has 17
+  tasks and is reported as sparse, not declared infeasible.
+- All 19 L0 models, 450 questions each.
+- Fifteen main L1 models; only the four named next are missing.
+- All 19 models on all three L1 stress sets.
+- Both 600-case L1 repeat rounds for all three controls, plus Llama CPU 600.
+- Statistical, parser/provenance and dataset infrastructure. Final analyses pending.
+- Legacy Claude results remain historical; they are not corrected-dataset runs.
 
-Checkpoint: 2026-10-08. Counts below are progress evidence, not permission to
-adopt unrelated answer files. Validate the sidecar/dataset/artifact identity
-before resuming any run. The outer repository TODO is the current coordination
-ledger; the TODO inside `gpu-v1` is frozen with its snapshot and retains the
-original setup/run instructions. Do not edit that frozen inner copy.
-
-| Work | Completed | Owner / instruction |
-|---|---|---|
-| Corrected primary L1 dataset | 600 cases, generated and validated | Reuse unchanged; neither machine regenerates it |
-| L0 primary evaluations | 19 configurations, 450 questions each | Mac done; collaborator does not repeat |
-| L1 primary evaluations | 15 configurations, 600 cases each | Mac done; collaborator runs only the four missing keys below |
-| L1 prevalence stress | 19 configurations, 300 cases each | Done; collaborator does not repeat |
-| L1 borderline stress | 19 configurations, 96 cases each | Done; collaborator does not repeat |
-| L1 combined stress | 19 configurations, 60 cases each | Done; fixed-pair limitation documented; do not repeat |
-| L1 same-host repeat 1 and repeat 2 | Three control models, 600 cases each in both repeats | Done; Mac resumes past them rather than regenerating answers |
-| L1 CPU control: llama3.2-1b | 600 cases | Done; Mac resumes past it |
-| Statistics, parser/provenance, generation infrastructure | Implemented and tested | Reuse; final result-dependent analysis still pending |
-| Historical 200-case Claude evaluations | Existing historical evidence | Preserve; not a completed evaluation on the new 600 cases |
-
-Completed L1 primary keys are `llama3.2-1b`, `llama3.2-1b-tele`, `gemma2-2b`,
+Completed L1 keys: `llama3.2-1b`, `llama3.2-1b-tele`, `gemma2-2b`,
 `gemma2-2b-oransight`, `gemma2-2b-tele`, `phi3.5-mini`,
 `phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking`, `qwen2.5-7b`,
 `qwen2.5-7b-oransight`, `llama3.1-8b`, `llama3.1-8b-oransight`, `qwen3-8b`,
-`gemma3-4b`. None is assigned to the collaborator for primary L1.
+`gemma3-4b`. Do not run these again at L1.
 
-## Exact remaining queue on the collaborator laptop
+## Exact collaborator queue
 
-1. Detect actual NVIDIA GPU/VRAM/OS, prepare Linux/WSL2 and the pinned CUDA
-   server, and obtain checksum-matching artifacts. Reuse existing matching
-   weights/builds where possible; setup on this new host is necessary.
-2. Shortest/longest two-case smoke per configuration, then full **600-case L1**
-   for `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`: four unfinished
-   primary runs, 2,400 final answers total. Smoke outputs are separate diagnostics.
-3. Commit/return each completed model immediately with its sidecar, receipt,
-   logs, hardware/build record and checksums. Resume compatible partial runs;
-   never rerun a complete verified file just because the agent restarts.
-4. **WAIT for a new full L2 READY release.** Then run **240-case L2** inference
-   for `gemma2-2b`, `gemma2-2b-oransight`, `gemma2-2b-tele`, `phi3.5-mini`,
-   `phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking`: seven runs, 1,680
-   final proposals total. Return unscored proposals. This version has no L2 data.
-5. No L0, stress-split, dataset generation, simulator scoring, or Mac repeat/CPU
-   control work is assigned to this laptop in the released manifest.
+**Priority:** after setup, return L2 for `llama3.2-1b`, then the matched
+`qwen2.5-7b` / `qwen2.5-7b-oransight` pair first. These unlock Mac controls and
+incremental scoring. Then finish remaining core L2 pairs, the four L1 assignments
+and remaining L2 controls. The numbered list defines scope, not a mandatory
+model order. Maintain complete 600/240 runs and return each completed model.
 
-## Exact remaining queue on the Mac
+1. Read gpu-v3 READY and manifest; verify checksums, prepare isolated snapshot,
+   detect actual GPU/VRAM/OS, build pinned CUDA server, obtain exact GGUF bytes.
+2. For each unfinished L1 key, run two-case smoke then **all 600 cases**:
+   `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`.
+3. Run two-case smoke then **all 240 L2 tasks** for each of these 19 keys:
 
-1. Finish L2 generation from its compatible checkpoint to **240 tasks**. At
-   this checkpoint 212 exist, so 28 remain; the live count can advance. Validate
-   feasibility, strata, candidate/noise evidence and simulator provenance, then
-   publish a new immutable complete L2 handoff. Never replace `gpu-v1`.
-2. Finish the in-progress **L1 CPU** control for `qwen2.5-7b` (146/600 at this
-   checkpoint), then run `qwen2.5-7b-oransight` (600). Keep these on the Mac so
-   CPU versus Metal comparisons share the same host. The completed Llama CPU
-   run and both completed repeat rounds are safely resumed/skipped.
-3. Run two L1 prompt paraphrases on the frozen 60-case subset for each of the
-   three controls (`llama3.2-1b`, `qwen2.5-7b`, `qwen2.5-7b-oransight`): 360
-   additional control answers. Compute parsed/raw flip rates and uncertainty.
-4. Run full **240-case L2** primary inference for the other twelve keys:
-   `llama3.2-1b`, `llama3.2-1b-tele`, `qwen2.5-7b`, `qwen2.5-7b-oransight`,
-   `llama3.1-8b`, `llama3.1-8b-oransight`, `qwen3-8b`, `gemma3-4b`,
-   `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`: 2,880 proposals.
-   L1 and L2 are different tasks; a key appearing in both queues is not a
-   duplicate experiment. The Mac driver excludes the seven delegated L2 keys.
-5. Import all collaborator outputs with receipt/hash/protocol validation;
-   preserve their CUDA raw bytes and inference provenance. Score all nineteen
-   configurations' L2 proposals with the pinned Mac simulator, recover transient
-   failures safely, and retain simulation provenance separately from CUDA.
-6. Run L2 control repeats, CPU/offload control, and two paraphrases on the
-   fixed 60-task subset for the same three controls: 900 control answers total.
-   These test reproducibility; they do not replace primary 240-task results.
-7. After competing inference/simulation workers finish, run isolated CPU and
-   Metal efficiency measurements: fixed-prompt TTFT/decode/RAM and observed
-   task latency/output-token measurements at each level. Keep inference-only
-   time distinct from end-to-end L2 time including fresh simulation. Do not
-   invent energy, VRAM or API costs when measurement is unavailable.
-8. Recompute final L1/L2 success/accuracy/gain and headroom references, paired
-   differences/intervals, exact McNemar/Holm, deterministic 10k stratified
-   bootstrap, per-stratum uncertainty and MDE; regenerate tables, figures,
-   failure examples, sensitivity analyses, datasheets and reproducibility docs.
-9. Run final tests/static checks, inspect figures and evidence, audit every
-   authoritative-plan requirement, record local commits/Git state and produce
-   the final Phase 1 handoff. Preserve all historical artifacts.
+- `llama3.2-1b`
+- `llama3.2-1b-tele`
+- `gemma2-2b`
+- `gemma2-2b-oransight`
+- `gemma2-2b-tele`
+- `phi3.5-mini`
+- `phi3.5-mini-oransight`
+- `qwen3-4b`
+- `qwen2.5-7b`
+- `qwen2.5-7b-oransight`
+- `llama3.1-8b`
+- `llama3.1-8b-oransight`
+- `qwen3-4b-thinking`
+- `qwen3-8b`
+- `gemma3-4b`
+- `gemma3-12b`
+- `phi4-14b`
+- `tele-llama3-8b`
+- `llama3-8b`
 
-The Mac queue remains active independently of the collaborator. Neither agent
-should launch a second local supervisor or duplicate an active worker. Stage
-completion waits for validated imported GPU outputs rather than marking them
-complete at delegation time.
+4. Return each completed model promptly with raw JSONL, metadata, hardware profile,
+   receipt, model-specific logs/runtime evidence and checksums. Use a separate
+   results branch. Mac imports and scores proposals; collaborator never supplies
+   simulator success/gain scores.
+5. Work sequentially on one GPU. Resume same-profile partial runs, skip verified
+   completed files; do not rerun a model because the agent/session restarts.
+6. No L0/stress/generation/simulator/control work is assigned to this primary
+   worker. L1 and L2 for a key are distinct tasks, not duplicates.
+
+## Exact Mac queue
+
+1. Finish Qwen base CPU control, then Qwen domain CPU 600. Preserve current run.
+2. Finish L1 paraphrase controls on the frozen 60-case subset (360 answers).
+3. Import collaborator outputs incrementally; validate receipt/artifact/dataset/
+   source/protocol/hardware identities and preserve original CUDA fields/bytes.
+4. Score all 19 L2 proposals on the pinned Mac ns-3 simulator, safely resume
+   transient failures, and keep simulation provenance distinct from inference.
+5. Run L2 local Metal reference (180) and repeat/CPU/paraphrase controls (900).
+   These are intentional diagnostics, not duplicate 240-case primary runs.
+6. After competing workers finish, measure isolated CPU/Metal efficiency and
+   task latency. Mac Metal measurements are required controls, not bulk inference.
+   Keep inference time distinct from task time including fresh simulation.
+7. Recompute paired statistics, 10k stratified bootstrap, Holm, Wilson, gain,
+   headroom, uncertainty/MDE; regenerate figures, failure analysis and reports.
+8. Run final checks and requirement audit; prepare final handoff with limitations,
+   local commits and current Git state. Human/external dependencies remain explicit.
+
+Neither host should launch duplicate active workers. Mac primary stages now
+wait for verified GPU imports; delegation alone never marks them complete.
 
 ## Remaining conditional or human work: not assigned primary runs
 
 - **Cross-host reproducibility:** the plan calls for matched reruns. The new GPU
-  host makes this potentially possible, but `gpu-v1` assigns primary inference
+  host makes this potentially possible, but `gpu-v3` assigns primary inference
   only. GPU hardware/build must first be established. The owner will release
   a separate matched-data control protocol/manifest before these deliberate
   additional experiments; the collaborator must not improvise them or reuse
@@ -163,12 +151,12 @@ and the historical branches untouched. The originating Mac stays on
 From the checkout root, select the newest released version:
 
 ```bash
-cd handoff/gpu-v1
+cd handoff/gpu-v3
 sha256sum -c SHA256SUMS
 cd ../..
-mkdir -p worker/gpu-v1
-tar -xzf handoff/gpu-v1/phase1_gpu_snapshot.tar.gz -C worker/gpu-v1
-cd worker/gpu-v1
+mkdir -p worker/gpu-v3
+tar -xzf handoff/gpu-v3/phase1_gpu_snapshot.tar.gz -C worker/gpu-v3
+cd worker/gpu-v3
 python3.14 -m venv .venv
 .venv/bin/python -m pip install -r configs/phase1_gpu_requirements.txt
 .venv/bin/python scripts/phase1_gpu_worker.py --check
@@ -215,13 +203,17 @@ different quantization, or a different model just to make the run fit.
 
 ## 3. Obtain exactly the assigned artifacts
 
-From `worker/gpu-v1`:
+From `worker/gpu-v3`:
 
 ```bash
 .venv/bin/python scripts/phase1_gpu_download.py \
   --models gemma3-12b,phi4-14b,tele-llama3-8b,llama3-8b \
   --model-dir ~/llm/models
 ```
+
+For L2, run the download command again with all 19 model keys below (comma-separated),
+or download pair-by-pair before each run. The thinking key shares Qwen3-4B weights.
+Do not redownload existing checksum-matching files.
 
 All model filenames, repositories, exact artifact SHA256, template overrides,
 and known upstream revisions are in the manifest. Accept the applicable model
@@ -243,8 +235,6 @@ Inspect both completed raw answers, logs, receipt and errors before the full run
 Invalid model answers can be genuine outcomes; a server crash is not an outcome.
 
 ```bash
-# Required for the immutable gpu-v1 worker: expose actual CUDA/offload evidence.
-export LLAMA_ARG_LOG_VERBOSITY=4
 .venv/bin/python scripts/phase1_gpu_worker.py --level 1 --model llama3-8b \
   --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
   --ngl 99 --smoke
@@ -253,20 +243,9 @@ export LLAMA_ARG_LOG_VERBOSITY=4
   --ngl 99
 ```
 
-The pinned llama.cpp build defaults to verbosity 3, which suppresses library
-INFO messages containing the CUDA backend and offloaded-layer evidence. Set the
-export above in the same terminal before **every gpu-v1 smoke/full session**.
-Verbosity 4 changes diagnostic logging only; prompts and decoding remain frozen.
-The upcoming gpu-v2 worker sets and records this value itself.
-
-If a gpu-v1 smoke already finished inference but failed with missing CUDA log
-evidence at verbosity 3, preserve its whole `smoke` directory by moving it to a
-new, unused diagnostic name such as `smoke_before_logging_fix`. Then set the
-export and repeat only the two-case smoke. Merely resuming those completed rows
-will not start a server and cannot regenerate the missing startup evidence.
-Do not remove primary results or fabricate backend proof. If any full run was
-already started without this prerequisite, preserve it and return its logs for
-review before continuing; do not silently certify it as a verified CUDA run.
+The gpu-v3 worker sets verbosity 4 itself, clears unrecorded server overrides,
+and binds hardware, server bytes, thread count, offload count and logging to each
+resumable experiment. Keep its `.hardware.json` alongside results.
 
 Repeat sequentially for the other three assigned L1 models. Only one worker may
 use the device at a time. Never lower the context (8192), token caps (L1 128,
@@ -276,12 +255,25 @@ resume; a different dataset/model/binary/offload configuration fails rather than
 adopting incompatible answers. Do not splice results from different `ngl` profiles.
 For an interrupted compatible run, rerun the same command.
 
-After a later READY L2 snapshot, create a separate `worker/<new-version>` folder,
-verify its checksums, install its environment, and run all seven assigned keys
-with `--level 2`. Never copy L1 or historical answer files into it. Use the same
-smoke-first process and return **unscored proposals**. Do not install/run ns-3 on
-this laptop for these primary scores. Mac scoring adds a separate provenance
-receipt without relabeling CUDA inference as Mac inference.
+Use the same smoke-first process with `--level 2` for every L2 key listed below,
+in this same gpu-v3 snapshot. Return **unscored proposals**. Do not install/run
+ns-3 on this laptop for primary scoring. Mac scoring records separate provenance.
+
+Example L2 smoke and full run:
+
+```bash
+.venv/bin/python scripts/phase1_gpu_worker.py --level 2 --model gemma2-2b \
+  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
+  --ngl 99 --smoke
+.venv/bin/python scripts/phase1_gpu_worker.py --level 2 --model gemma2-2b \
+  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
+  --ngl 99
+```
+
+Repeat for all 19 L2 keys. Keep base/domain pairs on this same GPU host and use
+matching offload settings within each pair when feasible. Any hardware/profile
+failure is a documented blocker, never permission to substitute weights or
+reduce the dataset. Preserve evidence and continue other fitting models.
 
 ## 5. Return completed results promptly
 
@@ -300,10 +292,10 @@ From the snapshot root, collect results into an archive (replace the run profile
 if it is not `ngl99`):
 
 ```bash
-tar -czf ../../phase1_gpu_results_gpu-v1.tar.gz \
-  data/phase1/gpu_handoff_manifest.json results/phase1/gpu_worker/gpu-v1
+tar -czf ../../phase1_gpu_results_gpu-v3.tar.gz \
+  data/phase1/gpu_handoff_manifest.json results/phase1/gpu_worker/gpu-v3
 cd ../..
-sha256sum phase1_gpu_results_gpu-v1.tar.gz > phase1_gpu_results_gpu-v1.tar.gz.sha256
+sha256sum phase1_gpu_results_gpu-v3.tar.gz > phase1_gpu_results_gpu-v3.tar.gz.sha256
 ```
 
 Commit the result archive/checksum and a short progress note on your own results

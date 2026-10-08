@@ -12,6 +12,7 @@ sys.path.insert(0,str(ROOT/'scripts'))
 import phase1_gpu_worker as worker
 import phase1_gpu_package as package
 import phase1_publish_milestone as publication
+import phase1_execute as execution
 from phase1_publish_l2 import complete_membership
 from phase1_gpu_import import copy_once
 from phase1_postprocess import verify_preserved_inference
@@ -31,6 +32,26 @@ class GPUHandoffTests(unittest.TestCase):
         self.assertEqual(package.assignments(False)['1'],package.L1)
         self.assertEqual(package.assignments(True)['1'],[])
         self.assertEqual(package.assignments(True)['2'],package.L2)
+
+    def test_unstarted_queue_can_use_one_new_snapshot_without_repeating_finished_l1(self):
+        self.assertEqual(package.assignments(True,True)['1'],package.L1)
+        self.assertEqual(len(package.assignments(True,True)['1']),4)
+        self.assertEqual(set(package.assignments(True,True)['2']),execution.delegated_models(2))
+        self.assertEqual(len(execution.delegated_models(2)),19)
+
+    def test_all_delegated_l2_core_runs_wait_instead_of_launching_mac_inference(self):
+        with patch.object(execution,'wait_dataset',return_value=Path('fixed.jsonl')), \
+             patch.object(execution,'wait_delegated') as waiting, \
+             patch.object(execution,'run') as running:
+            execution.evaluate(2,False)
+            self.assertTrue(waiting.called)
+            self.assertFalse(any(call.args[0]=='scripts/phase1_evaluate.py' for call in running.call_args_list))
+
+    def test_cuda_primary_requires_separate_same_host_metal_control_reference(self):
+        self.assertEqual(execution.control_reference(1),'results/phase1/l1_v2')
+        self.assertEqual(execution.control_reference(2),'results/phase1/l2_metal_reference')
+        with patch.object(execution,'delegated_models',return_value=set()):
+            self.assertEqual(execution.control_reference(2),'results/phase1/l2_v2')
 
     def test_l2_publication_requires_all_environment_quotas(self):
         rows=[{'id':f'{env}-{i}','env_type':env} for env in

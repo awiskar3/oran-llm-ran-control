@@ -80,6 +80,12 @@ def evaluate(level,wait):
     run('scripts/phase1_figures.py')
 
 
+def control_reference(level):
+    # Primary CUDA inference is not a same-host Metal baseline.
+    separate = level == 2 and bool(set(CONTROL.split(',')) & delegated_models(level))
+    return f'results/phase1/l{level}_metal_reference' if separate else f'results/phase1/l{level}_v2'
+
+
 def controls(level,wait):
     data=wait_dataset(level,wait);subset(level,data)
     required=len(load(data))
@@ -96,6 +102,10 @@ def controls(level,wait):
             raise RuntimeError('Primary comparison models must finish before robustness controls')
         print('WAIT primary comparison results',flush=True);time.sleep(30)
     small=ROOT/f'data/phase1/l{level}_control60.jsonl'
+    reference_dir=control_reference(level)
+    if reference_dir != f'results/phase1/l{level}_v2':
+        run('scripts/phase1_evaluate.py','--level',level,'--data',small,
+            '--out-dir',reference_dir,'--models',CONTROL)
     comparisons=[]
     for repeat in (1,2):
         target=f'results/phase1/l{level}_repeat{repeat}'
@@ -114,7 +124,7 @@ def controls(level,wait):
     rows=[]
     for name,directory,subset_path in comparisons:
         for model in CONTROL.split(','):
-            reference=ROOT/f'results/phase1/l{level}_v2/{model}.jsonl'
+            reference=ROOT/reference_dir/f'{model}.jsonl'
             alternative=ROOT/directory/f'{model}.jsonl'
             rows.append(dict(condition=name,model=model,**flips(level,reference,alternative,subset_path)))
     for model in CONTROL.split(','):

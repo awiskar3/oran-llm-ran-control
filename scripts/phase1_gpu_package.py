@@ -14,13 +14,12 @@ sys.path.insert(0, str(ROOT / 'src'))
 from oranllm.provenance import digest, file_hash
 
 L1 = ['gemma3-12b', 'phi4-14b', 'tele-llama3-8b', 'llama3-8b']
-L2 = ['gemma2-2b', 'gemma2-2b-oransight', 'gemma2-2b-tele',
-      'phi3.5-mini', 'phi3.5-mini-oransight', 'qwen3-4b', 'qwen3-4b-thinking']
+L2 = ['llama3.2-1b', 'llama3.2-1b-tele', 'gemma2-2b', 'gemma2-2b-oransight', 'gemma2-2b-tele', 'phi3.5-mini', 'phi3.5-mini-oransight', 'qwen3-4b', 'qwen2.5-7b', 'qwen2.5-7b-oransight', 'llama3.1-8b', 'llama3.1-8b-oransight', 'qwen3-4b-thinking', 'qwen3-8b', 'gemma3-4b', 'gemma3-12b', 'phi4-14b', 'tele-llama3-8b', 'llama3-8b']
 
 
-def assignments(include_l2):
+def assignments(include_l2, include_l1=False):
     # A later L2 release must not start duplicate L1 runs in a new output version.
-    return {'1': [] if include_l2 else L1, '2': L2}
+    return {'1': L1 if include_l1 or not include_l2 else [], '2': L2}
 
 
 def dataset(path, count):
@@ -56,6 +55,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--version', required=True)
     parser.add_argument('--include-l2', action='store_true')
+    parser.add_argument('--include-l1', action='store_true', help='Explicitly include unfinished L1 when no worker has started older releases')
     args = parser.parse_args()
     if not args.version.replace('-', '').replace('_', '').isalnum():
         parser.error('Version must be a simple directory name')
@@ -77,7 +77,7 @@ def main():
                 hardware_binding_version=1,
                 source_git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 llama_cpp_commit_prefix='7fe450e19', datasets=datasets,
-                gpu_models=assignments(args.include_l2), models=models,
+                gpu_models=assignments(args.include_l2,args.include_l1), models=models,
                 files_sha256={name: file_hash(ROOT / name) for name in sorted(names)},
                 protocol=dict(context=8192, temperature=0, seed=1234, threads=6,
                               l1_max_tokens=128, l2_max_tokens=1024, prompt_variant=0),
