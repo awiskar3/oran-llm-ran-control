@@ -58,7 +58,7 @@ def verify_hardware_profile(source, receipt, spec):
         return None  # Frozen gpu-v1 captures hardware at completion; never rewrite it.
     profile=Path(str(source)+'.hardware.json')
     expected=dict(hardware=receipt['hardware'],server_sha256=receipt['server_sha256'],
-                  ngl=receipt['ngl'],threads=6,handoff_sha256=receipt['handoff_sha256'])
+                  ngl=receipt['ngl'],threads=6,log_verbosity=4,handoff_sha256=receipt['handoff_sha256'])
     if file_hash(profile)!=receipt['hardware_profile_sha256'] or json.loads(profile.read_text())!=expected:
         raise ValueError('CUDA hardware profile does not bind this receipt')
     return profile

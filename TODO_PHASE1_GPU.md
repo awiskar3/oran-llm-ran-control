@@ -231,6 +231,8 @@ Inspect both completed raw answers, logs, receipt and errors before the full run
 Invalid model answers can be genuine outcomes; a server crash is not an outcome.
 
 ```bash
+# Required for the immutable gpu-v1 worker: expose actual CUDA/offload evidence.
+export LLAMA_ARG_LOG_VERBOSITY=4
 .venv/bin/python scripts/phase1_gpu_worker.py --level 1 --model llama3-8b \
   --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
   --ngl 99 --smoke
@@ -238,6 +240,21 @@ Invalid model answers can be genuine outcomes; a server crash is not an outcome.
   --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
   --ngl 99
 ```
+
+The pinned llama.cpp build defaults to verbosity 3, which suppresses library
+INFO messages containing the CUDA backend and offloaded-layer evidence. Set the
+export above in the same terminal before **every gpu-v1 smoke/full session**.
+Verbosity 4 changes diagnostic logging only; prompts and decoding remain frozen.
+The upcoming gpu-v2 worker sets and records this value itself.
+
+If a gpu-v1 smoke already finished inference but failed with missing CUDA log
+evidence at verbosity 3, preserve its whole `smoke` directory by moving it to a
+new, unused diagnostic name such as `smoke_before_logging_fix`. Then set the
+export and repeat only the two-case smoke. Merely resuming those completed rows
+will not start a server and cannot regenerate the missing startup evidence.
+Do not remove primary results or fabricate backend proof. If any full run was
+already started without this prerequisite, preserve it and return its logs for
+review before continuing; do not silently certify it as a verified CUDA run.
 
 Repeat sequentially for the other three assigned L1 models. Only one worker may
 use the device at a time. Never lower the context (8192), token caps (L1 128,

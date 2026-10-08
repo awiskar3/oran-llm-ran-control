@@ -1,4 +1,5 @@
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -87,6 +88,16 @@ class GPUHandoffTests(unittest.TestCase):
     def test_archive_deterministic(self):
         self.assertEqual(package.archive({'b':b'two','a':b'one'}),
                          package.archive({'a':b'one','b':b'two'}))
+
+    def test_cuda_environment_records_trace_logging_and_removes_ambient_overrides(self):
+        with patch.dict(os.environ, {'LLAMA_ARG_CTX_SIZE':'123', 'LLAMA_ARG_LOG_VERBOSITY':'3',
+                                     'LLM_BASE_URL':'http://unreviewed-server'}, clear=True):
+            worker.configure_server_environment(Path('/fixed/server'), 16)
+            self.assertEqual(os.environ['LLAMA_ARG_LOG_VERBOSITY'], '4')
+            self.assertEqual(os.environ['LLM_NGL'], '16')
+            self.assertEqual(os.environ['LLM_THREADS'], '6')
+            self.assertNotIn('LLAMA_ARG_CTX_SIZE', os.environ)
+            self.assertNotIn('LLM_BASE_URL', os.environ)
 
     def test_cuda_resume_hardware_binding(self):
         with tempfile.TemporaryDirectory() as directory:
