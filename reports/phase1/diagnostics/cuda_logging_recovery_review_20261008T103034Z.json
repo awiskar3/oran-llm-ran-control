@@ -1,0 +1,51 @@
+{
+  "utc": "20261008T103034Z",
+  "changed_sources": [
+    "scripts/phase1_gpu_worker.py",
+    "scripts/phase1_gpu_import.py"
+  ],
+  "primary_protocol_sources_changed": false,
+  "old_state_archive": "reports/phase1/runtime/supervisor_state_before_cuda_logging_20261008T103034Z.json",
+  "old_state_sha256": "2922744af0e5741e6d836b4aa48bcfc984c64717873d10a892bbf21c429c8c73",
+  "retained_restarts": {
+    "evaluate-l2": 2,
+    "public-l2": 2,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "retained_blocked": {},
+  "stopped_waiting_coordinators": [
+    {
+      "pid": 47329,
+      "entry": [
+        "Python",
+        "phase1_postprocess.py",
+        "--wait"
+      ]
+    }
+  ],
+  "started": [
+    {
+      "pid": 49282,
+      "script": "scripts/phase1_postprocess.py",
+      "log": "reports/phase1/runtime/20261008T103034Z_postprocess_cuda_logging.log"
+    },
+    {
+      "pid": 49283,
+      "script": "scripts/phase1_supervise.py",
+      "log": "reports/phase1/runtime/20261008T103034Z_supervisor_cuda_logging.log"
+    },
+    {
+      "pid": 49284,
+      "script": "scripts/phase1_publish_l2.py",
+      "log": "reports/phase1/runtime/20261008T103034Z_l2_release_cuda_logging.log"
+    }
+  ],
+  "tests": "104 unittest tests PASS; pyflakes PASS",
+  "reason": "Reviewed CUDA trace logging evidence fix; explicitly restart waiting postprocessor while preserving recovery budgets; active CPU inference and L2 generator left intact."
+}

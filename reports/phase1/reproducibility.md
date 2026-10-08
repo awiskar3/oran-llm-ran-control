@@ -71,3 +71,20 @@ Final main, stress and repeat-control validation independently reparses each sto
 The supervisor freezes hashes of repository Python, simulator scenario, and serving-config sources; branch or source drift stops recovery. Source changes require an explicit local review and versioning of the old `supervisor_state.json` before a new snapshot can run. Runtime state and timestamped events/logs are in `reports/phase1/runtime`. A temporary guard is bound to the supervisor PID and changes no permanent sleep setting. At its seven-day observation deadline, running experiments are left intact. Final experiment validation and the agent's requirement/evidence review remain mandatory; completed stage markers do not establish research completion. This recovery process also depends on the host and execution environment remaining available.
 
 The newly observed Phi positional-configuration discrepancy has a separate prespecified artifact sensitivity: `scripts/phase1_phi_diagnostic.py --run`. Two local GGUF copies add the declared factor tensors without altering learned weights, using two attention factors fixed before inference. This process uses the same inference lock as the main stages and writes only `results/phase1/phi_longrope_v1`. It is not part of the 19 primary configurations or six confirmatory pairs. The primary model identity was checked against the diagnostic protocol's original-artifact SHA256 before launching; datasets and outputs retain separate identities. Review this supplemental result and its raw replies before the final handoff; the primary postprocessor alone does not certify this additional diagnostic.
+
+## Completed Llama runtime control, 2026-10-08
+
+On all 600 corrected L1 cases, Llama3.2-1B changes 67 parsed/raw answers between
+Metal ngl99 and same-host CPU ngl0: 11.17%, Wilson 95% interval 8.89–13.94%.
+Its accuracy changes from 120/600 to 116/600 (CPU minus Metal −0.67 percentage
+points); only 24 pairs change correctness (14 losses, 10 gains). The 10,000-replicate
+class-stratified paired bootstrap interval is −2.17 to +0.83 points, seed 1234.
+The descriptive exact McNemar p-value is 0.5413; this is not evidence of equivalence.
+Answer flip rates must not be substituted for accuracy differences or paired-test
+discordance. This result contradicts a blanket assumption of negligible answer
+drift across runtime profiles. It does not establish causal isolation of every
+backend detail. Same-host repeats show seven flips against the primary run and
+two between repeats, while all completed Qwen repeat contrasts show zero flips.
+Other CPU/prompt controls remain pending. Input hashes, paired counts and
+uncertainty are recorded in `diagnostics/llama_cpu_metal_accuracy_20261008.json`
+and `diagnostics/l1_controls_partial_20261008.json`; primary results are unchanged.
