@@ -50,7 +50,7 @@
       "data/phase1/l1_v2.jsonl",
       "src/level2_generate.py"
     ],
-    "evidence": "600 L1 items complete; 240 L2 target remains in generation. Zero-discordance plug-in MDE is null with sensitivity, not evidence of equivalence."
+    "evidence": "600 L1 items complete; 240 L2 tasks generated and validated. Zero-discordance plug-in MDE is null with sensitivity, not evidence of equivalence."
   },
   {
     "section": "1.2.3",
@@ -125,7 +125,7 @@
     "files": [
       "reports/phase1/reproducibility.md"
     ],
-    "evidence": "A collaborator NVIDIA laptop is now intended as a second host. Four L1 and seven future L2 primary runs are delegated through a validated private GPU handoff. Actual GPU hardware/setup and matched cross-host controls remain unexecuted; primary CUDA runs alone do not satisfy the flip-rate requirement."
+    "evidence": "A collaborator NVIDIA laptop is now intended as a second host. Four L1 and all nineteen L2 primary runs are delegated through a validated private GPU handoff. Actual GPU hardware/setup and matched cross-host controls remain unexecuted; primary CUDA runs alone do not satisfy the flip-rate requirement."
   },
   {
     "section": "1.4",
@@ -322,7 +322,7 @@
       "reports/phase1/simulator_build.json",
       "data/phase1/sim_cache_corrected"
     ],
-    "evidence": "L1/stress design and cached provenance documented; 212 accepted L2 tasks independently recomputed against 15,408 sealed cache files. Complete L2 datasheet and final release documentation await 240 tasks. Licensing/public-release rights need author review."
+    "evidence": "L1/stress design and cached provenance documented; Full 240-task L2 dataset generated/validated; all candidate/noise/baseline evidence independently recomputed from the sealed pinned cache. New gpu-v3 release verified; final result documentation remains pending. Licensing/public-release rights need author review."
   },
   {
     "section": "3.1",
@@ -333,7 +333,7 @@
       "scripts/phase1_evaluate.py",
       "results/phase1/l0_v4"
     ],
-    "evidence": "All twelve core L0 and core L1 primary runs are complete; full L2 evaluations wait for 240 tasks. Six-pair artifact comparisons retain significant negative findings rather than causal fine-tuning claims."
+    "evidence": "All twelve core L0 and core L1 primary runs are complete; full validated L2 primary evaluations now wait for delegated GPU outputs. Six-pair artifact comparisons retain significant negative findings rather than causal fine-tuning claims."
   },
   {
     "section": "3.1",
@@ -474,7 +474,7 @@
       "scripts/phase1_validate_stress.py",
       "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 104 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
+    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 107 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
   },
   {
     "section": "1.4;3.1;4.7",
@@ -488,5 +488,17 @@
       "reports/phase1/external_source/phi_context_audit"
     ],
     "evidence": "Both prespecified 60-case byte-preserving diagnostics executed and independently checked. Declared-attention: 60 invalid, 0 correct; Phi-formula: 0 invalid, 12 correct. Original primary results preserved. Configuration sensitivity established; exact historical export/training configuration and faithful reconstruction remain unresolved limitations, with no causal fine-tuning claim."
+  },
+  {
+    "section": "1.2.1;2.2;5",
+    "requirement": "Expanded versioned 240-task feasible L2 dataset and validated immutable release",
+    "status": "COMPLETE",
+    "files": [
+      "data/phase1/l2_v2.jsonl",
+      "reports/phase1/l2_dataset_validation.json",
+      "reports/phase1/l2_release_validation.json",
+      "handoff/gpu-v3/"
+    ],
+    "evidence": "240 tasks, 60 per environment; eight supported strata validated against pinned cached candidate/noise evidence. Interference-delay stratum has 17 tasks and remains sparse; full size does not imply adequate per-stratum power. Original dataset and old snapshots preserved."
   }
 ]

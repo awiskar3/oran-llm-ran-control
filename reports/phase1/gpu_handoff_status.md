@@ -1,3 +1,35 @@
+# Current GPU handoff status, 2026-10-09
+
+**gpu-v3 READY and published**, branch `phase1-gpu-handoff`, release commit
+`f9a7df391e034f5dc2ccfd10c9b3a9f3c489a477`. This replaces the unstarted older
+queues on the owner's instruction. Use the current outer TODO and gpu-v3 only.
+Publication verified commit/file bytes and remote main unchanged.
+
+- Friend: four unfinished L1 runs ×600 and all 19 primary L2 runs ×240.
+- Mac: CPU controls, pinned simulation scoring, analysis/reports; limited local
+  Metal control/efficiency measurements remain necessary for valid comparisons.
+- Mac bulk L2 inference disabled; both primary stages now wait for GPU imports.
+- Datasets/model artifacts/primary rules unchanged. Old releases preserved.
+- 107 tests and pyflakes pass; extracted new archive passes manifest check.
+- Actual CUDA hardware/setup/smokes/runs are pending; no GPU result claimed.
+
+Return each completed model incrementally with raw output, sidecar, hardware
+profile, receipt and logs. Prioritize L2 Llama3.2-1B and the Qwen2.5-7B base/domain
+pair to unlock Mac scoring and controls. On the Mac, extract transfers into a new
+isolated directory and run:
+
+```bash
+.venv/bin/python scripts/phase1_gpu_import.py \
+  --version gpu-v3 --transfer-root /absolute/path/to/isolated/transfer
+```
+
+See `gpu_offload_reassignment.md`, `gpu_v3_release_validation.json` and
+`gpu_v3_publication.json` for the current evidence and transition.
+
+---
+
+## Historical gpu-v1 checkpoint (superseded; not current assignment)
+
 # GPU handoff execution status
 
 Published and verified 2026-10-08 to `awiskar3/oran-llm-ran-control`,
