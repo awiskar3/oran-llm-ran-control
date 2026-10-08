@@ -256,7 +256,8 @@ receipt without relabeling CUDA inference as Mac inference.
 
 ## 5. Return completed results promptly
 
-After each full model run, retain its JSONL, `.meta.json`, `.receipt.json`, and
+After each full model run, retain its JSONL, `.meta.json`, `.receipt.json`,
+any `.hardware.json` profile produced by that release, and
 all model-specific server logs plus `runtime.json`. Include the frozen handoff
 manifest, hardware/build records, actual commands, and any errors. Do not commit
 GGUFs, environment directories, downloaded credentials or tokens.

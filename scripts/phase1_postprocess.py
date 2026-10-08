@@ -79,7 +79,7 @@ def verify_result(path,items,level,require_scoring=True):
 
 def verify_gpu_import(path,items,level):
     from phase1_gpu_worker import verify
-    from phase1_gpu_import import receipt_evidence
+    from phase1_gpu_import import receipt_evidence,verify_hardware_profile
     record=json.loads(Path(str(path)+'.gpu.json').read_text())
     envelope=json.loads((ROOT/'handoff'/record['handoff_version']/'manifest.json').read_text())
     spec=envelope['manifest']
@@ -91,10 +91,17 @@ def verify_gpu_import(path,items,level):
     raw=archive/path.name
     receipt=record['worker_receipt']
     verify(raw,items,level,path.stem,spec,receipt=receipt)
+    verify_hardware_profile(raw,receipt,spec)
     identity=verify_identity(path,items)
     if identity!=verify_identity(raw,items):
         raise ValueError('Imported inference identity changed during scoring')
     receipt_evidence(receipt,spec,identity,archive)
+    original={r['id']:r for r in load(raw)}
+    for row in load(path):
+        if any(row.get(key)!=value for key,value in original[row['id']].items()):
+            raise ValueError('Imported inference fields changed during simulation scoring')
+    if level==1 and file_hash(path)!=receipt['result_sha256']:
+        raise ValueError('Imported L1 raw file changed')
     if level==2:
         from oranllm import sim
         scoring=dict(binary_sha256=file_hash(sim.binary()),source_sha256=file_hash(os.environ['SIM_SOURCE']),

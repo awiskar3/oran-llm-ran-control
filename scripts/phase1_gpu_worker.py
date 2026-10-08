@@ -120,6 +120,21 @@ def cuda_evidence(out, model, ngl):
     return evidence
 
 
+def bind_hardware(path, context, server, ngl, spec):
+    """Keep a resumed CUDA result on the same hardware/runtime profile."""
+    profile=Path(str(path)+'.hardware.json')
+    identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,
+                  handoff_sha256=digest(spec))
+    if profile.exists():
+        if json.loads(profile.read_text()) != identity:
+            raise ValueError('Worker hardware/runtime changed; use a new reviewed experiment')
+    else:
+        if path.exists() and path.stat().st_size:
+            raise ValueError('Existing CUDA answers lack a hardware-bound resume profile')
+        profile.write_text(json.dumps(identity,indent=2)+'\n')
+    return file_hash(profile)
+
+
 def run(args, spec):
     if args.ngl <= 0:
         raise ValueError('Use a positive fixed CUDA layer count; record CPU-only controls separately')
@@ -159,6 +174,7 @@ def run(args, spec):
         data.write_text(payload)
     path = out / (args.model + '.jsonl')
     with experiment_lock(ROOT / 'results/phase1/.gpu_worker_device'):
+        hardware_sha=bind_hardware(path,context,server,args.ngl,spec)
         if path.exists():
             verify(path, items, args.level, args.model, spec, full=False)
         sys.argv = ['phase1_evaluate.py', '--level', str(args.level), '--data', str(data),
@@ -171,6 +187,7 @@ def run(args, spec):
             dataset_sha256=digest(items), result_sha256=file_hash(path),
             sidecar_sha256=file_hash(Path(str(path) + '.meta.json')),
             worker_source_sha256=file_hash(__file__), hardware=context,
+            hardware_profile_sha256=hardware_sha,
             server_sha256=file_hash(server), server_version=build.strip(), ngl=args.ngl, threads=6,
             tier='NVIDIA-CUDA-single-stream', cuda_log_evidence=evidence,
             semantics='Inference only; L2 success requires separate scoring on the pinned Mac simulator.')

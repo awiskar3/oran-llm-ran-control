@@ -79,6 +79,21 @@ class GPUHandoffTests(unittest.TestCase):
         self.assertEqual(package.archive({'b':b'two','a':b'one'}),
                          package.archive({'a':b'one','b':b'two'}))
 
+    def test_cuda_resume_hardware_binding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'model.jsonl';server=Path(directory)/'server';server.write_bytes(b'fixed-binary')
+            context={'gpus':['NVIDIA device, 8192, driver-a'],'machine':'x86_64'}
+            worker.bind_hardware(path,context,server,99,{'version':'gpu-v2'})
+            path.write_text('completed answer\n')
+            worker.bind_hardware(path,context,server,99,{'version':'gpu-v2'})
+            with self.assertRaises(ValueError):
+                worker.bind_hardware(path,{**context,'gpus':['different device']},server,99,{'version':'gpu-v2'})
+            with self.assertRaises(ValueError):
+                worker.bind_hardware(path,context,server,16,{'version':'gpu-v2'})
+            unbound=Path(directory)/'old.jsonl';unbound.write_text('old answer\n')
+            with self.assertRaises(ValueError):
+                worker.bind_hardware(unbound,context,server,99,{'version':'gpu-v2'})
+
     def test_partial_dataset_refused(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'partial.jsonl'
