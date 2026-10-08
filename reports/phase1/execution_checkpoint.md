@@ -1,5 +1,41 @@
 # Current Phase 1 execution snapshot
 
+Checked 2026-10-08T09:56:41.333247+00:00. **In progress; not the final handoff.**
+
+- L0: all 19 configurations completed 450 items each.
+- Primary L1: 15/19 completed 600 cases. The four missing configurations are
+  delegated to the collaborator; the Mac queue excludes them.
+- Stress: all 19 configurations completed prevalence (300), borderline (96),
+  and combined (60); full raw/protocol/gold checks passed. Combined cases have
+  one fixed cause pair, so a constant-pair reference is perfect.
+- L1 controls: both full repeat rounds finished for all three controls; Llama CPU
+  finished 600, Qwen base CPU is 154/600, Qwen domain CPU and paraphrases follow.
+- L2: 212/240 accepted. The preserved 212-task prefix passes all non-quota
+  feasibility checks; independent cache verification recomputed baseline, noise
+  and candidate evidence against 15,408 sealed files. Interference delay has only
+  17 cases: report its uncertainty; do not pretend it is powered or infeasible.
+- GPU handoff: private `phase1-gpu-handoff` published and verified; latest TODO
+  commit `ebed54e122ce295f91bd56d0c4795163a46257b6`. Remote main unchanged.
+  No CUDA execution or matched cross-host result is claimed yet.
+- Pending full L2 release infrastructure validates all 240 tasks and cached
+  evidence, re-runs tests, extracts/checks a new immutable snapshot, and performs
+  a non-force milestone publication. The future L2 manifest assigns no L1 runs,
+  preventing duplicates across release versions.
+- Latest checks: 101 tests and pyflakes PASS. Historical tracked data/results/
+  reports/TODO remain unchanged against `2001bcb`. Human audits stay blank/pending.
+- Local Mac branch remains `phase1-benchmark`; private handoff publication is
+  now explicitly authorized at substantial validated milestones. No main merge,
+  rebase, force push, historical overwrite, or remote configuration change.
+
+Full primary L1/L2 comparisons, L2 simulations, controls, isolated efficiency,
+final figures/reports and final requirement review remain outstanding. Human
+annotation, external transfer labels/access, API access and public-release rights
+are separate unresolved dependencies.
+
+## Earlier checkpoints (historical statements apply at their timestamps)
+
+# Current Phase 1 execution snapshot
+
 Checked 2026-10-07 22:29 UTC. **In progress; not the final handoff.**
 
 - L0: all 19 configurations completed 450 items each.

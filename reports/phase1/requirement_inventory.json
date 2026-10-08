@@ -104,7 +104,7 @@
       "scripts/phase1_controls.py",
       "scripts/phase1_execute.py"
     ],
-    "evidence": "Implemented; waiting for prerequisite primary results."
+    "evidence": "Both full 600-case L1 same-host repeat rounds are complete for all three controls; paired final analysis awaits remaining CPU/paraphrase controls. Fixed-subset L2 repeats await primary L2."
   },
   {
     "section": "1.4",
@@ -116,16 +116,16 @@
       "data/phase1/l1_control60.jsonl",
       "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Fixed 60-item subset prepared. Independent analyzer verifies exact prompts, unchanged subset membership and all identity fields except the intended prompt/offload factor; parsed/raw flips have source hashes. Actual runs remain queued."
+    "evidence": "L1 Llama CPU control completed 600; Qwen base CPU inference remains active and domain CPU/paraphrases are queued. Fixed 60-item subsets and exact controlled-identity analysis are implemented. L2 controls await its full primary results."
   },
   {
     "section": "1.4",
     "requirement": "Fresh laptop/GPU-host inference comparison",
-    "status": "BLOCKED",
+    "status": "PARTIAL",
     "files": [
       "reports/phase1/reproducibility.md"
     ],
-    "evidence": "No second host or remote GPU endpoint available. Local CPU/Metal controls do not substitute for cross-host comparison."
+    "evidence": "A collaborator NVIDIA laptop is now intended as a second host. Four L1 and seven future L2 primary runs are delegated through a validated private GPU handoff. Actual GPU hardware/setup and matched cross-host controls remain unexecuted; primary CUDA runs alone do not satisfy the flip-rate requirement."
   },
   {
     "section": "1.4",
@@ -246,7 +246,7 @@
       "reports/phase1/l1_prevalence_findings.md",
       "scripts/phase1_prevalence_figure.py"
     ],
-    "evidence": "All 19 configurations completed 300 cases. Raw replies, score/identity/source/model bindings independently checked; precision/recall/false alarms and Wilson/10k bootstrap uncertainty recomputed. Invalid outputs documented as abstentions; detection distinguished from root-cause accuracy."
+    "evidence": "300-case low-prevalence split validated; all 19 configurations completed and independently checked. Precision/recall/false-positive analyses and always-normal reference retained."
   },
   {
     "section": "2.2.3",
@@ -265,12 +265,12 @@
       "reports/phase1/l1_borderline_findings.md",
       "reports/phase1/l1_borderline_failure_examples.json"
     ],
-    "evidence": "All 19 configurations completed 96 cases and passed independent raw/gold/protocol/model checks. Four represented-class macro metrics and deterministic 10k uncertainty computed. Six necessary-screen overlaps preserved; identical two rounding-sensitive exclusions applied in the supplemental 94-case analysis. Independent expert review remains a separate pending requirement."
+    "evidence": "96-case boundary split validated; all 19 configurations completed with uncertainty. Two display-rounding sentinels and uniform 94-case supplemental analysis retained."
   },
   {
     "section": "2.2.3",
     "requirement": "Combined causes and multi-cause scoring",
-    "status": "PARTIAL",
+    "status": "COMPLETE",
     "files": [
       "src/oranllm/stress.py",
       "scripts/phase1_stress.py",
@@ -278,7 +278,7 @@
       "data/phase1/l1_stress_combined.jsonl",
       "reports/phase1/l1_stress_combined_validation.json"
     ],
-    "evidence": "Full 60-item generation and independent validation complete, including three actual counterfactual removal simulations per item. Model evaluations remain pending."
+    "evidence": "All 19 configurations completed 60 cases with raw/protocol/gold validation and multi-cause scoring. All cases share the coverage-plus-congestion pair; constant-pair reference is perfect, so this targeted split does not show general multi-fault discrimination."
   },
   {
     "section": "2.2.4",
@@ -322,7 +322,7 @@
       "reports/phase1/simulator_build.json",
       "data/phase1/sim_cache_corrected"
     ],
-    "evidence": "Datasheet/provenance prepared; final L2/stress composition pending. Release license and underlying source redistribution require author review; model weights not committed."
+    "evidence": "L1/stress design and cached provenance documented; 212 accepted L2 tasks independently recomputed against 15,408 sealed cache files. Complete L2 datasheet and final release documentation await 240 tasks. Licensing/public-release rights need author review."
   },
   {
     "section": "3.1",
@@ -333,7 +333,7 @@
       "scripts/phase1_evaluate.py",
       "results/phase1/l0_v4"
     ],
-    "evidence": "All 12 core L0 runs complete; L1 active; L2 waits for complete data."
+    "evidence": "All twelve core L0 and core L1 primary runs are complete; full L2 evaluations wait for 240 tasks. Six-pair artifact comparisons retain significant negative findings rather than causal fine-tuning claims."
   },
   {
     "section": "3.1",
@@ -344,7 +344,7 @@
       "reports/phase1/model_manifest.json",
       "results/phase1/l0_controls_v4"
     ],
-    "evidence": "Seven added configurations available and L0 complete, including Tele-8B, Qwen3-8B, Gemma3-4B/12B, Phi4-14B and thinking Qwen3-4B. L1/L2 pending; full large cloud ladder unavailable on this host."
+    "evidence": "All nineteen L0 and fifteen main L1 configurations complete. Remaining four L1 primary configurations are delegated to the collaborator; all nineteen configurations completed all stress splits. Full L2 remains pending."
   },
   {
     "section": "3.1",
@@ -409,7 +409,7 @@
       "reports/phase1/l1_model_findings.md",
       "reports/phase1/diagnostics/l1_failures_core_checkpoint.json"
     ],
-    "evidence": "All 19 L0 and all six core L1 comparisons executed, including two significant negative L1 artifact differences. Identified failure witnesses and interim prevalence false alarms preserved. Public L1, controls, L2 and efficiency remain unfinished."
+    "evidence": "Complete L0/core L1 comparisons, fifteen primary L1 configurations and all stress outputs are available. Gemma3-4B independently validated at 120/600. Four GPU L1 runs, controls, full L2 and isolated efficiency remain unfinished."
   },
   {
     "section": "4.7-4.9",
@@ -463,7 +463,7 @@
     "files": [
       "reports/phase1/datasheet.md"
     ],
-    "evidence": "Pinned source-license evidence retained; no root release license selected and no remote publication. Authors must review standard-derived question rights and code/dataset redistribution."
+    "evidence": "No public release license has been selected. User explicitly authorized the new private GitHub GPU handoff; private release commits and artifact checksums verified without changing main. Authors still need to review underlying standards/source/model rights before public release."
   },
   {
     "section": "5; final validation",
@@ -474,7 +474,7 @@
       "scripts/phase1_validate_stress.py",
       "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Strict complete coverage, identities, control membership, stress mechanisms, measurement protocols and final checks implemented/tested. Waiting on actual experiment completion; manual evidence/figure review and final handoff remain required."
+    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 101 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
   },
   {
     "section": "1.4;3.1;4.7",

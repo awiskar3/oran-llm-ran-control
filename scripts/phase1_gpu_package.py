@@ -18,6 +18,11 @@ L2 = ['gemma2-2b', 'gemma2-2b-oransight', 'gemma2-2b-tele',
       'phi3.5-mini', 'phi3.5-mini-oransight', 'qwen3-4b', 'qwen3-4b-thinking']
 
 
+def assignments(include_l2):
+    # A later L2 release must not start duplicate L1 runs in a new output version.
+    return {'1': [] if include_l2 else L1, '2': L2}
+
+
 def dataset(path, count):
     rows = [json.loads(s) for s in path.read_text().splitlines() if s.strip()]
     if len(rows) != count or len({r['id'] for r in rows}) != count:
@@ -71,7 +76,7 @@ def main():
     spec = dict(version=args.version,
                 source_git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 llama_cpp_commit_prefix='7fe450e19', datasets=datasets,
-                gpu_models={'1': L1, '2': L2}, models=models,
+                gpu_models=assignments(args.include_l2), models=models,
                 files_sha256={name: file_hash(ROOT / name) for name in sorted(names)},
                 protocol=dict(context=8192, temperature=0, seed=1234, threads=6,
                               l1_max_tokens=128, l2_max_tokens=1024, prompt_variant=0),
