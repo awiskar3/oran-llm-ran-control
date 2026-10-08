@@ -13,10 +13,19 @@ import phase1_gpu_package as package
 import phase1_publish_milestone as publication
 from phase1_publish_l2 import complete_membership
 from phase1_gpu_import import copy_once
+from phase1_postprocess import verify_preserved_inference
 from oranllm.provenance import digest,file_hash
 
 
 class GPUHandoffTests(unittest.TestCase):
+    def test_simulation_may_add_scores_but_never_edit_inference(self):
+        raw=[{'id':'one','raw':'model output','latency_s':1.25,'pred':None}]
+        scored=[{**raw[0],'success':False,'gain':0}]
+        verify_preserved_inference(raw,scored)
+        for changed in ({**scored[0],'raw':'edited'}, {**scored[0],'latency_s':2.5},
+                        {k:v for k,v in scored[0].items() if k!='pred'}):
+            with self.assertRaises(ValueError):verify_preserved_inference(raw,[changed])
+        with self.assertRaises(ValueError):verify_preserved_inference(raw,scored*2)
     def test_l2_release_does_not_repeat_l1(self):
         self.assertEqual(package.assignments(False)['1'],package.L1)
         self.assertEqual(package.assignments(True)['1'],[])

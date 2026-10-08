@@ -96,10 +96,7 @@ def verify_gpu_import(path,items,level):
     if identity!=verify_identity(raw,items):
         raise ValueError('Imported inference identity changed during scoring')
     receipt_evidence(receipt,spec,identity,archive)
-    original={r['id']:r for r in load(raw)}
-    for row in load(path):
-        if any(row.get(key)!=value for key,value in original[row['id']].items()):
-            raise ValueError('Imported inference fields changed during simulation scoring')
+    verify_preserved_inference(load(raw),load(path))
     if level==1 and file_hash(path)!=receipt['result_sha256']:
         raise ValueError('Imported L1 raw file changed')
     if level==2:
@@ -108,6 +105,15 @@ def verify_gpu_import(path,items,level):
                      cache_namespace=os.environ['SIM_CACHE_DIR'])
         if record['simulation']!=scoring:
             raise ValueError('GPU proposal scoring simulator identity changed')
+
+
+def verify_preserved_inference(original,scored):
+    lookup={row['id']:row for row in original}
+    if len(lookup)!=len(original) or len({row['id'] for row in scored})!=len(scored) or set(lookup)!={row['id'] for row in scored}:
+        raise ValueError('Imported inference membership changed')
+    for row in scored:
+        if any(key not in row or row[key]!=value for key,value in lookup[row['id']].items()):
+            raise ValueError('Imported inference fields changed during simulation scoring')
 
 
 def verify_answers(path,items,level):
