@@ -120,10 +120,21 @@ def cuda_evidence(out, model, ngl):
     return evidence
 
 
+def configure_server_environment(server, ngl):
+    # Set before importing the frozen client: LLAMA_SERVER is initialized at import time.
+    for key in list(os.environ):
+        if key.startswith('LLAMA_ARG_'):
+            os.environ.pop(key)
+    os.environ.update(LLAMA_SERVER=str(server), LLM_NGL=str(ngl), LLM_THREADS='6',
+                      LLAMA_ARG_LOG_VERBOSITY='4')
+    for key in ('PHASE1_SIM', 'LLM_BASE_URL', 'LLM_MODEL_NAME'):
+        os.environ.pop(key, None)
+
+
 def bind_hardware(path, context, server, ngl, spec):
     """Keep a resumed CUDA result on the same hardware/runtime profile."""
     profile=Path(str(path)+'.hardware.json')
-    identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,
+    identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,log_verbosity=4,
                   handoff_sha256=digest(spec))
     if profile.exists():
         if json.loads(profile.read_text()) != identity:
@@ -147,10 +158,7 @@ def run(args, spec):
     build = version.stdout + version.stderr
     if spec['llama_cpp_commit_prefix'] not in build:
         raise ValueError('Build the pinned llama.cpp commit; use a new reviewed protocol for another version')
-    # Set before importing the frozen client: LLAMA_SERVER is initialized at import time.
-    os.environ.update(LLAMA_SERVER=str(server), LLM_NGL=str(args.ngl), LLM_THREADS='6')
-    for key in ('PHASE1_SIM', 'LLM_BASE_URL', 'LLM_MODEL_NAME'):
-        os.environ.pop(key, None)
+    configure_server_environment(server, args.ngl)
     import phase1_evaluate as evaluator
     original = evaluator.registry()
     models = {row['model']: row for row in spec['models']}
@@ -188,6 +196,7 @@ def run(args, spec):
             sidecar_sha256=file_hash(Path(str(path) + '.meta.json')),
             worker_source_sha256=file_hash(__file__), hardware=context,
             hardware_profile_sha256=hardware_sha,
+            log_verbosity=4,
             server_sha256=file_hash(server), server_version=build.strip(), ngl=args.ngl, threads=6,
             tier='NVIDIA-CUDA-single-stream', cuda_log_evidence=evidence,
             semantics='Inference only; L2 success requires separate scoring on the pinned Mac simulator.')
