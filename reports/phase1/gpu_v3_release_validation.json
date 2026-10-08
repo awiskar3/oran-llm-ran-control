@@ -1,0 +1,41 @@
+{
+  "utc": "2026-10-08T18:28:16.842339+00:00",
+  "source_git_commit": "fd3821fb99faedea3f263e879dbe5a71bb0a66bf",
+  "version": "gpu-v3",
+  "datasets_unchanged_from_gpu_v2": true,
+  "model_artifacts_unchanged_from_gpu_v2": true,
+  "tests": "107 unittest PASS; pyflakes PASS",
+  "fresh_snapshot_check": "reports/phase1/gpu_v3_snapshot_check.json",
+  "assigned_L1": [
+    "gemma3-12b",
+    "phi4-14b",
+    "tele-llama3-8b",
+    "llama3-8b"
+  ],
+  "assigned_L2": [
+    "llama3.2-1b",
+    "llama3.2-1b-tele",
+    "gemma2-2b",
+    "gemma2-2b-oransight",
+    "gemma2-2b-tele",
+    "phi3.5-mini",
+    "phi3.5-mini-oransight",
+    "qwen3-4b",
+    "qwen2.5-7b",
+    "qwen2.5-7b-oransight",
+    "llama3.1-8b",
+    "llama3.1-8b-oransight",
+    "qwen3-4b-thinking",
+    "qwen3-8b",
+    "gemma3-4b",
+    "gemma3-12b",
+    "phi4-14b",
+    "tele-llama3-8b",
+    "llama3-8b"
+  ],
+  "no_local_primary_L2_outputs": true,
+  "actual_cuda_execution": "PENDING collaborator hardware/setup/smoke",
+  "old_releases_preserved": true,
+  "archive_sha256": "c940757febfa98b86dfb4782672446405b86fd88a9336224825f4929034cc49b",
+  "handoff_sha256": "031f854b853f00a565f6c31ea47a581b4ab42a3cc807a2026d63528a99c7e667"
+}
