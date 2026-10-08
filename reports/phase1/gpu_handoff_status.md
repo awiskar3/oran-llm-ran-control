@@ -1,8 +1,14 @@
 # GPU handoff execution status
 
-Prepared 2026-10-08. Publication is pending GitHub terminal authentication.
-No remote branch or push is claimed as completed yet. Intended destination:
-`awiskar3/oran-llm-ran-control`, new `phase1-gpu-handoff` branch.
+Published and verified 2026-10-08 to `awiskar3/oran-llm-ran-control`,
+branch `phase1-gpu-handoff`. Validated package release commit:
+`faad5cab86bbaaef75f015bffa70632cce835f72`. All six release files were
+compared byte-for-byte through the authenticated GitHub API. Remote main is
+unchanged at `74f0ea771037b5c112b5a88cda43b48e216f3b82`.
+Publication receipt: `reports/phase1/gpu_handoff_publication.json`.
+
+The collaborator may start the four full assigned L1 runs after following the
+new TODO and GPU smoke checks. L2 remains unavailable until its full release.
 
 ## Completed locally
 
