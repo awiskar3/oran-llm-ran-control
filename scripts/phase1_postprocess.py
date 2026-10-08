@@ -73,6 +73,34 @@ def verify_result(path,items,level,require_scoring=True):
         raise ValueError('Incomplete/duplicate final result: '+str(path))
     if any(r.get('error') or (level==2 and ((require_scoring and 'success' not in r) or r.get('sim_error'))) for r in rows):
         raise ValueError('Unresolved execution error: '+str(path))
+    if Path(str(path)+'.gpu.json').exists():
+        verify_gpu_import(path,items,level)
+
+
+def verify_gpu_import(path,items,level):
+    from phase1_gpu_worker import verify
+    from phase1_gpu_import import receipt_evidence
+    record=json.loads(Path(str(path)+'.gpu.json').read_text())
+    envelope=json.loads((ROOT/'handoff'/record['handoff_version']/'manifest.json').read_text())
+    spec=envelope['manifest']
+    if digest(spec)!=envelope['sha256']:
+        raise ValueError('GPU handoff manifest was changed')
+    archive=(ROOT/record['raw_archive']).resolve()
+    if not archive.is_relative_to(ROOT/'results/phase1/gpu_imports'):
+        raise ValueError('GPU raw archive path is outside its versioned directory')
+    raw=archive/path.name
+    receipt=record['worker_receipt']
+    verify(raw,items,level,path.stem,spec,receipt=receipt)
+    identity=verify_identity(path,items)
+    if identity!=verify_identity(raw,items):
+        raise ValueError('Imported inference identity changed during scoring')
+    receipt_evidence(receipt,spec,identity,archive)
+    if level==2:
+        from oranllm import sim
+        scoring=dict(binary_sha256=file_hash(sim.binary()),source_sha256=file_hash(os.environ['SIM_SOURCE']),
+                     cache_namespace=os.environ['SIM_CACHE_DIR'])
+        if record['simulation']!=scoring:
+            raise ValueError('GPU proposal scoring simulator identity changed')
 
 
 def verify_answers(path,items,level):
