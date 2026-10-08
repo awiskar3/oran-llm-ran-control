@@ -1,6 +1,6 @@
-label,normal
-normal,39
-congestion,0
-coverage,0
-interference,0
-slice_imbalance,0
+label,congestion,coverage,interference,normal
+normal,0,0,0,40
+congestion,40,0,0,0
+coverage,0,40,0,0
+interference,1,0,4,2
+slice_imbalance,0,0,0,0
