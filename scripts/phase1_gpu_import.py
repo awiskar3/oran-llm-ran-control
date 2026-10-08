@@ -53,6 +53,17 @@ def copy_once(source, destination):
         shutil.copyfile(source, destination)
 
 
+def verify_hardware_profile(source, receipt, spec):
+    if not spec.get('hardware_binding_version'):
+        return None  # Frozen gpu-v1 captures hardware at completion; never rewrite it.
+    profile=Path(str(source)+'.hardware.json')
+    expected=dict(hardware=receipt['hardware'],server_sha256=receipt['server_sha256'],
+                  ngl=receipt['ngl'],threads=6,handoff_sha256=receipt['handoff_sha256'])
+    if file_hash(profile)!=receipt['hardware_profile_sha256'] or json.loads(profile.read_text())!=expected:
+        raise ValueError('CUDA hardware profile does not bind this receipt')
+    return profile
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--transfer-root', type=Path, required=True)
@@ -86,9 +97,12 @@ def main():
         verify(source, items, level, model, spec, receipt=receipt)
         identity = json.loads(Path(str(source) + '.meta.json').read_text())['identity']
         receipt_evidence(receipt, spec, identity, args.transfer_root)
+        hardware_profile=verify_hardware_profile(source,receipt,spec)
         archive = ROOT / 'results/phase1/gpu_imports' / args.version / f'ngl{receipt["ngl"]}' / f'l{level}' / model
         for path in (source, Path(str(source) + '.meta.json'), receipt_path):
             copy_once(path, archive / path.name)
+        if hardware_profile is not None:
+            copy_once(hardware_profile,archive/hardware_profile.name)
         for evidence in receipt['cuda_log_evidence']:
             for key in ('log', 'runtime'):
                 copy_once(args.transfer_root / evidence[key], archive / evidence[key])

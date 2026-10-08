@@ -74,6 +74,7 @@ def main():
         names.add('data/phase1/l2_v2.jsonl')
     models = json.loads((ROOT / 'reports/phase1/model_manifest.json').read_text())
     spec = dict(version=args.version,
+                hardware_binding_version=1,
                 source_git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 llama_cpp_commit_prefix='7fe450e19', datasets=datasets,
                 gpu_models=assignments(args.include_l2), models=models,
