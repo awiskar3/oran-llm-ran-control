@@ -1,0 +1,11 @@
+{
+  "remote_branch": "phase1-gpu-handoff",
+  "commit": "0fb20392908a076fd135cfaf1532709d434b16ac",
+  "parent": "ebed54e122ce295f91bd56d0c4795163a46257b6",
+  "main_unchanged": "74f0ea771037b5c112b5a88cda43b48e216f3b82",
+  "files": [
+    "TODO_PHASE1_GPU.md",
+    "reports/phase1/diagnostics/cuda_logging_preflight_20261008.json"
+  ],
+  "verification": "Publisher fetched remote commit and compared file bytes; immutable gpu-v1 archive untouched."
+}

@@ -291,3 +291,20 @@ The separately prespecified Phi sensitivity is complete on 60 fixed cases: the e
 All 19 near-boundary stress configurations now have complete 96-case outputs. Balanced accuracy spans 0 to .28125 over four fault classes; constant fault prediction scores .25, and uniform selection from all five allowed labels has expected accuracy .20. The common 94-case rendered-visibility sensitivity preserves the primary labels and applies identical exclusions to all models. These finite descriptive rankings do not establish model superiority or a causal severity effect across separately generated populations. Detailed uncertainty and error witnesses are in `l1_borderline_findings.md`.
 
 The combined split fixes the same coverage/congestion target pair across all 60 cases. A constant pair response is a perfect design-derived reference. Controlled removal-of-cause simulations support the mechanism construction, but high model exact-set accuracy on this split would not establish discrimination among different cause combinations or general multi-fault diagnosis. Its forthcoming model outputs remain a separate targeted response sensitivity. See `l1_combined_design_limits.json`.
+
+## Preliminary runtime stability evidence (incomplete control roster)
+
+On all 600 corrected L1 cases, Llama3.2-1B changes 67 parsed/raw answers between
+Metal ngl99 and same-host CPU ngl0: 11.17%, Wilson 95% interval 8.89–13.94%.
+Its accuracy changes from 120/600 to 116/600 (CPU minus Metal −0.67 percentage
+points); only 24 pairs change correctness (14 losses, 10 gains). The 10,000-replicate
+class-stratified paired bootstrap interval is −2.17 to +0.83 points, seed 1234.
+The descriptive exact McNemar p-value is 0.5413; this is not evidence of equivalence.
+Answer flip rates must not be substituted for accuracy differences or paired-test
+discordance. This result contradicts a blanket assumption of negligible answer
+drift across runtime profiles. It does not establish causal isolation of every
+backend detail. Same-host repeats show seven flips against the primary run and
+two between repeats, while all completed Qwen repeat contrasts show zero flips.
+Other CPU/prompt controls remain pending. Input hashes, paired counts and
+uncertainty are recorded in `diagnostics/llama_cpu_metal_accuracy_20261008.json`
+and `diagnostics/l1_controls_partial_20261008.json`; primary results are unchanged.

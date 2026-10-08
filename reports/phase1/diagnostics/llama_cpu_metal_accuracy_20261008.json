@@ -1,0 +1,48 @@
+{
+  "utc": "2026-10-08T10:31:09.686977+00:00",
+  "status": "PARTIAL control roster; completed Llama CPU/Metal contrast only",
+  "n": 600,
+  "reference": "Apple Metal ngl99",
+  "alternative": "same-host CPU ngl0",
+  "reference_correct": 120,
+  "alternative_correct": 116,
+  "accuracy_difference_alternative_minus_reference": -0.006666666666666667,
+  "paired_difference_stratified_bootstrap_ci95": [
+    -0.021666666666666667,
+    0.008333333333333333
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 1234,
+  "bootstrap_strata": "L1 gold class; same empirical weights",
+  "lost_correct": 14,
+  "gained_correct": 10,
+  "exact_mcnemar_p_descriptive": 0.5412561893463135,
+  "accuracy_discordance_planning": {
+    "observed_discordance": 0.04,
+    "discordance_wilson_ci95": [
+      0.027024835970159086,
+      0.058828142691794656
+    ],
+    "mde_unadjusted": 0.02287484751766896,
+    "mde_six_pair": 0.02841308903049932,
+    "mde_six_pair_discordance_upper_sensitivity": 0.03445728262595348,
+    "mde_exceeds_assumed_discordance": false,
+    "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound."
+  },
+  "parsed_answer_flips": 67,
+  "parsed_flip_wilson95": [
+    0.08889460000176137,
+    0.13937983488314887
+  ],
+  "inputs": [
+    {
+      "path": "results/phase1/l1_v2/llama3.2-1b.jsonl",
+      "sha256": "728b88d32605966d39c1be9f135f21a6bcc9df617f07d4b094740075e062f156"
+    },
+    {
+      "path": "results/phase1/l1_cpu/llama3.2-1b.jsonl",
+      "sha256": "844d233233a85763b11e2fb6b9838b2c84d1cab2c6b9112f152bdc1cfde720e9"
+    }
+  ],
+  "interpretation": "Answer disagreement is not accuracy discordance. This single-model runtime profile comparison contradicts a blanket assumption of negligible answer drift, but does not establish causal isolation of every backend detail or equivalence of performance. The p-value is descriptive and not a new confirmatory family claim. Qwen CPU controls and paraphrases remain unfinished."
+}
