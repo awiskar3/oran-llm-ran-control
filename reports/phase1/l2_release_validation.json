@@ -1,0 +1,62 @@
+{
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "n": 240,
+  "validator": {
+    "errors": [],
+    "strata": {
+      "('congestion', 'urllc_delay')": 30,
+      "('congestion', 'embb_delivery')": 30,
+      "('coverage', 'sinr_coverage')": 30,
+      "('coverage', 'embb_delivery')": 30,
+      "('interference', 'sinr_coverage')": 43,
+      "('interference', 'urllc_delay')": 17,
+      "('slice_imbalance', 'urllc_delay')": 34,
+      "('slice_imbalance', 'embb_delivery')": 26
+    },
+    "environment_counts": {
+      "congestion": 60,
+      "coverage": 60,
+      "interference": 60,
+      "slice_imbalance": 60
+    },
+    "structural_zeros": [
+      [
+        "congestion",
+        "sinr_coverage"
+      ],
+      [
+        "coverage",
+        "urllc_delay"
+      ],
+      [
+        "interference",
+        "embb_delivery"
+      ],
+      [
+        "slice_imbalance",
+        "sinr_coverage"
+      ]
+    ],
+    "unobserved_supported_strata": [],
+    "sparse_strata": {
+      "('interference', 'urllc_delay')": 17
+    },
+    "structural_zero_definition": "Disallowed by the prespecified environment/intent taxonomy; a missing supported stratum is not evidence of infeasibility.",
+    "n": 240,
+    "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+    "complete": true
+  },
+  "cache_manifest": "reports/phase1/cache_snapshots/20261008T165624Z.json",
+  "cache_sha256": "449c2ac3b0d77cdd418fa12af6acf15c3fe9d8b07e91d88830b619da684f43af",
+  "cache_evidence_recomputed": true,
+  "snapshot_extracted_check": true,
+  "release": {
+    "version": "gpu-v2",
+    "handoff_sha256": "426e69aa0ea241efc05de059dd85aa5bd9db6797907db13a58ef0b6f11c4354a",
+    "archive_sha256": "3d5be7c803b1d8b70e682a2fb65d33fbc8bde82b16087cf2b12bdc84f5675f92",
+    "bytes": 2358102,
+    "l2_state": "READY"
+  },
+  "tests": "Full unittest discovery and pyflakes passed immediately before release; snapshot uses frozen source hashes",
+  "limitation": "Dataset release only; primary model inference and simulator scoring remain pending."
+}
