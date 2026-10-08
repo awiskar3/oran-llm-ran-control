@@ -1,0 +1,58 @@
+{
+  "checkpoint": "data/phase1/checkpoints/l2_212_20261008T094605Z.jsonl",
+  "n": 212,
+  "expected_n": 240,
+  "complete": false,
+  "dataset_sha256": "6b48be3fdcd4d64f7137726ed5bf552fd3161f9e5223a101bbf1fab5004ad80a",
+  "file_sha256": "c5aa741db16e8a1c9f5f5fe46cc86eb6cb36e8763835c61873d4563282af6747",
+  "cache_manifest": "reports/phase1/cache_snapshots/20261008T094605Z.json",
+  "cache_manifest_sha256": "0c13c3e0cc0552fb73535cbe1615a7c12b878c089c17eec9be53f7e38857843b",
+  "cached_baseline_noise_and_all_candidates_verified": true,
+  "validation": {
+    "errors": [
+      "incorrect total/environment quotas"
+    ],
+    "strata": {
+      "('congestion', 'urllc_delay')": 30,
+      "('congestion', 'embb_delivery')": 30,
+      "('coverage', 'sinr_coverage')": 30,
+      "('coverage', 'embb_delivery')": 30,
+      "('interference', 'sinr_coverage')": 43,
+      "('interference', 'urllc_delay')": 17,
+      "('slice_imbalance', 'urllc_delay')": 15,
+      "('slice_imbalance', 'embb_delivery')": 17
+    },
+    "environment_counts": {
+      "congestion": 60,
+      "coverage": 60,
+      "interference": 60,
+      "slice_imbalance": 32
+    },
+    "structural_zeros": [
+      [
+        "congestion",
+        "sinr_coverage"
+      ],
+      [
+        "coverage",
+        "urllc_delay"
+      ],
+      [
+        "interference",
+        "embb_delivery"
+      ],
+      [
+        "slice_imbalance",
+        "sinr_coverage"
+      ]
+    ],
+    "unobserved_supported_strata": [],
+    "sparse_strata": {
+      "('interference', 'urllc_delay')": 17,
+      "('slice_imbalance', 'embb_delivery')": 17,
+      "('slice_imbalance', 'urllc_delay')": 15
+    },
+    "structural_zero_definition": "Disallowed by the prespecified environment/intent taxonomy; a missing supported stratum is not evidence of infeasibility."
+  },
+  "note": "Accepted prefix checkpoint only. Quotas remain unfinished; no full benchmark evaluation or inference release is authorized by this prefix."
+}
