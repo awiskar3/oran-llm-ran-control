@@ -474,7 +474,7 @@
       "scripts/phase1_validate_stress.py",
       "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 103 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
+    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 104 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
   },
   {
     "section": "1.4;3.1;4.7",

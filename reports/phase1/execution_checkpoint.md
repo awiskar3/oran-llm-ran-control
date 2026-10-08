@@ -1,6 +1,6 @@
 # Current Phase 1 execution snapshot
 
-Checked 2026-10-08T09:56:41.333247+00:00. **In progress; not the final handoff.**
+Checked 2026-10-08T10:32:53.376947+00:00. **In progress; not the final handoff.**
 
 - L0: all 19 configurations completed 450 items each.
 - Primary L1: 15/19 completed 600 cases. The four missing configurations are
@@ -9,20 +9,26 @@ Checked 2026-10-08T09:56:41.333247+00:00. **In progress; not the final handoff.*
   and combined (60); full raw/protocol/gold checks passed. Combined cases have
   one fixed cause pair, so a constant-pair reference is perfect.
 - L1 controls: both full repeat rounds finished for all three controls; Llama CPU
-  finished 600, Qwen base CPU is 154/600, Qwen domain CPU and paraphrases follow.
+  finished 600, Qwen base CPU is 166/600, Qwen domain CPU and paraphrases follow.
 - L2: 212/240 accepted. The preserved 212-task prefix passes all non-quota
   feasibility checks; independent cache verification recomputed baseline, noise
   and candidate evidence against 15,408 sealed files. Interference delay has only
   17 cases: report its uncertainty; do not pretend it is powered or infeasible.
 - GPU handoff: private `phase1-gpu-handoff` published and verified; latest TODO
-  commit `ebed54e122ce295f91bd56d0c4795163a46257b6`. Remote main unchanged.
+  commit `0fb20392908a076fd135cfaf1532709d434b16ac`. Remote main unchanged.
   No CUDA execution or matched cross-host result is claimed yet.
 - Pending full L2 release infrastructure validates all 240 tasks and cached
   evidence, re-runs tests, extracts/checks a new immutable snapshot, and performs
   a non-force milestone publication. The source-checked release watcher is active
   and waits for all 240 tasks. The future L2 manifest assigns no L1 runs,
   preventing duplicates across release versions.
-- Latest checks: 103 tests and pyflakes PASS. Historical tracked data/results/
+- Completed Llama CPU/Metal comparison: 67/600 answer flips, accuracy 120/600
+  versus 116/600; class-stratified paired bootstrap difference CI −2.17 to +0.83 pp.
+  Do not infer equivalence or negligible answer drift. Detailed input-bound evidence
+  is preserved in diagnostics and completed control raw outputs are locally committed.
+- CUDA logging fix published; gpu-v1 requires outer-TODO verbosity export. New
+  worker records verbosity and removes ambient overrides. No CUDA execution claimed.
+- Latest checks: 104 tests and pyflakes PASS. Historical tracked data/results/
   reports/TODO remain unchanged against `2001bcb`. Human audits stay blank/pending.
 - Local Mac branch remains `phase1-benchmark`; private handoff publication is
   now explicitly authorized at substantial validated milestones. No main merge,
