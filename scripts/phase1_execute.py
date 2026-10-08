@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 import fcntl
+import yaml
 from contextlib import nullcontext
 from pathlib import Path
 
@@ -68,8 +69,12 @@ def wait_dataset(level,wait):
 def evaluate(level,wait):
     data=ROOT/'data/phase1/l0_subset.jsonl' if level==0 else wait_dataset(level,wait)
     target='results/phase1/l0_v4' if level==0 else f'results/phase1/l{level}_v2'
-    run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,
-        '--models',CORE,*(['--simulate','--workers','4'] if level==2 else []))
+    keys=CORE.split(',');delegated=delegated_models(level)
+    local=[key for key in keys if key not in delegated]
+    if local:
+        run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,
+            '--models',','.join(local),*(['--simulate','--workers','4'] if level==2 else []))
+    wait_delegated(level,[key for key in keys if key in delegated],data,wait)
     run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',target,
         *(['--additional-results','results/phase1/l0_controls_v4'] if level==0 else []))
     run('scripts/phase1_figures.py')
@@ -119,11 +124,43 @@ def controls(level,wait):
     (ROOT/f'reports/phase1/l{level}_flip_rates.json').write_text(json.dumps(rows,indent=2))
 
 
+def delegated_models(level):
+    config=ROOT/'configs/phase1_gpu_ownership.yaml'
+    if not config.exists():
+        return set()
+    spec=yaml.safe_load(config.read_text())
+    return set(spec['models'].get(level,[])) if spec.get('active') else set()
+
+
+def wait_delegated(level,models,data,wait):
+    from phase1_postprocess import verify_result,verify_answers,verify_task_protocol
+    items=load(data)
+    while models:
+        missing=[]
+        for model in models:
+            path=ROOT/f'results/phase1/l{level}_v2/{model}.jsonl'
+            if not path.exists() or not Path(str(path)+'.gpu.json').exists():
+                missing.append(model)
+                continue
+            verify_result(path,items,level)
+            verify_answers(path,items,level)
+            verify_task_protocol(path,items,level)
+        if not missing:
+            return
+        if not wait:
+            raise RuntimeError(f'Waiting for validated delegated GPU results: {missing}')
+        print('WAIT imported GPU results',level,missing,flush=True)
+        time.sleep(30)
+
+
 def public_controls(level,wait):
     data=ROOT/'data/phase1/l0_subset.jsonl' if level==0 else wait_dataset(level,wait)
     specs=registry()
     added=[k for k in specs if k not in load_registry()]
+    delegated=delegated_models(level)
     for model in added:
+        if model in delegated:
+            continue
         while not Path(specs[model]['path']).exists():
             if not wait:
                 raise RuntimeError(f'Model artifact not yet available: {model}')
@@ -133,6 +170,7 @@ def public_controls(level,wait):
         target='results/phase1/l0_controls_v4' if level==0 else f'results/phase1/l{level}_v2'
         run('scripts/phase1_evaluate.py','--level',level,'--data',data,'--out-dir',target,'--models',model,
             *(['--simulate','--workers','4'] if level==2 else []))
+    wait_delegated(level,[key for key in added if key in delegated],data,wait)
     run('scripts/phase1_analyze.py','--level',level,'--data',data,'--results',
         'results/phase1/l0_v4' if level==0 else f'results/phase1/l{level}_v2',
         *(['--additional-results','results/phase1/l0_controls_v4'] if level==0 else []))
