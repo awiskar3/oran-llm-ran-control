@@ -104,7 +104,7 @@
       "scripts/phase1_controls.py",
       "scripts/phase1_execute.py"
     ],
-    "evidence": "Both full 600-case L1 same-host repeat rounds are complete for all three controls; paired final analysis awaits remaining CPU/paraphrase controls. Fixed-subset L2 repeats await primary L2."
+    "evidence": "Both full 600-case L1 repeat rounds completed for all three controls. Ten completed paired contrasts independently validated in diagnostics/l1_controls_partial_20261008.json; final control report awaits remaining Qwen CPU/paraphrase conditions. L2 repeats await primary L2."
   },
   {
     "section": "1.4",
@@ -474,7 +474,7 @@
       "scripts/phase1_validate_stress.py",
       "scripts/phase1_analyze_controls.py"
     ],
-    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 101 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
+    "evidence": "Strict final validators and distributed GPU receipt/Mac scoring checks implemented and tested. 103 unit tests and pyflakes pass. Full 600-case L1 validation passes; all nineteen completed stress files independently checked. Final full experiment coverage and figure review remain pending."
   },
   {
     "section": "1.4;3.1;4.7",

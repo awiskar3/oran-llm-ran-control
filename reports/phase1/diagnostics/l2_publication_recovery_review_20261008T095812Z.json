@@ -1,0 +1,33 @@
+{
+  "utc": "20261008T095812Z",
+  "kind": "reviewed_l2_publication_source_snapshot",
+  "changed_sources": [
+    "scripts/phase1_gpu_package.py"
+  ],
+  "added_sources": [
+    "scripts/phase1_publish_l2.py",
+    "scripts/phase1_publish_milestone.py"
+  ],
+  "old_state_archive": "reports/phase1/runtime/supervisor_state_before_l2_publication_20261008T095812Z.json",
+  "old_state_sha256": "b66d478e0da1d36a67b3479c82b7237ad11c524217fa3e181d13eec677757967",
+  "retained_restarts": {
+    "evaluate-l2": 2,
+    "public-l2": 2,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 2,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "retained_blocked": {},
+  "old_supervisor_pids": [],
+  "new_supervisor_pid": 46735,
+  "publication_watcher_pid": 46736,
+  "supervisor_log": "reports/phase1/runtime/20261008T095812Z_supervisor_l2_publication.log",
+  "publication_log": "reports/phase1/runtime/20261008T095812Z_l2_milestone_release.log",
+  "tests": "101 unittest tests PASS; pyflakes PASS",
+  "primary_inference_generation_parser_sources_changed": false,
+  "reason": "Standing explicit user authorization for substantial milestone publication. Add source-checked full-L2 validation/release watcher and prevent L1 duplicate assignments in later L2 snapshots. All experiment children remain intact."
+}

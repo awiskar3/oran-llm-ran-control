@@ -1,0 +1,219 @@
+{
+  "created_utc": "2026-10-08T10:15:46.077739+00:00",
+  "complete": false,
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "analyst_source_sha256": "1d964c15da0a9e04f178a716a5f752c4312c157ec09ede3f643f4d970fc9dede",
+  "records": [
+    {
+      "model": "llama3.2-1b",
+      "condition": "same-host-repeat1",
+      "n": 600,
+      "flips": 7,
+      "flip_rate": 0.011666666666666667,
+      "wilson95": [
+        0.005662511553023055,
+        0.023884309997529277
+      ],
+      "raw_text_flips": 7,
+      "raw_text_flip_rate": 0.011666666666666667,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "728b88d32605966d39c1be9f135f21a6bcc9df617f07d4b094740075e062f156",
+      "alternative_sha256": "e75ad6e65763636065ae89831826a47bde6e5b663267837e98fb549826fae734",
+      "reference_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "alternative_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "llama3.2-1b",
+      "condition": "same-host-repeat2",
+      "n": 600,
+      "flips": 7,
+      "flip_rate": 0.011666666666666667,
+      "wilson95": [
+        0.005662511553023055,
+        0.023884309997529277
+      ],
+      "raw_text_flips": 7,
+      "raw_text_flip_rate": 0.011666666666666667,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "728b88d32605966d39c1be9f135f21a6bcc9df617f07d4b094740075e062f156",
+      "alternative_sha256": "4ebde42370c39cc7dfd14f452697838dd3e276feca817f5639bb7cdb7b13fdd9",
+      "reference_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "alternative_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "llama3.2-1b",
+      "condition": "repeat1-vs-repeat2",
+      "n": 600,
+      "flips": 2,
+      "flip_rate": 0.0033333333333333335,
+      "wilson95": [
+        0.0009145775384123506,
+        0.012071609567610156
+      ],
+      "raw_text_flips": 2,
+      "raw_text_flip_rate": 0.0033333333333333335,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "e75ad6e65763636065ae89831826a47bde6e5b663267837e98fb549826fae734",
+      "alternative_sha256": "4ebde42370c39cc7dfd14f452697838dd3e276feca817f5639bb7cdb7b13fdd9",
+      "reference_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "alternative_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b",
+      "condition": "same-host-repeat1",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "6561388efde4d3eed050b0e01e908fc38ebd5448915de01b9b1457f0affef9b8",
+      "alternative_sha256": "5ee4a2151185414fa37e10bd98ea49ada8a3495175ca6d848db34d5074bf7045",
+      "reference_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "alternative_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b",
+      "condition": "same-host-repeat2",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "6561388efde4d3eed050b0e01e908fc38ebd5448915de01b9b1457f0affef9b8",
+      "alternative_sha256": "2664735d1d6db26bb808d758e89dfb06ef0158bb74fd8b41a0f427ad97a1a3b1",
+      "reference_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "alternative_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b",
+      "condition": "repeat1-vs-repeat2",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "5ee4a2151185414fa37e10bd98ea49ada8a3495175ca6d848db34d5074bf7045",
+      "alternative_sha256": "2664735d1d6db26bb808d758e89dfb06ef0158bb74fd8b41a0f427ad97a1a3b1",
+      "reference_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "alternative_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "condition": "same-host-repeat1",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "0e6877bfee665df8b125c4aab5d4431c810c617428a8a943c10d8912c9652c3d",
+      "alternative_sha256": "a6483cdaef174cf0b540bec35dd163dfa289546d37915a9e5ee7b4b3918d1c22",
+      "reference_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "alternative_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "condition": "same-host-repeat2",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "0e6877bfee665df8b125c4aab5d4431c810c617428a8a943c10d8912c9652c3d",
+      "alternative_sha256": "b46a1b8f04e1f2600e718725b5038cdf7b3a4fbff956871c55428cf97a451e5e",
+      "reference_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "alternative_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "condition": "repeat1-vs-repeat2",
+      "n": 600,
+      "flips": 0,
+      "flip_rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.006361933328210577
+      ],
+      "raw_text_flips": 0,
+      "raw_text_flip_rate": 0.0,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "a6483cdaef174cf0b540bec35dd163dfa289546d37915a9e5ee7b4b3918d1c22",
+      "alternative_sha256": "b46a1b8f04e1f2600e718725b5038cdf7b3a4fbff956871c55428cf97a451e5e",
+      "reference_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "alternative_identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    },
+    {
+      "model": "llama3.2-1b",
+      "condition": "CPU-vs-Metal",
+      "n": 600,
+      "flips": 67,
+      "flip_rate": 0.11166666666666666,
+      "wilson95": [
+        0.08889460000176137,
+        0.13937983488314887
+      ],
+      "raw_text_flips": 67,
+      "raw_text_flip_rate": 0.11166666666666666,
+      "invalid_reference": 0.0,
+      "invalid_alternative": 0.0,
+      "reference_sha256": "728b88d32605966d39c1be9f135f21a6bcc9df617f07d4b094740075e062f156",
+      "alternative_sha256": "844d233233a85763b11e2fb6b9838b2c84d1cab2c6b9112f152bdc1cfde720e9",
+      "reference_identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be",
+      "alternative_identity_sha256": "407a517b29ca0de759408b71d393072c5f3781cbd0c7d9b11912d32ceebb57f6",
+      "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+      "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success."
+    }
+  ],
+  "note": "Complete paired contrasts only; Qwen CPU and paraphrase/L2 controls are still unfinished. This is an independently validated partial report, not final control completion."
+}

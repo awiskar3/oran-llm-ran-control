@@ -19,9 +19,10 @@ Checked 2026-10-08T09:56:41.333247+00:00. **In progress; not the final handoff.*
   No CUDA execution or matched cross-host result is claimed yet.
 - Pending full L2 release infrastructure validates all 240 tasks and cached
   evidence, re-runs tests, extracts/checks a new immutable snapshot, and performs
-  a non-force milestone publication. The future L2 manifest assigns no L1 runs,
+  a non-force milestone publication. The source-checked release watcher is active
+  and waits for all 240 tasks. The future L2 manifest assigns no L1 runs,
   preventing duplicates across release versions.
-- Latest checks: 101 tests and pyflakes PASS. Historical tracked data/results/
+- Latest checks: 103 tests and pyflakes PASS. Historical tracked data/results/
   reports/TODO remain unchanged against `2001bcb`. Human audits stay blank/pending.
 - Local Mac branch remains `phase1-benchmark`; private handoff publication is
   now explicitly authorized at substantial validated milestones. No main merge,
