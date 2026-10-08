@@ -1,5 +1,22 @@
 # Current Phase 1 execution snapshot
 
+Checked 2026-10-08T18:31:10.427208+00:00. In progress, not final handoff.
+
+- L2 dataset complete: 240 tasks, validated 60 per environment; interference-delay
+  remains sparse at 17. All saved feasibility/noise evidence recomputed.
+- gpu-v3 published and verified; four unfinished L1 runs and **all 19 L2 primary
+  runs** assigned to collaborator. Older unstarted releases preserved unchanged.
+- Mac L2 primary stages wait for verified imports; no bulk L2 model launch locally.
+- Mac CPU Qwen base 351/600; Llama CPU 600 done; Qwen domain and paraphrases follow.
+- L0 all 19 complete; main L1 15/19; all stress splits complete for all models.
+- Necessary local Metal references/control/efficiency are distinct diagnostics.
+- New snapshot passes fresh extraction/check; 107 tests and pyflakes pass.
+- No CUDA execution or final L2 success/gain result claimed. Human/external items pending.
+
+## Historical checkpoint before full L2 release/reassignment
+
+# Current Phase 1 execution snapshot
+
 Checked 2026-10-08T10:32:53.376947+00:00. **In progress; not the final handoff.**
 
 - L0: all 19 configurations completed 450 items each.

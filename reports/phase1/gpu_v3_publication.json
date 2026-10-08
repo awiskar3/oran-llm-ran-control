@@ -1,0 +1,23 @@
+{
+  "verified_utc": "2026-10-08T18:31:10.423234+00:00",
+  "publication": {
+    "commit": "f9a7df391e034f5dc2ccfd10c9b3a9f3c489a477",
+    "parent": "4cd02f75ff064e589ce1a113b9947208b4029b0f",
+    "changed": true,
+    "main_unchanged": "74f0ea771037b5c112b5a88cda43b48e216f3b82",
+    "files": [
+      "TODO_PHASE1_GPU.md",
+      "handoff/gpu-v3/READY.md",
+      "handoff/gpu-v3/SHA256SUMS",
+      "handoff/gpu-v3/manifest.json",
+      "handoff/gpu-v3/phase1_gpu_snapshot.tar.gz",
+      "reports/phase1/gpu_offload_reassignment.md",
+      "reports/phase1/gpu_v3_release_validation.json",
+      "reports/phase1/gpu_v3_snapshot_check.json"
+    ]
+  },
+  "release_validation": "reports/phase1/gpu_v3_release_validation.json",
+  "source_commit": "fd3821fb",
+  "gpu_execution_complete": false,
+  "simulator_scoring_complete": false
+}
