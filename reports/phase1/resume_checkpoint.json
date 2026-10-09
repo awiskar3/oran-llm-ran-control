@@ -1,0 +1,103 @@
+{
+  "status": "RESUMED_BY_USER",
+  "utc": "2026-10-09T04:55:22.066274+00:00",
+  "pause_checkpoint": "reports/phase1/pause_checkpoint.json",
+  "all_paused_artifacts_hash_match": true,
+  "source_snapshot_unchanged": true,
+  "retained_restarts": {
+    "evaluate-l2": 2,
+    "public-l2": 2,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "retained_blocked": {},
+  "cpu_qwen_base_resume_from": 353,
+  "started": [
+    {
+      "pid": 77694,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "controls-l1",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_controls-l1_user_resume.log"
+    },
+    {
+      "pid": 77695,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "public-l1",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_public-l1_user_resume.log"
+    },
+    {
+      "pid": 77696,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "evaluate-l2",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_evaluate-l2_user_resume.log"
+    },
+    {
+      "pid": 77697,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "public-l2",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_public-l2_user_resume.log"
+    },
+    {
+      "pid": 77698,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "controls-l2",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_controls-l2_user_resume.log"
+    },
+    {
+      "pid": 77699,
+      "script": "scripts/phase1_execute.py",
+      "args": [
+        "--stage",
+        "efficiency",
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_efficiency_user_resume.log"
+    },
+    {
+      "pid": 77700,
+      "script": "scripts/phase1_postprocess.py",
+      "args": [
+        "--wait"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_postprocess_user_resume.log"
+    },
+    {
+      "pid": 77701,
+      "script": "scripts/phase1_supervise.py",
+      "args": [
+        "--hours",
+        "168",
+        "--max-restarts",
+        "3"
+      ],
+      "log": "reports/phase1/runtime/20261009T045522Z_supervisor_user_resume.log"
+    }
+  ],
+  "cuda_literal_guard_issue": "Deferred on user request; no validator changes or acceptance of unverified collaborator outputs. All primary L2 inference remains delegated.",
+  "resume_semantics": "Manual restoration of intentionally paused jobs; persistent recovery budgets unchanged. Completed answers are skipped after identity checks. Independent CPU controls continue; L2 stages await verified GPU imports."
+}
