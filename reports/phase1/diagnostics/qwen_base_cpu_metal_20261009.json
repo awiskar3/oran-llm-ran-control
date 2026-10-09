@@ -1,0 +1,39 @@
+{
+  "condition": "CPU-vs-Metal",
+  "n": 600,
+  "flips": 85,
+  "flip_rate": 0.14166666666666666,
+  "wilson95": [
+    0.11603954271575753,
+    0.17185317616946008
+  ],
+  "raw_text_flips": 85,
+  "raw_text_flip_rate": 0.14166666666666666,
+  "invalid_reference": 0.0,
+  "invalid_alternative": 0.0,
+  "reference_sha256": "6561388efde4d3eed050b0e01e908fc38ebd5448915de01b9b1457f0affef9b8",
+  "alternative_sha256": "79cf652e87408bb9a25abf7116be6d9f50e6d567b26a89a954091b82b125f223",
+  "reference_identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1",
+  "alternative_identity_sha256": "e2ed5b02b4adaf3ed0103a1d9a0e4a7efbde373605a4e4ab5a795c33a85f406a",
+  "selected_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "semantics": "Parsed-answer flips on identical items; L2 compares valid flag and parsed knobs, without new simulation or claims about changed success.",
+  "model": "qwen2.5-7b",
+  "reviewed_utc": "2026-10-09T13:44:41.121004+00:00",
+  "reference_correct": 194,
+  "alternative_correct": 181,
+  "accuracy_difference_cpu_minus_metal": -0.021666666666666667,
+  "paired_difference_stratified_bootstrap_ci95": [
+    -0.04666666666666667,
+    0.0033333333333333335
+  ],
+  "bootstrap_seed": 1234,
+  "bootstrap_replicates": 10000,
+  "bootstrap_strata": "gold class",
+  "exact_mcnemar_descriptive": [
+    0.12373144253809217,
+    24,
+    37
+  ],
+  "status": "Completed base control; full control roster remains unfinished",
+  "interpretation": "Parsed-answer flip rate does not equal correctness discordance or an accuracy difference. Descriptive test only, not a confirmatory domain-model comparison or equivalence claim."
+}
