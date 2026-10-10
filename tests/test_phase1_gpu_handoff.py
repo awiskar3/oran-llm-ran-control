@@ -14,7 +14,7 @@ import phase1_gpu_package as package
 import phase1_publish_milestone as publication
 import phase1_execute as execution
 from phase1_publish_l2 import complete_membership
-from phase1_gpu_import import copy_once
+from phase1_gpu_import import copy_once, receipt_evidence
 from phase1_postprocess import verify_preserved_inference
 from oranllm.provenance import digest,file_hash
 
@@ -115,6 +115,7 @@ class GPUHandoffTests(unittest.TestCase):
                                      'LLM_BASE_URL':'http://unreviewed-server'}, clear=True):
             worker.configure_server_environment(Path('/fixed/server'), 16)
             self.assertEqual(os.environ['LLAMA_ARG_LOG_VERBOSITY'], '4')
+            self.assertEqual(os.environ['LLAMA_ARG_CACHE_RAM'], '0')
             self.assertEqual(os.environ['LLM_NGL'], '16')
             self.assertEqual(os.environ['LLM_THREADS'], '6')
             self.assertNotIn('LLAMA_ARG_CTX_SIZE', os.environ)
@@ -177,6 +178,38 @@ class GPUHandoffTests(unittest.TestCase):
                     worker.cuda_evidence(out,'target',99)
                 with self.assertRaises(ValueError):
                     worker.cuda_evidence(out,'target',16)
+
+    def test_cuda_allocation_without_initialization_banner(self):
+        body = 'offloaded 16/49 layers to GPU\nCUDA0 model buffer size = 2739.88 MiB\n'
+        self.assertEqual(worker.cuda_log_summary(body),
+                         {'offloaded_layers':16,'cuda_model_buffer_mib':2739.88})
+        self.assertEqual(worker.cuda_log_summary(body.replace('CUDA0','CUDA1'))['offloaded_layers'],16)
+        for bad in (body.replace('16/49','0/49'),body.replace('16/49','50/49'),
+                    body.replace('CUDA0','CPU'),body.replace('2739.88','0'),
+                    'system_info: CUDA architecture 750\noffloaded 16/49 layers to GPU'):
+            with self.assertRaises(ValueError):
+                worker.cuda_log_summary(bad)
+
+    def test_supplied_cuda_log_regression(self):
+        root=ROOT/'results/phase1/gpu_transfers/gpu-v1-partial-db254cbaf6a7'
+        logs=list(root.glob('worker/gpu-v1/results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/server_logs/*/llama-server-gemma3-12b.log'))
+        self.assertEqual(len(logs),1)
+        self.assertEqual(worker.cuda_log_summary(logs[0].read_text())['offloaded_layers'],16)
+
+    def test_importer_validates_supplied_cuda_allocation(self):
+        # Exercise evidence validation only; smoke rows are never imported as a full run.
+        root=ROOT/'results/phase1/gpu_transfers/gpu-v1-partial-db254cbaf6a7'
+        path=next(root.glob('worker/gpu-v1/results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/*.receipt.json'))
+        receipt=json.loads(path.read_text())
+        receipt.update(smoke=False,n=600)
+        spec=json.loads((ROOT/'handoff/gpu-v1/manifest.json').read_text())['manifest']
+        sidecar=Path(str(path).removesuffix('.receipt.json')+'.meta.json')
+        identity=json.loads(sidecar.read_text())['identity']
+        transfer=root/'worker/gpu-v1'
+        receipt_evidence(receipt,spec,identity,transfer)
+        receipt['cuda_log_evidence'][0]['cuda0_model_buffer_mib']=999
+        with self.assertRaises(ValueError):
+            receipt_evidence(receipt,spec,identity,transfer)
 
     def test_copy_never_replaces_different_result(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,0 +1,38 @@
+{
+  "utc": "20261010T062347Z",
+  "reviewed_changes": {
+    "scripts/phase1_gpu_import.py": {
+      "before": "7c214d3c294b2134f3f5fa1f3e9ddc7e9689e250044dcfb0d9d0fe0103d9fa9a",
+      "after": "efba73b8558d1cf07f1de894b0921a5411f17e1ccd171b1b285a2fdb846344c8"
+    },
+    "scripts/phase1_gpu_worker.py": {
+      "before": "5c1dbe3747cc5a5d8619d618a33b75145ba0db99ac58c3fb509bf3a5cf085b26",
+      "after": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4"
+    },
+    "scripts/phase1_gpu_package.py": {
+      "before": "1edd8cfb79a489fe14e3f50cf35c4c571831c1503dcfe30598b4483aff9575fc",
+      "after": "5c0c38071dbbc12f4140b648bfef2f10798f2209c4c17ef91dea18349bef6b3d"
+    }
+  },
+  "scope": "GPU evidence, fixed cache RAM and immutable new release packaging only; CPU evaluator, prompts, dataset, parser and decoding unchanged",
+  "tests": {
+    "unittest": 110,
+    "status": "PASS",
+    "pyflakes": "PASS"
+  },
+  "restart_budgets_preserved": {
+    "evaluate-l2": 2,
+    "public-l2": 2,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "cpu_evaluator_preserved": 77796,
+  "cpu_server_preserved": 88360,
+  "new_supervisor_pid": 4592,
+  "log": "reports/phase1/runtime/20261010T062347Z_supervisor_cuda_repair.log"
+}

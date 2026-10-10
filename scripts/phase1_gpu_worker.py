@@ -97,6 +97,18 @@ def verify(path, items, level, model, spec, receipt=None, full=True):
     return rows
 
 
+def cuda_log_summary(body):
+    """Require positive offload and CUDA evidence, independent of log verbosity."""
+    layers = re.findall(r'offloaded\s+(\d+)/(\d+)\s+layers', body)
+    positive = [int(n) for n, total in layers if 0 < int(n) <= int(total)]
+    buffers = re.findall(r'CUDA\d+\s+model buffer size\s*=\s*([\d.]+)\s+MiB', body)
+    allocated = [float(n) for n in buffers if float(n) > 0]
+    if not positive or not (allocated or 'ggml_cuda_init' in body):
+        raise ValueError('No positive CUDA model allocation/initialization and layer offload evidence')
+    return dict(offloaded_layers=max(positive),
+                cuda_model_buffer_mib=max(allocated) if allocated else None)
+
+
 def cuda_evidence(out, model, ngl):
     """Accept only this model's actual server launches with positive offload."""
     evidence = []
@@ -109,12 +121,10 @@ def cuda_evidence(out, model, ngl):
             raise ValueError('CUDA launch layer count disagrees with worker configuration')
         log = runtime.parent / f'llama-server-{model}.log'
         body = log.read_text(errors='replace')
-        layers = re.findall(r'offloaded\s+(\d+)/\d+\s+layers', body)
-        if 'ggml_cuda' not in body or not layers or max(map(int, layers)) <= 0:
-            raise ValueError('This model has no positive CUDA offload evidence')
+        summary = cuda_log_summary(body)
         evidence.append(dict(log=str(log.relative_to(ROOT)), sha256=file_hash(log),
                              runtime=str(runtime.relative_to(ROOT)), runtime_sha256=file_hash(runtime),
-                             offloaded_layers=max(map(int, layers))))
+                             evidence_rule='cuda-positive-offload-v2', **summary))
     if not evidence:
         raise ValueError('No model-specific CUDA server logs found')
     return evidence
@@ -126,7 +136,7 @@ def configure_server_environment(server, ngl):
         if key.startswith('LLAMA_ARG_'):
             os.environ.pop(key)
     os.environ.update(LLAMA_SERVER=str(server), LLM_NGL=str(ngl), LLM_THREADS='6',
-                      LLAMA_ARG_LOG_VERBOSITY='4')
+                      LLAMA_ARG_LOG_VERBOSITY='4', LLAMA_ARG_CACHE_RAM='0')
     for key in ('PHASE1_SIM', 'LLM_BASE_URL', 'LLM_MODEL_NAME'):
         os.environ.pop(key, None)
 
@@ -136,6 +146,8 @@ def bind_hardware(path, context, server, ngl, spec):
     profile=Path(str(path)+'.hardware.json')
     identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,log_verbosity=4,
                   handoff_sha256=digest(spec))
+    if spec.get('serving_overrides'):
+        identity['serving_overrides'] = spec['serving_overrides']
     if profile.exists():
         if json.loads(profile.read_text()) != identity:
             raise ValueError('Worker hardware/runtime changed; use a new reviewed experiment')

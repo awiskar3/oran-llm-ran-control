@@ -67,6 +67,8 @@ def main():
     names.update(['sim/oran-kpm-scenario.cc', 'sim/oran-kpm-scenario-v2.cc',
                   'reports/phase1/model_manifest.json', 'reports/phase1_benchmark_plan.md',
                   'TODO_PHASE1_GPU.md', 'data/phase1/l1_v2.jsonl',
+                  'reports/phase1/gpu_recovery_20261010.md',
+                  'reports/phase1/gpt_evaluation_handoff.md',
                   'configs/phase1_gpu_requirements.txt'])
     datasets = {'1': dataset(ROOT / 'data/phase1/l1_v2.jsonl', 600), '2': None}
     if args.include_l2:
@@ -75,6 +77,7 @@ def main():
     models = json.loads((ROOT / 'reports/phase1/model_manifest.json').read_text())
     spec = dict(version=args.version,
                 hardware_binding_version=1,
+                serving_overrides=dict(cache_ram_mib=0, log_verbosity=4),
                 source_git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 llama_cpp_commit_prefix='7fe450e19', datasets=datasets,
                 gpu_models=assignments(args.include_l2,args.include_l1), models=models,
