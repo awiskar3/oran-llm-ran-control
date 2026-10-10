@@ -1,0 +1,797 @@
+{
+  "reviewed_utc": "2026-10-10T05:36:12.984979+00:00",
+  "remote_main": "03d7df5677bfde576b6b21b4f07aa5945b1a3aba",
+  "previous_review_main": "74f0ea771037b5c112b5a88cda43b48e216f3b82",
+  "new_commit_count": 7,
+  "changed_files": 403,
+  "new_cache_files": 369,
+  "other_changes": [
+    "A\tdocs/chatgpt_run_prompt.md",
+    "A\tdocs/gemini_run_prompt.md",
+    "M\tresults/level1/claude-opus-4.6-cli.jsonl",
+    "M\tresults/level1/claude-opus-4.8-cli.jsonl",
+    "M\tresults/level1/claude-opus-5-cli.jsonl",
+    "M\tresults/level1/claude-opus-5.5-cli.jsonl",
+    "M\tresults/level1/claude-sonnet-5-cli.jsonl",
+    "M\tresults/level1/claude-sonnet-5.5-cli.jsonl",
+    "M\tresults/level1/confusion_claude-opus-4.6-cli.csv",
+    "M\tresults/level1/confusion_claude-opus-4.8-cli.csv",
+    "M\tresults/level1/confusion_claude-opus-5-cli.csv",
+    "M\tresults/level1/confusion_claude-opus-5.5-cli.csv",
+    "M\tresults/level1/confusion_claude-sonnet-5-cli.csv",
+    "M\tresults/level1/confusion_claude-sonnet-5.5-cli.csv",
+    "M\tresults/level1/summary.csv",
+    "M\tresults/level1/summary.md",
+    "M\tresults/level2/claude-haiku-4.5-cli.jsonl",
+    "M\tresults/level2/claude-opus-4.6-cli.jsonl",
+    "M\tresults/level2/claude-opus-4.8-cli.jsonl",
+    "M\tresults/level2/claude-opus-5-cli.jsonl",
+    "M\tresults/level2/claude-opus-5.5-cli.jsonl",
+    "M\tresults/level2/claude-sonnet-4.5-cli.jsonl",
+    "M\tresults/level2/claude-sonnet-4.6-cli.jsonl",
+    "M\tresults/level2/claude-sonnet-5-cli.jsonl",
+    "M\tresults/level2/claude-sonnet-5.5-cli.jsonl",
+    "M\tresults/level2/summary.csv",
+    "M\tresults/level2/summary.md",
+    "A\tresults/level2_strict/claude-haiku-4.5-cli.jsonl",
+    "A\tresults/level2_strict/claude-opus-4.6-cli.jsonl",
+    "A\tresults/level2_strict/claude-opus-5.5-cli.jsonl",
+    "A\tresults/level2_strict/claude-sonnet-4.5-cli.jsonl",
+    "A\tresults/level2_strict/claude-sonnet-4.6-cli.jsonl",
+    "A\tresults/level2_strict/claude-sonnet-5.5-cli.jsonl",
+    "M\tsrc/level2_eval.py"
+  ],
+  "datasets": {
+    "1": {
+      "n": 200,
+      "sha256": "7aed21781ca479c1c2301d8457bdaf2f8d883277d3ee8fcdc5dad48e2c824a01",
+      "canonical_sha256": "da43a94bdd98903706eee5defa04907cbe65b0b8683b0282dcf9b6245772ad13"
+    },
+    "2": {
+      "n": 60,
+      "sha256": "9f0993f9875898a302367619b5c4a2e1c76fbd77fff4eeb99e66483e4eaa48b3",
+      "canonical_sha256": "ccf2e41857c30a66736bc0025a430af8f6509cc38d243c55a6745f0705d028cc"
+    }
+  },
+  "records": [
+    {
+      "file": "results/level1/claude-haiku-4.5-cli.jsonl",
+      "sha256": "fa9beaad4e56e23b6e35b215bfa8e8308aa0b2446bd6807fd433af02c4bf53dc",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-haiku-4-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 62,
+      "output_tokens_above_recorded_cap": 62,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38200.179,
+      "correct": 106,
+      "accuracy": 0.53,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-opus-4.6-cli.jsonl",
+      "sha256": "4e07b3f12e41f8d125f874756c64da7583a5811ec28e14374431615f8c1a5c73",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-4-6": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38195.044,
+      "correct": 175,
+      "accuracy": 0.875,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-opus-4.8-cli.jsonl",
+      "sha256": "7cbf645883e96b0619762a62af646dc27c0bfd4604dbbefad8b204cef4f3aa5c",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-4-8": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 37,
+      "output_tokens_above_recorded_cap": 37,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38193.525,
+      "correct": 139,
+      "accuracy": 0.695,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-opus-5-cli.jsonl",
+      "sha256": "4eeeb58745b541113a809ff94c6fbd05055e04e36c378315cb7502ff03a8a23a",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 14,
+      "output_tokens_above_recorded_cap": 14,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38202.561,
+      "correct": 173,
+      "accuracy": 0.865,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-opus-5.5-cli.jsonl",
+      "sha256": "426506f4cbb69d996eed22f9867ebac7d4d850f3782c6fc3c22293407e225a7e",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-5-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 37,
+      "output_tokens_above_recorded_cap": 37,
+      "positive_thinking_rows": 83,
+      "max_thinking_tokens": 533,
+      "max_latency_s": 38195.831,
+      "correct": 181,
+      "accuracy": 0.905,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-sonnet-4.5-cli.jsonl",
+      "sha256": "7b2ea95eb8be449f7c92e865ac2e5824b7323729ac090543f0c68b7e07ce2e6d",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 36,
+      "output_tokens_above_recorded_cap": 36,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38194.257,
+      "correct": 150,
+      "accuracy": 0.75,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-sonnet-4.6-cli.jsonl",
+      "sha256": "2ec03c405fa53eaba8ced7b7fd92ad834c2114da78893b4a9ef7a5c25add149f",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-6": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 5.786,
+      "correct": 122,
+      "accuracy": 0.61,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-sonnet-5-cli.jsonl",
+      "sha256": "3cdd651dcfd92c3459072119902d3d23214a049cdd6552d6719af87ea866e82b",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38194.034,
+      "correct": 130,
+      "accuracy": 0.65,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level1/claude-sonnet-5.5-cli.jsonl",
+      "sha256": "e8f7a8050fb37c26b4f7cf56ab0a876506060092dcba65b8e3ec3f5bcdfa2d4b",
+      "n": 200,
+      "unique_ids": 200,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-5-5": 200
+      },
+      "prompt_variants": {
+        "default": 200
+      },
+      "over_budget_flagged": 54,
+      "output_tokens_above_recorded_cap": 54,
+      "positive_thinking_rows": 60,
+      "max_thinking_tokens": 693,
+      "max_latency_s": 38190.24,
+      "correct": 184,
+      "accuracy": 0.92,
+      "label_counts": {
+        "normal": 40,
+        "congestion": 40,
+        "coverage": 40,
+        "interference": 40,
+        "slice_imbalance": 40
+      },
+      "saved_score_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-haiku-4.5-cli.jsonl",
+      "sha256": "25e33a1c2aaf6c045b494b53b691025839f2347c83bd26546829061bc54a6386",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-haiku-4-5": 60
+      },
+      "prompt_variants": {
+        "default": 58,
+        "strict-json": 2
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38203.589,
+      "valid": 25,
+      "scored": 60,
+      "success": 5,
+      "success_rate": 0.08333333333333333,
+      "sim_errors": 0,
+      "harm_rows": 1,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-opus-4.6-cli.jsonl",
+      "sha256": "7f0ac7efd26f25e2586b82286fe517807f24613942c8a72314f990184f861866",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-4-6": 60
+      },
+      "prompt_variants": {
+        "default": 20,
+        "strict-json": 40
+      },
+      "over_budget_flagged": 2,
+      "output_tokens_above_recorded_cap": 2,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38216.648,
+      "valid": 59,
+      "scored": 60,
+      "success": 25,
+      "success_rate": 0.4166666666666667,
+      "sim_errors": 0,
+      "harm_rows": 9,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-opus-4.8-cli.jsonl",
+      "sha256": "3ce6c9dd084dfed1c2abba0982009993fe9cdcee8920bf2c87eba9b516642dc1",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-4-8": 60
+      },
+      "prompt_variants": {
+        "default": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38194.791,
+      "valid": 60,
+      "scored": 60,
+      "success": 18,
+      "success_rate": 0.3,
+      "sim_errors": 0,
+      "harm_rows": 3,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-opus-5-cli.jsonl",
+      "sha256": "c4c25758ce780bf29b740ebd7354a0d700c44f18b47d06dd43b7121a2f7c8bd5",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-5": 60
+      },
+      "prompt_variants": {
+        "default": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38195.663,
+      "valid": 59,
+      "scored": 60,
+      "success": 26,
+      "success_rate": 0.43333333333333335,
+      "sim_errors": 0,
+      "harm_rows": 5,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-opus-5.5-cli.jsonl",
+      "sha256": "e0ee358295f4555e85c994636216818ff467d5af7732c4905c14d03da3561155",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-5-5": 60
+      },
+      "prompt_variants": {
+        "default": 48,
+        "strict-json": 12
+      },
+      "over_budget_flagged": 12,
+      "output_tokens_above_recorded_cap": 12,
+      "positive_thinking_rows": 60,
+      "max_thinking_tokens": 4317,
+      "max_latency_s": 38194.119,
+      "valid": 60,
+      "scored": 60,
+      "success": 32,
+      "success_rate": 0.5333333333333333,
+      "sim_errors": 0,
+      "harm_rows": 2,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-sonnet-4.5-cli.jsonl",
+      "sha256": "14b0a0d163abffa7c8b64c2e86a6195f2d5184025e234fdfd0eb578cb0997c64",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-5": 60
+      },
+      "prompt_variants": {
+        "default": 45,
+        "strict-json": 15
+      },
+      "over_budget_flagged": 1,
+      "output_tokens_above_recorded_cap": 1,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38204.12,
+      "valid": 52,
+      "scored": 60,
+      "success": 12,
+      "success_rate": 0.2,
+      "sim_errors": 0,
+      "harm_rows": 5,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-sonnet-4.6-cli.jsonl",
+      "sha256": "3c8fc112a1817dfb9d9781fdeb0afca87647a51dddae8abc0ce40c6845bf1bb8",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-6": 60
+      },
+      "prompt_variants": {
+        "default": 27,
+        "strict-json": 33
+      },
+      "over_budget_flagged": 19,
+      "output_tokens_above_recorded_cap": 19,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38204.683,
+      "valid": 49,
+      "scored": 60,
+      "success": 17,
+      "success_rate": 0.2833333333333333,
+      "sim_errors": 0,
+      "harm_rows": 2,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-sonnet-5-cli.jsonl",
+      "sha256": "9972b3fc8a1f3c0c62fdfd946a84f17edaccb33adc0fb86750d4827c838cf281",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-5": 60
+      },
+      "prompt_variants": {
+        "default": 60
+      },
+      "over_budget_flagged": 1,
+      "output_tokens_above_recorded_cap": 1,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 38202.194,
+      "valid": 47,
+      "scored": 60,
+      "success": 15,
+      "success_rate": 0.25,
+      "sim_errors": 0,
+      "harm_rows": 1,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2/claude-sonnet-5.5-cli.jsonl",
+      "sha256": "776edd13504d805fcd1bb79b565ac2ba0afa18258a35df8c63414166477873b3",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-5-5": 60
+      },
+      "prompt_variants": {
+        "default": 50,
+        "strict-json": 10
+      },
+      "over_budget_flagged": 9,
+      "output_tokens_above_recorded_cap": 9,
+      "positive_thinking_rows": 60,
+      "max_thinking_tokens": 1786,
+      "max_latency_s": 38201.827,
+      "valid": 58,
+      "scored": 60,
+      "success": 28,
+      "success_rate": 0.4666666666666667,
+      "sim_errors": 0,
+      "harm_rows": 8,
+      "success_logic_mismatches": 0
+    },
+    {
+      "file": "results/level2_strict/claude-haiku-4.5-cli.jsonl",
+      "sha256": "9eb87255d7c2d6f15eca6b27dbc5eb708ced08973232ddfdb26c25541e0c963a",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-haiku-4-5": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 3.995,
+      "valid": 30,
+      "scored": 2,
+      "success": 0,
+      "success_rate": 0.0,
+      "sim_errors": 0,
+      "harm_rows": 0,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 2,
+      "new_strict_rows": 58
+    },
+    {
+      "file": "results/level2_strict/claude-opus-4.6-cli.jsonl",
+      "sha256": "9b5bdee9707c3cfa99a3a3405f4b49b5f7d270fc6d98524f3d98f9dac6caf9a0",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-4-6": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 32.057,
+      "valid": 60,
+      "scored": 40,
+      "success": 15,
+      "success_rate": 0.375,
+      "sim_errors": 0,
+      "harm_rows": 9,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 40,
+      "new_strict_rows": 20
+    },
+    {
+      "file": "results/level2_strict/claude-opus-5.5-cli.jsonl",
+      "sha256": "97ef704cae4cdf71a6800161e7a15a5c38d47b0798eafc4c3645974b3953eb83",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-opus-5-5": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 7,
+      "output_tokens_above_recorded_cap": 7,
+      "positive_thinking_rows": 59,
+      "max_thinking_tokens": 1624,
+      "max_latency_s": 19.146,
+      "valid": 59,
+      "scored": 12,
+      "success": 2,
+      "success_rate": 0.16666666666666666,
+      "sim_errors": 0,
+      "harm_rows": 0,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 12,
+      "new_strict_rows": 48
+    },
+    {
+      "file": "results/level2_strict/claude-sonnet-4.5-cli.jsonl",
+      "sha256": "1efeea84db0691f7f82aeaadf403e9f3a214a4c2aa26553f386295a992a8a875",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-5": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 4.347,
+      "valid": 45,
+      "scored": 15,
+      "success": 1,
+      "success_rate": 0.06666666666666667,
+      "sim_errors": 0,
+      "harm_rows": 1,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 15,
+      "new_strict_rows": 45
+    },
+    {
+      "file": "results/level2_strict/claude-sonnet-4.6-cli.jsonl",
+      "sha256": "f974f5e00cb8cb52de5453217e371b3cc5f14a691ffaedd350ecdebd5560c2cd",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-4-6": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 0,
+      "output_tokens_above_recorded_cap": 0,
+      "positive_thinking_rows": 0,
+      "max_thinking_tokens": 0,
+      "max_latency_s": 43.911,
+      "valid": 47,
+      "scored": 33,
+      "success": 6,
+      "success_rate": 0.18181818181818182,
+      "sim_errors": 0,
+      "harm_rows": 1,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 33,
+      "new_strict_rows": 27
+    },
+    {
+      "file": "results/level2_strict/claude-sonnet-5.5-cli.jsonl",
+      "sha256": "55a16dcf3464f5ab931835209b87ef95eb910905344aa5204e7310f17cc5c897",
+      "n": 60,
+      "unique_ids": 60,
+      "coverage_matches_dataset": true,
+      "errors": 0,
+      "api_models": {
+        "claude-sonnet-5-5": 60
+      },
+      "prompt_variants": {
+        "strict-json": 60
+      },
+      "over_budget_flagged": 3,
+      "output_tokens_above_recorded_cap": 3,
+      "positive_thinking_rows": 57,
+      "max_thinking_tokens": 1182,
+      "max_latency_s": 12.794,
+      "valid": 59,
+      "scored": 10,
+      "success": 0,
+      "success_rate": 0.0,
+      "sim_errors": 0,
+      "harm_rows": 0,
+      "success_logic_mismatches": 0,
+      "reused_original_strict_rows": 10,
+      "new_strict_rows": 50
+    }
+  ],
+  "phase1_raw_result_paths_on_remote": [],
+  "new_provider_code_present": {
+    "chatgpt": false,
+    "gemini": false
+  },
+  "review_limits": "Read-only stored-record/source inspection; no re-simulation, model invocation or protected local source replacement.",
+  "legacy_L2_cached_score_recomputation": {
+    "checked_scored_rows": 540,
+    "valid_rows_with_cache": 469,
+    "invalid_rows": 71,
+    "missing_cache": [],
+    "mismatches": [],
+    "unique_proposal_cache_files": 409,
+    "cache_source_version": "bce3f64f",
+    "cache_provenance_limit": "Legacy key binds params/scenario source hash, not simulator binary, build/runtime platform or ns-3/NR commits; independent cached-score consistency is not independent simulator reproduction."
+  },
+  "summary_table_recomputed_mismatches": [],
+  "branches_checked": {
+    "main": "03d7df5677bfde576b6b21b4f07aa5945b1a3aba",
+    "phase1-gpu-handoff": "32f4bc4968c27d2de6af0078df351de134dad9a7",
+    "awiskar-v1-knob-work": "47029e2ce175bfd21b26af5e7dc2345ab2c755fd",
+    "level2-v2": "9c081a51a985f23fa566dae37c464a6389344aa9",
+    "revised-l1-l2-results": "2001bcba70d95232f7c08665b7555c0cc030130c"
+  },
+  "open_or_closed_pull_requests_at_review": [],
+  "read_only_safety": "Fetched objects/FETCH_HEAD only; local branch and protected source unchanged; no merge/rebase/push/checkout.",
+  "legacy_L2_strata": [
+    {
+      "environment": "congestion",
+      "intent": "embb_delivery",
+      "n": 1
+    },
+    {
+      "environment": "congestion",
+      "intent": "urllc_delay",
+      "n": 14
+    },
+    {
+      "environment": "coverage",
+      "intent": "embb_delivery",
+      "n": 7
+    },
+    {
+      "environment": "coverage",
+      "intent": "sinr_coverage",
+      "n": 8
+    },
+    {
+      "environment": "interference",
+      "intent": "sinr_coverage",
+      "n": 13
+    },
+    {
+      "environment": "interference",
+      "intent": "urllc_delay",
+      "n": 2
+    },
+    {
+      "environment": "slice_imbalance",
+      "intent": "embb_delivery",
+      "n": 12
+    },
+    {
+      "environment": "slice_imbalance",
+      "intent": "urllc_delay",
+      "n": 3
+    }
+  ],
+  "no_new_primary_L1_client_or_model_registry_changes": true,
+  "mac_experiments_unchanged_by_review": true
+}
