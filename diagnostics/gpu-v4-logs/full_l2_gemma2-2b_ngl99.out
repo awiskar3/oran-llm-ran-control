@@ -1,0 +1,49 @@
+gemma2-2b: 0 complete; 240 remaining
+gemma2-2b: 25/240
+gemma2-2b: 50/240
+gemma2-2b: 75/240
+gemma2-2b: 100/240
+gemma2-2b: 125/240
+gemma2-2b: 150/240
+gemma2-2b: 175/240
+gemma2-2b: 200/240
+gemma2-2b: 225/240
+{
+  "created_utc": "2026-10-10T14:14:45.958191+00:00",
+  "handoff_sha256": "d318d4c6fd9c15aa2a611ea954dffb4c3a18950450c1ea61bc6b79e32851e1f9",
+  "model": "gemma2-2b",
+  "level": 2,
+  "n": 240,
+  "smoke": false,
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "result_sha256": "da0e399414d41c640792b3316b7dc09d7fa7a26a58e2123fb4fc276812045fb2",
+  "sidecar_sha256": "e4cabeb9e420ee494221db38013148c8152995a704cd828dbf54421063163e5a",
+  "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "hardware_profile_sha256": "707b143ed79752cce5a814b664c1d2f7e2063a084d606b865dbdb88e22d0ed62",
+  "log_verbosity": 4,
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.721 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 99,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261010T132845104281Z/llama-server-gemma2-2b.log",
+      "sha256": "5b0aae46b7363b5b728c77183d665baf51e7b9f8668844b0d120a7f71acd64a3",
+      "runtime": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261010T132845104281Z/runtime.json",
+      "runtime_sha256": "477dd3e1dd6c4be7616469ce4c46f26b232f351e491f34d3ba9d4e087e8594f8",
+      "evidence_rule": "cuda-positive-offload-v2",
+      "offloaded_layers": 27,
+      "cuda_model_buffer_mib": 1623.7
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}

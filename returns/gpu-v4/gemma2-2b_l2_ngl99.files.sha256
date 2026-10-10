@@ -1,0 +1,16 @@
+c8aac97a96eb6a106e91d36aca1c9a57b6fa48703fd44e0166110391335dc480  worker/gpu-v4/data/phase1/gpu_handoff_manifest.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/input.jsonl
+da0e399414d41c640792b3316b7dc09d7fa7a26a58e2123fb4fc276812045fb2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/gemma2-2b.jsonl
+707b143ed79752cce5a814b664c1d2f7e2063a084d606b865dbdb88e22d0ed62  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/gemma2-2b.jsonl.hardware.json
+e4cabeb9e420ee494221db38013148c8152995a704cd828dbf54421063163e5a  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/gemma2-2b.jsonl.meta.json
+13aa3864d7e2a322f4a945813a22d701451abad59558c3b1ede4275d2fbc6738  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/gemma2-2b.jsonl.receipt.json
+f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/input.jsonl
+5b0aae46b7363b5b728c77183d665baf51e7b9f8668844b0d120a7f71acd64a3  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261010T132845104281Z/llama-server-gemma2-2b.log
+477dd3e1dd6c4be7616469ce4c46f26b232f351e491f34d3ba9d4e087e8594f8  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261010T132845104281Z/runtime.json
+4613597f0dbc459b6823c23f66b7799e5ceb34bc374e1c7760a14912a2639dd2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/gemma2-2b.jsonl
+707b143ed79752cce5a814b664c1d2f7e2063a084d606b865dbdb88e22d0ed62  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/gemma2-2b.jsonl.hardware.json
+427ce021110d97a32a1ec7ca17ebd97ff58e893a0def0efe7795c555caf03a8e  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/gemma2-2b.jsonl.meta.json
+a0155e95f1cb79e4230ae4ea3b1bf0bda614c882d2fd88bf80478c34d4895f7f  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/gemma2-2b.jsonl.receipt.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/input.jsonl
+c3cfc9fddfede23b7b0ded285785ed39097e1b788ccf7c953c82c480dd8a47c3  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/server_logs/20261010T132805537752Z/llama-server-gemma2-2b.log
+f53be8dcb88840294a7c65b3ce93ea205931f78741375da024b32216a27ba0d4  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/server_logs/20261010T132805537752Z/runtime.json
