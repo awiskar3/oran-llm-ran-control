@@ -19,3 +19,5 @@ NGL 2 phi3.5-mini 16
 DONE v4 2 phi3.5-mini
 NGL 2 phi3.5-mini-oransight 16
 BLOCKED 2 phi3.5-mini-oransight full ngl16
+NGL 2 llama3.1-8b 18
+DONE v4 2 llama3.1-8b
