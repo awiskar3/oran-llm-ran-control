@@ -35,7 +35,7 @@ smoke_ok() {  # result file
 }
 
 gguf() {
-    "$PY" -c "import sys; sys.path[:0]=['$W/scripts','$W/src']; import phase1_evaluate as e; print(e.registry()['$1']['file'])"
+    (cd "$W" && "$PY" -c "import sys; sys.path[:0]=['scripts','src']; import phase1_evaluate as e; print(e.registry()['$1']['file'])")
 }
 
 for job in $JOBS; do
