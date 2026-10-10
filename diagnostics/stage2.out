@@ -5,3 +5,5 @@
 === 2026-10-10T14:52:03+05:45 stage2 waiting for oran-gpu-queue to finish
 === 2026-10-11T00:44:44+05:45 stage2 stopped while waiting (drop tele-llama3-8b download; nothing deleted or downloaded)
 === 2026-10-11T00:44:44+05:45 stage2 waiting for oran-gpu-queue to finish
+=== 2026-10-11T01:50:00+05:45 stage2 stopped while waiting (add tele-llama3-8b download, Tele jobs go via run_tele_after.sh)
+=== 2026-10-11T01:50:57+05:45 stage2 waiting for oran-gpu-queue to finish

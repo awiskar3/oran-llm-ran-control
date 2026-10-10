@@ -9,7 +9,7 @@ W=$OUTER/worker/gpu-v4
 STATE=$D/gpu_queue_state.txt
 MODELS=$HOME/llm/models
 BRANCH=phase1-gpu-results-adhyadesh
-MISSING="llama3-8b"   # 2026-10-11: tele-llama3-8b dropped (blocked by TELE_TEMPLATE_BLOCKER.md; owner chose to save time)
+MISSING="llama3-8b tele-llama3-8b"   # 2026-10-11: tele-llama3-8b re-added by the laptop owner; its runs go via run_tele_after.sh (verbosity-3 exception), never the gpu-v4 queue
 log() { echo "=== $(date -Is) $*"; }
 
 log "stage2 waiting for oran-gpu-queue to finish"
@@ -77,11 +77,7 @@ has() { [[ " $ok_models " == *" $1 "* ]]; }
     echo "# Stage 2 (added $(date -Is) after local GGUFs were removed and missing ones downloaded)"
     if has llama3-8b; then
         echo "v4 1 llama3-8b 18 16 14 12 10 8"
-        has tele-llama3-8b && echo "v4 1 tele-llama3-8b @base:llama3-8b 16 14 12 10 8"
         echo "v4 2 llama3-8b 18 16 14 12 10 8"
-        has tele-llama3-8b && echo "v4 2 tele-llama3-8b @base:llama3-8b 16 14 12 10 8"
-    elif has tele-llama3-8b; then
-        echo "v4 1 tele-llama3-8b 18 16 14 12 10 8"; echo "v4 2 tele-llama3-8b 18 16 14 12 10 8"
     fi
     has qwen3-8b && echo "v4 2 qwen3-8b 18 16 14 12 10 8"
     has gemma3-4b && echo "v4 2 gemma3-4b 99 28 24 20 16 12"

@@ -26,5 +26,4 @@ single user message, so the template renders exactly the same text as on the Mac
 (`worker/gpu-v4-tele-verb3/...`, bundles under `returns/gpu-v4-tele-verb3/`) and are never mixed with standard gpu-v4
 files. **Importer note:** these receipts state log_verbosity 3 and must be accepted (or rejected) as this exception.
 
-**Scope.** L2 llama3.2-1b-tele and gemma2-2b-tele (both GGUFs are local). tele-llama3-8b is not downloaded
-(owner chose to save time); the same wrapper would work for it.
+**Scope.** L2 llama3.2-1b-tele and gemma2-2b-tele, plus L1 and L2 tele-llama3-8b (downloaded by stage 2 at the laptop owner's request on 2026-10-11; NGL matched to its base llama3-8b where the smoke allows).
