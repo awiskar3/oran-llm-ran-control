@@ -1,0 +1,40 @@
+qwen2.5-7b: 0 complete; 2 remaining
+{
+  "created_utc": "2026-10-10T09:11:53.793164+00:00",
+  "handoff_sha256": "d318d4c6fd9c15aa2a611ea954dffb4c3a18950450c1ea61bc6b79e32851e1f9",
+  "model": "qwen2.5-7b",
+  "level": 2,
+  "n": 2,
+  "smoke": true,
+  "dataset_sha256": "6f47822621b8bbba437ad0178d351df97db6b1d98251bd2f2edc31b17a1e7030",
+  "result_sha256": "8970d4893a3bf1323bb201aa657d096a2ad89234f141520e60cd6b42765d3087",
+  "sidecar_sha256": "01890a92011f3173719d54df0a02fea0506c66255412be8f63170840601e229a",
+  "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "hardware_profile_sha256": "04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2",
+  "log_verbosity": 4,
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.529 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 18,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T090854159425Z/llama-server-qwen2.5-7b.log",
+      "sha256": "9917b0ae458758de7a5ce8f2c0051717970976a7c512575d4968ef700360f4ed",
+      "runtime": "results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T090854159425Z/runtime.json",
+      "runtime_sha256": "1c5e9c46534c8def954818075d301957ca18420446954da08dbcf1045dede38c",
+      "evidence_rule": "cuda-positive-offload-v2",
+      "offloaded_layers": 18,
+      "cuda_model_buffer_mib": 2706.7
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}

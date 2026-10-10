@@ -1,0 +1,16 @@
+c8aac97a96eb6a106e91d36aca1c9a57b6fa48703fd44e0166110391335dc480  worker/gpu-v4/data/phase1/gpu_handoff_manifest.json
+f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/input.jsonl
+ca10e3891c5cd779284a5010ac8d6c4cc2a1bfed6a2e1538ae4b2309529543ed  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b.jsonl.hardware.json
+c7f8e78c27c371700d1e3dad8a3c55e21ad6a96c3fb14da88f469f92f5265df8  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b.jsonl.meta.json
+388ca8502b5c3286d8038cdb08255c86025fb7fa716699e236e225b3905aff80  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b.jsonl.receipt.json
+e4abe2e9cfb7ff8e2fc67d2d12b596f4eb36abed5550fa5d5c0727836b761ed0  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261010T091245734761Z/llama-server-qwen2.5-7b.log
+3aa0b39d53e0e37a5feb58738feb437a0ea374b534292d1508b2076001b4eb4a  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261010T091245734761Z/runtime.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/input.jsonl
+8970d4893a3bf1323bb201aa657d096a2ad89234f141520e60cd6b42765d3087  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b.jsonl.hardware.json
+01890a92011f3173719d54df0a02fea0506c66255412be8f63170840601e229a  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b.jsonl.meta.json
+61f94294b0894f680449d7d4b505f34b8845eb21c5712faf10bee36496498e89  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b.jsonl.receipt.json
+9917b0ae458758de7a5ce8f2c0051717970976a7c512575d4968ef700360f4ed  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T090854159425Z/llama-server-qwen2.5-7b.log
+1c5e9c46534c8def954818075d301957ca18420446954da08dbcf1045dede38c  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T090854159425Z/runtime.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/input.jsonl

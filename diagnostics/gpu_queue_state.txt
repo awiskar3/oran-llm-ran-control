@@ -1,2 +1,4 @@
 NGL 2 llama3.2-1b 99
 DONE v4 2 llama3.2-1b
+NGL 2 qwen2.5-7b 18
+DONE v4 2 qwen2.5-7b
