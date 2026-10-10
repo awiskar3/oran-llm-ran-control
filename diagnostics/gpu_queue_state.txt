@@ -16,3 +16,4 @@ SMOKEFAIL 2 gemma2-2b-tele 16
 SMOKEFAIL 2 gemma2-2b-tele 12
 BLOCKED 2 gemma2-2b-tele smoke
 NGL 2 phi3.5-mini 16
+DONE v4 2 phi3.5-mini
