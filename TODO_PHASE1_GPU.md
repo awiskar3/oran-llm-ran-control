@@ -1,9 +1,24 @@
 # Phase 1 collaborator GPU handoff
 
+## Full project sync checkpoint — 2026-10-10
+
+The full code, validated datasets, completed Mac results and partial-run snapshots
+are now available on **`phase1-benchmark`**. See
+`reports/phase1/github_sync_checkpoint_20261010.md` before syncing.
+This does not replace the immutable GPU worker archives or require restarting runs.
+
+**Latest evidence supersedes older status below:** a gpu-v1 Gemma3-12B run has
+started on a GTX 1650 4 GB laptop with 16 layers offloaded. The received 17-row
+partial transfer is preserved and reviewed; no completed GPU primary run is claimed.
+Continue that exact run and preserve its CUDA-evidence workaround/logs. Do not
+start its duplicate from gpu-v3. New unstarted assignments use gpu-v3.
+Qwen base CPU is now complete (600/600); Qwen domain CPU remains active on the Mac.
+
 ## Latest assignment: gpu-v3 replaces the unstarted gpu-v1/gpu-v2 queues
 
-Updated 2026-10-09 on the owner's instruction: collaborator has **not started**
-the previous queue. Use only the new **gpu-v3 READY** snapshot for new work.
+At the 2026-10-09 reassignment the queue was believed unstarted. The later
+partial-transfer review above supersedes that assumption. Use **gpu-v3 READY**
+for new work, while preserving the already running gpu-v1 Gemma job.
 The older releases remain byte-for-byte preserved for provenance; do not start
 or combine their result folders. If any earlier run actually exists, report it
 before starting its duplicate; the Mac will validate it rather than discard it.
@@ -94,7 +109,7 @@ model order. Maintain complete 600/240 runs and return each completed model.
 
 ## Exact Mac queue
 
-1. Finish Qwen base CPU control, then Qwen domain CPU 600. Preserve current run.
+1. Qwen base CPU control is complete. Finish Qwen domain CPU 600; preserve current run.
 2. Finish L1 paraphrase controls on the frozen 60-case subset (360 answers).
 3. Import collaborator outputs incrementally; validate receipt/artifact/dataset/
    source/protocol/hardware identities and preserve original CUDA fields/bytes.
