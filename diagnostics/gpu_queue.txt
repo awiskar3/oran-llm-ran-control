@@ -1,0 +1,20 @@
+# Sequential GPU queue (see run_gpu_queue.sh). Edit freely; finished/blocked jobs are skipped via gpu_queue_state.txt.
+# Priority order from the 2026-10-10 assignment: L2 llama3.2-1b, then the Qwen2.5-7B pair, then the gpu-v1 Gemma resume.
+v4 2 llama3.2-1b 99
+v4 2 qwen2.5-7b 18 16 14 12 10 8
+v4 2 qwen2.5-7b-oransight @base:qwen2.5-7b 16 14 12 10 8
+v1-gemma
+v4 1 phi4-14b 12 10 8
+v4 2 llama3.2-1b-tele 99
+v4 2 gemma2-2b 99 20 16 12
+v4 2 gemma2-2b-oransight @base:gemma2-2b 20 16 12
+v4 2 gemma2-2b-tele @base:gemma2-2b 20 16 12
+v4 2 phi3.5-mini 16 14 12 10 8
+v4 2 phi3.5-mini-oransight @base:phi3.5-mini 14 12 10 8
+v4 2 qwen3-4b 99 28 24 20 16 12
+v4 2 qwen3-4b-thinking @base:qwen3-4b 24 20 16 12
+v4 2 llama3.1-8b 18 16 14 12 10 8
+v4 2 llama3.1-8b-oransight @base:llama3.1-8b 16 14 12 10 8
+v4 2 gemma3-12b 16 14 12 10
+v4 2 phi4-14b 12 10 8
+# Need GGUF downloads first (not local; ~17 GB, disk has 19 GB free): qwen3-8b, gemma3-4b, tele-llama3-8b, llama3-8b
