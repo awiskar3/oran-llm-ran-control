@@ -4,3 +4,34 @@
 /home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/llama3.2-1b_l2_ngl99.tar.gz 240 complete
 diagnostics/run_gpu_queue.sh: line 27: $5: unbound variable
 diagnostics/run_gpu_queue.sh failed with exit status 1.
+=== 2026-10-10T14:52:03+05:45 queue start
+=== 2026-10-10T14:52:03+05:45 qwen2.5-7b L2 ngl18 smoke
+=== 2026-10-10T14:57:31+05:45 qwen2.5-7b L2 ngl18 full
+=== 2026-10-10T17:00:13+05:45 qwen2.5-7b L2 ngl18 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/qwen2.5-7b_l2_ngl18.tar.gz 240 complete
+=== 2026-10-10T17:00:22+05:45 qwen2.5-7b-oransight L2 ngl18 smoke
+=== 2026-10-10T17:06:00+05:45 qwen2.5-7b-oransight L2 ngl18 full
+=== 2026-10-10T19:11:54+05:45 qwen2.5-7b-oransight L2 ngl18 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/qwen2.5-7b-oransight_l2_ngl18.tar.gz 240 complete
+=== 2026-10-10T19:12:04+05:45 llama3.2-1b-tele L2 ngl99 smoke
+=== 2026-10-10T19:12:29+05:45 llama3.2-1b-tele L2 ngl99 smoke FAILED (kept: /home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke, /home/adhyadesh/Documents/oran-gpu-results/diagnostics/gpu-v4-logs/smoke_l2_llama3.2-1b-tele_ngl99.out)
+=== 2026-10-10T19:12:29+05:45 llama3.2-1b-tele L2 BLOCKED: no candidate NGL passed the smoke
+=== 2026-10-10T19:12:29+05:45 gemma2-2b L2 ngl99 smoke
+=== 2026-10-10T19:13:37+05:45 gemma2-2b L2 ngl99 full
+=== 2026-10-10T19:59:46+05:45 gemma2-2b L2 ngl99 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/gemma2-2b_l2_ngl99.tar.gz 240 complete
+=== 2026-10-10T19:59:56+05:45 gemma2-2b-oransight L2 ngl99 smoke
+=== 2026-10-10T20:01:31+05:45 gemma2-2b-oransight L2 ngl99 full
+=== 2026-10-10T20:44:09+05:45 gemma2-2b-oransight L2 ngl99 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/gemma2-2b-oransight_l2_ngl99.tar.gz 240 complete
+=== 2026-10-10T20:44:19+05:45 gemma2-2b-tele L2 ngl99 smoke
+=== 2026-10-10T20:45:20+05:45 gemma2-2b-tele L2 ngl99 smoke FAILED (kept: /home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke, /home/adhyadesh/Documents/oran-gpu-results/diagnostics/gpu-v4-logs/smoke_l2_gemma2-2b-tele_ngl99.out)
+=== 2026-10-10T20:45:20+05:45 gemma2-2b-tele L2 ngl20 smoke
+=== 2026-10-10T20:45:31+05:45 gemma2-2b-tele L2 ngl20 smoke FAILED (kept: /home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl20/l2/smoke, /home/adhyadesh/Documents/oran-gpu-results/diagnostics/gpu-v4-logs/smoke_l2_gemma2-2b-tele_ngl20.out)
+=== 2026-10-10T20:45:31+05:45 gemma2-2b-tele L2 ngl16 smoke
+=== 2026-10-10T20:45:36+05:45 gemma2-2b-tele L2 ngl16 smoke FAILED (kept: /home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl16/l2/smoke, /home/adhyadesh/Documents/oran-gpu-results/diagnostics/gpu-v4-logs/smoke_l2_gemma2-2b-tele_ngl16.out)
+=== 2026-10-10T20:45:36+05:45 gemma2-2b-tele L2 ngl12 smoke
+=== 2026-10-10T20:45:41+05:45 gemma2-2b-tele L2 ngl12 smoke FAILED (kept: /home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl12/l2/smoke, /home/adhyadesh/Documents/oran-gpu-results/diagnostics/gpu-v4-logs/smoke_l2_gemma2-2b-tele_ngl12.out)
+=== 2026-10-10T20:45:41+05:45 gemma2-2b-tele L2 BLOCKED: no candidate NGL passed the smoke
+=== 2026-10-10T20:45:41+05:45 phi3.5-mini L2 ngl16 smoke
+=== 2026-10-10T20:49:52+05:45 phi3.5-mini L2 ngl16 full
