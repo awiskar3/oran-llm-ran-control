@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_template_probe.py", line 40, in <module>
+    main()
+    ~~~~^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_template_probe.py", line 28, in main
+    raise ValueError('Actual rendering does not match the documented BOS + instruction + newline contract')
+ValueError: Actual rendering does not match the documented BOS + instruction + newline contract

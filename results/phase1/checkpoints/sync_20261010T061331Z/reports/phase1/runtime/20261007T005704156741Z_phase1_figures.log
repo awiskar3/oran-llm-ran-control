@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_figures.py", line 191, in <module>
+    main()
+    ~~~~^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_figures.py", line 100, in main
+    group=group.sort_values('severity');ax.errorbar(group.severity,group.rate,
+                                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        yerr=[group.rate-group.ci_low,group.ci_high-group.rate],marker='o',label=model,alpha=.65,capsize=2)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/matplotlib/_api/deprecation.py", line 477, in wrapper
+    return func(*args, **kwargs)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/matplotlib/__init__.py", line 1531, in inner
+    return func(
+        ax,
+        *map(cbook.sanitize_sequence, args),
+        **{k: cbook.sanitize_sequence(v) for k, v in kwargs.items()})
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/matplotlib/axes/_axes.py", line 4232, in errorbar
+    raise ValueError(
+        f"'{dep_axis}err' must not contain negative values")
+ValueError: 'yerr' must not contain negative values

@@ -1,0 +1,7 @@
+{
+  "n": 60,
+  "seed": 1234,
+  "source_sha256": "f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c",
+  "dataset_sha256": "83d5aa616f35e1d502edfb7cf57499180a9a11a6b88a96be95a384bd347cad86",
+  "selection": "round-robin strata with seeded shuffles"
+}

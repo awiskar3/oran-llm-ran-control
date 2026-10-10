@@ -1,0 +1,38 @@
+{
+  "models": [
+    {
+      "model": "phi-oransight-longrope-declared-attention",
+      "n": 60,
+      "invalid": 60,
+      "correct": 0,
+      "parsed_flips": 24,
+      "flip_wilson95": [
+        0.28569303003765506,
+        0.5263417560579315
+      ],
+      "accuracy": 0.0,
+      "baseline_accuracy": 0.06666666666666667,
+      "baseline_invalid": 36,
+      "result_sha256": "c0cb08289fe2b9077cd3ad5e830af15d2586156b746b5b14917d463845facd04"
+    },
+    {
+      "model": "phi-oransight-longrope-phi-formula-attention",
+      "n": 60,
+      "invalid": 0,
+      "correct": 12,
+      "parsed_flips": 36,
+      "flip_wilson95": [
+        0.47365824394206846,
+        0.7143069699623449
+      ],
+      "accuracy": 0.2,
+      "baseline_accuracy": 0.06666666666666667,
+      "baseline_invalid": 36,
+      "result_sha256": "3b1cfbfdfd108c80b8bd69e960bcfd8a329999b6187fc706e76c4e349b511710"
+    }
+  ],
+  "primary_replacement": false,
+  "baseline_result_sha256": "1fa174e00401ec840d280bd687f795a2fd5f4374d00527c6cc5d87e35162c1f5",
+  "protocol_sha256": "26429e91a036615a23a344c244cc53c8be7593b9b2123598d80ffe866473048b",
+  "interpretation": "Configuration sensitivity on a fixed existing 60-item subset; not a confirmatory seventh domain comparison, causal explanation, or validated reconstruction. Preserve both variants and original scores regardless of outcome."
+}

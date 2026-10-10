@@ -1,0 +1,71 @@
+=== 2026-10-08T23:46:35+05:45 chain start
+fatal: Unable to create '/home/adhyadesh/phase1-llama-cpp/.git/shallow.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+unshallow failed; pinning abbrev to 9
+version: 0.5.0-dev (build 1, commit 7fe450e19)
+built with GNU 13.3.0 for Linux x86_64
+phi4-14b ngl=12: OK http 200, 101s, vram 3382 MiB, usage {'completion_tokens': 124, 'prompt_tokens': 2780, 'total_tokens': 2904, 'prompt_tokens_details': {'cached_tokens': 0}}
+CHOSEN phi4-14b 12
+=== 2026-10-08T23:50:26+05:45 gemma3-12b ngl=16 smoke
+gemma3-12b: 0 complete; 2 remaining
+Traceback (most recent call last):
+  File "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v1/scripts/phase1_gpu_worker.py", line 206, in <module>
+    main()
+    ~~~~^^
+  File "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v1/scripts/phase1_gpu_worker.py", line 202, in main
+    run(args, spec)
+    ~~~^^^^^^^^^^^^
+  File "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v1/scripts/phase1_gpu_worker.py", line 168, in run
+    evidence = cuda_evidence(out, args.model, args.ngl)
+  File "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v1/scripts/phase1_gpu_worker.py", line 114, in cuda_evidence
+    raise ValueError('This model has no positive CUDA offload evidence')
+ValueError: This model has no positive CUDA offload evidence
+/home/adhyadesh/Documents/oran-gpu-results/diagnostics/overnight_chain.sh failed with exit status 1.
+=== 2026-10-09T07:44:56+05:45 gemma3-12b ngl=16 smoke
+gemma3-12b: 2 complete; 0 remaining
+{
+  "created_utc": "2026-10-09T02:00:06.363330+00:00",
+  "handoff_sha256": "6a344627445b72d0fef12e4a573b1f6c4bc5afa88ad4e12a8b91863e573599d0",
+  "model": "gemma3-12b",
+  "level": 1,
+  "n": 2,
+  "smoke": true,
+  "dataset_sha256": "418bb55cbde3b0fc98e63192193ec02a9f8766871fe656da4aa5667a4af8e390",
+  "result_sha256": "fa32a9668bac35d145094e595a7e9d1f5450c51d82bff25a8aeaf482716f5224",
+  "sidecar_sha256": "af8eee43c24343c2a5a576a98f69412b588654f5b0c59713ebab0cb352fa38d2",
+  "worker_source_sha256": "9c4453921b27eec6ff52b5a853f5e72f750e47ed85751f4d5d334c3ebc91fc95",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.519 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 16,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/server_logs/20261008T180829445807Z/llama-server-gemma3-12b.log",
+      "sha256": "1db1999706950cf96cdd0559e6c3320d47ab9e18845e805cf2284ceb980a9104",
+      "runtime": "results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/server_logs/20261008T180829445807Z/runtime.json",
+      "runtime_sha256": "4bc5b8a373df6b5f6ecaa03122f079d2aabba7c330574371f572020f9618027e",
+      "offloaded_layers": 16,
+      "cuda0_model_buffer_mib": 2739.88,
+      "evidence_rule": "cudafix-v1"
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}
+smoke reply: 'coverage'
+smoke reply: 'slice_imbalance'
+=== 2026-10-09T07:45:06+05:45 gemma3-12b ngl=16 full
+gemma3-12b: 0 complete; 600 remaining
