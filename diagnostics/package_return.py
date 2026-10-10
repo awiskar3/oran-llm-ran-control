@@ -7,7 +7,7 @@ attempt of this model at this level (all NGLs, failed ones included) and, for gp
 and launch scripts. Writes returns/<RELEASE>/<model>_l<LEVEL>_ngl<NGL>.tar.gz(+.sha256, .files.sha256).
 Never edits result files.
 """
-import hashlib, io, json, sys, tarfile, datetime
+import hashlib, json, sys, tarfile, datetime
 from pathlib import Path
 
 OUTER = Path(__file__).resolve().parents[1]
@@ -36,6 +36,8 @@ def main():
     partial = '--partial' in sys.argv
     root = OUTER / 'worker' / release
     base = root / 'results/phase1/gpu_worker' / release
+    if not base.exists():  # e.g. worker/gpu-v4-tele-verb3 writes under the frozen version name gpu-v4
+        base = root / 'results/phase1/gpu_worker' / 'gpu-v4'
     run_dir = base / f'ngl{ngl}' / f'l{level}'
     files = [root / 'data/phase1/gpu_handoff_manifest.json'] + model_files(run_dir, model)
     for smoke in sorted(base.glob(f'ngl*/l{level}/smoke')):
@@ -47,6 +49,10 @@ def main():
                  ('worker_cudafix.py', 'run_l1_overnight.sh', 'overnight_chain.sh', 'BLOCKER_cuda_evidence.md',
                   'resume_gpu_v1_gemma.md')]
         extra = [p for p in extra if p.exists()]
+    if release == 'gpu-v4-tele-verb3':
+        extra = [OUTER / 'diagnostics' / n for n in
+                 ('worker_televerb3.py', 'run_tele_after.sh', 'TELE_TEMPLATE_BLOCKER.md', 'TELE_VERBOSITY_EXCEPTION.md')]
+        extra = [p for p in extra if p.exists()] + sorted((OUTER / 'diagnostics/tele_template_diag').glob('*.log'))
     rows = sum(1 for _ in open(run_dir / f'{model}.jsonl')) if (run_dir / f'{model}.jsonl').exists() else 0
     out = OUTER / 'returns' / release
     out.mkdir(parents=True, exist_ok=True)

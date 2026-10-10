@@ -1,0 +1,30 @@
+# Tele models: log-verbosity exception (2026-10-11)
+
+**Decision.** The laptop owner decided to run the Tele L2 configurations with llama-server log verbosity 3 instead of
+the gpu-v4 worker's forced 4, rather than wait for a new worker release. This is a documented deviation from the
+frozen gpu-v4 serving setup, pending review by the repository owner. Nothing else changes.
+
+**Why.** At verbosity 4, llama.cpp 7fe450e19 probe-renders the chat template with multi-message conversations at
+startup; the frozen Tele template raises on anything but one user message, so llama-server exits before inference.
+At verbosity 3 (and at the default, as on the Mac runs) it starts normally. Evidence: `TELE_TEMPLATE_BLOCKER.md`,
+`tele_template_diag/`.
+
+**What is identical to every other gpu-v4 run.** Frozen snapshot bytes (fresh extraction of the verified gpu-v4
+archive into `worker/gpu-v4-tele-verb3`, manifest check passes), dataset (240 L2 tasks), GGUF hashes, llama.cpp
+commit/binary, Tele template file, prompt text, context 8192, threads 6, seed 1234, temperature 0, L2 cap 1024,
+parser, and NGL matched to each base model's run (llama3.2-1b and gemma2-2b both ran at NGL 99). Real prompts are a
+single user message, so the template renders exactly the same text as on the Mac.
+
+**GPU use is still proven.** The unmodified gpu-v4 CUDA check runs on these server logs and requires positive
+`offloaded N/M layers` and a positive CUDA model buffer (both info-level, logged at verbosity 3). The receipt's
+`cuda_log_evidence` lists them.
+
+**How it is recorded.** `diagnostics/worker_televerb3.py` loads the unmodified worker and replaces only
+`configure_server_environment()` (sets verbosity 3) and `bind_hardware()` (records `log_verbosity: 3` and a
+`serving_exception` with rule `televerb3-v1`). After each run it sets the receipt's `log_verbosity` to 3, adds the same
+`serving_exception`, and writes `<model>.jsonl.televerb3_note.json`. Results are in their own namespace
+(`worker/gpu-v4-tele-verb3/...`, bundles under `returns/gpu-v4-tele-verb3/`) and are never mixed with standard gpu-v4
+files. **Importer note:** these receipts state log_verbosity 3 and must be accepted (or rejected) as this exception.
+
+**Scope.** L2 llama3.2-1b-tele and gemma2-2b-tele (both GGUFs are local). tele-llama3-8b is not downloaded
+(owner chose to save time); the same wrapper would work for it.
