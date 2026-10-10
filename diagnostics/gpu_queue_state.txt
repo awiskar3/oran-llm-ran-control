@@ -8,3 +8,5 @@ SMOKEFAIL 2 llama3.2-1b-tele 99
 BLOCKED 2 llama3.2-1b-tele smoke
 NGL 2 gemma2-2b 99
 DONE v4 2 gemma2-2b
+NGL 2 gemma2-2b-oransight 99
+DONE v4 2 gemma2-2b-oransight
