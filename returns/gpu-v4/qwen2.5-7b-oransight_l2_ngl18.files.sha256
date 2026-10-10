@@ -1,0 +1,16 @@
+c8aac97a96eb6a106e91d36aca1c9a57b6fa48703fd44e0166110391335dc480  worker/gpu-v4/data/phase1/gpu_handoff_manifest.json
+f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/input.jsonl
+82539f2e3d7b1de4d2156096f68643c7bdb8ae4334da79d467695d13a70d4a95  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b-oransight.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b-oransight.jsonl.hardware.json
+c57e81e701eac6051e3dda0de7a56bed02e8cfbc3fffbaf7ab791fc4da6514df  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b-oransight.jsonl.meta.json
+150a5216153527e3fc1ea9d314d91a7ee3d80b73788d6d2d6df266231bdde3b5  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/qwen2.5-7b-oransight.jsonl.receipt.json
+920b21f64d994fccdff8df839bb06af4e438f7cd943fa1985932e577dcaa02dc  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261010T112113022932Z/llama-server-qwen2.5-7b-oransight.log
+ea13dca1da7421cf75f27528d3429f18e6d0ac8b49d9b18f55e5a2349c8e8aa6  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261010T112113022932Z/runtime.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/input.jsonl
+7b5db71db813f91af368eb3b365a3caf5fdab3cc110e481323d9e67b68e82bae  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b-oransight.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b-oransight.jsonl.hardware.json
+c50952fe39c3177b41fc4456a051464fa3adf465ca3b9df2a2b2b2b6bc45668e  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b-oransight.jsonl.meta.json
+1279045d82b56297c4c179944495be70920240553d7aa1656b5b82863187718e  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/qwen2.5-7b-oransight.jsonl.receipt.json
+60f6feb6e81d3456b4a90f0c7b0e198bc9e73458a25af77dbb856ea0ac4e49e6  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T111835380312Z/llama-server-qwen2.5-7b-oransight.log
+35ba7fd8876526846e626ede7ef0a5306a157948c687d1ddf81b45c68eb0e650  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l2/smoke/server_logs/20261010T111835380312Z/runtime.json
+5f12be1a1150d4c3cc0ca9ac84640c7534b6c53f1f383b9b9675fa9767fe02cf  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/input.jsonl

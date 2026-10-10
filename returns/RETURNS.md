@@ -7,3 +7,4 @@ One line per bundle; proposals/answers only, never scored here.
 | 2026-10-10T08:38Z | gpu-v1 | L1 | gemma3-12b | 16 | 17 | PARTIAL (no receipt) | `returns/gpu-v1/gemma3-12b_l1_ngl16_PARTIAL.tar.gz` |
 | 2026-10-10T09:04Z | gpu-v4 | L2 | llama3.2-1b | 99 | 240 | complete | `returns/gpu-v4/llama3.2-1b_l2_ngl99.tar.gz` |
 | 2026-10-10T11:15Z | gpu-v4 | L2 | qwen2.5-7b | 18 | 240 | complete | `returns/gpu-v4/qwen2.5-7b_l2_ngl18.tar.gz` |
+| 2026-10-10T13:26Z | gpu-v4 | L2 | qwen2.5-7b-oransight | 18 | 240 | complete | `returns/gpu-v4/qwen2.5-7b-oransight_l2_ngl18.tar.gz` |
