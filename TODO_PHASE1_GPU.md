@@ -1,5 +1,15 @@
 # Phase 1 collaborator GPU handoff
 
+## CUDA recovery update — gpu-v4 for new jobs
+
+Read `reports/phase1/gpu_recovery_20261010.md` first. It contains the exact
+agent assignment, diagnosis, preflight/smoke commands and safe resume rules.
+**gpu-v4 supersedes gpu-v3 for new unstarted jobs.** Keep the existing gpu-v1
+Gemma job in its frozen directory with its reviewed wrapper and NGL 16.
+Do not rerun completed answers or move partial runs into a new release.
+GPT/API instructions are in `reports/phase1/gpt_evaluation_handoff.md`.
+
+
 ## Full project sync checkpoint — 2026-10-10
 
 The full code, validated datasets, completed Mac results and partial-run snapshots

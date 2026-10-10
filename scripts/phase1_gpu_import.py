@@ -3,11 +3,12 @@
 import argparse
 import json
 import os
-import re
 import shutil
 from pathlib import Path
-from phase1_gpu_worker import ROOT, load, verify
+from phase1_gpu_worker import ROOT, load, verify, cuda_log_summary
 from oranllm.provenance import digest, file_hash, experiment_lock
+
+REVIEWED_CUDAFIX_SHA256 = '4f23edd695a6133e967f3e1ef4ae1f9753c2311b11ed1c09d6c2526083225353'
 
 
 def receipt_evidence(receipt, spec, identity, transfer):
@@ -40,9 +41,12 @@ def receipt_evidence(receipt, spec, identity, transfer):
             if flag not in command or command[command.index(flag)+1] != value:
                 raise ValueError('CUDA runtime command violates frozen serving protocol')
         body=(transfer / entry['log']).read_text(errors='replace')
-        layers=re.findall(r'offloaded\s+(\d+)/\d+\s+layers',body)
-        if 'ggml_cuda' not in body or not layers or max(map(int,layers)) != entry['offloaded_layers']:
+        summary = cuda_log_summary(body)
+        if summary['offloaded_layers'] != entry['offloaded_layers']:
             raise ValueError('CUDA receipt disagrees with actual positive offload log')
+        for key in ('cuda_model_buffer_mib', 'cuda0_model_buffer_mib'):
+            if key in entry and entry[key] != summary['cuda_model_buffer_mib']:
+                raise ValueError('CUDA receipt allocation disagrees with actual log')
 
 
 def copy_once(source, destination):
@@ -59,6 +63,8 @@ def verify_hardware_profile(source, receipt, spec):
     profile=Path(str(source)+'.hardware.json')
     expected=dict(hardware=receipt['hardware'],server_sha256=receipt['server_sha256'],
                   ngl=receipt['ngl'],threads=6,log_verbosity=4,handoff_sha256=receipt['handoff_sha256'])
+    if spec.get('serving_overrides'):
+        expected['serving_overrides'] = spec['serving_overrides']
     if file_hash(profile)!=receipt['hardware_profile_sha256'] or json.loads(profile.read_text())!=expected:
         raise ValueError('CUDA hardware profile does not bind this receipt')
     return profile
@@ -97,12 +103,22 @@ def main():
         verify(source, items, level, model, spec, receipt=receipt)
         identity = json.loads(Path(str(source) + '.meta.json').read_text())['identity']
         receipt_evidence(receipt, spec, identity, args.transfer_root)
+        workaround = None
+        workaround_note = None
+        if any(e.get('evidence_rule') == 'cudafix-v1' for e in receipt['cuda_log_evidence']):
+            workaround = args.transfer_root / 'diagnostics/worker_cudafix.py'
+            workaround_note = Path(str(source) + '.cudafix_note.json')
+            if file_hash(workaround) != REVIEWED_CUDAFIX_SHA256 or not workaround_note.is_file():
+                raise ValueError('Return the exact independently reviewed CUDA wrapper and its note')
         hardware_profile=verify_hardware_profile(source,receipt,spec)
         archive = ROOT / 'results/phase1/gpu_imports' / args.version / f'ngl{receipt["ngl"]}' / f'l{level}' / model
         for path in (source, Path(str(source) + '.meta.json'), receipt_path):
             copy_once(path, archive / path.name)
         if hardware_profile is not None:
             copy_once(hardware_profile,archive/hardware_profile.name)
+        if workaround is not None:
+            copy_once(workaround, archive / 'diagnostics/worker_cudafix.py')
+            copy_once(workaround_note, archive / workaround_note.name)
         for evidence in receipt['cuda_log_evidence']:
             for key in ('log', 'runtime'):
                 copy_once(args.transfer_root / evidence[key], archive / evidence[key])
