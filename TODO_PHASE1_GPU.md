@@ -7,7 +7,10 @@ agent assignment, diagnosis, preflight/smoke commands and safe resume rules.
 **gpu-v4 supersedes gpu-v3 for new unstarted jobs.** Keep the existing gpu-v1
 Gemma job in its frozen directory with its reviewed wrapper and NGL 16.
 Do not rerun completed answers or move partial runs into a new release.
-GPT/API instructions are in `reports/phase1/gpt_evaluation_handoff.md`.
+**GPT/Codex evaluation belongs to Awiskar, in a separate local checkout.**
+It is not assigned to the collaborator and is not yet claimed complete.
+Do not start duplicate GPT runs. See `reports/phase1/friend_agent_assignment_20261010.md`
+for the copy-and-paste collaborator assignment.
 
 
 ## Full project sync checkpoint — 2026-10-10
@@ -21,13 +24,13 @@ This does not replace the immutable GPU worker archives or require restarting ru
 started on a GTX 1650 4 GB laptop with 16 layers offloaded. The received 17-row
 partial transfer is preserved and reviewed; no completed GPU primary run is claimed.
 Continue that exact run and preserve its CUDA-evidence workaround/logs. Do not
-start its duplicate from gpu-v3. New unstarted assignments use gpu-v3.
+start its duplicate from gpu-v4. New unstarted assignments use gpu-v4.
 Qwen base CPU is now complete (600/600); Qwen domain CPU remains active on the Mac.
 
-## Latest assignment: gpu-v3 replaces the unstarted gpu-v1/gpu-v2 queues
+## Current assignment: gpu-v4 for new unstarted jobs; preserve existing gpu-v1 run
 
 At the 2026-10-09 reassignment the queue was believed unstarted. The later
-partial-transfer review above supersedes that assumption. Use **gpu-v3 READY**
+partial-transfer review above supersedes that assumption. Use **gpu-v4 READY**
 for new work, while preserving the already running gpu-v1 Gemma job.
 The older releases remain byte-for-byte preserved for provenance; do not start
 or combine their result folders. If any earlier run actually exists, report it
@@ -43,7 +46,9 @@ protocol identities, protected source hashes and safe resume checks.
 - **Collaborator:** four unfinished primary L1 runs (2,400 answers) and **all 19
   primary L2 configurations ×240 tasks (4,560 proposals)**.
 - **Mac:** CPU controls, dataset/provenance checks, all ns-3 scoring, all statistics,
-  figures, failure analysis, documentation and final review. Bulk L2 primary
+  figures, failure analysis, documentation and final review. Awiskar also owns
+  GPT/Codex evaluation in the separate `oran-llm-gpt-evaluation` checkout and
+  `gpt-codex-eval` branch; it is not a collaborator task. Bulk L2 primary
   inference is disabled locally by the ownership file.
 - **Necessary Mac measurements:** same-host Metal/CPU/prompt controls and isolated
   Metal efficiency remain local, separate from bulk primary inference. For L2,
@@ -51,7 +56,8 @@ protocol identities, protected source hashes and safe resume checks.
   valid same-host comparisons; never call primary CUDA vs Mac a same-host repeat.
 - Keep each base/domain primary pair together on the collaborator GPU host.
   CUDA hardware/offload/build evidence is separate from Apple Metal/CPU data.
-- No GPU results are claimed yet. GPU model/VRAM/OS must be detected before runs.
+- No completed GPU primary result is claimed yet. The received partial transfer
+  identifies a GTX 1650 with 4 GB VRAM; verify live hardware before new runs.
   Large models may need fixed partial offload. Continue fitting models if another
   requires unavailable memory/artifacts; preserve and report exact failures.
 
@@ -79,11 +85,12 @@ Completed L1 keys: `llama3.2-1b`, `llama3.2-1b-tele`, `gemma2-2b`,
 **Priority:** after setup, return L2 for `llama3.2-1b`, then the matched
 `qwen2.5-7b` / `qwen2.5-7b-oransight` pair first. These unlock Mac controls and
 incremental scoring. Then finish remaining core L2 pairs, the four L1 assignments
-and remaining L2 controls. The numbered list defines scope, not a mandatory
+and remaining primary L2 configurations. The numbered list defines scope, not a mandatory
 model order. Maintain complete 600/240 runs and return each completed model.
 
-1. Read gpu-v3 READY and manifest; verify checksums, prepare isolated snapshot,
-   detect actual GPU/VRAM/OS, build pinned CUDA server, obtain exact GGUF bytes.
+1. Read gpu-v4 READY, manifest and recovery guide; verify checksums, prepare
+   an isolated snapshot, detect actual GPU/VRAM/OS, reuse the verified pinned CUDA
+   server where available and obtain exact GGUF bytes. Preserve older active runs.
 2. For each unfinished L1 key, run two-case smoke then **all 600 cases**:
    `gemma3-12b`, `phi4-14b`, `tele-llama3-8b`, `llama3-8b`.
 3. Run two-case smoke then **all 240 L2 tasks** for each of these 19 keys:
@@ -114,7 +121,7 @@ model order. Maintain complete 600/240 runs and return each completed model.
    simulator success/gain scores.
 5. Work sequentially on one GPU. Resume same-profile partial runs, skip verified
    completed files; do not rerun a model because the agent/session restarts.
-6. No L0/stress/generation/simulator/control work is assigned to this primary
+6. No GPT/Codex, L0/stress/generation/simulator/control work is assigned to this primary
    worker. L1 and L2 for a key are distinct tasks, not duplicates.
 
 ## Exact Mac queue

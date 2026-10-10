@@ -1,3 +1,45 @@
+# Current GPU handoff status — 2026-10-10
+
+**gpu-v4 READY and published** on `phase1-gpu-handoff`, verified release commit
+`5a90d13104f0f79e51223788c0f60551116f9c24`. Use it for new unstarted jobs.
+Archive SHA256: `478b2a1128b7c03b401d74399790bb964b5a0a22cafdf02757b9fba3bed51e1a`.
+Full source/results checkpoint is on `phase1-benchmark`.
+
+## Current ownership
+
+- Collaborator: four unfinished primary L1 configurations ×600 cases and all
+  nineteen primary L2 configurations ×240 tasks. Existing gpu-v1 Gemma answers
+  count toward that L1 assignment; do not restart or migrate them into gpu-v4.
+- Awiskar: GPT/Codex evaluation in a separate checkout/branch, Mac CPU and local
+  controls, pinned ns-3 scoring, statistics, figures, documentation and final review.
+- GPT is assigned/in preparation; it is not completed. No GPT work is assigned
+  to the collaborator. Existing historical Claude results remain preserved.
+
+## Verified GPU issue and recovery
+
+The returned GTX1650 4 GB logs prove 16/49 Gemma layers offloaded with positive
+CUDA memory allocation. The missing literal banner was a false-negative checker
+bug; higher offload attempts also encountered genuine memory failures. gpu-v4
+fixes both worker/importer evidence checks and explicitly records cache-RAM=0.
+110 tests and pyflakes pass; fresh package extraction/manifest check passes.
+This validation does not guarantee memory fit on the laptop: two-case model/level
+smokes are still required. No completed GPU primary results are claimed from the
+received 17-answer partial transfer.
+
+Follow `gpu_recovery_20261010.md` and the current outer `TODO_PHASE1_GPU.md`.
+Copy-and-paste assignment: `friend_agent_assignment_20261010.md`.
+Return complete raw/meta/hardware/receipt/log evidence incrementally. Include the
+exact reviewed wrapper and note when returning gpu-v1. Mac validates and scores.
+Import new-version transfers using `--version gpu-v4`; existing gpu-v1 transfers
+retain `--version gpu-v1`. Never mix datasets or output versions.
+
+---
+
+## Historical status snapshots — superseded by the current instructions above
+
+The following earlier checkpoints are retained for provenance; their old queue,
+release and pending-hardware wording is not the current assignment.
+
 # Current GPU handoff status, 2026-10-09
 
 **gpu-v3 READY and published**, branch `phase1-gpu-handoff`, release commit

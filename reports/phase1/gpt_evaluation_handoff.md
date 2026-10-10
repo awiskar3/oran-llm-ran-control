@@ -1,5 +1,20 @@
 # GPT evaluation handoff
 
+## Current owner — Awiskar, not collaborator
+
+Updated 2026-10-10: Awiskar is implementing/running GPT evaluations through
+Codex in the separate `~/projects/oran-llm-gpt-evaluation` checkout, branch
+`gpt-codex-eval`. No completed GPT results are claimed. The collaborator GPU
+assignment does not include GPT. Do not launch duplicate runs.
+
+The API instructions below describe the controlled API route if access becomes
+available. For the chosen Codex route, use a separate CLI adapter with honest
+harness/protocol provenance, fresh isolated sessions per question and explicit
+limitations. Preserve exact model IDs, reasoning configuration and raw event logs.
+Unsupported temperature/token controls must not be claimed enforced. CLI results
+are supplemental when the uniform Phase 1 controls cannot be met.
+
+
 GPT models can be added as proprietary controls; Phase 1 section 3.1 explicitly
 calls for a flagship and a small/fast tier each from OpenAI, Anthropic and Google.
 The central matched domain/base comparison stays unchanged.
