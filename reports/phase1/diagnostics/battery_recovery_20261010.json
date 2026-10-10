@@ -1,0 +1,15 @@
+{
+  "checked_utc": "2026-10-10T05:27:55.385294+00:00",
+  "reason": "User reports battery-related interruption; verify and recover if necessary",
+  "result": "All existing job processes survived; owned CPU server healthy and consuming CPU. No duplicate launch or restart necessary.",
+  "completed_cpu_rows": {
+    "llama3.2-1b": 600,
+    "qwen2.5-7b": 600,
+    "qwen2.5-7b-oransight": 264
+  },
+  "all_cpu_files_parse_with_unique_ids_and_complete_lines": true,
+  "source_snapshot_unchanged": true,
+  "supervisor_blocked": {},
+  "recovery_budgets_preserved": true,
+  "latency_note": "Sleep/power interruption can inflate request wall-clock latency. Preserve raw measurements; primary control latency is not isolated efficiency evidence. Separate planned efficiency runs remain required."
+}
