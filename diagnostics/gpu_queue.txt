@@ -3,6 +3,8 @@
 v4 2 llama3.2-1b 99
 v4 2 qwen2.5-7b 18 16 14 12 10 8
 v4 2 qwen2.5-7b-oransight @base:qwen2.5-7b 16 14 12 10 8
+v1-gemma
+v4 1 phi4-14b 12 10 8
 v4 2 llama3.2-1b-tele 99
 v4 2 gemma2-2b 99 20 16 12
 v4 2 gemma2-2b-oransight @base:gemma2-2b 20 16 12
@@ -11,6 +13,8 @@ v4 2 phi3.5-mini 16 14 12 10 8
 v4 2 phi3.5-mini-oransight @base:phi3.5-mini 14 12 10 8
 v4 2 llama3.1-8b 18 16 14 12 10 8
 v4 2 llama3.1-8b-oransight @base:llama3.1-8b 16 14 12 10 8
-# Dropped (unpaired general references): v1-gemma (gemma3-12b L1, 17/600 partial preserved), L1 phi4-14b,
-# L2 qwen3-4b, qwen3-4b-thinking, gemma3-12b, phi4-14b, qwen3-8b, gemma3-4b.
+v4 2 gemma3-12b 16 14 12 10
+v4 2 phi4-14b 12 10 8
+# Dropped (unpaired general references): L2 qwen3-4b, qwen3-4b-thinking, qwen3-8b, gemma3-4b.
+# gemma3-12b and phi4-14b (L1 + L2) restored by the laptop owner.
 # Stage 2 appends the llama3-8b / tele-llama3-8b pair (L1 + L2) after downloading it.
