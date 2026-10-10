@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "dataset_sha256": "85dcad10632451b561a9731f81c749a3e16e5946a443da365c0f98450ede46af",
+    "prompt_sha256": "6aa301c3d92193c7146b4c99ac6e7db1182b295788b65f64762ac57546c02865",
+    "model": {
+      "key": "codex-gpt-6-luna-low",
+      "model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "tier": "small"
+    },
+    "parser": 2,
+    "requested_max_tokens": 1024,
+    "enforced_max_tokens": null,
+    "seed": null,
+    "harness": {
+      "restricted_catalog.json": "4699a21f75475c8b09788f749a527fb951655db65901e60ae22cb22e1fbfc80c",
+      "harness.json": "adb225edaf0e6d94c66d74b5685181e0d61d6763b7c12101cab8de865ef6b80d",
+      "cli-0.160.1.schema.json": "7ce31bde1ed6ef15c53a96ba460bb1d0fb7b99fd9ab719b567c94c474f62b023",
+      "account_catalog.json": "33b83ce0f9eea1aae262a4b7fc3a24eb5a2147d6e2572d02efb89a7a4306dd70"
+    },
+    "cli_sha256": "09fa44fdc37a5fc70dc1ace31235f90468a2e193d0e85f7552eab068ea2582be",
+    "sources": {
+      "src/oranllm/codex_cli.py": "a7f30e1091cd18a39645d33fc6f833b74c609fc91e9e91bc64bba7451231721e",
+      "scripts/phase1_codex_evaluate.py": "d88a11d39df9402a88de4957f85d2d43b092a01e84085fd6aa9b71bde7fe5f73",
+      "scripts/phase1_evaluate.py": "4b6c614379f3ad825e629c06d983b89f8feea3d643b8b1b1488c78019aae065e",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "src/oranllm/stress.py": "ae6847e0632b9a99eb1abe96f9218d0441474d5d84752ae1b56cdbfa03f63d6b"
+    }
+  },
+  "identity_sha256": "a3b5019ed65bde2c735928fa3bfede2e440ed1b160394511480503fc816ca9d2",
+  "git_commit": "e982733eb5293ab92becb0fa31ea9048d2c9a966",
+  "protocol": "Codex-harness supplemental",
+  "limitations": {
+    "temperature": "unsupported CLI control; omitted",
+    "seed": "unsupported; three independent repeats required",
+    "max_completion_tokens": "unsupported; Phase 1 budgets recorded as requested only, not enforced",
+    "context": "CLI built-in model instructions and environment context; request captured",
+    "model_snapshot": "account exact slugs; no immutable backend snapshot guaranteed",
+    "finish_reason": "CLI turn event; backend finish status retained when returned",
+    "efficiency": "remote service wall-clock, not hardware-comparable"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "published_branch": "phase1-benchmark",
+  "published_commit": "e982733eb5293ab92becb0fa31ea9048d2c9a966",
+  "working_branch": "gpt-codex-eval",
+  "cli_version": "codex-cli 0.160.1",
+  "discovery": "authenticated local Codex catalog plus successful backend requests; no API access inferred",
+  "datasets": {
+    "data/phase1/l1_v2.jsonl": {
+      "sha256": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25",
+      "count": 600
+    },
+    "data/phase1/l2_v2.jsonl": {
+      "sha256": "f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c",
+      "count": 240
+    }
+  },
+  "controls_schema_checks": {
+    "temperature": false,
+    "seed": false,
+    "max_tokens": false,
+    "max_output_tokens": false,
+    "max_completion_tokens": false,
+    "model_reasoning_effort": true
+  },
+  "isolation": {
+    "fresh_process_per_case": true,
+    "ephemeral": true,
+    "fresh_empty_cwd": true,
+    "fresh_HOME_and_CODEX_HOME": true,
+    "auth_only_private_temp_copy": true,
+    "original_auth_never_modified": true,
+    "MCP_plugins_apps_memory_web_shell_patch_disabled": true,
+    "outgoing_tools_empty_gate": true,
+    "developer_context_exact_catalog_template_gate": true,
+    "unchanged_prompt_gate": true,
+    "request_retries": 0,
+    "raw_request_and_response_saved": true,
+    "headers_never_saved": true,
+    "backend": "https://chatgpt.com/backend-api/codex/responses",
+    "CLI_generated_context": "built-in model instructions and isolated environment; supplemental limitation"
+  },
+  "required_suite": {
+    "repeats": 3,
+    "models": [
+      "gpt-6-astra",
+      "gpt-6-luna"
+    ],
+    "total_requests": 5040,
+    "L2": "unscored only"
+  }
+}
