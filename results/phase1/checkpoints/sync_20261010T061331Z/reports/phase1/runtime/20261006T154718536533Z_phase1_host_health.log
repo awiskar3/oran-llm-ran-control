@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-10-06T15:47:18.682872+00:00",
+  "cpu_busy_percent": 43.4,
+  "memory": {
+    "total": 17179869184,
+    "available": 2407907328,
+    "percent": 86.0,
+    "used": 7033847808,
+    "free": 76759040,
+    "active": 2338930688,
+    "inactive": 2296512512,
+    "wired": 4694917120
+  },
+  "swap": {
+    "total": 12884901888,
+    "used": 11805261824,
+    "free": 1079640064,
+    "percent": 91.6,
+    "sin": 1013232091136,
+    "sout": 7852736512
+  },
+  "commands": {
+    "memory_pressure": {
+      "exit_code": 0,
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 28%\n",
+      "stderr": ""
+    },
+    "thermal_status": {
+      "exit_code": 0,
+      "stdout": "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded\n",
+      "stderr": ""
+    }
+  },
+  "semantics": "One observational snapshot during concurrent benchmark work; not an isolated efficiency measurement or energy estimate."
+}

@@ -1,0 +1,3 @@
+{
+  "note": "cuda_evidence() replaced by diagnostics/worker_cudafix.py: frozen check needs literal \"ggml_cuda\", never logged by llama.cpp 7fe450e19 on Linux/CUDA; accepted instead: offloaded N/M layers > 0 and CUDA0 model buffer size > 0. Frozen files unmodified; inference unaffected."
+}

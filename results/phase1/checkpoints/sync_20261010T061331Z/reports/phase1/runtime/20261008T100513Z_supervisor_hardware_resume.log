@@ -1,0 +1,12 @@
+start {'source_identity': 'e2282d069ea571e4f7dfa17095bb19dceb4995997eecc887d1aa38f43e39c2ae'}
+restart {'job': 'postprocess', 'pid': 47329, 'attempt': 3, 'command': ['/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/.venv/bin/python', 'scripts/phase1_postprocess.py', '--wait'], 'log': '/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/reports/phase1/runtime/20261008T100515476305Z_supervisor_postprocess.log'}
+Traceback (most recent call last):
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_supervise.py", line 130, in <module>
+    main()
+    ~~~~^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_supervise.py", line 96, in main
+    check_sources(state['sources']);live=workers();finished=[]
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_supervise.py", line 68, in check_sources
+    raise RuntimeError('Frozen recovery source mismatch: '+str(changed))
+RuntimeError: Frozen recovery source mismatch: ['scripts/phase1_gpu_import.py', 'scripts/phase1_gpu_worker.py']

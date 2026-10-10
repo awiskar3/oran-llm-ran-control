@@ -1,0 +1,51 @@
+[
+  {
+    "pid": 43368,
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "scripts/phase1_execute.py",
+      "--stage",
+      "evaluate-l2",
+      "--wait"
+    ]
+  },
+  {
+    "pid": 43369,
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "scripts/phase1_execute.py",
+      "--stage",
+      "public-l2",
+      "--wait"
+    ]
+  },
+  {
+    "pid": 49282,
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "scripts/phase1_postprocess.py",
+      "--wait"
+    ]
+  },
+  {
+    "pid": 49283,
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "scripts/phase1_supervise.py",
+      "--hours",
+      "168",
+      "--max-restarts",
+      "3"
+    ]
+  },
+  {
+    "pid": 80514,
+    "command": [
+      "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python",
+      "scripts/phase1_execute.py",
+      "--stage",
+      "controls-l2",
+      "--wait"
+    ]
+  }
+]

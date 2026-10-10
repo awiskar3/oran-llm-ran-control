@@ -1,0 +1,89 @@
+llama3.2-1b: 0 complete; 600 remaining
+llama3.2-1b: 25/600
+llama3.2-1b: 50/600
+llama3.2-1b: 75/600
+llama3.2-1b: 100/600
+llama3.2-1b: 125/600
+llama3.2-1b: 150/600
+llama3.2-1b: 175/600
+llama3.2-1b: 200/600
+llama3.2-1b: 225/600
+llama3.2-1b: 250/600
+llama3.2-1b: 275/600
+llama3.2-1b: 300/600
+llama3.2-1b: 325/600
+llama3.2-1b: 350/600
+llama3.2-1b: 375/600
+llama3.2-1b: 400/600
+llama3.2-1b: 425/600
+llama3.2-1b: 450/600
+llama3.2-1b: 475/600
+llama3.2-1b: 500/600
+llama3.2-1b: 525/600
+llama3.2-1b: 550/600
+llama3.2-1b: 575/600
+llama3.2-1b: 600/600
+qwen2.5-7b: 0 complete; 600 remaining
+qwen2.5-7b: 25/600
+qwen2.5-7b: 50/600
+qwen2.5-7b: 75/600
+qwen2.5-7b: 100/600
+qwen2.5-7b: 125/600
+qwen2.5-7b: 150/600
+qwen2.5-7b: 175/600
+qwen2.5-7b: 200/600
+qwen2.5-7b: 225/600
+qwen2.5-7b: 250/600
+qwen2.5-7b: 275/600
+qwen2.5-7b: 300/600
+qwen2.5-7b: 325/600
+qwen2.5-7b: 350/600
+Traceback (most recent call last):
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_evaluate.py", line 165, in <module>
+    main()
+    ~~~~^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/scripts/phase1_evaluate.py", line 138, in main
+    reply=model.chat(p,max_tokens=budget)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/src/oranllm/llm.py", line 154, in chat
+    r = self._post(body)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/src/oranllm/llm.py", line 80, in _post
+    r = requests.post(self.url + "/v1/chat/completions", json=body,
+                      headers=self._headers(), timeout=1800)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/lib/python3.14/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/socket.py", line 729, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+KeyboardInterrupt
