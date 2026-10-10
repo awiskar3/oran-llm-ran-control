@@ -1,2 +1,6 @@
 === 2026-10-10T14:11:24+05:45 queue start
 === 2026-10-10T14:11:26+05:45 llama3.2-1b L2 ngl99 full
+=== 2026-10-10T14:49:11+05:45 llama3.2-1b L2 ngl99 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/llama3.2-1b_l2_ngl99.tar.gz 240 complete
+diagnostics/run_gpu_queue.sh: line 27: $5: unbound variable
+diagnostics/run_gpu_queue.sh failed with exit status 1.

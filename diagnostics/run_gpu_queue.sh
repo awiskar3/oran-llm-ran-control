@@ -24,7 +24,7 @@ publish() {  # release level model ngl [--partial]
     cd "$OUTER"
     git add returns "$D"/*.sh "$D"/*.py "$D"/*.md "$D"/gpu_queue*.txt 2>/dev/null
     git add -f "$LOGS" 2>/dev/null
-    git commit -q -m "GPU return: $2 L$3 $4 ngl$5 ${6:-}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" \
+    git commit -q -m "GPU return: $1 L$2 $3 ngl$4 ${5:-}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" \
         && git push -q origin "$BRANCH" || log "commit/push failed (bundle kept locally)"
 }
 
