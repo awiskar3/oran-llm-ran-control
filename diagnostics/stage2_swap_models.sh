@@ -9,7 +9,7 @@ W=$OUTER/worker/gpu-v4
 STATE=$D/gpu_queue_state.txt
 MODELS=$HOME/llm/models
 BRANCH=phase1-gpu-results-adhyadesh
-MISSING="llama3-8b tele-llama3-8b"   # 2026-10-10 scope cut: qwen3-8b, gemma3-4b dropped
+MISSING="llama3-8b"   # 2026-10-11: tele-llama3-8b dropped (blocked by TELE_TEMPLATE_BLOCKER.md; owner chose to save time)
 log() { echo "=== $(date -Is) $*"; }
 
 log "stage2 waiting for oran-gpu-queue to finish"
