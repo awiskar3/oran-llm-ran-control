@@ -13,3 +13,4 @@ One line per bundle; proposals/answers only, never scored here.
 | 2026-10-10T18:32Z | gpu-v4 | L2 | phi3.5-mini | 16 | 240 | complete | `returns/gpu-v4/phi3.5-mini_l2_ngl16.tar.gz` |
 | 2026-10-10T18:59Z | gpu-v4 | L2 | phi3.5-mini-oransight | 16 | 11 | PARTIAL (no receipt) | `returns/gpu-v4/phi3.5-mini-oransight_l2_ngl16_PARTIAL.tar.gz` |
 | 2026-10-10T22:20Z | gpu-v4 | L2 | llama3.1-8b | 18 | 240 | complete | `returns/gpu-v4/llama3.1-8b_l2_ngl18.tar.gz` |
+| 2026-10-11T02:05Z | gpu-v4 | L2 | llama3.1-8b-oransight | 18 | 240 | complete | `returns/gpu-v4/llama3.1-8b-oransight_l2_ngl18.tar.gz` |
