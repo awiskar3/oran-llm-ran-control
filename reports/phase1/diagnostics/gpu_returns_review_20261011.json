@@ -1,0 +1,51 @@
+{
+  "remote_commit": "850d3d2906c29eee5d47a8f1845946688b022f50",
+  "status": "Four additional full L2 inference returns independently validated; scoring pending",
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 240,
+      "ngl": 99,
+      "archive_sha256": "2698f523f5cc9a00c912a895f6c0d68da48c8d4750ecc517308cb80f64904540",
+      "transfer_root": "results/phase1/gpu_transfers/remote_850d3d2906c2/gemma2-2b-oransight_l2_ngl99/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 211
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 240,
+      "ngl": 16,
+      "archive_sha256": "398f48fd4561b9b0074469a90cc062e63e6aad3fddff2949e760ed1ca1692031",
+      "transfer_root": "results/phase1/gpu_transfers/remote_850d3d2906c2/phi3.5-mini_l2_ngl16/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 165
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 240,
+      "ngl": 18,
+      "archive_sha256": "37af4a33371785799d84e2ad3c2b27f1e6182046fa1951df63c31ca712dc7d4e",
+      "transfer_root": "results/phase1/gpu_transfers/remote_850d3d2906c2/llama3.1-8b_l2_ngl18/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 172
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 240,
+      "ngl": 18,
+      "archive_sha256": "a1887cb0934d4b3debb55d602e7a0cab1792564d4502f485604003b25c30d45d",
+      "transfer_root": "results/phase1/gpu_transfers/remote_850d3d2906c2/llama3.1-8b-oransight_l2_ngl18/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 71
+    }
+  ],
+  "scoring_job": {
+    "pid": 42258,
+    "log": "reports/phase1/runtime/20261011T052131Z_gpu_imports.log",
+    "workers": 2
+  }
+}

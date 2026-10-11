@@ -16,10 +16,42 @@ import phase1_execute as execution
 from phase1_publish_l2 import complete_membership
 from phase1_gpu_import import copy_once, receipt_evidence
 from phase1_postprocess import verify_preserved_inference
-from oranllm.provenance import digest,file_hash
+from oranllm.provenance import digest,file_hash,experiment_lock
 
 
 class GPUHandoffTests(unittest.TestCase):
+    def test_delegated_wait_does_not_validate_active_import(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'results/phase1/l2_v2/model.jsonl'
+            path.parent.mkdir(parents=True);path.write_text('{}\n')
+            Path(str(path)+'.gpu.json').write_text('{}')
+            with patch.object(execution,'ROOT',root),patch.object(execution,'load',return_value=[]), \
+                 patch('phase1_postprocess.verify_result') as validate,experiment_lock(path):
+                with self.assertRaisesRegex(RuntimeError,'Waiting for validated delegated GPU results'):
+                    execution.wait_delegated(2,['model'],Path('data'),False)
+                validate.assert_not_called()
+
+    def test_delegated_wait_validates_unlocked_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'results/phase1/l2_v2/model.jsonl'
+            path.parent.mkdir(parents=True);path.write_text('{}\n')
+            Path(str(path)+'.gpu.json').write_text('{}')
+            with patch.object(execution,'ROOT',root),patch.object(execution,'load',return_value=[]), \
+                 patch('phase1_postprocess.verify_result') as validate, \
+                 patch('phase1_postprocess.verify_answers'),patch('phase1_postprocess.verify_task_protocol'):
+                execution.wait_delegated(2,['model'],Path('data'),False)
+                validate.assert_called_once()
+
+    def test_delegated_wait_never_hides_corrupt_unlocked_result(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);path=root/'results/phase1/l2_v2/model.jsonl'
+            path.parent.mkdir(parents=True);path.write_text('{}\n')
+            Path(str(path)+'.gpu.json').write_text('{}')
+            with patch.object(execution,'ROOT',root),patch.object(execution,'load',return_value=[]), \
+                 patch('phase1_postprocess.verify_result',side_effect=ValueError('corrupt')):
+                with self.assertRaisesRegex(ValueError,'corrupt'):
+                    execution.wait_delegated(2,['model'],Path('data'),False)
+
     def test_simulation_may_add_scores_but_never_edit_inference(self):
         raw=[{'id':'one','raw':'model output','latency_s':1.25,'pred':None}]
         scored=[{**raw[0],'success':False,'gain':0}]

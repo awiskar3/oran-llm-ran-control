@@ -1,0 +1,39 @@
+{
+  "utc": "20261011T052033Z",
+  "bug": "Reader verified GPU sidecar while exclusive-lock-held importer was still scoring; sidecar is not completion evidence",
+  "fix": "Validate delegated results only while holding the shared result experiment lock; treat active importer as pending; propagate corruption errors",
+  "changed_sources": {
+    "scripts/phase1_execute.py": {
+      "before": "6ef35e6e95f2d954ac7b1fe6a4bd5c029a5e610eaabf8a16610ed1069139edbd",
+      "after": "6c52f73d54c1e7c0f5146334edccbd9d20d96b2152f45c989bf11e422c6a205c"
+    }
+  },
+  "tests": {
+    "unit_tests": 113,
+    "status": "PASS",
+    "pyflakes": "PASS"
+  },
+  "retained_restart_budgets": {
+    "evaluate-l2": 3,
+    "public-l2": 2,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "previous_block": "Recovery budget exhausted; diagnosis required",
+  "manual_recovery": {
+    "evaluate-l2": {
+      "pid": 42065,
+      "log": "reports/phase1/runtime/20261011T052033Z_evaluate-l2_import_race_recovery.log"
+    },
+    "supervisor": {
+      "pid": 42066,
+      "log": "reports/phase1/runtime/20261011T052033Z_supervisor_import_race_recovery.log"
+    }
+  },
+  "primary_results": "All four final imported L2 files independently verified under pinned simulator environment; no answers changed"
+}

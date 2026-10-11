@@ -1,0 +1,53 @@
+{
+  "remote_commit": "0f7bd76278e152c3ac7f93c2ea065cd8d89730e4",
+  "status": "Four full L2 inference returns independently validated; simulator scoring pending",
+  "models": [
+    {
+      "model": "llama3.2-1b",
+      "n": 240,
+      "ngl": 99,
+      "archive_sha256": "7eab47766592a16ad5bae044ee111bfb7f77dc3f374b124944dd2b96c9a8b4cb",
+      "transfer_root": "results/phase1/gpu_transfers/remote_0f7bd76278e1/llama3.2-1b_l2_ngl99/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 0
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 240,
+      "ngl": 18,
+      "archive_sha256": "c8f6e11ad11d7daf9d7caa2d2841de44503ec2d4b8e4954d357373eb1410abd8",
+      "transfer_root": "results/phase1/gpu_transfers/remote_0f7bd76278e1/qwen2.5-7b_l2_ngl18/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 213
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 240,
+      "ngl": 18,
+      "archive_sha256": "8ae03f3c398c9a0466bbc50ce3b58d4dd3fee7cc5bf2cb8643f03d3f14a4ef3e",
+      "transfer_root": "results/phase1/gpu_transfers/remote_0f7bd76278e1/qwen2.5-7b-oransight_l2_ngl18/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 216
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 240,
+      "ngl": 99,
+      "archive_sha256": "6c2cef2bf91ca2a392667bfc41d4227469430398d188a7bdf8157dfa7f359d6d",
+      "transfer_root": "results/phase1/gpu_transfers/remote_0f7bd76278e1/gemma2-2b_l2_ngl99/extracted/worker/gpu-v4",
+      "raw_and_receipt_validation": "PASS",
+      "simulator_scoring": "PENDING",
+      "valid_proposals": 204
+    }
+  ],
+  "scoring_job": {
+    "pid": 18885,
+    "log": "reports/phase1/runtime/20261010T145242Z_gpu_imports.log",
+    "workers": 2,
+    "status": "STARTED; not yet complete",
+    "reproducible_command": "For each transfer_root: .venv/bin/python scripts/phase1_gpu_import.py --version gpu-v4 --transfer-root TRANSFER_ROOT --workers 2"
+  }
+}

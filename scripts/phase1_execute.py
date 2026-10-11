@@ -152,9 +152,17 @@ def wait_delegated(level,models,data,wait):
             if not path.exists() or not Path(str(path)+'.gpu.json').exists():
                 missing.append(model)
                 continue
-            verify_result(path,items,level)
-            verify_answers(path,items,level)
-            verify_task_protocol(path,items,level)
+            try:
+                # The importer holds this lock through simulator scoring. A visible
+                # sidecar alone does not mean the result is ready for validation.
+                with experiment_lock(path):
+                    verify_result(path,items,level)
+                    verify_answers(path,items,level)
+                    verify_task_protocol(path,items,level)
+            except RuntimeError as error:
+                if not isinstance(error.__cause__, BlockingIOError):
+                    raise
+                missing.append(model)
         if not missing:
             return
         if not wait:
