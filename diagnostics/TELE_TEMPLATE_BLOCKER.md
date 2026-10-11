@@ -28,3 +28,7 @@ CUDA evidence lines (`load_tensors: offloaded N/M layers`, `CUDA0 model buffer s
 should keep them; to be confirmed on GPU in that release's smoke), or another reviewed way to keep the template's
 single-message guard out of llama.cpp's parser probe. Affected: L2 llama3.2-1b-tele, gemma2-2b-tele, tele-llama3-8b
 and L1 tele-llama3-8b. Their base models run normally.
+
+**Correction 2026-10-11:** verbosity 3 does *not* keep the CUDA evidence lines (libllama INFO is printed only at
+verbosity >= 4 in 7fe450e19). The verbosity-3 exception therefore failed the CUDA check; see
+`TELE_VERBOSITY_EXCEPTION.md` ("Outcome").

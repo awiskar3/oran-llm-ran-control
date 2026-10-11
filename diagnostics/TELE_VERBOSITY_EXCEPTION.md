@@ -27,3 +27,20 @@ single user message, so the template renders exactly the same text as on the Mac
 files. **Importer note:** these receipts state log_verbosity 3 and must be accepted (or rejected) as this exception.
 
 **Scope.** L2 llama3.2-1b-tele and gemma2-2b-tele, plus L1 and L2 tele-llama3-8b (downloaded by stage 2 at the laptop owner's request on 2026-10-11; NGL matched to its base llama3-8b where the smoke allows).
+
+## Outcome 2026-10-11 15:08–15:27: the exception does NOT work (correction)
+
+The claim above that the CUDA evidence lines are logged at verbosity 3 was **wrong**. In llama.cpp 7fe450e19,
+`common_log_get_verbosity()` maps libllama's INFO messages (`load_tensors: offloaded N/M layers to GPU`,
+`CUDA0 model buffer size`) to LOG_LEVEL_TRACE = 4, so they only print at verbosity >= 4, the same level that
+triggers the template probe. No verbosity gives both a working Tele template and the evidence the frozen check needs.
+
+All Tele smokes (llama3.2-1b-tele ngl99, gemma2-2b-tele ngl99, tele-llama3-8b L1/L2 ngl18..8) started and answered
+both smoke cases (e.g. llama3.2-1b-tele ~125 tok/s generation, GPU-class speed), then the unmodified
+`cuda_log_summary()` raised "No positive CUDA model allocation/initialization and layer offload evidence", so no
+receipt was written and no full run started. The NGL fallback attempts were not memory failures. Every smoke log and
+answer is kept and returned as `returns/gpu-v4-tele-verb3/*_PARTIAL.tar.gz` (0 full-run rows). No Tele results exist.
+
+Unblocking needs a further owner decision: either a reviewed release whose evidence rule does not rely on these
+log lines (e.g. nvidia-smi process-memory sampling), or one that keeps the template's single-message guard out of
+llama.cpp's probe so verbosity 4 can stay.
