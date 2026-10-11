@@ -25,3 +25,5 @@ NGL 2 llama3.1-8b-oransight 18
 DONE v4 2 llama3.1-8b-oransight
 NGL 1 llama3-8b 18
 DONE v4 1 llama3-8b
+NGL 2 llama3-8b 18
+DONE v4 2 llama3-8b

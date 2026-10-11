@@ -15,3 +15,4 @@ One line per bundle; proposals/answers only, never scored here.
 | 2026-10-10T22:20Z | gpu-v4 | L2 | llama3.1-8b | 18 | 240 | complete | `returns/gpu-v4/llama3.1-8b_l2_ngl18.tar.gz` |
 | 2026-10-11T02:05Z | gpu-v4 | L2 | llama3.1-8b-oransight | 18 | 240 | complete | `returns/gpu-v4/llama3.1-8b-oransight_l2_ngl18.tar.gz` |
 | 2026-10-11T05:55Z | gpu-v4 | L1 | llama3-8b | 18 | 600 | complete | `returns/gpu-v4/llama3-8b_l1_ngl18.tar.gz` |
+| 2026-10-11T09:23Z | gpu-v4 | L2 | llama3-8b | 18 | 240 | complete | `returns/gpu-v4/llama3-8b_l2_ngl18.tar.gz` |
