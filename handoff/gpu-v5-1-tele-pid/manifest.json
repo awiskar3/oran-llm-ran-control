@@ -1,0 +1,1647 @@
+{
+  "manifest": {
+    "version": "gpu-v5-1-tele-pid",
+    "hardware_binding_version": 1,
+    "serving_overrides": {
+      "cache_ram_mib": 0,
+      "log_verbosity": 3
+    },
+    "source_git_commit": "2a3f0962b5e130d47e1424ff7990c6cd36011937",
+    "llama_cpp_commit_prefix": "7fe450e19",
+    "datasets": {
+      "1": {
+        "path": "data/phase1/l1_v2.jsonl",
+        "n": 600,
+        "canonical_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+        "file_sha256": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25"
+      },
+      "2": {
+        "path": "data/phase1/l2_v2.jsonl",
+        "n": 240,
+        "canonical_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+        "file_sha256": "f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c"
+      }
+    },
+    "gpu_models": {
+      "1": [
+        "tele-llama3-8b"
+      ],
+      "2": [
+        "llama3.2-1b-tele",
+        "gemma2-2b-tele",
+        "tele-llama3-8b"
+      ]
+    },
+    "models": [
+      {
+        "model": "llama3.2-1b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+          "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+          "key": "llama3.2-1b",
+          "path": "/Users/awiskarpokhrel/llm/models/Llama-3.2-1B-Instruct-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 147,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "Llama 3.2 1B Instruct",
+            "general.finetune": "Instruct",
+            "general.basename": "Llama-3.2",
+            "general.size_label": "1B",
+            "general.license": "llama3.2",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 8
+            },
+            "llama.block_count": 16,
+            "llama.context_length": 131072,
+            "llama.embedding_length": 2048,
+            "llama.feed_forward_length": 8192,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "llama.attention.key_length": 64,
+            "llama.attention.value_length": 64,
+            "general.file_type": 15,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 64,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128009,
+            "tokenizer.chat_template": "{{- bos_token }}\n{%- if custom_tools is defined %}\n    {%- set tools = custom_tools %}\n{%- endif %}\n{%- if not tools_in_user_message is defined %}\n    {%- set tools_in_user_message = true %}\n{%- endif %}\n{%- if not date_string is defined %}\n    {%- if strftime_now is defined %}\n        {%- set date_string = strftime_now(\"%d %b %Y\") %}\n    {%- else %}\n        {%- set date_string = \"26 Jul 2024\" %}\n    {%- endif %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n\n{#- This block extracts the system message, so we can slot it into the right place. #}\n{%- if messages[0]['role'] == 'system' %}\n    {%- set system_message = messages[0]['content']|trim %}\n    {%- set messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n{%- endif %}\n\n{#- System message #}\n{{- \"<|start_header_id|>system<|end_header_id|>\\n\\n\" }}\n{%- if tools is not none %}\n    {{- \"Environment: ipython\\n\" }}\n{%- endif %}\n{{- \"Cutting Knowledge Date: December 2023\\n\" }}\n{{- \"Today Date: \" + date_string + \"\\n\\n\" }}\n{%- if tools is not none and not tools_in_user_message %}\n    {{- \"You have access to the following functions. To call a function, please respond with JSON for a function call.\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n{%- endif %}\n{{- system_message }}\n{{- \"<|eot_id|>\" }}\n\n{#- Custom tools are passed in a user message with some extra guidance #}\n{%- if tools_in_user_message and not tools is none %}\n    {#- Extract the first user message so we can plug it in here #}\n    {%- if messages | length != 0 %}\n        {%- set first_user_message = messages[0]['content']|trim %}\n        {%- set messages = messages[1:] %}\n    {%- else %}\n        {{- raise_exception(\"Cannot put tools in the first user message when there's no first user message!\") }}\n{%- endif %}\n    {{- '<|start_header_id|>user<|end_header_id|>\\n\\n' -}}\n    {{- \"Given the following functions, please respond with a JSON for a function call \" }}\n    {{- \"with its proper arguments that best answers the given prompt.\\n\\n\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n    {{- first_user_message + \"<|eot_id|>\"}}\n{%- endif %}\n\n{%- for message in messages %}\n    {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}\n        {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n'+ message['content'] | trim + '<|eot_id|>' }}\n    {%- elif 'tool_calls' in message %}\n        {%- if not message.tool_calls|length == 1 %}\n            {{- raise_exception(\"This model only supports single tool-calls at once!\") }}\n        {%- endif %}\n        {%- set tool_call = message.tool_calls[0].function %}\n        {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n        {{- '{\"name\": \"' + tool_call.name + '\", ' }}\n        {{- '\"parameters\": ' }}\n        {{- tool_call.arguments | tojson }}\n        {{- \"}\" }}\n        {{- \"<|eot_id|>\" }}\n    {%- elif message.role == \"tool\" or message.role == \"ipython\" %}\n        {{- \"<|start_header_id|>ipython<|end_header_id|>\\n\\n\" }}\n        {%- if message.content is mapping or message.content is iterable %}\n            {{- message.content | tojson }}\n        {%- else %}\n            {{- message.content }}\n        {%- endif %}\n        {{- \"<|eot_id|>\" }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}\n{%- endif %}\n",
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models_out/Llama-3.2-1B-Instruct-GGUF/Llama-3.2-1B-Instruct.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 112,
+            "quantize.imatrix.chunks_count": 125
+          },
+          "chat_template_sha256": "5816fce10444e03c2e9ee1ef8a4a1ea61ae7e69e438613f3b17b69d0426223a4",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "llama3.2-1b-tele",
+        "status": "available",
+        "configuration": {
+          "family": "telecom",
+          "base": "llama3.2-1b",
+          "repo": "ka-oh/Llama-3.2-1B-Tele-it-Q4_K_M-GGUF",
+          "file": "llama-3.2-1b-tele-it-q4_k_m.gguf",
+          "chat_template_file": "configs/phase1_instruction_newline.jinja",
+          "key": "llama3.2-1b-tele",
+          "path": "/Users/awiskarpokhrel/llm/models/llama-3.2-1b-tele-it-q4_k_m.gguf"
+        },
+        "artifact_sha256": "2338512c206383a07e4f1b924b773e58ea1f78c3ab1acf4c8c06e919bed144bc",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 147,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "Llama 3.2 1B Tele It",
+            "general.finetune": "Tele-it",
+            "general.basename": "Llama-3.2",
+            "general.size_label": "1B",
+            "general.license": "llama3.2",
+            "general.tags": {
+              "element_type": 8,
+              "count": 2
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "llama.block_count": 16,
+            "llama.context_length": 131072,
+            "llama.embedding_length": 2048,
+            "llama.feed_forward_length": 8192,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "llama.attention.key_length": 64,
+            "llama.attention.value_length": 64,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 64,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128001,
+            "tokenizer.ggml.padding_token_id": 128001,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_sep_token": false,
+            "general.quantization_version": 2,
+            "general.file_type": 15
+          },
+          "chat_template_sha256": null,
+          "missing_template_policy": "llama-server build-specific fallback; inspect runtime logs/properties"
+        },
+        "download_records": [],
+        "effective_template_override": {
+          "path": "configs/phase1_instruction_newline.jinja",
+          "sha256": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932",
+          "reason": "Upstream documented instruction/newline interface; missing GGUF native template"
+        },
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "gemma2-2b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/gemma-2-2b-it-GGUF",
+          "file": "gemma-2-2b-it-Q4_K_M.gguf",
+          "key": "gemma2-2b",
+          "path": "/Users/awiskarpokhrel/llm/models/gemma-2-2b-it-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "e0aee85060f168f0f2d8473d7ea41ce2f3230c1bc1374847505ea599288a7787",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 288,
+          "metadata": {
+            "general.architecture": "gemma2",
+            "general.type": "model",
+            "general.name": "Gemma 2 2b It",
+            "general.finetune": "it",
+            "general.basename": "gemma-2",
+            "general.size_label": "2B",
+            "general.license": "gemma",
+            "general.tags": {
+              "element_type": 8,
+              "count": 2
+            },
+            "gemma2.context_length": 8192,
+            "gemma2.embedding_length": 2304,
+            "gemma2.block_count": 26,
+            "gemma2.feed_forward_length": 9216,
+            "gemma2.attention.head_count": 8,
+            "gemma2.attention.head_count_kv": 4,
+            "gemma2.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "gemma2.attention.key_length": 256,
+            "gemma2.attention.value_length": 256,
+            "general.file_type": 15,
+            "gemma2.attn_logit_softcapping": 50.0,
+            "gemma2.final_logit_softcapping": 30.0,
+            "gemma2.attention.sliding_window": 4096,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 256000
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 256000
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 256000
+            },
+            "tokenizer.ggml.bos_token_id": 2,
+            "tokenizer.ggml.eos_token_id": 1,
+            "tokenizer.ggml.unknown_token_id": 3,
+            "tokenizer.ggml.padding_token_id": 0,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{{ bos_token }}{% if messages[0]['role'] == 'system' %}{{ raise_exception('System role not supported') }}{% endif %}{% for message in messages %}{% if (message['role'] == 'user') != (loop.index0 % 2 == 0) %}{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{% endif %}{% if (message['role'] == 'assistant') %}{% set role = 'model' %}{% else %}{% set role = message['role'] %}{% endif %}{{ '<start_of_turn>' + role + '\n' + message['content'] | trim + '<end_of_turn>\n' }}{% endfor %}{% if add_generation_prompt %}{{'<start_of_turn>model\n'}}{% endif %}",
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models_out/gemma-2-2b-it-GGUF/gemma-2-2b-it.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 182,
+            "quantize.imatrix.chunks_count": 128
+          },
+          "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "gemma2-2b-oransight",
+        "status": "available",
+        "configuration": {
+          "family": "oran",
+          "base": "gemma2-2b",
+          "repo": "mradermacher/ORANSight_Gemma_2_2B_Instruct-GGUF",
+          "file": "ORANSight_Gemma_2_2B_Instruct.Q4_K_M.gguf",
+          "key": "gemma2-2b-oransight",
+          "path": "/Users/awiskarpokhrel/llm/models/ORANSight_Gemma_2_2B_Instruct.Q4_K_M.gguf"
+        },
+        "artifact_sha256": "4136d7a29654944384d3bcedc4ad7d557e76000c9a83195d4a908c130799d3c8",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 288,
+          "metadata": {
+            "general.architecture": "gemma2",
+            "general.type": "model",
+            "general.name": "Gemma 2 2b It Bnb 4bit",
+            "general.organization": "Unsloth",
+            "general.finetune": "it-bnb-4bit",
+            "general.basename": "gemma-2",
+            "general.size_label": "2B",
+            "general.license": "gemma",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Gemma 2 2b It Bnb 4bit",
+            "general.base_model.0.organization": "Unsloth",
+            "general.base_model.0.repo_url": "https://huggingface.co/unsloth/gemma-2-2b-it-bnb-4bit",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "gemma2.context_length": 8192,
+            "gemma2.embedding_length": 2304,
+            "gemma2.block_count": 26,
+            "gemma2.feed_forward_length": 9216,
+            "gemma2.attention.head_count": 8,
+            "gemma2.attention.head_count_kv": 4,
+            "gemma2.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "gemma2.attention.key_length": 256,
+            "gemma2.attention.value_length": 256,
+            "gemma2.attn_logit_softcapping": 50.0,
+            "gemma2.final_logit_softcapping": 30.0,
+            "gemma2.attention.sliding_window": 4096,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 256000
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 256000
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 256000
+            },
+            "tokenizer.ggml.bos_token_id": 2,
+            "tokenizer.ggml.eos_token_id": 1,
+            "tokenizer.ggml.unknown_token_id": 3,
+            "tokenizer.ggml.padding_token_id": 0,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{{ bos_token }}{% if messages[0]['role'] == 'system' %}{{ raise_exception('System role not supported') }}{% endif %}{% for message in messages %}{% if (message['role'] == 'user') != (loop.index0 % 2 == 0) %}{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{% endif %}{% if (message['role'] == 'assistant') %}{% set role = 'model' %}{% else %}{% set role = message['role'] %}{% endif %}{{ '<start_of_turn>' + role + '\n' + message['content'] | trim + '<end_of_turn>\n' }}{% endfor %}{% if add_generation_prompt %}{{'<start_of_turn>model\n'}}{% endif %}",
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "general.url": "https://huggingface.co/mradermacher/ORANSight_Gemma_2_2B_Instruct-GGUF",
+            "mradermacher.quantize_version": "2",
+            "mradermacher.quantized_by": "mradermacher",
+            "mradermacher.quantized_at": "2025-01-26T17:17:13+01:00",
+            "mradermacher.quantized_on": "rain",
+            "general.source.url": "https://huggingface.co/NextGLab/ORANSight_Gemma_2_2B_Instruct",
+            "mradermacher.convert_type": "hf"
+          },
+          "chat_template_sha256": "ecd6ae513fe103f0eb62e8ab5bfa8d0fe45c1074fa398b089c93a7e70c15cfd6",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "gemma2-2b-tele",
+        "status": "available",
+        "configuration": {
+          "family": "telecom",
+          "base": "gemma2-2b",
+          "repo": "NextGLab/Gemma-2-2B-Tele-it_GGUF",
+          "file": "AliMaatouk_Gemma-2-2B-Tele-it-Q4_K_M.gguf",
+          "chat_template_file": "configs/phase1_instruction_newline.jinja",
+          "key": "gemma2-2b-tele",
+          "path": "/Users/awiskarpokhrel/llm/models/AliMaatouk_Gemma-2-2B-Tele-it-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "510c7ecdffea886f3575a87c0f20648af301dcbffe476df9e6e37c85129729f1",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 288,
+          "metadata": {
+            "general.architecture": "gemma2",
+            "general.type": "model",
+            "general.size_label": "2.6B",
+            "general.license": "gemma",
+            "general.tags": {
+              "element_type": 8,
+              "count": 2
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "gemma2.context_length": 8192,
+            "gemma2.embedding_length": 2304,
+            "gemma2.block_count": 26,
+            "gemma2.feed_forward_length": 9216,
+            "gemma2.attention.head_count": 8,
+            "gemma2.attention.head_count_kv": 4,
+            "gemma2.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "gemma2.attention.key_length": 256,
+            "gemma2.attention.value_length": 256,
+            "gemma2.attn_logit_softcapping": 50.0,
+            "gemma2.final_logit_softcapping": 30.0,
+            "gemma2.attention.sliding_window": 4096,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 256000
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 256000
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 256000
+            },
+            "tokenizer.ggml.bos_token_id": 2,
+            "tokenizer.ggml.eos_token_id": 1,
+            "tokenizer.ggml.unknown_token_id": 3,
+            "tokenizer.ggml.padding_token_id": 0,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_sep_token": false,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "general.file_type": 15
+          },
+          "chat_template_sha256": null,
+          "missing_template_policy": "llama-server build-specific fallback; inspect runtime logs/properties"
+        },
+        "download_records": [],
+        "effective_template_override": {
+          "path": "configs/phase1_instruction_newline.jinja",
+          "sha256": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932",
+          "reason": "Upstream documented instruction/newline interface; missing GGUF native template"
+        },
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "phi3.5-mini",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/Phi-3.5-mini-instruct-GGUF",
+          "file": "Phi-3.5-mini-instruct-Q4_K_M.gguf",
+          "key": "phi3.5-mini",
+          "path": "/Users/awiskarpokhrel/llm/models/Phi-3.5-mini-instruct-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "e4165e3a71af97f1b4820da61079826d8752a2088e313af0c7d346796c38eff5",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 197,
+          "metadata": {
+            "general.architecture": "phi3",
+            "general.type": "model",
+            "general.name": "Phi 3.5 Mini Instruct",
+            "general.finetune": "instruct",
+            "general.basename": "Phi-3.5",
+            "general.size_label": "mini",
+            "general.license": "mit",
+            "general.license.link": "https://huggingface.co/microsoft/Phi-3.5-mini-instruct/resolve/main/LICENSE",
+            "general.tags": {
+              "element_type": 8,
+              "count": 3
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "phi3.context_length": 131072,
+            "phi3.rope.scaling.original_context_length": 4096,
+            "phi3.embedding_length": 3072,
+            "phi3.feed_forward_length": 8192,
+            "phi3.block_count": 32,
+            "phi3.attention.head_count": 32,
+            "phi3.attention.head_count_kv": 32,
+            "phi3.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "phi3.rope.dimension_count": 96,
+            "phi3.rope.freq_base": 10000.0,
+            "general.file_type": 15,
+            "phi3.attention.sliding_window": 262144,
+            "phi3.rope.scaling.attn_factor": 1.190238118171692,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 32064
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 32064
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 32064
+            },
+            "tokenizer.ggml.bos_token_id": 1,
+            "tokenizer.ggml.eos_token_id": 32000,
+            "tokenizer.ggml.unknown_token_id": 0,
+            "tokenizer.ggml.padding_token_id": 32000,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{% for message in messages %}{% if message['role'] == 'system' and message['content'] %}{{'<|system|>\n' + message['content'] + '<|end|>\n'}}{% elif message['role'] == 'user' %}{{'<|user|>\n' + message['content'] + '<|end|>\n'}}{% elif message['role'] == 'assistant' %}{{'<|assistant|>\n' + message['content'] + '<|end|>\n'}}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|assistant|>\n' }}{% else %}{{ eos_token }}{% endif %}",
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models_out/Phi-3.5-mini-instruct-GGUF/Phi-3.5-mini-instruct.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 128,
+            "quantize.imatrix.chunks_count": 151
+          },
+          "chat_template_sha256": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "phi3.5-mini-oransight",
+        "status": "available",
+        "configuration": {
+          "family": "oran",
+          "base": "phi3.5-mini",
+          "repo": "mradermacher/ORANSight_Phi_Mini_Instruct-GGUF",
+          "file": "ORANSight_Phi_Mini_Instruct.Q4_K_M.gguf",
+          "key": "phi3.5-mini-oransight",
+          "path": "/Users/awiskarpokhrel/llm/models/ORANSight_Phi_Mini_Instruct.Q4_K_M.gguf"
+        },
+        "artifact_sha256": "881253de69f9d082a40a2d1246ee419858abdd9fb132c6d5c23e445d0a703d17",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 291,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "Phi 3.5 Mini Instruct Bnb 4bit",
+            "general.organization": "Unsloth",
+            "general.finetune": "instruct-bnb-4bit",
+            "general.basename": "Phi-3.5",
+            "general.size_label": "mini",
+            "general.license": "apache-2.0",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Phi 3.5 Mini Instruct Bnb 4bit",
+            "general.base_model.0.organization": "Unsloth",
+            "general.base_model.0.repo_url": "https://huggingface.co/unsloth/Phi-3.5-mini-instruct-bnb-4bit",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "llama.block_count": 32,
+            "llama.context_length": 131072,
+            "llama.embedding_length": 3072,
+            "llama.feed_forward_length": 8192,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 32,
+            "llama.rope.freq_base": 10000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "llama.attention.key_length": 96,
+            "llama.attention.value_length": 96,
+            "general.file_type": 15,
+            "llama.vocab_size": 32064,
+            "llama.rope.dimension_count": 96,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 32064
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 32064
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 32064
+            },
+            "tokenizer.ggml.bos_token_id": 1,
+            "tokenizer.ggml.eos_token_id": 32000,
+            "tokenizer.ggml.unknown_token_id": 0,
+            "tokenizer.ggml.padding_token_id": 32009,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{% for message in messages %}{% if message['role'] == 'system' and message['content'] %}{{'<|system|>\n' + message['content'] + '<|end|>\n'}}{% elif message['role'] == 'user' %}{{'<|user|>\n' + message['content'] + '<|end|>\n'}}{% elif message['role'] == 'assistant' %}{{'<|assistant|>\n' + message['content'] + '<|end|>\n'}}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|assistant|>\n' }}{% else %}{{ eos_token }}{% endif %}",
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "general.url": "https://huggingface.co/mradermacher/ORANSight_Phi_Mini_Instruct-GGUF",
+            "mradermacher.quantize_version": "2",
+            "mradermacher.quantized_by": "mradermacher",
+            "mradermacher.quantized_at": "2024-12-28T01:49:34+01:00",
+            "mradermacher.quantized_on": "rich1",
+            "general.source.url": "https://huggingface.co/prnshv/ORANSight_Phi_Mini_Instruct",
+            "mradermacher.convert_type": "hf"
+          },
+          "chat_template_sha256": "78d976a442bcde2f0be15aafbb8e3050e1104f86732266f68403251b89982a90",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "qwen3-4b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "Qwen/Qwen3-4B-GGUF",
+          "file": "Qwen3-4B-Q4_K_M.gguf",
+          "no_think": true,
+          "key": "qwen3-4b",
+          "path": "/Users/awiskarpokhrel/llm/models/Qwen3-4B-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 398,
+          "metadata": {
+            "general.architecture": "qwen3",
+            "general.type": "model",
+            "general.name": "Qwen3 4B Instruct Awq",
+            "general.finetune": "Instruct-awq",
+            "general.basename": "Qwen3",
+            "general.size_label": "4B",
+            "qwen3.block_count": 36,
+            "qwen3.context_length": 40960,
+            "qwen3.embedding_length": 2560,
+            "qwen3.feed_forward_length": 9728,
+            "qwen3.attention.head_count": 32,
+            "qwen3.attention.head_count_kv": 8,
+            "qwen3.rope.freq_base": 1000000.0,
+            "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "qwen3.attention.key_length": 128,
+            "qwen3.attention.value_length": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "qwen2",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 151936
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 151936
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 151387
+            },
+            "tokenizer.ggml.eos_token_id": 151645,
+            "tokenizer.ggml.padding_token_id": 151643,
+            "tokenizer.ggml.bos_token_id": 151643,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+            "general.quantization_version": 2,
+            "general.file_type": 15
+          },
+          "chat_template_sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "qwen2.5-7b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+          "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+          "key": "qwen2.5-7b",
+          "path": "/Users/awiskarpokhrel/llm/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 339,
+          "metadata": {
+            "general.architecture": "qwen2",
+            "general.type": "model",
+            "general.name": "Qwen2.5 7B Instruct",
+            "general.finetune": "Instruct",
+            "general.basename": "Qwen2.5",
+            "general.size_label": "7B",
+            "general.license": "apache-2.0",
+            "general.license.link": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Qwen2.5 7B",
+            "general.base_model.0.organization": "Qwen",
+            "general.base_model.0.repo_url": "https://huggingface.co/Qwen/Qwen2.5-7B",
+            "general.tags": {
+              "element_type": 8,
+              "count": 2
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "qwen2.block_count": 28,
+            "qwen2.context_length": 32768,
+            "qwen2.embedding_length": 3584,
+            "qwen2.feed_forward_length": 18944,
+            "qwen2.attention.head_count": 28,
+            "qwen2.attention.head_count_kv": 4,
+            "qwen2.rope.freq_base": 1000000.0,
+            "qwen2.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "general.file_type": 15,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "qwen2",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 152064
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 152064
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 151387
+            },
+            "tokenizer.ggml.eos_token_id": 151645,
+            "tokenizer.ggml.padding_token_id": 151643,
+            "tokenizer.ggml.bos_token_id": 151643,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models_out/Qwen2.5-7B-Instruct-GGUF/Qwen2.5-7B-Instruct.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 196,
+            "quantize.imatrix.chunks_count": 128
+          },
+          "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "qwen2.5-7b-oransight",
+        "status": "available",
+        "configuration": {
+          "family": "oran",
+          "base": "qwen2.5-7b",
+          "repo": "mradermacher/ORANSight_Qwen_7B_Instruct-GGUF",
+          "file": "ORANSight_Qwen_7B_Instruct.Q4_K_M.gguf",
+          "key": "qwen2.5-7b-oransight",
+          "path": "/Users/awiskarpokhrel/llm/models/ORANSight_Qwen_7B_Instruct.Q4_K_M.gguf"
+        },
+        "artifact_sha256": "295527ec937690b1020c271fa93e86776e6add6f563adb44f0c8f1819a4c74cb",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 339,
+          "metadata": {
+            "general.architecture": "qwen2",
+            "general.type": "model",
+            "general.name": "Qwen2.5 7B Instruct Bnb 4bit",
+            "general.organization": "Unsloth",
+            "general.finetune": "Instruct-bnb-4bit",
+            "general.basename": "Qwen2.5",
+            "general.size_label": "7B",
+            "general.license": "apache-2.0",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Qwen2.5 7B Instruct Bnb 4bit",
+            "general.base_model.0.organization": "Unsloth",
+            "general.base_model.0.repo_url": "https://huggingface.co/unsloth/Qwen2.5-7B-Instruct-bnb-4bit",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "qwen2.block_count": 28,
+            "qwen2.context_length": 32768,
+            "qwen2.embedding_length": 3584,
+            "qwen2.feed_forward_length": 18944,
+            "qwen2.attention.head_count": 28,
+            "qwen2.attention.head_count_kv": 4,
+            "qwen2.rope.freq_base": 1000000.0,
+            "qwen2.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "qwen2",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 152064
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 152064
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 151387
+            },
+            "tokenizer.ggml.eos_token_id": 151645,
+            "tokenizer.ggml.padding_token_id": 151665,
+            "tokenizer.ggml.bos_token_id": 151643,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0]['content'] + '<|im_end|>\\n' }}\n    {%- else %}\n        {{- '<|im_start|>system\\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) or (message.role == \"assistant\" and not message.tool_calls) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {{- '<|im_start|>' + message.role }}\n        {%- if message.content %}\n            {{- '\\n' + message.content }}\n        {%- endif %}\n        {%- for tool_call in message.tool_calls %}\n            {%- if tool_call.function is defined %}\n                {%- set tool_call = tool_call.function %}\n            {%- endif %}\n            {{- '\\n<tool_call>\\n{\"name\": \"' }}\n            {{- tool_call.name }}\n            {{- '\", \"arguments\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- '}\\n</tool_call>' }}\n        {%- endfor %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if (loop.index0 == 0) or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n{%- endif %}\n",
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "general.url": "https://huggingface.co/mradermacher/ORANSight_Qwen_7B_Instruct-GGUF",
+            "mradermacher.quantize_version": "2",
+            "mradermacher.quantized_by": "mradermacher",
+            "mradermacher.quantized_at": "2025-01-26T17:38:21+01:00",
+            "mradermacher.quantized_on": "marco",
+            "general.source.url": "https://huggingface.co/NextGLab/ORANSight_Qwen_7B_Instruct",
+            "mradermacher.convert_type": "hf"
+          },
+          "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "llama3.1-8b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+          "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+          "key": "llama3.1-8b",
+          "path": "/Users/awiskarpokhrel/llm/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf"
+        },
+        "artifact_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 292,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "Meta Llama 3.1 8B Instruct",
+            "general.finetune": "Instruct",
+            "general.basename": "Meta-Llama-3.1",
+            "general.size_label": "8B",
+            "general.license": "llama3.1",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 8
+            },
+            "llama.block_count": 32,
+            "llama.context_length": 131072,
+            "llama.embedding_length": 4096,
+            "llama.feed_forward_length": 14336,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "general.file_type": 15,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128009,
+            "tokenizer.chat_template": "{{- bos_token }}\n{%- if custom_tools is defined %}\n    {%- set tools = custom_tools %}\n{%- endif %}\n{%- if not tools_in_user_message is defined %}\n    {%- set tools_in_user_message = true %}\n{%- endif %}\n{%- if not date_string is defined %}\n    {%- set date_string = \"26 Jul 2024\" %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n\n{#- This block extracts the system message, so we can slot it into the right place. #}\n{%- if messages[0]['role'] == 'system' %}\n    {%- set system_message = messages[0]['content']|trim %}\n    {%- set messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n{%- endif %}\n\n{#- System message + builtin tools #}\n{{- \"<|start_header_id|>system<|end_header_id|>\\n\\n\" }}\n{%- if builtin_tools is defined or tools is not none %}\n    {{- \"Environment: ipython\\n\" }}\n{%- endif %}\n{%- if builtin_tools is defined %}\n    {{- \"Tools: \" + builtin_tools | reject('equalto', 'code_interpreter') | join(\", \") + \"\\n\\n\"}}\n{%- endif %}\n{{- \"Cutting Knowledge Date: December 2023\\n\" }}\n{{- \"Today Date: \" + date_string + \"\\n\\n\" }}\n{%- if tools is not none and not tools_in_user_message %}\n    {{- \"You have access to the following functions. To call a function, please respond with JSON for a function call.\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n{%- endif %}\n{{- system_message }}\n{{- \"<|eot_id|>\" }}\n\n{#- Custom tools are passed in a user message with some extra guidance #}\n{%- if tools_in_user_message and not tools is none %}\n    {#- Extract the first user message so we can plug it in here #}\n    {%- if messages | length != 0 %}\n        {%- set first_user_message = messages[0]['content']|trim %}\n        {%- set messages = messages[1:] %}\n    {%- else %}\n        {{- raise_exception(\"Cannot put tools in the first user message when there's no first user message!\") }}\n{%- endif %}\n    {{- '<|start_header_id|>user<|end_header_id|>\\n\\n' -}}\n    {{- \"Given the following functions, please respond with a JSON for a function call \" }}\n    {{- \"with its proper arguments that best answers the given prompt.\\n\\n\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n    {{- first_user_message + \"<|eot_id|>\"}}\n{%- endif %}\n\n{%- for message in messages %}\n    {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}\n        {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n'+ message['content'] | trim + '<|eot_id|>' }}\n    {%- elif 'tool_calls' in message %}\n        {%- if not message.tool_calls|length == 1 %}\n            {{- raise_exception(\"This model only supports single tool-calls at once!\") }}\n        {%- endif %}\n        {%- set tool_call = message.tool_calls[0].function %}\n        {%- if builtin_tools is defined and tool_call.name in builtin_tools %}\n            {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n            {{- \"<|python_tag|>\" + tool_call.name + \".call(\" }}\n            {%- for arg_name, arg_val in tool_call.arguments | items %}\n                {{- arg_name + '=\"' + arg_val + '\"' }}\n                {%- if not loop.last %}\n                    {{- \", \" }}\n                {%- endif %}\n                {%- endfor %}\n            {{- \")\" }}\n        {%- else  %}\n            {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n            {{- '{\"name\": \"' + tool_call.name + '\", ' }}\n            {{- '\"parameters\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- \"}\" }}\n        {%- endif %}\n        {%- if builtin_tools is defined %}\n            {#- This means we're in ipython mode #}\n            {{- \"<|eom_id|>\" }}\n        {%- else %}\n            {{- \"<|eot_id|>\" }}\n        {%- endif %}\n    {%- elif message.role == \"tool\" or message.role == \"ipython\" %}\n        {{- \"<|start_header_id|>ipython<|end_header_id|>\\n\\n\" }}\n        {%- if message.content is mapping or message.content is iterable %}\n            {{- message.content | tojson }}\n        {%- else %}\n            {{- message.content }}\n        {%- endif %}\n        {{- \"<|eot_id|>\" }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}\n{%- endif %}\n",
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models_out/Meta-Llama-3.1-8B-Instruct-GGUF/Meta-Llama-3.1-8B-Instruct.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 224,
+            "quantize.imatrix.chunks_count": 125
+          },
+          "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "llama3.1-8b-oransight",
+        "status": "available",
+        "configuration": {
+          "family": "oran",
+          "base": "llama3.1-8b",
+          "repo": "mradermacher/ORANSight_LLama_8B_Instruct-GGUF",
+          "file": "ORANSight_LLama_8B_Instruct.Q4_K_M.gguf",
+          "key": "llama3.1-8b-oransight",
+          "path": "/Users/awiskarpokhrel/llm/models/ORANSight_LLama_8B_Instruct.Q4_K_M.gguf"
+        },
+        "artifact_sha256": "94cdb2c727a676ef7db79279d44733b5e4e6be642c5033566377eda96852bca9",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 292,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "Meta Llama 3.1 8B Instruct Bnb 4bit",
+            "general.organization": "Unsloth",
+            "general.finetune": "Instruct-bnb-4bit",
+            "general.basename": "Meta-Llama-3.1",
+            "general.size_label": "8B",
+            "general.license": "llama3.1",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Meta Llama 3.1 8B Instruct Bnb 4bit",
+            "general.base_model.0.organization": "Unsloth",
+            "general.base_model.0.repo_url": "https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+            "general.tags": {
+              "element_type": 8,
+              "count": 6
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "llama.block_count": 32,
+            "llama.context_length": 131072,
+            "llama.embedding_length": 4096,
+            "llama.feed_forward_length": 14336,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "llama.attention.key_length": 128,
+            "llama.attention.value_length": 128,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128009,
+            "tokenizer.ggml.padding_token_id": 128004,
+            "tokenizer.chat_template": "{{- bos_token }}\n{%- if custom_tools is defined %}\n    {%- set tools = custom_tools %}\n{%- endif %}\n{%- if not tools_in_user_message is defined %}\n    {%- set tools_in_user_message = true %}\n{%- endif %}\n{%- if not date_string is defined %}\n    {%- set date_string = \"26 Jul 2024\" %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n\n{#- This block extracts the system message, so we can slot it into the right place. #}\n{%- if messages[0]['role'] == 'system' %}\n    {%- set system_message = messages[0]['content']|trim %}\n    {%- set messages = messages[1:] %}\n{%- else %}\n    {%- set system_message = \"\" %}\n{%- endif %}\n\n{#- System message + builtin tools #}\n{{- \"<|start_header_id|>system<|end_header_id|>\\n\\n\" }}\n{%- if builtin_tools is defined or tools is not none %}\n    {{- \"Environment: ipython\\n\" }}\n{%- endif %}\n{%- if builtin_tools is defined %}\n    {{- \"Tools: \" + builtin_tools | reject('equalto', 'code_interpreter') | join(\", \") + \"\\n\\n\"}}\n{%- endif %}\n{{- \"Cutting Knowledge Date: December 2023\\n\" }}\n{{- \"Today Date: \" + date_string + \"\\n\\n\" }}\n{%- if tools is not none and not tools_in_user_message %}\n    {{- \"You have access to the following functions. To call a function, please respond with JSON for a function call.\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n{%- endif %}\n{{- system_message }}\n{{- \"<|eot_id|>\" }}\n\n{#- Custom tools are passed in a user message with some extra guidance #}\n{%- if tools_in_user_message and not tools is none %}\n    {#- Extract the first user message so we can plug it in here #}\n    {%- if messages | length != 0 %}\n        {%- set first_user_message = messages[0]['content']|trim %}\n        {%- set messages = messages[1:] %}\n    {%- else %}\n        {{- raise_exception(\"Cannot put tools in the first user message when there's no first user message!\") }}\n{%- endif %}\n    {{- '<|start_header_id|>user<|end_header_id|>\\n\\n' -}}\n    {{- \"Given the following functions, please respond with a JSON for a function call \" }}\n    {{- \"with its proper arguments that best answers the given prompt.\\n\\n\" }}\n    {{- 'Respond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.' }}\n    {{- \"Do not use variables.\\n\\n\" }}\n    {%- for t in tools %}\n        {{- t | tojson(indent=4) }}\n        {{- \"\\n\\n\" }}\n    {%- endfor %}\n    {{- first_user_message + \"<|eot_id|>\"}}\n{%- endif %}\n\n{%- for message in messages %}\n    {%- if not (message.role == 'ipython' or message.role == 'tool' or 'tool_calls' in message) %}\n        {{- '<|start_header_id|>' + message['role'] + '<|end_header_id|>\\n\\n'+ message['content'] | trim + '<|eot_id|>' }}\n    {%- elif 'tool_calls' in message %}\n        {%- if not message.tool_calls|length == 1 %}\n            {{- raise_exception(\"This model only supports single tool-calls at once!\") }}\n        {%- endif %}\n        {%- set tool_call = message.tool_calls[0].function %}\n        {%- if builtin_tools is defined and tool_call.name in builtin_tools %}\n            {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n            {{- \"<|python_tag|>\" + tool_call.name + \".call(\" }}\n            {%- for arg_name, arg_val in tool_call.arguments | items %}\n                {{- arg_name + '=\"' + arg_val + '\"' }}\n                {%- if not loop.last %}\n                    {{- \", \" }}\n                {%- endif %}\n                {%- endfor %}\n            {{- \")\" }}\n        {%- else  %}\n            {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' -}}\n            {{- '{\"name\": \"' + tool_call.name + '\", ' }}\n            {{- '\"parameters\": ' }}\n            {{- tool_call.arguments | tojson }}\n            {{- \"}\" }}\n        {%- endif %}\n        {%- if builtin_tools is defined %}\n            {#- This means we're in ipython mode #}\n            {{- \"<|eom_id|>\" }}\n        {%- else %}\n            {{- \"<|eot_id|>\" }}\n        {%- endif %}\n    {%- elif message.role == \"tool\" or message.role == \"ipython\" %}\n        {{- \"<|start_header_id|>ipython<|end_header_id|>\\n\\n\" }}\n        {%- if message.content is mapping or message.content is iterable %}\n            {{- message.content | tojson }}\n        {%- else %}\n            {{- message.content }}\n        {%- endif %}\n        {{- \"<|eot_id|>\" }}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|start_header_id|>assistant<|end_header_id|>\\n\\n' }}\n{%- endif %}\n",
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "general.url": "https://huggingface.co/mradermacher/ORANSight_LLama_8B_Instruct-GGUF",
+            "mradermacher.quantize_version": "2",
+            "mradermacher.quantized_by": "mradermacher",
+            "mradermacher.quantized_at": "2025-01-26T17:16:04+01:00",
+            "mradermacher.quantized_on": "leia",
+            "general.source.url": "https://huggingface.co/NextGLab/ORANSight_LLama_8B_Instruct",
+            "mradermacher.convert_type": "hf"
+          },
+          "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "qwen3-4b-thinking",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "Qwen/Qwen3-4B-GGUF",
+          "file": "Qwen3-4B-Q4_K_M.gguf",
+          "path": "/Users/awiskarpokhrel/llm/models/Qwen3-4B-Q4_K_M.gguf",
+          "no_think": false,
+          "configuration": "thinking-enabled-fixed-budget",
+          "key": "qwen3-4b-thinking"
+        },
+        "artifact_sha256": "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 398,
+          "metadata": {
+            "general.architecture": "qwen3",
+            "general.type": "model",
+            "general.name": "Qwen3 4B Instruct Awq",
+            "general.finetune": "Instruct-awq",
+            "general.basename": "Qwen3",
+            "general.size_label": "4B",
+            "qwen3.block_count": 36,
+            "qwen3.context_length": 40960,
+            "qwen3.embedding_length": 2560,
+            "qwen3.feed_forward_length": 9728,
+            "qwen3.attention.head_count": 32,
+            "qwen3.attention.head_count_kv": 8,
+            "qwen3.rope.freq_base": 1000000.0,
+            "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "qwen3.attention.key_length": 128,
+            "qwen3.attention.value_length": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "qwen2",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 151936
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 151936
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 151387
+            },
+            "tokenizer.ggml.eos_token_id": 151645,
+            "tokenizer.ggml.padding_token_id": 151643,
+            "tokenizer.ggml.bos_token_id": 151643,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+            "general.quantization_version": 2,
+            "general.file_type": 15
+          },
+          "chat_template_sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [],
+        "effective_template_override": null,
+        "upstream_revision": null,
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "qwen3-8b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "Qwen/Qwen3-8B-GGUF",
+          "file": "Qwen3-8B-Q4_K_M.gguf",
+          "path": "data/phase1/models/Qwen3-8B-Q4_K_M.gguf",
+          "no_think": true,
+          "key": "qwen3-8b"
+        },
+        "artifact_sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 399,
+          "metadata": {
+            "general.architecture": "qwen3",
+            "general.type": "model",
+            "general.name": "Qwen3 8B Awq Compatible Instruct",
+            "general.finetune": "awq-compatible-Instruct",
+            "general.basename": "Qwen3",
+            "general.size_label": "8B",
+            "qwen3.block_count": 36,
+            "qwen3.context_length": 40960,
+            "qwen3.embedding_length": 4096,
+            "qwen3.feed_forward_length": 12288,
+            "qwen3.attention.head_count": 32,
+            "qwen3.attention.head_count_kv": 8,
+            "qwen3.rope.freq_base": 1000000.0,
+            "qwen3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "qwen3.attention.key_length": 128,
+            "qwen3.attention.value_length": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "qwen2",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 151936
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 151936
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 151387
+            },
+            "tokenizer.ggml.eos_token_id": 151645,
+            "tokenizer.ggml.padding_token_id": 151643,
+            "tokenizer.ggml.bos_token_id": 151643,
+            "tokenizer.ggml.add_bos_token": false,
+            "tokenizer.chat_template": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for index in range(ns.last_query_index, -1, -1) %}\n    {%- set message = messages[index] %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and not('<tool_response>' in message.content and '</tool_response>' in message.content) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + message.content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set content = message.content %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is defined and message.reasoning_content is not none %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in message.content %}\n                {%- set content = message.content.split('</think>')[-1].lstrip('\\n') %}\n                {%- set reasoning_content = message.content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- message.content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+            "general.quantization_version": 2,
+            "general.file_type": 15
+          },
+          "chat_template_sha256": "57f1fd00f0013a2be96aa79b857391f27e23df5b5f847072b524c897e24d0361",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [
+          {
+            "repo": "Qwen/Qwen3-8B-GGUF",
+            "file": "Qwen3-8B-Q4_K_M.gguf",
+            "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/Qwen3-8B-Q4_K_M.gguf"
+          }
+        ],
+        "effective_template_override": null,
+        "upstream_revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "gemma3-4b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+          "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+          "path": "data/phase1/models/google_gemma-3-4b-it-Q4_K_M.gguf",
+          "key": "gemma3-4b"
+        },
+        "artifact_sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 444,
+          "metadata": {
+            "general.architecture": "gemma3",
+            "general.type": "model",
+            "general.name": "Gemma 3 4b It",
+            "general.finetune": "it",
+            "general.basename": "gemma-3",
+            "general.size_label": "4B",
+            "general.license": "gemma",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Gemma 3 4b Pt",
+            "general.base_model.0.organization": "Google",
+            "general.base_model.0.repo_url": "https://huggingface.co/google/gemma-3-4b-pt",
+            "general.tags": {
+              "element_type": 8,
+              "count": 1
+            },
+            "gemma3.context_length": 131072,
+            "gemma3.embedding_length": 2560,
+            "gemma3.block_count": 34,
+            "gemma3.feed_forward_length": 10240,
+            "gemma3.attention.head_count": 8,
+            "gemma3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "gemma3.attention.key_length": 256,
+            "gemma3.attention.value_length": 256,
+            "gemma3.rope.freq_base": 1000000.0,
+            "gemma3.attention.sliding_window": 1024,
+            "gemma3.attention.head_count_kv": 4,
+            "gemma3.rope.scaling.type": "linear",
+            "gemma3.rope.scaling.factor": 8.0,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 262144
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 262144
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 262144
+            },
+            "tokenizer.ggml.bos_token_id": 2,
+            "tokenizer.ggml.eos_token_id": 1,
+            "tokenizer.ggml.unknown_token_id": 3,
+            "tokenizer.ggml.padding_token_id": 0,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{{ bos_token }}\n{%- if messages[0]['role'] == 'system' -%}\n    {%- if messages[0]['content'] is string -%}\n        {%- set first_user_prefix = messages[0]['content'] + '\n\n' -%}\n    {%- else -%}\n        {%- set first_user_prefix = messages[0]['content'][0]['text'] + '\n\n' -%}\n    {%- endif -%}\n    {%- set loop_messages = messages[1:] -%}\n{%- else -%}\n    {%- set first_user_prefix = \"\" -%}\n    {%- set loop_messages = messages -%}\n{%- endif -%}\n{%- for message in loop_messages -%}\n    {%- if (message['role'] == 'user') != (loop.index0 % 2 == 0) -%}\n        {{ raise_exception(\"Conversation roles must alternate user/assistant/user/assistant/...\") }}\n    {%- endif -%}\n    {%- if (message['role'] == 'assistant') -%}\n        {%- set role = \"model\" -%}\n    {%- else -%}\n        {%- set role = message['role'] -%}\n    {%- endif -%}\n    {{ '<start_of_turn>' + role + '\n' + (first_user_prefix if loop.first else \"\") }}\n    {%- if message['content'] is string -%}\n        {{ message['content'] | trim }}\n    {%- elif message['content'] is iterable -%}\n        {%- for item in message['content'] -%}\n            {%- if item['type'] == 'image' -%}\n                {{ '<start_of_image>' }}\n            {%- elif item['type'] == 'text' -%}\n                {{ item['text'] | trim }}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {{ raise_exception(\"Invalid content type\") }}\n    {%- endif -%}\n    {{ '<end_of_turn>\n' }}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{'<start_of_turn>model\n'}}\n{%- endif -%}\n",
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "quantize.imatrix.file": "/models_out/gemma-3-4b-it-GGUF/google_gemma-3-4b-it.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 238,
+            "quantize.imatrix.chunks_count": 129
+          },
+          "chat_template_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [
+          {
+            "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+            "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+            "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/google_gemma-3-4b-it-Q4_K_M.gguf",
+            "sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94"
+          }
+        ],
+        "effective_template_override": null,
+        "upstream_revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "gemma3-12b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/google_gemma-3-12b-it-GGUF",
+          "file": "google_gemma-3-12b-it-Q4_K_M.gguf",
+          "path": "data/phase1/models/google_gemma-3-12b-it-Q4_K_M.gguf",
+          "key": "gemma3-12b"
+        },
+        "artifact_sha256": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 626,
+          "metadata": {
+            "general.architecture": "gemma3",
+            "general.type": "model",
+            "general.name": "Gemma 3 12b It",
+            "general.finetune": "it",
+            "general.basename": "gemma-3",
+            "general.size_label": "12B",
+            "general.license": "gemma",
+            "general.base_model.count": 1,
+            "general.base_model.0.name": "Gemma 3 12b Pt",
+            "general.base_model.0.organization": "Google",
+            "general.base_model.0.repo_url": "https://huggingface.co/google/gemma-3-12b-pt",
+            "general.tags": {
+              "element_type": 8,
+              "count": 1
+            },
+            "gemma3.context_length": 131072,
+            "gemma3.embedding_length": 3840,
+            "gemma3.block_count": 48,
+            "gemma3.feed_forward_length": 15360,
+            "gemma3.attention.head_count": 16,
+            "gemma3.attention.layer_norm_rms_epsilon": 9.999999974752427e-07,
+            "gemma3.attention.key_length": 256,
+            "gemma3.attention.value_length": 256,
+            "gemma3.rope.freq_base": 1000000.0,
+            "gemma3.attention.sliding_window": 1024,
+            "gemma3.attention.head_count_kv": 8,
+            "gemma3.rope.scaling.type": "linear",
+            "gemma3.rope.scaling.factor": 8.0,
+            "tokenizer.ggml.model": "llama",
+            "tokenizer.ggml.pre": "default",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 262144
+            },
+            "tokenizer.ggml.scores": {
+              "element_type": 6,
+              "count": 262144
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 262144
+            },
+            "tokenizer.ggml.bos_token_id": 2,
+            "tokenizer.ggml.eos_token_id": 1,
+            "tokenizer.ggml.unknown_token_id": 3,
+            "tokenizer.ggml.padding_token_id": 0,
+            "tokenizer.ggml.add_bos_token": true,
+            "tokenizer.ggml.add_eos_token": false,
+            "tokenizer.chat_template": "{{ bos_token }}\n{%- if messages[0]['role'] == 'system' -%}\n    {%- if messages[0]['content'] is string -%}\n        {%- set first_user_prefix = messages[0]['content'] + '\n\n' -%}\n    {%- else -%}\n        {%- set first_user_prefix = messages[0]['content'][0]['text'] + '\n\n' -%}\n    {%- endif -%}\n    {%- set loop_messages = messages[1:] -%}\n{%- else -%}\n    {%- set first_user_prefix = \"\" -%}\n    {%- set loop_messages = messages -%}\n{%- endif -%}\n{%- for message in loop_messages -%}\n    {%- if (message['role'] == 'user') != (loop.index0 % 2 == 0) -%}\n        {{ raise_exception(\"Conversation roles must alternate user/assistant/user/assistant/...\") }}\n    {%- endif -%}\n    {%- if (message['role'] == 'assistant') -%}\n        {%- set role = \"model\" -%}\n    {%- else -%}\n        {%- set role = message['role'] -%}\n    {%- endif -%}\n    {{ '<start_of_turn>' + role + '\n' + (first_user_prefix if loop.first else \"\") }}\n    {%- if message['content'] is string -%}\n        {{ message['content'] | trim }}\n    {%- elif message['content'] is iterable -%}\n        {%- for item in message['content'] -%}\n            {%- if item['type'] == 'image' -%}\n                {{ '<start_of_image>' }}\n            {%- elif item['type'] == 'text' -%}\n                {{ item['text'] | trim }}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- else -%}\n        {{ raise_exception(\"Invalid content type\") }}\n    {%- endif -%}\n    {{ '<end_of_turn>\n' }}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{'<start_of_turn>model\n'}}\n{%- endif -%}\n",
+            "tokenizer.ggml.add_space_prefix": false,
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "quantize.imatrix.file": "/models_out/gemma-3-12b-it-GGUF/google_gemma-3-12b-it.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 336,
+            "quantize.imatrix.chunks_count": 129
+          },
+          "chat_template_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [
+          {
+            "repo": "bartowski/google_gemma-3-12b-it-GGUF",
+            "file": "google_gemma-3-12b-it-Q4_K_M.gguf",
+            "revision": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/google_gemma-3-12b-it-Q4_K_M.gguf",
+            "sha256": "fc57f67efa46d711c346e587cbef7d049e95f3df8db2eb2271153343ef0acc7b"
+          }
+        ],
+        "effective_template_override": null,
+        "upstream_revision": "648e3a36a77c8a9f12d86e741f9dcb9089c769c4",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "phi4-14b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/phi-4-GGUF",
+          "file": "phi-4-Q4_K_M.gguf",
+          "path": "data/phase1/models/phi-4-Q4_K_M.gguf",
+          "key": "phi4-14b"
+        },
+        "artifact_sha256": "009aba717c09d4a35890c7d35eb59d54e1dba884c7c526e7197d9c13ab5911d9",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 243,
+          "metadata": {
+            "general.architecture": "phi3",
+            "general.type": "model",
+            "general.name": "Phi 4",
+            "general.version": "4",
+            "general.organization": "Microsoft",
+            "general.basename": "phi",
+            "general.size_label": "15B",
+            "general.license": "mit",
+            "general.license.link": "https://huggingface.co/microsoft/phi-4/resolve/main/LICENSE",
+            "general.tags": {
+              "element_type": 8,
+              "count": 7
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "phi3.context_length": 16384,
+            "phi3.rope.scaling.original_context_length": 16384,
+            "phi3.embedding_length": 5120,
+            "phi3.feed_forward_length": 17920,
+            "phi3.block_count": 40,
+            "phi3.attention.head_count": 40,
+            "phi3.attention.head_count_kv": 10,
+            "phi3.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "phi3.rope.dimension_count": 128,
+            "phi3.rope.freq_base": 250000.0,
+            "phi3.attention.sliding_window": 0,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "dbrx",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 100352
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 100352
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 100000
+            },
+            "tokenizer.ggml.bos_token_id": 100257,
+            "tokenizer.ggml.eos_token_id": 100265,
+            "tokenizer.ggml.padding_token_id": 100257,
+            "tokenizer.chat_template": "{% for message in messages %}{% if (message['role'] == 'system') %}{{'<|im_start|>system<|im_sep|>' + message['content'] + '<|im_end|>'}}{% elif (message['role'] == 'user') %}{{'<|im_start|>user<|im_sep|>' + message['content'] + '<|im_end|>'}}{% elif (message['role'] == 'assistant') %}{{'<|im_start|>assistant<|im_sep|>' + message['content'] + '<|im_end|>'}}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant<|im_sep|>' }}{% endif %}",
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "quantize.imatrix.file": "/models_out/phi-4-GGUF/phi-4.imatrix",
+            "quantize.imatrix.dataset": "/training_dir/calibration_datav3.txt",
+            "quantize.imatrix.entries_count": 160,
+            "quantize.imatrix.chunks_count": 127
+          },
+          "chat_template_sha256": "fe4120415a3858b873955c92ce3a103a95bc97c2cb00b72e62659aaf0f891ee5",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [
+          {
+            "repo": "bartowski/phi-4-GGUF",
+            "file": "phi-4-Q4_K_M.gguf",
+            "revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/phi-4-Q4_K_M.gguf",
+            "sha256": "009aba717c09d4a35890c7d35eb59d54e1dba884c7c526e7197d9c13ab5911d9"
+          }
+        ],
+        "effective_template_override": null,
+        "upstream_revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "tele-llama3-8b",
+        "status": "available",
+        "configuration": {
+          "family": "telecom",
+          "repo": "mradermacher/LLama-3-8B-Tele-it-GGUF",
+          "file": "LLama-3-8B-Tele-it.Q4_K_M.gguf",
+          "path": "data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf",
+          "base": "llama3-8b",
+          "comparison_family": "exploratory-added-pair",
+          "chat_template_file": "configs/phase1_instruction_newline.jinja",
+          "key": "tele-llama3-8b"
+        },
+        "artifact_sha256": "b81d54d029ca96f9570a04851dab04254fdb3fcda9e5abfdb3a19d8d7419d029",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 291,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.type": "model",
+            "general.name": "LLama 3 8B Tele It",
+            "general.finetune": "Tele-it",
+            "general.basename": "LLama-3",
+            "general.size_label": "8B",
+            "general.license": "llama3",
+            "general.tags": {
+              "element_type": 8,
+              "count": 2
+            },
+            "general.languages": {
+              "element_type": 8,
+              "count": 1
+            },
+            "llama.block_count": 32,
+            "llama.context_length": 8192,
+            "llama.embedding_length": 4096,
+            "llama.feed_forward_length": 14336,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128001,
+            "tokenizer.ggml.padding_token_id": 128001,
+            "general.quantization_version": 2,
+            "general.file_type": 15,
+            "general.url": "https://huggingface.co/mradermacher/LLama-3-8B-Tele-it-GGUF",
+            "mradermacher.quantize_version": "2",
+            "mradermacher.quantized_by": "mradermacher",
+            "mradermacher.quantized_at": "2025-03-31T13:24:50+02:00",
+            "mradermacher.quantized_on": "rich1",
+            "general.source.url": "https://huggingface.co/AliMaatouk/LLama-3-8B-Tele-it",
+            "mradermacher.convert_type": "hf"
+          },
+          "chat_template_sha256": null,
+          "missing_template_policy": "llama-server build-specific fallback; inspect runtime logs/properties"
+        },
+        "download_records": [
+          {
+            "repo": "mradermacher/LLama-3-8B-Tele-it-GGUF",
+            "file": "LLama-3-8B-Tele-it.Q4_K_M.gguf",
+            "revision": "af6d30b6228cd1b0333552fc8f78701d27dadc4f",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf",
+            "sha256": "b81d54d029ca96f9570a04851dab04254fdb3fcda9e5abfdb3a19d8d7419d029"
+          }
+        ],
+        "effective_template_override": {
+          "path": "configs/phase1_instruction_newline.jinja",
+          "sha256": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932",
+          "reason": "Upstream documented instruction/newline interface; missing GGUF native template"
+        },
+        "upstream_revision": "af6d30b6228cd1b0333552fc8f78701d27dadc4f",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      },
+      {
+        "model": "llama3-8b",
+        "status": "available",
+        "configuration": {
+          "family": "general",
+          "repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+          "file": "Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+          "path": "data/phase1/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+          "key": "llama3-8b"
+        },
+        "artifact_sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f",
+        "quantization": "Q4_K_M",
+        "gguf": {
+          "version": 3,
+          "tensor_count": 291,
+          "metadata": {
+            "general.architecture": "llama",
+            "general.name": "Meta-Llama-3-8B-Instruct",
+            "llama.block_count": 32,
+            "llama.context_length": 8192,
+            "llama.embedding_length": 4096,
+            "llama.feed_forward_length": 14336,
+            "llama.attention.head_count": 32,
+            "llama.attention.head_count_kv": 8,
+            "llama.rope.freq_base": 500000.0,
+            "llama.attention.layer_norm_rms_epsilon": 9.999999747378752e-06,
+            "general.file_type": 15,
+            "llama.vocab_size": 128256,
+            "llama.rope.dimension_count": 128,
+            "tokenizer.ggml.model": "gpt2",
+            "tokenizer.ggml.pre": "llama-bpe",
+            "tokenizer.ggml.tokens": {
+              "element_type": 8,
+              "count": 128256
+            },
+            "tokenizer.ggml.token_type": {
+              "element_type": 5,
+              "count": 128256
+            },
+            "tokenizer.ggml.merges": {
+              "element_type": 8,
+              "count": 280147
+            },
+            "tokenizer.ggml.bos_token_id": 128000,
+            "tokenizer.ggml.eos_token_id": 128001,
+            "tokenizer.chat_template": "{% set loop_messages = messages %}{% for message in loop_messages %}{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}{% if loop.index0 == 0 %}{% set content = bos_token + content %}{% endif %}{{ content }}{% endfor %}{% if add_generation_prompt %}{{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}{% endif %}",
+            "general.quantization_version": 2,
+            "quantize.imatrix.file": "/models/Meta-Llama-3-8B-Instruct-GGUF/Meta-Llama-3-8B-Instruct.imatrix",
+            "quantize.imatrix.dataset": "/training_data/groups_merged.txt",
+            "quantize.imatrix.entries_count": 224,
+            "quantize.imatrix.chunks_count": 88
+          },
+          "chat_template_sha256": "ba03a121d097859c7b5b9cd03af99aafe95275210d2876f642ad9929a150f122",
+          "missing_template_policy": "GGUF native template"
+        },
+        "download_records": [
+          {
+            "repo": "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
+            "file": "Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+            "revision": "4ebc4aa83d60a5d6f9e1e1e9272a4d6306d770c1",
+            "path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf",
+            "sha256": "8ba9baf3a7345f705a11878397500fb25174034f0fd784e83aa4a96aaa47735f"
+          }
+        ],
+        "effective_template_override": null,
+        "upstream_revision": "4ebc4aa83d60a5d6f9e1e1e9272a4d6306d770c1",
+        "lineage_caveat": "General instruct baseline is not necessarily the exact pretraining parent; paired effects compare published artifacts and cannot isolate training-recipe components."
+      }
+    ],
+    "files_sha256": {
+      "TODO_PHASE1_GPU.md": "ded5fa0025640a40a0e2494c7682b69e29667db35cc66f7990438ccd6fe31a75",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa",
+      "configs/phase1_gpu_ownership.yaml": "9f78e936aeb941851c178bb77deb8908af9c6fd8bdb4df929855f8835afe37ec",
+      "configs/phase1_gpu_requirements.txt": "a85e8b7a9f2ee1f17e14487b57964bf1dacea75fe3fcfcc391b64259b00c0658",
+      "configs/phase1_instruction_newline.jinja": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932",
+      "configs/phase1_providers.example.yaml": "7817fc8e67fc318be7e338663d5a73855e108610cfc153dd5e5da857a36684c4",
+      "data/phase1/l1_v2.jsonl": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25",
+      "data/phase1/l2_v2.jsonl": "f3e484a4da78273a056b161cee4a6d6909c2b717afb2fc8940e1078cef62c96c",
+      "reports/phase1/gpt_evaluation_handoff.md": "6891931edea776e97b5750f16aa047d18838e31623067c746cffa9090f9105f9",
+      "reports/phase1/gpu_recovery_20261010.md": "1f9af25f70786979a77264bb674238681354d9dd3768a5d029efe3f00ea2dfb6",
+      "reports/phase1/gpu_v5_tele_handoff.md": "29a75ab1347e3f67b74938f2fbd6fd3855491db727ddd016c6e67368c3314a86",
+      "reports/phase1/model_manifest.json": "00381c348b6455dfc36c3081df577ab116263314cb523560d662148d93cec1f6",
+      "reports/phase1_benchmark_plan.md": "3974376abc691fac51754df5eb12aba501a739747a7eb8928279e2208e855d9f",
+      "scripts/download_models.py": "969a2bf0f1b5e794b72a2f27282bec9a82ae02ccdee54c7933a98d1b260b6bc0",
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
+      "scripts/phase1_analyze_controls.py": "9e1f1e46b813e388baa61fec1a919573719c39f09d0925a48509668f64d2a8d3",
+      "scripts/phase1_analyze_efficiency.py": "952e5b525d1dea40edd00f607964c52e1bc392401cc4e7b6693f12c3d47a9704",
+      "scripts/phase1_analyze_stress.py": "6b4d153da89d67a8e7ea0588db2afab61848a5fcda9be761012e1d13481326d7",
+      "scripts/phase1_audit.py": "ae16dfa2914944c55dbcecabf802e6c016b1b58ba34d49bc79decdf5427acdab",
+      "scripts/phase1_awake_guard.py": "4dae46b82aa1f8fdae9b0bf194283ec1fa8073a2d73ccd370b1e4c500829ef66",
+      "scripts/phase1_build_sim.py": "80122df8e44c9207ac2954a3f17a0c29dc49b23d50f9e6e85e6a020c49b25e30",
+      "scripts/phase1_cache_manifest.py": "ea313b7150fcc13dc308c36d90f7e4dfba7ac7dbf266489b82fddd3c382cd6cf",
+      "scripts/phase1_capacity_calibration.py": "cce86ff62fd8cfcb7a594126fd36ec6776ef20876659d398800fe8b852c515b1",
+      "scripts/phase1_controls.py": "579c9fd0e6491d00ec24dde07588a1a4bcf35b4f871c85619533ea24161aaee7",
+      "scripts/phase1_download_controls.py": "7a03d5b955ad054a3070e225ae953a6bb5ee43cd7cd5f0d05eb70aeb04d8a90b",
+      "scripts/phase1_efficiency.py": "30d89864c3f46132e5c751b383fa683a123e19fe21a817616b002e0f044b6ab1",
+      "scripts/phase1_evaluate.py": "b6f21a2d2fedf034d155a274f5e4a4d78a06804b9ce0f982a91979f280e12ea1",
+      "scripts/phase1_execute.py": "6c52f73d54c1e7c0f5146334edccbd9d20d96b2152f45c989bf11e422c6a205c",
+      "scripts/phase1_external_probe.py": "7bd2b931d04454933b45e46b273e26158c66e64a104ca8e62d5b296ea3345bf7",
+      "scripts/phase1_failure_examples.py": "fb4e41a657d75bde70ffe503c41155535187306823859dea1694c9201145a768",
+      "scripts/phase1_figures.py": "036c15c36f76866d174b2d76b1c683ee108b627c1364b06430eed6d7ab4ac94c",
+      "scripts/phase1_freeze_model_cards.py": "72aed1e00c9882bbb5495740e5c570cd6325f5790a78975eaec2e85a3b634c0b",
+      "scripts/phase1_generate_l1.py": "c63f583c6aa993790aa963b352f77ec56bf024d72370faa5f2871e1f50834f63",
+      "scripts/phase1_gpu_download.py": "b42bcf2c7b36b86c26681e7bdf2e22308c67282b4e386d1f552d56121892b6c9",
+      "scripts/phase1_gpu_import.py": "78320f4d10bf5effab014af623ab9ccfffa0da06a27927e2d9a1208c22809f3c",
+      "scripts/phase1_gpu_package.py": "887c7f36cfa582eaf5030036d86dbaeede61cf3c540389b5a1d4d2d15e990b20",
+      "scripts/phase1_gpu_worker.py": "088ac5aea365d9c7015971a7e10b5c984548766adc60315147467f867afc3639",
+      "scripts/phase1_hardware.py": "8080a89622fe32e1b4c1742216cab3dc88f4f9788b0b2d318d0dbecf46b9a8dd",
+      "scripts/phase1_host_health.py": "b4cc1dfbbd825e4d7d987904bb49c7bc13e1a60b3e7648da2dc9716220d9bc4b",
+      "scripts/phase1_l1_expert_materials.py": "39ef4d7545dc068458d684370fa71f5a96e9dc5937028de060156df6b1459d1f",
+      "scripts/phase1_manifest.py": "b830af1dd4b5c1b30c09f06a6edb41fe5b90ebbc156139e5c050f91443b48471",
+      "scripts/phase1_migrate_l2_identity.py": "02cebb798b6a4aa851ab44eb6405a1f40b10837c491eaf2c0d2ce4bdb05a2f13",
+      "scripts/phase1_model_manifest.py": "f86424027705670c8b5b9170e9750f4ea64a482ebe9454084a24dabfa0f252c8",
+      "scripts/phase1_parser_sensitivity.py": "4e65a27a4de813d8bf90fcb2ecb69c4a429456a70b4c6e321094d90d35bff37b",
+      "scripts/phase1_phi_diagnostic.py": "7f46df87e5705120286a373f067a89fddcfb13da1ddedf7f021b51dd76fe1c41",
+      "scripts/phase1_postprocess.py": "64ca6743dda06de2d8cea29d58382f3b69d1ec9c9aab07bd31f05e68c6d7d8a5",
+      "scripts/phase1_prevalence_figure.py": "e9a391104ca9f62860348f7d67494bbab3b81fff36aa1912e03ed8b24b34845d",
+      "scripts/phase1_progress_watch.py": "bd5f9a8ed226c486c0e5e2286cca462e34d97b57c76ae38529bcca8101673ccf",
+      "scripts/phase1_provider_repeats.py": "d65647a25f9b907963c32d125f16c1e1c5cb65f9169f50c9ae2a7eca3244351d",
+      "scripts/phase1_publish_l2.py": "72fd709d3d3e775f94475cbbd53b52304683fdeaa482284dcf2f2d08f1f2a360",
+      "scripts/phase1_publish_milestone.py": "6e1ab9ed46e418dc200bae1f46e267019b44f5d2fc771674566f57c663fa4136",
+      "scripts/phase1_rendered_precision.py": "65092697548a1f3b7fc251fa47a7499b8d0849c240c03a11e5e53f42516bf70c",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "scripts/phase1_smoke.py": "5729f5ab3df83890d319d44e12ce8d9b0c147118f78b4d37664e2cb2cab76692",
+      "scripts/phase1_stop_pilot.py": "ad3e7af452b972cefaad177e21fc6c8860a3b90dfaa09bdbb1e532ed3bfa120a",
+      "scripts/phase1_stress.py": "20ba743e63275a5e39306f03da1459ea0701484f8c462505bc827821c1ffbffb",
+      "scripts/phase1_supervise.py": "81ed0420f6ac6e5a4a7f0cf29df1833b7a2687c86ac89ce9a13152883cf66162",
+      "scripts/phase1_task_latency.py": "54ff9b2ec4261ea9723e6ae7d9b1fa66882f8f7411c22d2c66d9b56e19ed1110",
+      "scripts/phase1_template_effect.py": "eee56a3835cb7d6d7433ab9a6a89439b1970b13a90f63ba39bcd6dc35a87e5b4",
+      "scripts/phase1_template_probe.py": "574d565805f5f423cfa27aad124c4885ed328f2aa185c61ff080c51ecd620335",
+      "scripts/phase1_validate.py": "4dcb21dd256e96444f6c22670c3b884a3e0854a37076d13caaac11a532694185",
+      "scripts/phase1_validate_stress.py": "29e5c466e39b03c42351edf569b6c268b450d34773587d507a54d20f8bcd6c50",
+      "scripts/phase1_verify_archive.py": "d09b818d9b9392d6f9c6c9f2d66955d9aa28cb72d36f26944813f1e88716461c",
+      "scripts/requery_truncated.py": "cec58d2c27099de639be4f9fc44c97dbe488adc171d5a1fbb18a2245f10daaa2",
+      "sim/oran-kpm-scenario-v2.cc": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b",
+      "src/build_kpm_dataset.py": "711dc43b4bf513e954a04bb345fbc6cf4669b3535458b54a0b43cc206c1a539f",
+      "src/level0_eval.py": "dc372e4f9798838594dadf7c7363ecebfeec6335711d60488d9015b9fa784323",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level1_generate.py": "888ba731dd40a93e4463033a01354568dc8469389ff24e9e8cd7f77bcdaf44d6",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4",
+      "src/level2_generate.py": "495530531365bd898470441c92abfaed7162f1cde0283b64c6463cd5ee14a00a",
+      "src/level2_probe.py": "5aafdec8d32941dc38fc0aa136a064b7c55a05bc470c5ea8a2e75cfdcac88876",
+      "src/oranllm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/oranllm/gguf_longrope.py": "908cf2fee3f5790e14667a7338cd9c53ef9dffc51187d65e46358c8963e2e97b",
+      "src/oranllm/gguf_meta.py": "941cb2e22bd4fbae8c95f683a312cb3aea12711ee75171b101d4cbaa4e96d75f",
+      "src/oranllm/intents.py": "42c75ed774d4e55121a39c0926eee5bbf37e47fa477d8cb5eb49e7c46fc2d299",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "src/oranllm/llm.py": "f32ee054530f5f648f31740f9828eca8732600a956b3f613b9b79404915c3f51",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/oranllm/provenance.py": "2508323fed8e8c6ed97bb25d05e1b4d45f154ab88fc0542de716078e302453fa",
+      "src/oranllm/provider_provenance.py": "361bfcd36b22e838ccea8c94251563577bc0ec6fec593f57fc39ba615bd6f210",
+      "src/oranllm/providers.py": "1e8a3abd2291dfcc9b750fc51d808765ce7b63763cd2f570ff1e546d8a43c6a3",
+      "src/oranllm/scenarios.py": "53a4070773aa31728a2b11ffbe695196b001e208281b09652171ea4d0ad8a996",
+      "src/oranllm/scenarios_legacy.py": "f909e192cfcebb144b2d0bba4540365a57b0a6e06e726ba6baa86973726ea010",
+      "src/oranllm/sim.py": "c2b7e9d8b07630938b3353a78c958c69dad73a206ffb77c6a94eb1d1cb2b4ceb",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/stress.py": "ae6847e0632b9a99eb1abe96f9218d0441474d5d84752ae1b56cdbfa03f63d6b",
+      "src/oranllm/transfer.py": "c18b593ae171399d2f18d5591de7e690619935b09b762b8036a8582db015014c",
+      "src/run_experiments.py": "ead93fe7250bde173b0125365b9827358bda8f51a733724a00242909f44f7e18"
+    },
+    "protocol": {
+      "context": 8192,
+      "temperature": 0,
+      "seed": 1234,
+      "threads": 6,
+      "l1_max_tokens": 128,
+      "l2_max_tokens": 1024,
+      "prompt_variant": 0
+    },
+    "simulation_owner": "Mac phase1-benchmark; worker returns unscored L2 proposals",
+    "l2_state": "READY"
+  },
+  "sha256": "d661e6594c2b049e3b54a438e932936f1257471c6ab00cd2dcbdcb9fcbfb6f8e"
+}
