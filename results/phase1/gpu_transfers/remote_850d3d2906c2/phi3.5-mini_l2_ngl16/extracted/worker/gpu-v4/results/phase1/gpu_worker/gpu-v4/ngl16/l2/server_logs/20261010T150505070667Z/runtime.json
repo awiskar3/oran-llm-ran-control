@@ -1,0 +1,21 @@
+{
+  "model": "phi3.5-mini",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "--port",
+    "57439",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "16"
+  ],
+  "started_utc": "20261010T150505070667Z"
+}

@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+    "prompt_sha256": "716e35be28604705dbc1f8544f8b794768c956733dad56aa205d223b58c71988",
+    "model": {
+      "family": "oran",
+      "base": "llama3.1-8b",
+      "repo": "mradermacher/ORANSight_LLama_8B_Instruct-GGUF",
+      "file": "ORANSight_LLama_8B_Instruct.Q4_K_M.gguf",
+      "key": "llama3.1-8b-oransight"
+    },
+    "artifact_sha256": "94cdb2c727a676ef7db79279d44733b5e4e6be642c5033566377eda96852bca9",
+    "parser": 2,
+    "max_tokens": 1024,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+      "ngl": "18",
+      "threads": 6
+    },
+    "sources": {
+      "src/oranllm/llm.py": "f32ee054530f5f648f31740f9828eca8732600a956b3f613b9b79404915c3f51",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b",
+      "src/level0_eval.py": "dc372e4f9798838594dadf7c7363ecebfeec6335711d60488d9015b9fa784323",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4"
+    }
+  },
+  "identity_sha256": "0510787fc1d678fac104bfb8a361871c0fd2c01431e6a0d311d7428fbd9b08a8",
+  "git_commit": "874dafc3ba6e6d4b2b77ba2beee57d8dcd456111",
+  "host": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64"
+}

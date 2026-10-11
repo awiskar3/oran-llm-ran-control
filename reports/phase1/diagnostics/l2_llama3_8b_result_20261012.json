@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-10-12",
+  "model": "llama3-8b",
+  "level": 2,
+  "n": 240,
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "result_sha256": "c51c6541891045b589e7d3c25cfb32889d466e19de129f923b9c2cfa872896a8",
+  "worker_receipt_sha256": "72ca8e055f65bb3df8fa6f8a8e45fd1e8bd01ee1970c7baa8656c35a22c304d4",
+  "simulator_binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "simulator_source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+  "validation": "PASS: result, answers and task protocol independently checked",
+  "proposal_valid_n": 142,
+  "proposal_invalid_n": 98,
+  "success_n": 37,
+  "success_rate_all_tasks": 0.15416666666666667,
+  "success_wilson95_all_tasks": [
+    0.11396358955150779,
+    0.2052665992267811
+  ],
+  "sim_error_n": 0,
+  "mean_gain_valid_proposals": 0.38154707927124687,
+  "by_environment": {
+    "congestion": {
+      "success_n": 22,
+      "n": 60,
+      "rate": 0.36666666666666664,
+      "wilson95": [
+        0.2562073884620827,
+        0.4931723263320326
+      ]
+    },
+    "coverage": {
+      "success_n": 8,
+      "n": 60,
+      "rate": 0.13333333333333333,
+      "wilson95": [
+        0.06914026978309641,
+        0.241653945900721
+      ]
+    },
+    "interference": {
+      "success_n": 7,
+      "n": 60,
+      "rate": 0.11666666666666667,
+      "wilson95": [
+        0.057676474034500484,
+        0.2217902059985814
+      ]
+    },
+    "slice_imbalance": {
+      "success_n": 0,
+      "n": 60,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.060173930477932895
+      ]
+    }
+  },
+  "interpretation": "Single GPU-host L2 result. Descriptive only; do not infer a domain-fine-tuning advantage until all matched base/domain pairs and multiplicity-adjusted paired analysis are complete."
+}

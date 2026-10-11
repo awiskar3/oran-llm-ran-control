@@ -1,0 +1,49 @@
+{
+  "worker_receipt": {
+    "created_utc": "2026-10-11T09:23:07.402198+00:00",
+    "handoff_sha256": "d318d4c6fd9c15aa2a611ea954dffb4c3a18950450c1ea61bc6b79e32851e1f9",
+    "model": "llama3-8b",
+    "level": 2,
+    "n": 240,
+    "smoke": false,
+    "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+    "result_sha256": "b98f641df22f61c4276d634a58bb1b4efbbfcc85d5bb82776aab69f7b28b6778",
+    "sidecar_sha256": "a19de9a758d7e9e7b06708db72561e922329eb214f2b30567ca83178505580a5",
+    "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+    "hardware": {
+      "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "gpus": [
+        "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+      ],
+      "cpu_count": 12
+    },
+    "hardware_profile_sha256": "04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2",
+    "log_verbosity": 4,
+    "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+    "server_version": "0.00.000.556 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+    "ngl": 18,
+    "threads": 6,
+    "tier": "NVIDIA-CUDA-single-stream",
+    "cuda_log_evidence": [
+      {
+        "log": "results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261011T055746559236Z/llama-server-llama3-8b.log",
+        "sha256": "d82bd4de3950d0c28cf686e88ccb87a9a2a0ccbe8f15bfba8deebd0451c5de6b",
+        "runtime": "results/phase1/gpu_worker/gpu-v4/ngl18/l2/server_logs/20261011T055746559236Z/runtime.json",
+        "runtime_sha256": "1b090f54f304cd178c2813e988e982cb25d9456faed5cb3d5d8d92541f86be67",
+        "evidence_rule": "cuda-positive-offload-v2",
+        "offloaded_layers": 18,
+        "cuda_model_buffer_mib": 2539.74
+      }
+    ],
+    "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+  },
+  "raw_archive": "results/phase1/gpu_imports/gpu-v4/ngl18/l2/llama3-8b",
+  "handoff_version": "gpu-v4",
+  "simulation": {
+    "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+    "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
+  },
+  "source_git_commit": "2577a538e924a74b422f69ae3d07840ebb5d6113"
+}

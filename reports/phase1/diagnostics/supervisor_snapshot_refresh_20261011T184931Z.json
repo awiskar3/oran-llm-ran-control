@@ -1,0 +1,24 @@
+{
+  "created_utc": "2026-10-11T18:49:31.648760+00:00",
+  "reason": "Reviewed Tele GPU process evidence and focused handoff changes updated phase1_evaluate.py, phase1_gpu_worker.py, phase1_gpu_import.py and phase1_gpu_package.py.",
+  "previous_state_archive": "reports/phase1/runtime/supervisor_state_before_tele_gpu_telemetry_20261011T184931Z.json",
+  "source_files_changed": [
+    "scripts/phase1_evaluate.py",
+    "scripts/phase1_gpu_import.py",
+    "scripts/phase1_gpu_package.py",
+    "scripts/phase1_gpu_worker.py"
+  ],
+  "restarts_preserved": {
+    "evaluate-l2": 3,
+    "public-l2": 3,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "blocked_preserved": {},
+  "note": "Only source hashes were refreshed after reviewing the code change. Restart budgets and blocked status were carried forward unchanged."
+}

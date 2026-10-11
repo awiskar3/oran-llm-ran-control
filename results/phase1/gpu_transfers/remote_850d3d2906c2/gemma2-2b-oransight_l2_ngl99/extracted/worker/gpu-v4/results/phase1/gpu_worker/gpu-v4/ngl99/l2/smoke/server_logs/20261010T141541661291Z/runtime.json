@@ -1,0 +1,21 @@
+{
+  "model": "gemma2-2b-oransight",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/ORANSight_Gemma_2_2B_Instruct.Q4_K_M.gguf",
+    "--port",
+    "56231",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261010T141541661291Z"
+}

@@ -1,0 +1,27 @@
+{
+  "remote_commit": "bdbcd83f79adffaa6a04acf5ebac81830bfe9b24",
+  "complete_returns": [
+    {
+      "model": "llama3-8b",
+      "level": 1,
+      "n": 600,
+      "archive_sha256": "881e1c6f1874a15828f8c83248b4fa1b20d7c4ac510da172fcd5da6e78f5104e",
+      "validation": "PASS",
+      "transfer": "results/phase1/gpu_transfers/remote_bdbcd83f79ad/llama3-8b_l1_ngl18/extracted/worker/gpu-v4",
+      "imported": true
+    },
+    {
+      "model": "llama3-8b",
+      "level": 2,
+      "n": 240,
+      "archive_sha256": "e1bc6d3a1f408f3dca28a0387146d95525db486042c5e1ef202d6356ec926f8a",
+      "validation": "PASS",
+      "transfer": "results/phase1/gpu_transfers/remote_bdbcd83f79ad/llama3-8b_l2_ngl18/extracted/worker/gpu-v4",
+      "imported": true,
+      "simulator_scoring": "PASS",
+      "result_analysis": "reports/phase1/diagnostics/l2_llama3_8b_result_20261012.json"
+    }
+  ],
+  "status": "imported; L1 and L2 results independently verified",
+  "completed_utc": "2026-10-12"
+}

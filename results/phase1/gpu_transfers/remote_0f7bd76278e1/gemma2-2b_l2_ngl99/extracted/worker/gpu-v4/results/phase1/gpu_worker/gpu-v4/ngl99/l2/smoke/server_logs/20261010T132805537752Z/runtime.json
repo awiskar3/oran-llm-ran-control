@@ -1,0 +1,21 @@
+{
+  "model": "gemma2-2b",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/gemma-2-2b-it-Q4_K_M.gguf",
+    "--port",
+    "35141",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261010T132805537752Z"
+}

@@ -1,0 +1,21 @@
+{
+  "model": "phi3.5-mini",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/Phi-3.5-mini-instruct-Q4_K_M.gguf",
+    "--port",
+    "63659",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261006T171413559707Z"
+}

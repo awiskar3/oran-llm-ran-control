@@ -1,0 +1,929 @@
+{
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "n": 600,
+  "references": {
+    "decision_tree": {
+      "accuracy": 0.9883333333333333,
+      "balanced_accuracy": 0.9883333333333333,
+      "macro_f1": 0.9882676322650532,
+      "kappa": 0.9854166666666667,
+      "top_label": 0.205,
+      "top_output_share": 0.205
+    },
+    "cell_count": {
+      "accuracy": 0.165,
+      "balanced_accuracy": 0.16499999999999998,
+      "macro_f1": 0.11204192848656443,
+      "kappa": -0.043749999999999956,
+      "top_label": 0.5033333333333333,
+      "top_output_share": 0.5033333333333333
+    },
+    "ue_count": {
+      "accuracy": 0.12833333333333333,
+      "balanced_accuracy": 0.12833333333333335,
+      "macro_f1": 0.12452639825625882,
+      "kappa": -0.08958333333333335,
+      "top_label": 0.28,
+      "top_output_share": 0.28
+    },
+    "count_joint": {
+      "accuracy": 0.115,
+      "balanced_accuracy": 0.11500000000000002,
+      "macro_f1": 0.10780670710980511,
+      "kappa": -0.10624999999999996,
+      "top_label": 0.3233333333333333,
+      "top_output_share": 0.3233333333333333
+    },
+    "traffic_only": {
+      "accuracy": 0.08833333333333333,
+      "balanced_accuracy": 0.08833333333333335,
+      "macro_f1": 0.07223153137062567,
+      "kappa": -0.13958333333333317,
+      "top_label": 0.44333333333333336,
+      "top_output_share": 0.44333333333333336
+    },
+    "count_and_traffic": {
+      "accuracy": 0.085,
+      "balanced_accuracy": 0.08499999999999999,
+      "macro_f1": 0.07059313893385337,
+      "kappa": -0.14375000000000004,
+      "top_label": 0.42833333333333334,
+      "top_output_share": 0.42833333333333334
+    }
+  },
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 3.422285,
+      "output_tokens": 2.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.21,
+      "wilson_low": 0.17930500647028094,
+      "wilson_high": 0.2443849148600812,
+      "invalid": 0.0033333333333333335,
+      "cut_off": 0.011666666666666667,
+      "inference_request_s": 6.026891666666667,
+      "output_tokens": 54.82333333333333,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.21,
+      "balanced_accuracy": 0.21000000000000002,
+      "macro_f1": 0.08591076545231273,
+      "kappa": 0.013322231473771762,
+      "top_label": 0.9633333333333334,
+      "top_output_share": 0.9633333333333334,
+      "balanced_accuracy_ci95": [
+        0.2033333333333333,
+        0.21833333333333332
+      ],
+      "macro_f1_ci95": [
+        0.07405525563671006,
+        0.09963739210942459
+      ],
+      "headroom": 0.012684989429175487,
+      "headroom_ci95": [
+        0.004210526315789504,
+        0.023305084745762743
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 3.0851116666666667,
+      "output_tokens": 4.003333333333333,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06685236768802229,
+      "kappa": 0.0,
+      "top_label": 0.9966666666666667,
+      "top_output_share": 0.9966666666666667,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06713286713286713
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "gemma3-4b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 4.513859999999999,
+      "output_tokens": 5.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3-8b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.30333333333333334,
+      "wilson_low": 0.26789686794334766,
+      "wilson_high": 0.3412721591657486,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 20.460135,
+      "output_tokens": 3.72,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.30333333333333334,
+      "balanced_accuracy": 0.30333333333333334,
+      "macro_f1": 0.21169071402145762,
+      "kappa": 0.12916666666666665,
+      "top_label": 0.86,
+      "top_output_share": 0.86,
+      "balanced_accuracy_ci95": [
+        0.2833333333333333,
+        0.32333333333333336
+      ],
+      "macro_f1_ci95": [
+        0.19554530126896796,
+        0.22721444946041272
+      ],
+      "headroom": 0.13107822410147993,
+      "headroom_ci95": [
+        0.105708245243129,
+        0.15665554302756962
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.22833333333333333,
+      "wilson_low": 0.19653641301497896,
+      "wilson_high": 0.26358690409334884,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 5.416365,
+      "output_tokens": 2.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.22833333333333333,
+      "balanced_accuracy": 0.22833333333333333,
+      "macro_f1": 0.11431344007763222,
+      "kappa": 0.03541666666666665,
+      "top_label": 0.945,
+      "top_output_share": 0.945,
+      "balanced_accuracy_ci95": [
+        0.21666666666666665,
+        0.24
+      ],
+      "macro_f1_ci95": [
+        0.09735880092056108,
+        0.1311407253424403
+      ],
+      "headroom": 0.03594080338266383,
+      "headroom_ci95": [
+        0.021276595744680882,
+        0.050847457627118675
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.22333333333333333,
+      "wilson_low": 0.19182770872738192,
+      "wilson_high": 0.258359227714228,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 5.4518683333333335,
+      "output_tokens": 2.13,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.22333333333333333,
+      "balanced_accuracy": 0.22333333333333333,
+      "macro_f1": 0.11920316958967114,
+      "kappa": 0.029166666666666674,
+      "top_label": 0.935,
+      "top_output_share": 0.935,
+      "balanced_accuracy_ci95": [
+        0.2066666666666667,
+        0.24
+      ],
+      "macro_f1_ci95": [
+        0.10036260890040027,
+        0.13798867120342978
+      ],
+      "headroom": 0.029598308668076088,
+      "headroom_ci95": [
+        0.010482180293501078,
+        0.05052631578947371
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.988275,
+      "output_tokens": 12.94,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 0.8713516666666665,
+      "output_tokens": 3.953333333333333,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.0679886685552408,
+      "kappa": 0.0,
+      "top_label": 0.9766666666666667,
+      "top_output_share": 0.9766666666666667,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06732117812061711,
+        0.06866952789699571
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "phi3.5-mini-oransight",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.1,
+      "wilson_low": 0.07848131824173887,
+      "wilson_high": 0.12660822842082964,
+      "invalid": 0.5,
+      "cut_off": 0.5,
+      "inference_request_s": 9.459841666666666,
+      "output_tokens": 66.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.1,
+      "balanced_accuracy": 0.1,
+      "macro_f1": 0.05714285714285714,
+      "kappa": 0.0,
+      "top_label": 0.5,
+      "top_output_share": 0.5,
+      "balanced_accuracy_ci95": [
+        0.08333333333333334,
+        0.11666666666666667
+      ],
+      "macro_f1_ci95": [
+        0.04827586206896552,
+        0.06572769953051644
+      ],
+      "headroom": -0.12684989429175478,
+      "headroom_ci95": [
+        -0.14830508474576268,
+        -0.10548523206751052
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.265,
+      "inference_request_s": 8.893761666666666,
+      "output_tokens": 38.33,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 6.10692,
+      "output_tokens": 2.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.3233333333333333,
+      "wilson_low": 0.28713190056055543,
+      "wilson_high": 0.3617826492154123,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 6.26489,
+      "output_tokens": 3.3533333333333335,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.3233333333333333,
+      "balanced_accuracy": 0.32333333333333336,
+      "macro_f1": 0.266085348803784,
+      "kappa": 0.15416666666666667,
+      "top_label": 0.6766666666666666,
+      "top_output_share": 0.6766666666666666,
+      "balanced_accuracy_ci95": [
+        0.29500000000000004,
+        0.3516666666666667
+      ],
+      "macro_f1_ci95": [
+        0.24167272899275047,
+        0.2900136331628892
+      ],
+      "headroom": 0.1564482029598309,
+      "headroom_ci95": [
+        0.1210191082802548,
+        0.19198312236286924
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen3-4b-thinking",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.006361933328210577,
+      "invalid": 1.0,
+      "cut_off": 1.0,
+      "inference_request_s": 10.209246666666667,
+      "output_tokens": 128.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.0,
+      "balanced_accuracy": 0.0,
+      "macro_f1": 0.0,
+      "kappa": 0.0,
+      "top_label": 0.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "headroom": -0.25369978858350956,
+      "headroom_ci95": [
+        -0.2564102564102564,
+        -0.2510460251046025
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen3-4b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 4.604651666666666,
+      "output_tokens": 4.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen3-8b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.28,
+      "wilson_low": 0.24555935873110804,
+      "wilson_high": 0.31723989193330476,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 7.289686666666666,
+      "output_tokens": 3.8366666666666664,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.28,
+      "balanced_accuracy": 0.27999999999999997,
+      "macro_f1": 0.18514448981031578,
+      "kappa": 0.09999999999999998,
+      "top_label": 0.9183333333333333,
+      "top_output_share": 0.9183333333333333,
+      "balanced_accuracy_ci95": [
+        0.2633333333333333,
+        0.2966666666666667
+      ],
+      "macro_f1_ci95": [
+        0.16608206577452692,
+        0.20261865793780687
+      ],
+      "headroom": 0.10147991543340376,
+      "headroom_ci95": [
+        0.08000000000000003,
+        0.12421052631578951
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    }
+  ],
+  "pairs": [
+    {
+      "ft": "llama3.2-1b-tele",
+      "base": "llama3.2-1b",
+      "n": 600,
+      "complete": true,
+      "delta": 0.0,
+      "ft_only": 120,
+      "base_only": 120,
+      "p": 1.0,
+      "paired_credible_ci95": [
+        -0.05019358469955953,
+        0.050421727024936046
+      ],
+      "stratified_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "observed_discordance": 0.4,
+      "discordance_wilson_ci95": [
+        0.36155590750061073,
+        0.43971647916503154
+      ],
+      "mde_unadjusted": 0.07233661928488265,
+      "mde_six_pair": 0.08985007669752322,
+      "mde_six_pair_discordance_upper_sensitivity": 0.09420518948464034,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-oransight",
+      "base": "gemma2-2b",
+      "n": 600,
+      "complete": true,
+      "delta": 0.0,
+      "ft_only": 120,
+      "base_only": 120,
+      "p": 1.0,
+      "paired_credible_ci95": [
+        -0.05019358469955953,
+        0.050421727024936046
+      ],
+      "stratified_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "observed_discordance": 0.4,
+      "discordance_wilson_ci95": [
+        0.36155590750061073,
+        0.43971647916503154
+      ],
+      "mde_unadjusted": 0.07233661928488265,
+      "mde_six_pair": 0.08985007669752322,
+      "mde_six_pair_discordance_upper_sensitivity": 0.09420518948464034,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-tele",
+      "base": "gemma2-2b",
+      "n": 600,
+      "complete": true,
+      "delta": 0.01,
+      "ft_only": 126,
+      "base_only": 120,
+      "p": 0.7499610621244408,
+      "paired_credible_ci95": [
+        -0.040828183143261434,
+        0.0610373273686431
+      ],
+      "stratified_bootstrap_ci95": [
+        0.0033333333333333335,
+        0.018333333333333333
+      ],
+      "observed_discordance": 0.41,
+      "discordance_wilson_ci95": [
+        0.37133892118618134,
+        0.4498062268128966
+      ],
+      "mde_unadjusted": 0.07323524528398337,
+      "mde_six_pair": 0.09096626951576378,
+      "mde_six_pair_discordance_upper_sensitivity": 0.0952798770619719,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.0
+    },
+    {
+      "ft": "phi3.5-mini-oransight",
+      "base": "phi3.5-mini",
+      "n": 600,
+      "complete": true,
+      "delta": -0.1,
+      "ft_only": 60,
+      "base_only": 120,
+      "p": 9.1445858846102e-06,
+      "paired_credible_ci95": [
+        -0.1425528998682914,
+        -0.0566768487763869
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.11666666666666667,
+        -0.08333333333333333
+      ],
+      "observed_discordance": 0.3,
+      "discordance_wilson_ci95": [
+        0.26469883109948034,
+        0.3378459422318039
+      ],
+      "mde_unadjusted": 0.06264534992459171,
+      "mde_six_pair": 0.07781244895203533,
+      "mde_six_pair_discordance_upper_sensitivity": 0.08257485315684668,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 4.5722929423051e-05
+    },
+    {
+      "ft": "qwen2.5-7b-oransight",
+      "base": "qwen2.5-7b",
+      "n": 600,
+      "complete": true,
+      "delta": -0.12333333333333334,
+      "ft_only": 38,
+      "base_only": 112,
+      "p": 1.158262681444883e-09,
+      "paired_credible_ci95": [
+        -0.1618001055120488,
+        -0.08447523857366478
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.15166666666666667,
+        -0.095
+      ],
+      "observed_discordance": 0.25,
+      "discordance_wilson_ci95": [
+        0.2170160399342332,
+        0.28616492672987215
+      ],
+      "mde_unadjusted": 0.057187118794172404,
+      "mde_six_pair": 0.0710327225762483,
+      "mde_six_pair_discordance_upper_sensitivity": 0.07599703672321295,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 6.949576088669298e-09
+    },
+    {
+      "ft": "llama3.1-8b-oransight",
+      "base": "llama3.1-8b",
+      "n": 600,
+      "complete": true,
+      "delta": 0.005,
+      "ft_only": 122,
+      "base_only": 119,
+      "p": 0.8975259916952433,
+      "paired_credible_ci95": [
+        -0.04538632420189885,
+        0.05551505526756303
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.015,
+        0.025
+      ],
+      "observed_discordance": 0.40166666666666667,
+      "discordance_wilson_ci95": [
+        0.3631852454600852,
+        0.441399268094463
+      ],
+      "mde_unadjusted": 0.07248716392074242,
+      "mde_six_pair": 0.09003706977533255,
+      "mde_six_pair_discordance_upper_sensitivity": 0.09438527833324924,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "holm_p": 1.0
+    }
+  ],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "560bd2016bcb0bd38a1b180db2bb988d256185fd",
+    "code_worktree_dirty": false,
+    "result_inputs": {
+      "gemma2-2b-oransight": {
+        "path": "results/phase1/l1_v2/gemma2-2b-oransight.jsonl",
+        "records_sha256": "be72d38419dfe8f103686baf02b6fb3375cc2b40c62e2aaf38c9a8e184c282f1",
+        "identity_sha256": "f138d3d6d0f895de40bdeae0a9ad62a797f06bc2282d2bd573f321c293bcc6aa"
+      },
+      "gemma2-2b-tele": {
+        "path": "results/phase1/l1_v2/gemma2-2b-tele.jsonl",
+        "records_sha256": "60dc11c02c33957432d3c96ba603cdd1ef81810d5a4b9151e6c886a8fa4649a9",
+        "identity_sha256": "4975edb863f48c9d36d645619c0603eb5f8a7dd614e2f6f29d427817e44b8ffe"
+      },
+      "gemma2-2b": {
+        "path": "results/phase1/l1_v2/gemma2-2b.jsonl",
+        "records_sha256": "bbcfcff0765c06f4eb54015ebf5fb0d3315f73f843bbd2f925e796be73350b0b",
+        "identity_sha256": "2165547dcee6f17b40106f663c0529f0bcfd7ab060d6fff6e91efa58f9eca32c"
+      },
+      "gemma3-4b": {
+        "path": "results/phase1/l1_v2/gemma3-4b.jsonl",
+        "records_sha256": "89f4107f521d67cdacba2fb53eb7326beb3d3826f75922f7717a264cad30d371",
+        "identity_sha256": "5f8e95cfa3cf092c11b1cd67ba0adf8f7d75eb08924a5819c0da7b8212e4467f"
+      },
+      "llama3-8b": {
+        "path": "results/phase1/l1_v2/llama3-8b.jsonl",
+        "records_sha256": "1702dff752511c5317b65ad19b02b7e19aeea7a74b0a1531f7fd72b7dd81f26c",
+        "identity_sha256": "c7607f3d6d0924b0e25a1817c9ba636bbc6813e6a0f48e14d68f5baa3e2aae4f"
+      },
+      "llama3.1-8b-oransight": {
+        "path": "results/phase1/l1_v2/llama3.1-8b-oransight.jsonl",
+        "records_sha256": "afed7f8c9cbba012d351f7a604e9a43375e5ef535f1f6eb57b900af2a07dac64",
+        "identity_sha256": "2ac28e3441570ed0116b909e959bd0e29b19d4db8aecece25a613d51e13a8581"
+      },
+      "llama3.1-8b": {
+        "path": "results/phase1/l1_v2/llama3.1-8b.jsonl",
+        "records_sha256": "f4af37c1eace9c8addd0071a68939de94541dc6521e3db683025223a27f7f5ee",
+        "identity_sha256": "5cefeaab0ad37cc14ecf6dba71253d1fd621d4ba15124b03bae9b0db277033ff"
+      },
+      "llama3.2-1b-tele": {
+        "path": "results/phase1/l1_v2/llama3.2-1b-tele.jsonl",
+        "records_sha256": "98aa275c181ccfc11f491e76feee87c4a35816c553fae5458d51865c827d5b04",
+        "identity_sha256": "f258832fdbb8018dc7ac316c61d4f095be37039a36cf13faf847de00b24ac0e2"
+      },
+      "llama3.2-1b": {
+        "path": "results/phase1/l1_v2/llama3.2-1b.jsonl",
+        "records_sha256": "c827899b696f5e7afbe1e943a85cd748ffb43338059e2c78a4d5cbd94c022011",
+        "identity_sha256": "9f47f94277f15e55f3630002ed78046138588267d3cbea5e1aa8a87e61aef6be"
+      },
+      "phi3.5-mini-oransight": {
+        "path": "results/phase1/l1_v2/phi3.5-mini-oransight.jsonl",
+        "records_sha256": "a88a49df18ae912edf9f8970fcfb7f11ed9b1b66103e4191845c4611484e4229",
+        "identity_sha256": "b1f82ca877036e07d81327aa1a2c44bd37db8938edd1b2d322c145389bcca0be"
+      },
+      "phi3.5-mini": {
+        "path": "results/phase1/l1_v2/phi3.5-mini.jsonl",
+        "records_sha256": "9f1040a6e40eb54fe766d4c757aaea3802652e150aa79a1b099af83144fecde0",
+        "identity_sha256": "4fd676ebc6a7b5d0af067b78904ea3af4b7bfa2570d9aaac145a77f61af925f0"
+      },
+      "qwen2.5-7b-oransight": {
+        "path": "results/phase1/l1_v2/qwen2.5-7b-oransight.jsonl",
+        "records_sha256": "59d5a1c2c8b70444d9d0bf7df134efb1fb6109aeae5c5b88908cb50ba2a616a7",
+        "identity_sha256": "78de61c93f7eecf4a100f4aa15bfcccdba8126e7a31333bb9c9551b974ae7a07"
+      },
+      "qwen2.5-7b": {
+        "path": "results/phase1/l1_v2/qwen2.5-7b.jsonl",
+        "records_sha256": "ed451cda41c486e806ef384a896a93d4995577ed7b0fb74b5b39a3a02898c935",
+        "identity_sha256": "453f8fcaf43d8a8521c9f641f3fd107698d2243386120742d6f2a5f048f853d1"
+      },
+      "qwen3-4b-thinking": {
+        "path": "results/phase1/l1_v2/qwen3-4b-thinking.jsonl",
+        "records_sha256": "1166fa2c73f21e16288fc88afa7a350a5cd172c65242d98b676dd2c6794adf6a",
+        "identity_sha256": "0cf79dcb0c687f8f87599067f3ddfc95f75e5da40144a57f99e22cd5769d7156"
+      },
+      "qwen3-4b": {
+        "path": "results/phase1/l1_v2/qwen3-4b.jsonl",
+        "records_sha256": "f61159bfbdb73f12ff7f0ffcde494c87b4d8d4e95ebf25de7ef3538918c5e710",
+        "identity_sha256": "98036dd53633e584abb385e0c3a74a3af95a2401e747dc2f24e304cfae4aa5d8"
+      },
+      "qwen3-8b": {
+        "path": "results/phase1/l1_v2/qwen3-8b.jsonl",
+        "records_sha256": "66f8eac6b0a9a591a4723c1b54e0fbd1ed96f1a09507f3d5f3ff93feceb73e6a",
+        "identity_sha256": "e7c3bef7316eb1c20ae72ba5a2425d8f27dbe16de7a840c91255e63c427c84c3"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
+}

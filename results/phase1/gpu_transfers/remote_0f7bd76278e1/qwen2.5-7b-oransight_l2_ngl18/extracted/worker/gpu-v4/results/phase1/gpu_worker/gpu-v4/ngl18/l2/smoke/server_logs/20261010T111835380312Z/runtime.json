@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5-7b-oransight",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/ORANSight_Qwen_7B_Instruct.Q4_K_M.gguf",
+    "--port",
+    "33295",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "18"
+  ],
+  "started_utc": "20261010T111835380312Z"
+}
