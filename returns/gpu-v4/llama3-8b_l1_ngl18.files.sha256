@@ -1,0 +1,15 @@
+c8aac97a96eb6a106e91d36aca1c9a57b6fa48703fd44e0166110391335dc480  worker/gpu-v4/data/phase1/gpu_handoff_manifest.json
+fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/input.jsonl
+57b29d307aef51d22295cb16acd8ffd600ebade03ecd6c77521f5f7df60a6896  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/llama3-8b.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/llama3-8b.jsonl.hardware.json
+24f275c536841fb67bff8d301609bb25d88b1691799ece9551beaedc111758d2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/llama3-8b.jsonl.meta.json
+0a75c59bc530aae4138bbb8e17a431be2ce3cbaa3e2a00a13b725545eb5ea60a  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/llama3-8b.jsonl.receipt.json
+d9feae24862f2043bfd2c1b2175185f26957d1e528fd6ae8957f68614323ff5b  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/server_logs/20261011T023046874923Z/llama-server-llama3-8b.log
+d90083055266de79adedce3aa4382a072ed05360cf11b4c6dcb90e9e2878a41f  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/server_logs/20261011T023046874923Z/runtime.json
+ed4b09febf2c4cff5fcd6d9e2267627f42c72d30d1530577923ac67ab61bc7dd  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/input.jsonl
+d0aad4bc2d630e86e096f6fd80ed072cfa33d5bf0167ddabf0bcad1dd9349c09  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/llama3-8b.jsonl
+04e1fc6212ff5891e6ba75a6296824438ee20e488482a5d279c7988022aa32e2  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/llama3-8b.jsonl.hardware.json
+ad406186ea97877deb233dc3d8ceaa70b7829d73d244cdec72c4de806b1e0ff3  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/llama3-8b.jsonl.meta.json
+d0de133453a03183d27897cbc8130e7c49a823c12377fe2767fd7fb70f19dd3c  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/llama3-8b.jsonl.receipt.json
+5c522d280bf21aa3402b81d746e47c60b48861556499a7a1b2ea2bbc7ad654d1  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/server_logs/20261011T022945445768Z/llama-server-llama3-8b.log
+9446881d8292f1688a2f3c89c2a8ac4c02a1e06db2d0642902d19716eed1be11  worker/gpu-v4/results/phase1/gpu_worker/gpu-v4/ngl18/l1/smoke/server_logs/20261011T022945445768Z/runtime.json
