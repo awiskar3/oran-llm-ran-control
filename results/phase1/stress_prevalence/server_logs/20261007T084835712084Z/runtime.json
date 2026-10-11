@@ -1,0 +1,21 @@
+{
+  "model": "phi4-14b",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "data/phase1/models/phi-4-Q4_K_M.gguf",
+    "--port",
+    "60638",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T084835712084Z"
+}

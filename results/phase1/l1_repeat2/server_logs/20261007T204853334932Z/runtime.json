@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5-7b-oransight",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/ORANSight_Qwen_7B_Instruct.Q4_K_M.gguf",
+    "--port",
+    "53779",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T204853334932Z"
+}

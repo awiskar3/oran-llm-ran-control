@@ -1,0 +1,23 @@
+{
+  "model": "gemma2-2b-tele",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/AliMaatouk_Gemma-2-2B-Tele-it-Q4_K_M.gguf",
+    "--port",
+    "55581",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "--chat-template-file",
+    "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/configs/phase1_instruction_newline.jinja"
+  ],
+  "started_utc": "20261007T224618024741Z"
+}

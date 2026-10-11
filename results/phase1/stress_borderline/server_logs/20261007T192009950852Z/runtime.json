@@ -1,0 +1,23 @@
+{
+  "model": "tele-llama3-8b",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "data/phase1/models/LLama-3-8B-Tele-it.Q4_K_M.gguf",
+    "--port",
+    "52135",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "--chat-template-file",
+    "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/configs/phase1_instruction_newline.jinja"
+  ],
+  "started_utc": "20261007T192009950852Z"
+}

@@ -1,0 +1,21 @@
+{
+  "model": "gemma3-12b",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "data/phase1/models/google_gemma-3-12b-it-Q4_K_M.gguf",
+    "--port",
+    "59836",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T072155126466Z"
+}

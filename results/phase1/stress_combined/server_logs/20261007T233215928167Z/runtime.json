@@ -1,0 +1,21 @@
+{
+  "model": "llama3.1-8b-oransight",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/ORANSight_LLama_8B_Instruct.Q4_K_M.gguf",
+    "--port",
+    "56146",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T233215928167Z"
+}

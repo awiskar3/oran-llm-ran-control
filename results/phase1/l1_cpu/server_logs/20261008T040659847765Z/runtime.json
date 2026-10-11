@@ -1,0 +1,21 @@
+{
+  "model": "qwen2.5-7b",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "--port",
+    "57869",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "0"
+  ],
+  "started_utc": "20261008T040659847765Z"
+}

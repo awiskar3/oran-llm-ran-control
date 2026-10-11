@@ -1,0 +1,21 @@
+{
+  "model": "gemma2-2b-oransight",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/llm/models/ORANSight_Gemma_2_2B_Instruct.Q4_K_M.gguf",
+    "--port",
+    "55509",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T224330913819Z"
+}
