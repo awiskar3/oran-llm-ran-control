@@ -56,6 +56,10 @@ def main():
     parser.add_argument('--version', required=True)
     parser.add_argument('--include-l2', action='store_true')
     parser.add_argument('--include-l1', action='store_true', help='Explicitly include unfinished L1 when no worker has started older releases')
+    parser.add_argument('--models', help='Comma-separated subset of assigned model keys for a focused supplemental release')
+    parser.add_argument('--levels', default='1,2', help='Comma-separated task levels to include for --models')
+    parser.add_argument('--log-verbosity', type=int, choices=(3,4), default=4,
+                        help='Verbosity 3 is for reviewed Tele template runs with NVIDIA PID telemetry')
     args = parser.parse_args()
     if not args.version.replace('-', '').replace('_', '').isalnum():
         parser.error('Version must be a simple directory name')
@@ -69,18 +73,29 @@ def main():
                   'TODO_PHASE1_GPU.md', 'data/phase1/l1_v2.jsonl',
                   'reports/phase1/gpu_recovery_20261010.md',
                   'reports/phase1/gpt_evaluation_handoff.md',
+                  'reports/phase1/gpu_v5_tele_handoff.md',
                   'configs/phase1_gpu_requirements.txt'])
     datasets = {'1': dataset(ROOT / 'data/phase1/l1_v2.jsonl', 600), '2': None}
     if args.include_l2:
         datasets['2'] = dataset(ROOT / 'data/phase1/l2_v2.jsonl', 240)
         names.add('data/phase1/l2_v2.jsonl')
     models = json.loads((ROOT / 'reports/phase1/model_manifest.json').read_text())
+    assigned=assignments(args.include_l2,args.include_l1)
+    if args.models:
+        selected=set(args.models.split(','))
+        try: levels={str(int(value)) for value in args.levels.split(',')}
+        except ValueError: parser.error('--levels must be comma-separated 1 and/or 2')
+        if not levels or not levels <= {'1','2'}: parser.error('--levels must contain 1 and/or 2')
+        known={model for values in assigned.values() for model in values}
+        if not selected or not selected <= known: parser.error('--models must be assigned in this release')
+        assigned={level:[model for model in values if level in levels and model in selected]
+                  for level,values in assigned.items()}
     spec = dict(version=args.version,
                 hardware_binding_version=1,
-                serving_overrides=dict(cache_ram_mib=0, log_verbosity=4),
+                serving_overrides=dict(cache_ram_mib=0, log_verbosity=args.log_verbosity),
                 source_git_commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
                 llama_cpp_commit_prefix='7fe450e19', datasets=datasets,
-                gpu_models=assignments(args.include_l2,args.include_l1), models=models,
+                gpu_models=assigned, models=models,
                 files_sha256={name: file_hash(ROOT / name) for name in sorted(names)},
                 protocol=dict(context=8192, temperature=0, seed=1234, threads=6,
                               l1_max_tokens=128, l2_max_tokens=1024, prompt_variant=0),

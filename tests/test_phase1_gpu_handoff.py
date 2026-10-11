@@ -222,6 +222,40 @@ class GPUHandoffTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 worker.cuda_log_summary(bad)
 
+    def test_tele_verbosity_three_requires_exact_live_server_gpu_memory_binding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);out=root/'run';logs=out/'server_logs'/'launch';logs.mkdir(parents=True)
+            runtime=logs/'runtime.json'
+            process=dict(method='nvidia-smi-compute-pid',server_pid=321,
+                         gpu_inventory=['NVIDIA test GPU'],process_memory_mib=2048.0,
+                         sampled_utc='2026-10-12T00:00:00+00:00')
+            runtime.write_text(json.dumps({'model':'target','command':['server','-ngl','99','-c','8192','-t','6','-np','1'],
+                                           'process_id':321,'cuda_process_evidence':process}))
+            log=logs/'llama-server-target.log';log.write_text('template startup at verbosity 3\n')
+            with patch.object(worker,'ROOT',root):
+                entry=worker.cuda_evidence(out,'target',99,3)[0]
+            self.assertEqual(entry['evidence_rule'],'nvidia-smi-compute-pid-v1')
+            self.assertIsNone(entry['offloaded_layers'])
+            source=out/'target.jsonl';source.write_text('{}\n')
+            runtime_rel=str(runtime.relative_to(root));log_rel=str(log.relative_to(root))
+            spec={'gpu_models':{'2':['target']},'llama_cpp_commit_prefix':'pinned',
+                  'files_sha256':{'scripts/phase1_gpu_worker.py':'worker-hash'},
+                  'serving_overrides':{'log_verbosity':3}}
+            identity={'serving':{'server_sha256':'server-hash','ngl':99,'threads':6}}
+            receipt={'smoke':False,'n':240,'level':2,'model':'target','server_sha256':'server-hash',
+                     'ngl':99,'threads':6,'server_version':'pinned build','worker_source_sha256':'worker-hash',
+                     'tier':'NVIDIA-CUDA-single-stream','hardware':{'gpus':['NVIDIA test GPU']},
+                     'log_verbosity':3}
+            entry.update(log=log_rel,runtime=runtime_rel,sha256=file_hash(log),runtime_sha256=file_hash(runtime))
+            receipt['cuda_log_evidence']=[entry]
+            with patch.dict(os.environ,{},clear=True):
+                receipt_evidence(receipt,spec,identity,root)
+                runtime.write_text(json.dumps({'model':'target','command':['server','-ngl','99','-c','8192','-t','6','-np','1'],
+                    'process_id':321,'cuda_process_evidence':{**process,'server_pid':999}}))
+                receipt['cuda_log_evidence'][0]['runtime_sha256']=file_hash(runtime)
+                with self.assertRaisesRegex(ValueError,'does not bind'):
+                    receipt_evidence(receipt,spec,identity,root)
+
     def test_supplied_cuda_log_regression(self):
         root=ROOT/'results/phase1/gpu_transfers/gpu-v1-partial-db254cbaf6a7'
         logs=list(root.glob('worker/gpu-v1/results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/server_logs/*/llama-server-gemma3-12b.log'))

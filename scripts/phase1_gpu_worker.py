@@ -109,7 +109,7 @@ def cuda_log_summary(body):
                 cuda_model_buffer_mib=max(allocated) if allocated else None)
 
 
-def cuda_evidence(out, model, ngl):
+def cuda_evidence(out, model, ngl, verbosity=4):
     """Accept only this model's actual server launches with positive offload."""
     evidence = []
     for runtime in sorted((out / 'server_logs').glob('*/runtime.json')):
@@ -121,30 +121,38 @@ def cuda_evidence(out, model, ngl):
             raise ValueError('CUDA launch layer count disagrees with worker configuration')
         log = runtime.parent / f'llama-server-{model}.log'
         body = log.read_text(errors='replace')
-        summary = cuda_log_summary(body)
+        summary = cuda_log_summary(body) if verbosity>=4 else None
+        process_sample=record.get('cuda_process_evidence')
+        if verbosity==3:
+            if (not process_sample or process_sample.get('method')!='nvidia-smi-compute-pid' or
+                    process_sample.get('server_pid')<=0 or process_sample.get('process_memory_mib',0)<=0):
+                raise ValueError('No NVIDIA process-identified GPU allocation evidence')
         evidence.append(dict(log=str(log.relative_to(ROOT)), sha256=file_hash(log),
                              runtime=str(runtime.relative_to(ROOT)), runtime_sha256=file_hash(runtime),
-                             evidence_rule='cuda-positive-offload-v2', **summary))
+                             evidence_rule='cuda-positive-offload-v2' if summary else 'nvidia-smi-compute-pid-v1',
+                             **(summary or dict(offloaded_layers=None,cuda_model_buffer_mib=None)),
+                             cuda_process_evidence=process_sample))
     if not evidence:
         raise ValueError('No model-specific CUDA server logs found')
     return evidence
 
 
-def configure_server_environment(server, ngl):
+def configure_server_environment(server, ngl, verbosity=4):
     # Set before importing the frozen client: LLAMA_SERVER is initialized at import time.
     for key in list(os.environ):
         if key.startswith('LLAMA_ARG_'):
             os.environ.pop(key)
     os.environ.update(LLAMA_SERVER=str(server), LLM_NGL=str(ngl), LLM_THREADS='6',
-                      LLAMA_ARG_LOG_VERBOSITY='4', LLAMA_ARG_CACHE_RAM='0')
+                      LLAMA_ARG_LOG_VERBOSITY=str(verbosity), LLAMA_ARG_CACHE_RAM='0',
+                      PHASE1_GPU_CAPTURE='1')
     for key in ('PHASE1_SIM', 'LLM_BASE_URL', 'LLM_MODEL_NAME'):
         os.environ.pop(key, None)
 
 
-def bind_hardware(path, context, server, ngl, spec):
+def bind_hardware(path, context, server, ngl, spec, verbosity=4):
     """Keep a resumed CUDA result on the same hardware/runtime profile."""
     profile=Path(str(path)+'.hardware.json')
-    identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,log_verbosity=4,
+    identity=dict(hardware=context,server_sha256=file_hash(server),ngl=ngl,threads=6,log_verbosity=verbosity,
                   handoff_sha256=digest(spec))
     if spec.get('serving_overrides'):
         identity['serving_overrides'] = spec['serving_overrides']
@@ -170,7 +178,7 @@ def run(args, spec):
     build = version.stdout + version.stderr
     if spec['llama_cpp_commit_prefix'] not in build:
         raise ValueError('Build the pinned llama.cpp commit; use a new reviewed protocol for another version')
-    configure_server_environment(server, args.ngl)
+    configure_server_environment(server, args.ngl, args.log_verbosity)
     import phase1_evaluate as evaluator
     original = evaluator.registry()
     models = {row['model']: row for row in spec['models']}
@@ -194,21 +202,21 @@ def run(args, spec):
         data.write_text(payload)
     path = out / (args.model + '.jsonl')
     with experiment_lock(ROOT / 'results/phase1/.gpu_worker_device'):
-        hardware_sha=bind_hardware(path,context,server,args.ngl,spec)
+        hardware_sha=bind_hardware(path,context,server,args.ngl,spec,args.log_verbosity)
         if path.exists():
             verify(path, items, args.level, args.model, spec, full=False)
         sys.argv = ['phase1_evaluate.py', '--level', str(args.level), '--data', str(data),
                     '--out-dir', str(out), '--models', args.model]
         evaluator.main()
         verify(path, items, args.level, args.model, spec)
-        evidence = cuda_evidence(out, args.model, args.ngl)
+        evidence = cuda_evidence(out, args.model, args.ngl,args.log_verbosity)
         receipt = dict(created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             handoff_sha256=digest(spec), model=args.model, level=args.level, n=len(items), smoke=args.smoke,
             dataset_sha256=digest(items), result_sha256=file_hash(path),
             sidecar_sha256=file_hash(Path(str(path) + '.meta.json')),
             worker_source_sha256=file_hash(__file__), hardware=context,
             hardware_profile_sha256=hardware_sha,
-            log_verbosity=4,
+            log_verbosity=args.log_verbosity,
             server_sha256=file_hash(server), server_version=build.strip(), ngl=args.ngl, threads=6,
             tier='NVIDIA-CUDA-single-stream', cuda_log_evidence=evidence,
             semantics='Inference only; L2 success requires separate scoring on the pinned Mac simulator.')
@@ -226,6 +234,8 @@ def main():
     parser.add_argument('--model-dir', type=Path, default=Path('~/llm/models'))
     parser.add_argument('--server', type=Path)
     parser.add_argument('--ngl', type=int, default=99)
+    parser.add_argument('--log-verbosity',type=int,choices=(3,4),default=4,
+                        help='Use 3 only for a reviewed single-message Tele template override with NVIDIA PID evidence')
     parser.add_argument('--smoke', action='store_true')
     args = parser.parse_args()
     os.chdir(ROOT)

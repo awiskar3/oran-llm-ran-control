@@ -17,13 +17,15 @@ def receipt_evidence(receipt, spec, identity, transfer):
     if receipt['model'] not in spec['gpu_models'][str(receipt['level'])]:
         raise ValueError('Unassigned model in transfer')
     serving = identity['serving']
+    expected_verbosity = spec.get('serving_overrides', {}).get('log_verbosity', 4)
     if (serving.get('remote') or serving.get('model_override') or
             serving.get('server_sha256') != receipt['server_sha256'] or
             str(serving.get('ngl')) != str(receipt['ngl']) or
             serving.get('threads') != 6 or receipt.get('threads') != 6 or receipt['ngl'] <= 0 or
             spec['llama_cpp_commit_prefix'] not in receipt['server_version'] or
             receipt['worker_source_sha256'] != spec['files_sha256']['scripts/phase1_gpu_worker.py'] or
-            receipt.get('tier') != 'NVIDIA-CUDA-single-stream' or not receipt['hardware'].get('gpus')):
+            receipt.get('tier') != 'NVIDIA-CUDA-single-stream' or not receipt['hardware'].get('gpus') or
+            receipt.get('log_verbosity',4) != expected_verbosity):
         raise ValueError('Worker serving/hardware/source evidence mismatch')
     evidence = receipt.get('cuda_log_evidence')
     if not isinstance(evidence, list) or not evidence:
@@ -35,18 +37,28 @@ def receipt_evidence(receipt, spec, identity, transfer):
                 raise ValueError('CUDA evidence file hash/path mismatch')
         runtime = json.loads((transfer / entry['runtime']).read_text())
         command = runtime['command']
-        if runtime['model'] != receipt['model'] or command[command.index('-ngl') + 1] != str(receipt['ngl']) or entry['offloaded_layers'] <= 0:
+        if runtime['model'] != receipt['model'] or command[command.index('-ngl') + 1] != str(receipt['ngl']):
             raise ValueError('CUDA evidence belongs to another launch')
         for flag,value in (('-c','8192'),('-t','6'),('-np','1')):
             if flag not in command or command[command.index(flag)+1] != value:
                 raise ValueError('CUDA runtime command violates frozen serving protocol')
         body=(transfer / entry['log']).read_text(errors='replace')
-        summary = cuda_log_summary(body)
-        if summary['offloaded_layers'] != entry['offloaded_layers']:
-            raise ValueError('CUDA receipt disagrees with actual positive offload log')
-        for key in ('cuda_model_buffer_mib', 'cuda0_model_buffer_mib'):
-            if key in entry and entry[key] != summary['cuda_model_buffer_mib']:
-                raise ValueError('CUDA receipt allocation disagrees with actual log')
+        rule = entry.get('evidence_rule', 'cuda-positive-offload-v2')
+        if rule == 'nvidia-smi-compute-pid-v1':
+            process = runtime.get('cuda_process_evidence', {})
+            if (receipt.get('log_verbosity') != 3 or entry.get('offloaded_layers') is not None or
+                    process.get('method') != 'nvidia-smi-compute-pid' or
+                    process.get('server_pid') != runtime.get('process_id') or
+                    process.get('process_memory_mib', 0) <= 0 or
+                    entry.get('cuda_process_evidence') != process):
+                raise ValueError('NVIDIA process-memory evidence does not bind the live llama-server')
+        else:
+            summary = cuda_log_summary(body)
+            if summary['offloaded_layers'] != entry.get('offloaded_layers', 0):
+                raise ValueError('CUDA receipt disagrees with actual positive offload log')
+            for key in ('cuda_model_buffer_mib', 'cuda0_model_buffer_mib'):
+                if key in entry and entry[key] != summary['cuda_model_buffer_mib']:
+                    raise ValueError('CUDA receipt allocation disagrees with actual log')
 
 
 def copy_once(source, destination):
@@ -62,7 +74,7 @@ def verify_hardware_profile(source, receipt, spec):
         return None  # Frozen gpu-v1 captures hardware at completion; never rewrite it.
     profile=Path(str(source)+'.hardware.json')
     expected=dict(hardware=receipt['hardware'],server_sha256=receipt['server_sha256'],
-                  ngl=receipt['ngl'],threads=6,log_verbosity=4,handoff_sha256=receipt['handoff_sha256'])
+                  ngl=receipt['ngl'],threads=6,log_verbosity=receipt.get('log_verbosity',4),handoff_sha256=receipt['handoff_sha256'])
     if spec.get('serving_overrides'):
         expected['serving_overrides'] = spec['serving_overrides']
     if file_hash(profile)!=receipt['hardware_profile_sha256'] or json.loads(profile.read_text())!=expected:

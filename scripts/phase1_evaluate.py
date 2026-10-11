@@ -4,6 +4,8 @@ import argparse
 import json
 import sys
 import datetime
+import os
+import subprocess
 from pathlib import Path
 import yaml
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
@@ -15,6 +17,26 @@ from level0_eval import PROMPT as L0_PROMPT,format_options,parse_answer as l0_pa
 from level1_eval import build_prompt as l1_prompt,parse_reply,MAX_TOKENS_DIRECT,DIRECT
 from oranllm.stress import parse_multiple
 from level2_eval import build_prompt as l2_prompt,parse_answer,MAX_TOKENS,simulate
+
+
+def cuda_process_sample(pid):
+    """Bind visible NVIDIA memory to this exact llama-server process."""
+    gpu=subprocess.run(['nvidia-smi','--query-gpu=name,uuid,memory.total,driver_version',
+        '--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=10,check=True)
+    rows=subprocess.run(['nvidia-smi','--query-compute-apps=pid,used_gpu_memory',
+        '--format=csv,noheader,nounits'],capture_output=True,text=True,timeout=10,check=True)
+    allocations=[]
+    for line in rows.stdout.splitlines():
+        fields=[v.strip() for v in line.split(',')]
+        if len(fields)!=2:continue
+        try:process_id,memory=int(fields[0]),float(fields[1])
+        except ValueError:continue
+        if process_id==pid and memory>0:allocations.append(memory)
+    if not allocations:
+        raise RuntimeError(f'nvidia-smi did not report positive device memory for llama-server PID {pid}')
+    return dict(method='nvidia-smi-compute-pid',server_pid=pid,
+        gpu_inventory=[line.strip() for line in gpu.stdout.splitlines() if line.strip()],
+        process_memory_mib=max(allocations),sampled_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
 # Names disclose proxy semantics instead of claiming encoded standards compliance.
 ALIASES={'SINR(dB)':'L1M.RS-SINR-proxy(dB)', 'Thp(Mbps)':'DRB.UEThpDl-proxy(Mbps)',
@@ -132,8 +154,10 @@ def main():
                 server_logs=out/'server_logs'/stamp
                 with cls(spec,ctx=ctx,log_dir=str(server_logs)) as model, path.open('a') as f:
                     if isinstance(model,LocalModel) and model.proc is not None:
-                        (server_logs/'runtime.json').write_text(json.dumps(dict(model=key,command=model.proc.args,
-                                                                  started_utc=stamp),indent=2))
+                        runtime=dict(model=key,command=model.proc.args,process_id=model.proc.pid,started_utc=stamp)
+                        if os.environ.get('PHASE1_GPU_CAPTURE')=='1':
+                            runtime['cuda_process_evidence']=cuda_process_sample(model.proc.pid)
+                        (server_logs/'runtime.json').write_text(json.dumps(runtime,indent=2))
                     for n,(item,p) in enumerate(todo,1):
                         reply=model.chat(p,max_tokens=budget)
                         if reply.get('error'):

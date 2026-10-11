@@ -1,5 +1,18 @@
 # Phase 1 collaborator GPU handoff
 
+## Latest focused release — gpu-v5-tele-pid
+
+Use this release only for the remaining Tele-template queue listed in
+`reports/phase1/gpu_v5_tele_handoff.md`. It uses verbosity 3 and checks positive
+`nvidia-smi` memory against the exact llama-server PID. It does not infer or
+report offloaded layer counts. The queue is `tele-llama3-8b` L1 and L2,
+`llama3.2-1b-tele` L2, and `gemma2-2b-tele` L2. Run the two-case smoke for each
+model first, then the full 600/240-task run with the same release. Use the
+artifact hashes, one job at a time, and send back the full raw worker output
+with logs and receipts. Import/scoring remains on the Mac. Do not rerun finished
+models from gpu-v1/v4. Other unfinished assignments remain on gpu-v4; the
+focused v5 release does not replace their valid outputs.
+
 ## CUDA recovery update — gpu-v4 for new jobs
 
 Read `reports/phase1/gpu_recovery_20261010.md` first. It contains the exact
