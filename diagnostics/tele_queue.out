@@ -8,3 +8,7 @@
 === 2026-10-11T15:09:29+05:45 llama3.2-1b-tele L2 ngl99 smoke FAILED (kept)
 === 2026-10-11T15:09:29+05:45 llama3.2-1b-tele L2 BLOCKED: no NGL passed the smoke
 /home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-tele-verb3/llama3.2-1b-tele_l2_ngl99_PARTIAL.tar.gz 0 PARTIAL (no receipt)
+=== 2026-10-11T15:09:37+05:45 gemma2-2b-tele L2 ngl99 smoke
+=== 2026-10-11T15:10:41+05:45 gemma2-2b-tele L2 ngl99 smoke FAILED (kept)
+=== 2026-10-11T15:10:41+05:45 gemma2-2b-tele L2 BLOCKED: no NGL passed the smoke
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-tele-verb3/gemma2-2b-tele_l2_ngl99_PARTIAL.tar.gz 0 PARTIAL (no receipt)
