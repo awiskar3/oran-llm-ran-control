@@ -74,6 +74,7 @@ def main():
                   'reports/phase1/gpu_recovery_20261010.md',
                   'reports/phase1/gpt_evaluation_handoff.md',
                   'reports/phase1/gpu_v5_tele_handoff.md',
+                  'reports/phase1/gpu_v5_2_tele_handoff.md',
                   'configs/phase1_gpu_requirements.txt'])
     datasets = {'1': dataset(ROOT / 'data/phase1/l1_v2.jsonl', 600), '2': None}
     if args.include_l2:
