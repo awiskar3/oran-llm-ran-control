@@ -1,0 +1,425 @@
+{
+  "created_utc": "2026-10-11T19:29:22.954477+00:00",
+  "dataset": "data/phase1/l2_control60.jsonl",
+  "dataset_sha256": "83d5aa616f35e1d502edfb7cf57499180a9a11a6b88a96be95a384bd347cad86",
+  "n": 60,
+  "reference": "l2_metal_reference on same Mac; paired per identical task",
+  "success_definition": "success=true and no sim_error; invalid or unscored proposals are failures (all files were fully scored)",
+  "contrasts": "five control conditions x three models",
+  "multiplicity": "Holm correction over all 15 prespecified condition/model McNemar tests",
+  "interval": "paired task-level difference; deterministic stratified percentile bootstrap, 10000 replicates, seed 1234; strata are environment x intent family",
+  "results": [
+    {
+      "condition": "l2_repeat1",
+      "model": "llama3.2-1b",
+      "n": 60,
+      "reference_success": 0,
+      "alternative_success": 0,
+      "reference_rate": 0.0,
+      "alternative_rate": 0.0,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "alternative_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_repeat1",
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "reference_success": 26,
+      "alternative_success": 26,
+      "reference_rate": 0.43333333333333335,
+      "alternative_rate": 0.43333333333333335,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "alternative_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_repeat1",
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "reference_success": 12,
+      "alternative_success": 12,
+      "reference_rate": 0.2,
+      "alternative_rate": 0.2,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "alternative_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_repeat2",
+      "model": "llama3.2-1b",
+      "n": 60,
+      "reference_success": 0,
+      "alternative_success": 0,
+      "reference_rate": 0.0,
+      "alternative_rate": 0.0,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "alternative_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_repeat2",
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "reference_success": 26,
+      "alternative_success": 26,
+      "reference_rate": 0.43333333333333335,
+      "alternative_rate": 0.43333333333333335,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "alternative_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_repeat2",
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "reference_success": 12,
+      "alternative_success": 12,
+      "reference_rate": 0.2,
+      "alternative_rate": 0.2,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "alternative_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_cpu",
+      "model": "llama3.2-1b",
+      "n": 60,
+      "reference_success": 0,
+      "alternative_success": 0,
+      "reference_rate": 0.0,
+      "alternative_rate": 0.0,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "alternative_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_cpu",
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "reference_success": 26,
+      "alternative_success": 27,
+      "reference_rate": 0.43333333333333335,
+      "alternative_rate": 0.45,
+      "delta": 0.016666666666666666,
+      "paired_difference_stratified_bootstrap95": [
+        -0.05,
+        0.08333333333333333
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 3,
+      "reference_only_success": 2,
+      "discordant_n": 5,
+      "reference_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "alternative_wilson95": [
+        0.3309345385376083,
+        0.575082854510185
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_cpu",
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "reference_success": 12,
+      "alternative_success": 10,
+      "reference_rate": 0.2,
+      "alternative_rate": 0.16666666666666666,
+      "delta": -0.03333333333333333,
+      "paired_difference_stratified_bootstrap95": [
+        -0.08333333333333333,
+        0.0
+      ],
+      "exact_mcnemar_p": 0.5,
+      "alternative_only_success": 0,
+      "reference_only_success": 2,
+      "discordant_n": 2,
+      "reference_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "alternative_wilson95": [
+        0.09313077201321034,
+        0.28031851497207827
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase1",
+      "model": "llama3.2-1b",
+      "n": 60,
+      "reference_success": 0,
+      "alternative_success": 0,
+      "reference_rate": 0.0,
+      "alternative_rate": 0.0,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "alternative_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase1",
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "reference_success": 26,
+      "alternative_success": 21,
+      "reference_rate": 0.43333333333333335,
+      "alternative_rate": 0.35,
+      "delta": -0.08333333333333333,
+      "paired_difference_stratified_bootstrap95": [
+        -0.18333333333333332,
+        0.03333333333333333
+      ],
+      "exact_mcnemar_p": 0.266845703125,
+      "alternative_only_success": 4,
+      "reference_only_success": 9,
+      "discordant_n": 13,
+      "reference_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "alternative_wilson95": [
+        0.24167601723815485,
+        0.47637616190522497
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase1",
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "reference_success": 12,
+      "alternative_success": 15,
+      "reference_rate": 0.2,
+      "alternative_rate": 0.25,
+      "delta": 0.05,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.1
+      ],
+      "exact_mcnemar_p": 0.25,
+      "alternative_only_success": 3,
+      "reference_only_success": 0,
+      "discordant_n": 3,
+      "reference_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "alternative_wilson95": [
+        0.1577638557841185,
+        0.3723231094548479
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase2",
+      "model": "llama3.2-1b",
+      "n": 60,
+      "reference_success": 0,
+      "alternative_success": 0,
+      "reference_rate": 0.0,
+      "alternative_rate": 0.0,
+      "delta": 0.0,
+      "paired_difference_stratified_bootstrap95": [
+        0.0,
+        0.0
+      ],
+      "exact_mcnemar_p": 1.0,
+      "alternative_only_success": 0,
+      "reference_only_success": 0,
+      "discordant_n": 0,
+      "reference_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "alternative_wilson95": [
+        0.0,
+        0.060173930477932895
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase2",
+      "model": "qwen2.5-7b",
+      "n": 60,
+      "reference_success": 26,
+      "alternative_success": 20,
+      "reference_rate": 0.43333333333333335,
+      "alternative_rate": 0.3333333333333333,
+      "delta": -0.1,
+      "paired_difference_stratified_bootstrap95": [
+        -0.2,
+        0.0
+      ],
+      "exact_mcnemar_p": 0.14599609375,
+      "alternative_only_success": 3,
+      "reference_only_success": 9,
+      "discordant_n": 12,
+      "reference_wilson95": [
+        0.3157220039440064,
+        0.5589678534530513
+      ],
+      "alternative_wilson95": [
+        0.2272909421592783,
+        0.459433701333366
+      ],
+      "holm_p_15_control_tests": 1.0
+    },
+    {
+      "condition": "l2_paraphrase2",
+      "model": "qwen2.5-7b-oransight",
+      "n": 60,
+      "reference_success": 12,
+      "alternative_success": 10,
+      "reference_rate": 0.2,
+      "alternative_rate": 0.16666666666666666,
+      "delta": -0.03333333333333333,
+      "paired_difference_stratified_bootstrap95": [
+        -0.08333333333333333,
+        0.0
+      ],
+      "exact_mcnemar_p": 0.5,
+      "alternative_only_success": 0,
+      "reference_only_success": 2,
+      "discordant_n": 2,
+      "reference_wilson95": [
+        0.11828389736858964,
+        0.31782046091817007
+      ],
+      "alternative_wilson95": [
+        0.09313077201321034,
+        0.28031851497207827
+      ],
+      "holm_p_15_control_tests": 1.0
+    }
+  ],
+  "sources": {
+    "scripts/phase1_evaluate.py": "b6f21a2d2fedf034d155a274f5e4a4d78a06804b9ce0f982a91979f280e12ea1",
+    "scripts/phase1_controls.py": "579c9fd0e6491d00ec24dde07588a1a4bcf35b4f871c85619533ea24161aaee7",
+    "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+    "sim/oran-kpm-scenario-v2.cc": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773"
+  },
+  "interpretation": "Small 60-task robustness controls; descriptive paired inference only. Do not substitute for full 240-task paired primary analysis or treat nonsignificance as equivalence."
+}
