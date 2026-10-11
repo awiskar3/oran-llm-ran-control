@@ -1,0 +1,21 @@
+{
+  "model": "phi-oransight-longrope-phi-formula-attention",
+  "command": [
+    "/opt/homebrew/bin/llama-server",
+    "-m",
+    "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/models/phi-oransight-longrope-phi-formula-attention.gguf",
+    "--port",
+    "49321",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99"
+  ],
+  "started_utc": "20261007T153923104604Z"
+}
