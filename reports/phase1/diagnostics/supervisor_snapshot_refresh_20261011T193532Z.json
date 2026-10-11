@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-10-11T19:35:32.231842+00:00",
+  "reason": "Added the v5.2 handoff note to the immutable package manifest file list.",
+  "previous_state_archive": "reports/phase1/runtime/supervisor_state_before_package_manifest_update_20261011T193532Z.json",
+  "source_files_changed": [
+    "scripts/phase1_gpu_package.py"
+  ],
+  "restarts_preserved": {
+    "evaluate-l2": 3,
+    "public-l2": 3,
+    "controls-l2": 1,
+    "efficiency": 1,
+    "postprocess": 3,
+    "generate-l2": 1,
+    "stress": 1,
+    "controls-l1": 1,
+    "public-l1": 2
+  },
+  "blocked_preserved": {},
+  "note": "Only frozen source hashes changed; restart and blocked status were preserved."
+}
