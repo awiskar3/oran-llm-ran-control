@@ -1,6 +1,6 @@
 # Phase 1 collaborator GPU handoff
 
-## Latest focused release — gpu-v5-tele-pid
+## Latest focused release — gpu-v5-1-tele-pid
 
 Use this release only for the remaining Tele-template queue listed in
 `reports/phase1/gpu_v5_tele_handoff.md`. It uses verbosity 3 and checks positive

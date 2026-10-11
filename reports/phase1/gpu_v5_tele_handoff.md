@@ -1,4 +1,4 @@
-# Focused Tele GPU handoff (gpu-v5-tele-pid)
+# Focused Tele GPU handoff (gpu-v5-1-tele-pid)
 
 This release handles the remaining Tele-template GPU runs after the collaborator
 reported that the frozen chat template starts at llama.cpp verbosity 3 but fails
