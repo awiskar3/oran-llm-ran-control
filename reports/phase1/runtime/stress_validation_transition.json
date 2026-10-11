@@ -1,0 +1,7 @@
+{
+  "checked_utc": "2026-10-06T17:54:54.461886+00:00",
+  "old_pid": 10256,
+  "reason": "Full prevalence dataset independently validated; waiting driver has no child. Restart to load pre-inference validation for every stress split.",
+  "inference_interrupted": false,
+  "generation_interrupted": false
+}
