@@ -27,5 +27,5 @@ To resume deliberately, inspect the existing quota stop records, remove
 `results/phase1/codex_v1/full/HALTED.json`, then run:
 
 ```sh
-.venv/bin/python scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 4
+/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 4
 ```
