@@ -1,0 +1,9 @@
+{"type":"thread.started","thread_id":"01a12966-1908-7511-a7c2-621d2469fa7b"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"`[features.guardianv2].thread_context` is deprecated and ignored. (Thread-owned Guardian context is always enabled. Remove `thread_context` from [features.guardianv2] in config.toml, including profile overrides.)"}}
+{"type":"item.completed","item":{"id":"item_1","type":"error","message":"`[features].transcript_v2` is deprecated and ignored. (Use `[tui].fullscreen_transcript` in config.toml instead.)"}}
+{"type":"item.completed","item":{"id":"item_2","type":"error","message":"`[features].use_legacy_landlock` is deprecated and will be removed soon. (Remove this setting to stop opting into the legacy Linux sandbox behavior.)"}}
+{"type":"item.completed","item":{"id":"item_3","type":"error","message":"`[features].web_search_cached` is deprecated because web search is enabled by default. (Set `web_search` to `\"live\"`, `\"indexed\"`, `\"cached\"`, or `\"disabled\"` at the top level (or under a profile) in config.toml if you want to override it.)"}}
+{"type":"item.completed","item":{"id":"item_4","type":"error","message":"`[features].web_search_request` is deprecated because web search is enabled by default. (Set `web_search` to `\"live\"`, `\"indexed\"`, `\"cached\"`, or `\"disabled\"` at the top level (or under a profile) in config.toml if you want to override it.)"}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_5","type":"agent_message","text":"congestion"}}
+{"type":"turn.completed","usage":{"input_tokens":5299,"cached_input_tokens":3968,"cache_write_input_tokens":0,"output_tokens":6,"reasoning_output_tokens":0}}

@@ -1,0 +1,8 @@
+codex-gpt-6-luna-low L1: 430/600 complete
+codex-gpt-6-luna-low L1: 450/600
+codex-gpt-6-luna-low L1: 475/600
+codex-gpt-6-luna-low L1: 500/600
+codex-gpt-6-luna-low L1: 525/600
+codex-gpt-6-luna-low L1: 550/600
+codex-gpt-6-luna-low L1: 575/600
+codex-gpt-6-luna-low L1: 600/600

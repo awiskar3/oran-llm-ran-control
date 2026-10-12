@@ -66,8 +66,8 @@ Quota/auth errors are never silently retried or used as completed answers.
 
 ## Validation
 
-Five mock tests cover unchanged prompts, tool/context/model contamination,
-content-bound resume, legacy rejection and fresh subprocess isolation. Smoke
+Six mock tests cover unchanged prompts, tool/context/model contamination,
+content-bound resume, legacy rejection, fresh subprocess isolation, and fatal authentication/quota preservation. Smoke
 runs are deliberately separate from repeats and never adopted into full runs.
 `frozen_smoke` contains the first two canonical cases of each level for each
 model. Earlier `smoke*` and `validated_smoke` directories retain diagnostics of
@@ -87,6 +87,7 @@ PYTHONPATH=src "$PY" -m unittest discover -s tests -p test_codex_cli.py -v
 # All 12 distinct repeat/level/model streams, four simultaneously:
 "$PY" scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 4
 "$PY" scripts/phase1_codex_summary.py --out-dir results/phase1/codex_v1/full
+"$PY" scripts/phase1_codex_audit.py --out-dir results/phase1/codex_v1/full
 ```
 
 The CLI path and version are frozen in the adapter. Authentication must already

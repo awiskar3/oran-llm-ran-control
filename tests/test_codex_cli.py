@@ -64,4 +64,25 @@ class CodexTests(unittest.TestCase):
             self.assertEqual(len(set(observed)),2)
             self.assertTrue(all(not Path(p).exists() for p in observed))
 
+    def test_fatal_auth_quota_preserve_completed_answers(self):
+        import sys
+        sys.path.insert(0,str(ROOT/'scripts'))
+        import phase1_codex_evaluate as evaluator
+        for status in (401,429):
+            with tempfile.TemporaryDirectory(dir=ROOT) as tmp:
+                out=Path(tmp)/'smoke';halt=Path(tmp)/'HALTED.json'
+                argv=['evaluate','--level','1','--data','data/phase1/l1_v2.jsonl',
+                      '--out-dir',str(out),'--models','codex-gpt-6-luna-low','--smoke','2',
+                      '--halt-file',str(halt)]
+                success={'text':'normal','usage':{'output_tokens':1},'enforced_output_token_cap':None}
+                failure={'text':'','error':{'http_statuses':[status]}}
+                with patch.object(sys,'argv',argv), patch.object(evaluator,'CodexModel') as mock:
+                    mock.return_value.chat.side_effect=[success,failure]
+                    with self.assertRaises(RuntimeError): evaluator.main()
+                rows=[json.loads(s) for s in (out/'codex-gpt-6-luna-low.jsonl').read_text().splitlines()]
+                self.assertEqual(len(rows),1)
+                self.assertTrue(halt.exists())
+                failures=[json.loads(s) for s in (out/'codex-gpt-6-luna-low.failures.jsonl').read_text().splitlines()]
+                self.assertEqual(failures[0]['error']['http_statuses'],[status])
+
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,12 @@
+codex-gpt-6-astra-low L1: 358/600 complete
+codex-gpt-6-astra-low L1: 375/600
+codex-gpt-6-astra-low L1: 400/600
+codex-gpt-6-astra-low L1: 425/600
+codex-gpt-6-astra-low L1: 450/600
+Traceback (most recent call last):
+  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 68, in main
+    raise RuntimeError(f'{key}: inference stopped; failure preserved at {failure}')
+RuntimeError: codex-gpt-6-astra-low: inference stopped; failure preserved at /private/tmp/oran-gpt-codex-eval/results/phase1/codex_v1/full/repeat1/l1/codex-gpt-6-astra-low.failures.jsonl

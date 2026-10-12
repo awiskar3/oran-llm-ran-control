@@ -1,0 +1,93 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_00d47855bf5207ec016aca54d43a9c87d0ae71ae1efb29eec0","object":"response","created_at":1791644884,"status":"in_progress","access_programs":{"cyber":"standard"},"background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"gpt-6-astra","moderation":null,"output":[],"parallel_tool_calls":false,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":"01a1265b-5923-7563-87c8-d2c50349788b","prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"low","mode":"standard","summary":null},"safety_identifier":"user-HCxvpJ6XZNh5djWtJTwVpWXq","service_tier":"auto","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"low"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":0}
+
+event: response.in_progress
+data: {"type":"response.in_progress","response":{"id":"resp_00d47855bf5207ec016aca54d43a9c87d0ae71ae1efb29eec0","object":"response","created_at":1791644884,"status":"in_progress","access_programs":{"cyber":"standard"},"background":false,"completed_at":null,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"gpt-6-astra","moderation":null,"output":[],"parallel_tool_calls":false,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":"01a1265b-5923-7563-87c8-d2c50349788b","prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"low","mode":"standard","summary":null},"safety_identifier":"user-HCxvpJ6XZNh5djWtJTwVpWXq","service_tier":"auto","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"low"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":null,"user":null,"metadata":{}},"sequence_number":1}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","item":{"id":"rs_00d47855bf5207ec016aca54d57dbc87d08dc41293c6794ee5","type":"reasoning","content":[],"encrypted_content":"gAAAAABqylTVhwmswDg1lqoFfTiN1-B78YY1HTrfHT87NksJm0mMt3AZVM6dosYI84GYipVcK8Sd6scbnJfHQ5j8ftfBNYGGUP880H-Jq5ZIVQw4ONGpBv83Iu5b1zU2sHYFKDy8YAJ6FD7EMdO0JMO-ZrZlz7HR5EpC9BLJ0NJOv8t1zjfOex5Dtk0ySVoDXE1VEb9LhUORHLjWgrtiy3uAjrOnYauZxra9Nh7ttkz_NsHlqlgVMJsmLzVqeDGM1QxMCpTwpJu4oiq9plsqO-dW8ge_DxHol8gkVDJ8PcF2DMueQM0-pHDi_nEDpJ9-WMUXB_Vq2RuU_ve_3r2Le0jgu8mo4m0j0M0xKYZRwcQ1hrYjVevpjUqO5gRn0Ue7p7jfzy1iBi0A8JJsm0HaJA194ZfUxcOKpWH5fXndUoLqM5uzmT-eutr7WHbl75RU7Nvcsoc0zT0JjftfLX6RT6StIfCIrYXqkH0N_Vj1gCNfcNbqiEL6x0pvl3ORtNr9T6ezIJWh4mykvtzC9J5dMEXw7_ValacqetEgLoeGLO_KG9OZeGavdyw1P5gWIAY5sg6FFbf_FEO9sg9E3cAh60qd_xKP-4VloHIFSFExeohLYJPjLpVb6AD08gFwWZK8mjuvSrCSzoFA7hW3WsvC7hQXjf5H34pltIMk4JACbAa7SwvRwJcBLfUc-iz-mPe7F7q8cz7rFYom6R6RIjrfQN0AN9MZesNoPEh5_v9LVBxjhjxyVg5fFA4bFMpNLHEprKa_BvMLPB-YkYLpUw1jSmeNzku57jiG3E7TZO3noDyx5tX9_21_MYJq2st3uULusZV5jYMzpumCbV-kCDE9LrBXwRnD_l8PjcS5fLGrgoyaDdrcDbU_JLtgxv4_ebDuZPBy8SmOaZbJw69x8d5bU9ID5kB78i5VExh0Ibrr9W5o0H_zj2476WAegDN068PFSCWR3vihKt5p0-0VxstbnI0WTt-BsRfBAFJ4BZfsIw4VeEcE_FQp6-ae60QFt6FqducRyEg0IXcuqtT9GsLYq276pru9cubxx326tcnod72pNkEN2Y4H0eOz6_8MNr__k-HiVLfyvcGwptSZnP1DDz8GmHHY_w_0RteEBeELo7FBBuLzldZHtipK9sOWgcabTriaDoF01p1NPzMj3kpTN1owDtZVh8AZwBXZZs_VtNL-gacPv-hMp6dDXCaQEouCtj3jASS1oXn2I3KRAKIBk6rmfv49-nH2-8o1jG0S0VyqJyH3mH8QRHDtw9q2EcwnahKrNeDMEIrYEuBRNH2WlUaetYhopSW8_BEEQLH9T17GWGpmwVtbhG4=","internal_chat_message_metadata_passthrough":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"},"summary":[],"metadata":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"}},"output_index":0,"sequence_number":2}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","item":{"id":"rs_00d47855bf5207ec016aca54d57dbc87d08dc41293c6794ee5","type":"reasoning","content":[],"encrypted_content":"gAAAAABqylTYVjVBrK8n0N9Rxe0TViULLpWTU1af7FWiAhZfQhvmoZjSApf_fLF0OiIzq0p7UUZKBnx7UinwWfCagPQeLNAVIlbkcRC11QaStCf82TehDblyNMBLr_9LHRYz2ZVLHs5nzZ5w-dGlapl22Roa0THYFNCqO0C54aRN27CsQysL4rjtigTe1EQRbtOVC2ewfh75KJ5JkZk9pHoSsHQwIcsp4uXjBpkfqFWUx-O_cY8Bh7N2KvwExlUwR7eGUpdxTHxghCwLGtyK8oNH046BiMc5c7OiPtO1vqBc1rWviyAGM9k8yEYnjWau7mJ0KcGwRfhTQF1qQKigDIz3sTD8gOvfI63kfawiWeDc0fDCI29RGFNgh5Wu2hB2TP0Fs68COzaqHyCRGVmjfXLYciN_jHzPUzUhaKkS7w3MJkAFnibC52nHTossxCIkKlIEuwkEF0Gt42x_h0xyec3xAZ8M2Mt-r3cOBVAc6YAuV0mPoM6yLOFvQtsV1kFQ1Eq0ULSvGddgPgG318kkivE9qwAAVlCbvnOySSFdqIovEOHjrfAtLEJZvE1og219sVD-NY-2m1jo1ha18rf8MNmR9OkXTCtRwDjXSoKzodCjEC4EiUSNdwMQheKVguGCYv0AtX4dl6MvHMi7Wn7J34JiY9htPkWS4HDJVAjKUM8tM98fVwoHDL0wR8bBFjQ2eNLNPmiocBEFC2zc-NX6-zNcBjBIwUJH16SdE36CGV4mb1thylU4YZoANTyPxVMrq0aVLk75ZT4MmUNf-fTBnRP6ag85mlvTQuTa8_aU4p1_nhL9nxVI4qSTLB8gHjjQhcjYZrxa2eIJ8R2JKkIOlCOfox3IgzlgyXkWe9S5grOmuBbBMIcbCIJdEpPr33fgoBaT3csbIR6N_ODDPqrn7lDq5zEnAVwD3n3FNsfiyzns_o1WPCnTiupNx2OstuOOY_TSerRgHkaNdMXkeSKYH6h0-dLhJeQwZJ2zuK1JiGZtuMkkUIIaZ82jMjmB-0S2KfEn8nNt6Wk_8C0xi-gpGJ5A1EBP1TMBzSokoVzjV67UidptwYBppQW7GPjKfqR8EHYEtvI1G-qlNdP-27blMZNDZ_iwWaXLnITOmMHsH1bLNxVUjECTXu8RotDdiOkeTwSNoCCgiw0g1GxyJPRWHsnlukzouQePcwMBAizQrPDFPekjEiF35SwXhSqZzOy2hZ7a2HGcBRWqRmWPcw5cj_Gti8A2R1jmnQkrfy4OrH6bWBQACnR1uxGjAYWAFcWp1xqkvptN9xVN6LTFlXs3gPfX75i8FOVBH0C_GGy5rd-4YS5CWNSxcPZzlI_NZk7w5ZIwx8gBEHKv27NzS-prcKKKiz7GBSlybRf2sk5ljL_v6SteNWDO9bObg_DKfIPDyk4LoPq8f75fK_QY4mkSZuzs9fA6TPr26hGeeAcwJY56LHJzOATWhxzL1w8Q-9yhkeioVwtq3Wu0ULmEq3a9bzPYQ2WbH_S7_z3PeobbU1PkvzNbjqlNytY9hOWzDpGGY-MNvzGu2SMzRMBhDde93PV-VJQZsAmrSJt0-ZyR89f4lAcv0EUB-FQSToi2vkuxGdAos_sAADXzP4oHycvFv9lFqgmPwEfCtbO5xVTthCFF_IqS2Ho-bHL7s5I2QKa_eh_3pOOzUZTdyZCkbWX2-_c_9v-pCH7K-h_9wVbPg-IORaawSI1jDeD5dVoxJdIX9fiV4jMeQOhwQeEaMM4WzI8j947fylxdFTImOd7xur4ZaP_iJACDi9AYEEGg1lhcVIH93VDm6Sr88dvmylv3VfWy55dOUrJPf-LwCu-j6Y_MMzPyuHBXnTbCnC6K3tx0r7NaaZUQjpYCYmF8oAEcBGX4dEIbPGBx1PaociRBBgH9dSkNRmkxT330juJUOZ-qa6pobpI_oal60K626JJCkeyzHWH6w2Lh25JC5_6b-pL1MAWTyV_EQlkF9_Bm7WKxvw9rimRuI2dbgVBWfFdN9okNupFLXaiHkKN4UvctPBNXRujb1iz25AnPoEUwf_oy1gbrV-bwCnejAWd3GNXcwNQ1h1w_gJ1puz-eM6WX7BqDi0eSnPvLiWOD2xxaWpnwpZqcl78EBZzBNCwWzL6W4BdeecXSBXdX7heOA-9-2pXVcCCyW4kGrO3jJYtTGDk57wAMRBhLs_AH_zHWkHcWAdawMeoxC6bliT_3szZxIE-upM-ujw5CSrkF1DcUzG7JPxfBM-1RM0ZzekbervCyJRgZXpu9EmRau6rFkG-VaFM5hgnSdfEF6LPzpbhP3SubbZJThcX7UB0AArj4OlfFRDmTcJpjiB88vEoc4tWCepkTDts28hvvu6BsYDtevhtp1iYgmFJAP9CFAPQtyQ3eS1_jrQM7kY8CZf-1rDsp1qB5BpVvafXPSfdGrtA1JaKQ8ENbkiuLy8_6yQ9T1cm2nwfyD2EeQJSUY8x0f-_qiuvoF8JuUcC7DgbfOyAptZOEIA3kNzPhHcBTwEKvFmgrvf0NAFDouG-wwxktZj6DLiesjIaA4G8lql2xo9GlHAVYb1YfRDFDV7hvnaX5IYa1IHfjgN3KyJXt1g==","internal_chat_message_metadata_passthrough":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"},"summary":[],"metadata":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"}},"output_index":0,"sequence_number":3}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","item":{"id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","type":"message","status":"in_progress","content":[],"internal_chat_message_metadata_passthrough":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"},"phase":"final_answer","role":"assistant","metadata":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"}},"output_index":1,"sequence_number":4}
+
+event: response.content_part.added
+data: {"type":"response.content_part.added","content_index":0,"item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","output_index":1,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":""},"sequence_number":5}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"{\"","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"NCVLlr2SAIFldL","output_index":1,"sequence_number":6}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"total","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"qj4NHZaKwqh","output_index":1,"sequence_number":7}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"Tx","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"JAXXUVQKap9ror","output_index":1,"sequence_number":8}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"Power","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"tvzFkDwwica","output_index":1,"sequence_number":9}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"\":","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"bYnfoBE3oVRqvo","output_index":1,"sequence_number":10}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"46","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"XXGLr8PFlJwKui","output_index":1,"sequence_number":11}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":",\"","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"tcjFBjyPQvUy5x","output_index":1,"sequence_number":12}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"band","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"WwQJpOQwPVtt","output_index":1,"sequence_number":13}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"width","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"yAIDmZ7jJCI","output_index":1,"sequence_number":14}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"Band","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"aVUNmO3GXS4W","output_index":1,"sequence_number":15}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"1","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"VoFaARs7S18An70","output_index":1,"sequence_number":16}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"\":","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"o0VpR5tQnqRxGS","output_index":1,"sequence_number":17}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"40","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"Q0Fzw8ZhRaUNOZ","output_index":1,"sequence_number":18}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":",\"","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"0hh0wAneheMmvw","output_index":1,"sequence_number":19}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"band","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"cGy3tXRxWeZn","output_index":1,"sequence_number":20}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"width","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"nGyRhYb7JTm","output_index":1,"sequence_number":21}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"Band","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"1PdLs9vPiAAK","output_index":1,"sequence_number":22}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"2","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"SrvedNzXOHhvjcH","output_index":1,"sequence_number":23}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"\":","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"tAep0fUGSINSDM","output_index":1,"sequence_number":24}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"80","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"SVrqff0Q315IS0","output_index":1,"sequence_number":25}
+
+event: response.output_text.delta
+data: {"type":"response.output_text.delta","content_index":0,"delta":"}","item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"obfuscation":"X82trXuTiDd5Bcj","output_index":1,"sequence_number":26}
+
+event: response.output_text.done
+data: {"type":"response.output_text.done","content_index":0,"item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","logprobs":[],"output_index":1,"sequence_number":27,"text":"{\"totalTxPower\":46,\"bandwidthBand1\":40,\"bandwidthBand2\":80}"}
+
+event: response.content_part.done
+data: {"type":"response.content_part.done","content_index":0,"item_id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","output_index":1,"part":{"type":"output_text","annotations":[],"logprobs":[],"text":"{\"totalTxPower\":46,\"bandwidthBand1\":40,\"bandwidthBand2\":80}"},"sequence_number":28}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","item":{"id":"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375","type":"message","status":"completed","content":[{"type":"output_text","annotations":[],"logprobs":[],"text":"{\"totalTxPower\":46,\"bandwidthBand1\":40,\"bandwidthBand2\":80}"}],"internal_chat_message_metadata_passthrough":{"create_time":1791644884.610755,"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"},"phase":"final_answer","role":"assistant","metadata":{"turn_id":"01a1265b-592e-71b1-a781-8d918c00f7ab"}},"output_index":1,"sequence_number":29}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_00d47855bf5207ec016aca54d43a9c87d0ae71ae1efb29eec0","object":"response","created_at":1791644884,"status":"completed","access_programs":{"cyber":"standard"},"background":false,"completed_at":1791644888,"error":null,"frequency_penalty":0.0,"incomplete_details":null,"instructions":null,"max_output_tokens":null,"max_tool_calls":null,"model":"gpt-6-astra","moderation":null,"output":[],"parallel_tool_calls":false,"presence_penalty":0.0,"previous_response_id":null,"prompt_cache_key":"01a1265b-5923-7563-87c8-d2c50349788b","prompt_cache_retention":"24h","reasoning":{"context":"all_turns","effort":"low","mode":"standard","summary":null},"safety_identifier":"user-HCxvpJ6XZNh5djWtJTwVpWXq","service_tier":"default","store":false,"temperature":1.0,"text":{"format":{"type":"text"},"verbosity":"low"},"tool_choice":"auto","tool_usage":{"image_gen":{"input_tokens":0,"input_tokens_details":{"image_tokens":0,"text_tokens":0},"output_tokens":0,"output_tokens_details":{"image_tokens":0,"text_tokens":0},"total_tokens":0},"web_search":{"num_requests":0}},"tools":[],"top_logprobs":0,"top_p":0.98,"truncation":"disabled","usage":{"attribution":{"items":{"at_a0e8e9a9-3705-5329-ad3b-b09ef47c582d":{"cache_write_tokens":0,"cached_tokens":4,"input_tokens":4,"output_tokens":0},"msg_394dbd11-aab5-52ef-8005-78f694cb74d4":{"cache_write_tokens":0,"cached_tokens":3964,"content":[{"cache_write_tokens":0,"cached_tokens":3964,"input_tokens":4152,"output_tokens":0}],"input_tokens":4152,"output_tokens":0},"msg_01a1265b-5b42-7b52-a186-1dfc6bba9fb5":{"cache_write_tokens":0,"cached_tokens":0,"content":[{"cache_write_tokens":0,"cached_tokens":0,"input_tokens":134,"output_tokens":0}],"input_tokens":134,"output_tokens":0},"msg_01a1265b-5b43-75c2-95fb-7394502a9d2c":{"cache_write_tokens":0,"cached_tokens":0,"content":[{"cache_write_tokens":0,"cached_tokens":0,"input_tokens":2331,"output_tokens":0}],"input_tokens":2331,"output_tokens":0},"rs_00d47855bf5207ec016aca54d57dbc87d08dc41293c6794ee5":{"cache_write_tokens":0,"cached_tokens":0,"input_tokens":2,"output_tokens":111},"msg_00d47855bf5207ec016aca54d8572087d0a89dca3140871375":{"cache_write_tokens":0,"cached_tokens":0,"content":[{"cache_write_tokens":0,"cached_tokens":0,"input_tokens":0,"output_tokens":27}],"input_tokens":0,"output_tokens":27}}},"input_tokens":6623,"input_tokens_details":{"cache_write_tokens":0,"cached_tokens":3968},"output_tokens":138,"output_tokens_details":{"reasoning_tokens":111},"total_tokens":6761},"user":null,"metadata":{}},"sequence_number":30}
+

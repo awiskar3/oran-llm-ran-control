@@ -1,0 +1,11 @@
+{
+  "archived_utc": "2026-10-11T05:17:36.634293+00:00",
+  "service_retry_time": "2026-10-11 06:40 Asia/Kathmandu",
+  "original_halt": {
+    "model": "codex-gpt-6-luna-low",
+    "id": "v2-interference-3-0-1-0-0",
+    "trace": "/private/tmp/oran-gpt-codex-eval/results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-luna-low/v2-interference-3-0-1-0-0-20261010T200504062019Z"
+  },
+  "http_429_confirmed": true,
+  "completed_before_resume": 1307
+}

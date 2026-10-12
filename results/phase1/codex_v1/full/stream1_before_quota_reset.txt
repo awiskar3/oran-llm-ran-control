@@ -1,0 +1,15 @@
+codex-gpt-6-astra-low L1: 0/600 complete
+codex-gpt-6-astra-low L1: 25/600
+codex-gpt-6-astra-low L1: 50/600
+codex-gpt-6-astra-low L1: 75/600
+codex-gpt-6-astra-low L1: 100/600
+codex-gpt-6-astra-low L1: 125/600
+codex-gpt-6-astra-low L1: 150/600
+codex-gpt-6-astra-low L1: 175/600
+Traceback (most recent call last):
+  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 57, in main
+    raise RuntimeError('shared halt marker present; completed rows preserved')
+RuntimeError: shared halt marker present; completed rows preserved

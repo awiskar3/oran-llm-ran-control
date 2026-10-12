@@ -1,0 +1,27 @@
+{
+  "python": "Python 3.14.7",
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "smoke_membership": {
+    "l1": [
+      "v2-normal-2-0-0-0-0",
+      "v2-normal-2-0-0-0-1"
+    ],
+    "l2": [
+      "v2-congestion-1",
+      "v2-congestion-2"
+    ]
+  },
+  "mock_tests": {
+    "total": 6,
+    "passed": 6,
+    "fatal_error_cases": [
+      401,
+      429
+    ]
+  },
+  "full_run_streams": 4,
+  "full_run_status": "quota halted; 1,783/5,040 answers audited; next service retry time 2026-10-12 16:02 Asia/Kathmandu",
+  "full_run_git_commit": "98c1a99a6fd7bea38c1c8139fe707f2e49c468cb",
+  "answers_audited": 1783,
+  "audit_sha256": "3a24cac6f3bebb3facc7e6f91f90b14b9ab4d8332aeb0dae5e61ba21d45ecb06"
+}

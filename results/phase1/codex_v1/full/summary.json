@@ -1,0 +1,625 @@
+{
+  "generated_utc": "2026-10-12T05:36:48.309808+00:00",
+  "classification": "Codex-harness supplemental",
+  "complete": false,
+  "halted": true,
+  "runs": [
+    {
+      "repeat": "repeat1",
+      "level": "l1",
+      "model": "codex-gpt-6-astra-low",
+      "completed": 466,
+      "expected": 600,
+      "complete": false,
+      "output_tokens": 4881,
+      "reasoning_tokens": 2176,
+      "mean_latency_s": 3.619830028957122,
+      "trace_verified": 466,
+      "correct": 451,
+      "accuracy": 0.9678111587982833,
+      "predictions": {
+        "normal": 121,
+        "congestion": 120,
+        "coverage": 120,
+        "interference": 91,
+        "slice_imbalance": 14
+      },
+      "macro_f1": 0.7839416980853887
+    },
+    {
+      "repeat": "repeat1",
+      "level": "l1",
+      "model": "codex-gpt-6-luna-low",
+      "completed": 600,
+      "expected": 600,
+      "complete": true,
+      "output_tokens": 3808,
+      "reasoning_tokens": 0,
+      "mean_latency_s": 2.7094716607722997,
+      "trace_verified": 600,
+      "correct": 461,
+      "accuracy": 0.7683333333333333,
+      "predictions": {
+        "normal": 128,
+        "congestion": 75,
+        "slice_imbalance": 234,
+        "coverage": 132,
+        "interference": 31
+      },
+      "macro_f1": 0.7462480853481617
+    },
+    {
+      "repeat": "repeat1",
+      "level": "l2",
+      "model": "codex-gpt-6-astra-low",
+      "completed": 224,
+      "expected": 240,
+      "complete": false,
+      "output_tokens": 29152,
+      "reasoning_tokens": 23493,
+      "mean_latency_s": 7.824781550186474,
+      "trace_verified": 224,
+      "scoring": "unscored proposals; Mac pinned ns-3 scoring required"
+    },
+    {
+      "repeat": "repeat1",
+      "level": "l2",
+      "model": "codex-gpt-6-luna-low",
+      "completed": 240,
+      "expected": 240,
+      "complete": true,
+      "output_tokens": 17381,
+      "reasoning_tokens": 8711,
+      "mean_latency_s": 3.383622672893883,
+      "trace_verified": 240,
+      "scoring": "unscored proposals; Mac pinned ns-3 scoring required"
+    },
+    {
+      "repeat": "repeat2",
+      "level": "l1",
+      "model": "codex-gpt-6-astra-low",
+      "completed": 248,
+      "expected": 600,
+      "complete": false,
+      "output_tokens": 1379,
+      "reasoning_tokens": 17,
+      "mean_latency_s": 3.4764508492859725,
+      "trace_verified": 248,
+      "correct": 248,
+      "accuracy": 1.0,
+      "predictions": {
+        "normal": 120,
+        "congestion": 120,
+        "coverage": 8
+      },
+      "macro_f1": 0.6
+    },
+    {
+      "repeat": "repeat2",
+      "level": "l1",
+      "model": "codex-gpt-6-luna-low",
+      "completed": 5,
+      "expected": 600,
+      "complete": false,
+      "output_tokens": 25,
+      "reasoning_tokens": 0,
+      "mean_latency_s": 2.6768353414023296,
+      "trace_verified": 5,
+      "correct": 5,
+      "accuracy": 1.0,
+      "predictions": {
+        "normal": 5
+      },
+      "macro_f1": 0.2
+    }
+  ],
+  "failures": [
+    {
+      "id": "v2-coverage-35",
+      "identity_sha256": "f1cd755ab1a3ebc12ea50aa8b8362eab8bc91ec87966ff59307fa3e4525074ed",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.9561423750128597,
+      "started_utc": "2026-10-10T15:16:07.059844+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l2/traces/codex-gpt-6-astra-low/v2-coverage-35-20261010T151607040584Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 1024,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-interference-69",
+      "identity_sha256": "f1cd755ab1a3ebc12ea50aa8b8362eab8bc91ec87966ff59307fa3e4525074ed",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.5741396660450846,
+      "started_utc": "2026-10-10T20:05:03.177480+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l2/traces/codex-gpt-6-astra-low/v2-interference-69-20261010T200503161088Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 1024,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-slice_imbalance-45",
+      "identity_sha256": "f1cd755ab1a3ebc12ea50aa8b8362eab8bc91ec87966ff59307fa3e4525074ed",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.2918546660803258,
+      "started_utc": "2026-10-11T05:26:28.240102+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l2/traces/codex-gpt-6-astra-low/v2-slice_imbalance-45-20261011T052628230470Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 1024,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-slice_imbalance-15",
+      "identity_sha256": "a0dda127656879ee6cee26d417f777a28819692eb7c70afaee8e92ba358dff7c",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.8623144580051303,
+      "started_utc": "2026-10-10T15:16:05.488568+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l2/traces/codex-gpt-6-luna-low/v2-slice_imbalance-15-20261010T151605466143Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 1024,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-coverage-3-2-1-1-3",
+      "identity_sha256": "ef009be7b2fd4eb54b2d902828af720abd1e0f66cd0ccefac9a5d044f973c1a9",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.2840332080377266,
+      "started_utc": "2026-10-10T20:05:03.479441+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-astra-low/v2-coverage-3-2-1-1-3-20261010T200503462528Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-interference-3-2-0-1-1",
+      "identity_sha256": "ef009be7b2fd4eb54b2d902828af720abd1e0f66cd0ccefac9a5d044f973c1a9",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.5257498330902308,
+      "started_utc": "2026-10-11T05:26:28.665139+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-astra-low/v2-interference-3-2-0-1-1-20261011T052628653942Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-congestion-3-2-1-1-4",
+      "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
+      "text": "",
+      "usage": null,
+      "latency_s": 2.1640963749960065,
+      "started_utc": "2026-10-10T15:16:07.483470+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-luna-low/v2-congestion-3-2-1-1-4-20261010T151607462428Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 11th, 2026 1:34 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-interference-3-0-1-0-0",
+      "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.3788125410210341,
+      "started_utc": "2026-10-10T20:05:04.078569+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-luna-low/v2-interference-3-0-1-0-0-20261010T200504062019Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-normal-3-2-1-1-0",
+      "identity_sha256": "ef009be7b2fd4eb54b2d902828af720abd1e0f66cd0ccefac9a5d044f973c1a9",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.325335125089623,
+      "started_utc": "2026-10-10T20:05:02.708020+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-astra-low/v2-normal-3-2-1-1-0-20261010T200502691567Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 6:40 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-coverage-2-0-0-1-3",
+      "identity_sha256": "ef009be7b2fd4eb54b2d902828af720abd1e0f66cd0ccefac9a5d044f973c1a9",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.348404417047277,
+      "started_utc": "2026-10-11T05:26:27.862975+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-astra-low/v2-coverage-2-0-0-1-3-20261011T052627853491Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
+      "id": "v2-normal-2-0-0-1-0",
+      "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
+      "text": "",
+      "usage": null,
+      "latency_s": 2.21454279194586,
+      "started_utc": "2026-10-11T05:26:28.129745+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-luna-low/v2-normal-2-0-0-1-0-20261011T052628119904Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at 4:02 PM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    }
+  ],
+  "l1_repeat_stability": [
+    {
+      "model": "codex-gpt-6-astra-low",
+      "repeats": [
+        1,
+        2
+      ],
+      "paired_cases": 248,
+      "parsed_flip_rate": 0.0
+    },
+    {
+      "model": "codex-gpt-6-astra-low",
+      "repeats": [
+        1,
+        3
+      ],
+      "paired_cases": 0,
+      "parsed_flip_rate": null
+    },
+    {
+      "model": "codex-gpt-6-astra-low",
+      "repeats": [
+        2,
+        3
+      ],
+      "paired_cases": 0,
+      "parsed_flip_rate": null
+    },
+    {
+      "model": "codex-gpt-6-luna-low",
+      "repeats": [
+        1,
+        2
+      ],
+      "paired_cases": 5,
+      "parsed_flip_rate": 0.0
+    },
+    {
+      "model": "codex-gpt-6-luna-low",
+      "repeats": [
+        1,
+        3
+      ],
+      "paired_cases": 0,
+      "parsed_flip_rate": null
+    },
+    {
+      "model": "codex-gpt-6-luna-low",
+      "repeats": [
+        2,
+        3
+      ],
+      "paired_cases": 0,
+      "parsed_flip_rate": null
+    }
+  ]
+}

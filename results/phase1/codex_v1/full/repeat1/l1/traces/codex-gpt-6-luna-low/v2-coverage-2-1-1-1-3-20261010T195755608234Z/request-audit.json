@@ -1,0 +1,11 @@
+{
+  "prompt_sha256": "4bbc18443d265a872cb0c4cda9df0937472f44483eb79a2b3caf7988e2e72f85",
+  "tools_empty": true,
+  "model": "gpt-6-luna",
+  "reasoning": {
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "instruction_sha256": "799b9450bf1369e88cc931fd242777a35571961ecc6a467783a85c25fa0a8acd",
+  "catalog_instructions_exact": true
+}

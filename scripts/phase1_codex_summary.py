@@ -39,6 +39,17 @@ def main():
         classification='Codex-harness supplemental',complete=len(details)==12 and all(d['complete'] for d in details),
         halted=(root/'HALTED.json').exists(),runs=details,
         failures=[json.loads(s) for p in root.glob('repeat*/l*/*.failures.jsonl') for s in p.read_text().splitlines()])
+    stability=[]
+    for model in sorted({d['model'] for d in details if d['level']=='l1'}):
+        repeat_rows={}
+        for repeat in range(1,4):
+            p=root/f'repeat{repeat}'/'l1'/f'{model}.jsonl'
+            repeat_rows[repeat]={r['id']:r['pred'] for r in (json.loads(s) for s in p.read_text().splitlines())} if p.exists() else {}
+        for first,second in ((1,2),(1,3),(2,3)):
+            common=set(repeat_rows[first])&set(repeat_rows[second])
+            flips=sum(repeat_rows[first][i]!=repeat_rows[second][i] for i in common)
+            stability.append(dict(model=model,repeats=[first,second],paired_cases=len(common),parsed_flip_rate=flips/len(common) if common else None))
+    report['l1_repeat_stability']=stability
     (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     lines=['# Codex-harness supplemental results','',f'Full suite complete: {report["complete"]}. Halted: {report["halted"]}.',
         '', 'Partial L1 metrics cover completed rows only and are not whole-dataset estimates. L2 proposals are unscored.',

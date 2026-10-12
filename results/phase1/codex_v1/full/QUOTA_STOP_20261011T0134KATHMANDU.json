@@ -1,0 +1,11 @@
+{
+  "archived_utc": "2026-10-10T19:56:02.288546+00:00",
+  "service_retry_time": "2026-10-11 01:34 Asia/Kathmandu",
+  "original_halt": {
+    "model": "codex-gpt-6-luna-low",
+    "id": "v2-congestion-3-2-1-1-4",
+    "trace": "/private/tmp/oran-gpt-codex-eval/results/phase1/codex_v1/full/repeat1/l1/traces/codex-gpt-6-luna-low/v2-congestion-3-2-1-1-4-20261010T151607462428Z"
+  },
+  "http_429_confirmed": true,
+  "completed_before_resume": 725
+}

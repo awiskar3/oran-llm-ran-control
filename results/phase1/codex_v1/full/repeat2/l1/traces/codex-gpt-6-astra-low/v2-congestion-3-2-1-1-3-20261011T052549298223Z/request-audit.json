@@ -1,0 +1,11 @@
+{
+  "prompt_sha256": "e05298a7d1b4eac4afdecdcab48ef8d1f766fc35b0b163af6e5bc758a1a4ac3f",
+  "tools_empty": true,
+  "model": "gpt-6-astra",
+  "reasoning": {
+    "effort": "low",
+    "context": "all_turns"
+  },
+  "instruction_sha256": "3bfd7cd627c99fff9cbe386bd2546d1834b9f05eac89aa610dc9eb8cf954c894",
+  "catalog_instructions_exact": true
+}
