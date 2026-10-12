@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-12T05:36:48.309808+00:00",
+  "generated_utc": "2026-10-12T05:45:39.021727+00:00",
   "classification": "Codex-harness supplemental",
   "complete": false,
   "halted": true,
@@ -8,23 +8,23 @@
       "repeat": "repeat1",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 466,
+      "completed": 535,
       "expected": 600,
       "complete": false,
-      "output_tokens": 4881,
-      "reasoning_tokens": 2176,
-      "mean_latency_s": 3.619830028957122,
-      "trace_verified": 466,
-      "correct": 451,
-      "accuracy": 0.9678111587982833,
+      "output_tokens": 5667,
+      "reasoning_tokens": 2416,
+      "mean_latency_s": 3.695651072337266,
+      "trace_verified": 535,
+      "correct": 518,
+      "accuracy": 0.9682242990654205,
       "predictions": {
         "normal": 121,
         "congestion": 120,
         "coverage": 120,
-        "interference": 91,
-        "slice_imbalance": 14
+        "interference": 103,
+        "slice_imbalance": 71
       },
-      "macro_f1": 0.7839416980853887
+      "macro_f1": 0.9585266623132019
     },
     {
       "repeat": "repeat1",
@@ -52,13 +52,13 @@
       "repeat": "repeat1",
       "level": "l2",
       "model": "codex-gpt-6-astra-low",
-      "completed": 224,
+      "completed": 240,
       "expected": 240,
-      "complete": false,
-      "output_tokens": 29152,
-      "reasoning_tokens": 23493,
-      "mean_latency_s": 7.824781550186474,
-      "trace_verified": 224,
+      "complete": true,
+      "output_tokens": 31144,
+      "reasoning_tokens": 25008,
+      "mean_latency_s": 7.859896308819104,
+      "trace_verified": 240,
       "scoring": "unscored proposals; Mac pinned ns-3 scoring required"
     },
     {
@@ -78,19 +78,19 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 248,
+      "completed": 318,
       "expected": 600,
       "complete": false,
-      "output_tokens": 1379,
+      "output_tokens": 1729,
       "reasoning_tokens": 17,
-      "mean_latency_s": 3.4764508492859725,
-      "trace_verified": 248,
-      "correct": 248,
+      "mean_latency_s": 3.6224884469279544,
+      "trace_verified": 318,
+      "correct": 318,
       "accuracy": 1.0,
       "predictions": {
         "normal": 120,
         "congestion": 120,
-        "coverage": 8
+        "coverage": 78
       },
       "macro_f1": 0.6
     },
@@ -98,19 +98,32 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-luna-low",
-      "completed": 5,
+      "completed": 91,
       "expected": 600,
       "complete": false,
-      "output_tokens": 25,
+      "output_tokens": 455,
       "reasoning_tokens": 0,
-      "mean_latency_s": 2.6768353414023296,
-      "trace_verified": 5,
-      "correct": 5,
+      "mean_latency_s": 3.257648691451842,
+      "trace_verified": 91,
+      "correct": 91,
       "accuracy": 1.0,
       "predictions": {
-        "normal": 5
+        "normal": 91
       },
       "macro_f1": 0.2
+    },
+    {
+      "repeat": "repeat2",
+      "level": "l2",
+      "model": "codex-gpt-6-astra-low",
+      "completed": 20,
+      "expected": 240,
+      "complete": false,
+      "output_tokens": 2124,
+      "reasoning_tokens": 1553,
+      "mean_latency_s": 7.959536425000988,
+      "trace_verified": 20,
+      "scoring": "unscored proposals; Mac pinned ns-3 scoring required"
     }
   ],
   "failures": [
@@ -573,7 +586,7 @@
         1,
         2
       ],
-      "paired_cases": 248,
+      "paired_cases": 318,
       "parsed_flip_rate": 0.0
     },
     {
@@ -600,7 +613,7 @@
         1,
         2
       ],
-      "paired_cases": 5,
+      "paired_cases": 91,
       "parsed_flip_rate": 0.0
     },
     {

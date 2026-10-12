@@ -1,8 +1,24 @@
-codex-gpt-6-luna-low L1: 0/600 complete
+codex-gpt-6-luna-low L1: 5/600 complete
+codex-gpt-6-luna-low L1: 25/600
+codex-gpt-6-luna-low L1: 50/600
+codex-gpt-6-luna-low L1: 75/600
 Traceback (most recent call last):
   File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 82, in <module>
     if __name__=='__main__':main()
                             ~~~~^^
-  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 68, in main
-    raise RuntimeError(f'{key}: inference stopped; failure preserved at {failure}')
-RuntimeError: codex-gpt-6-luna-low: inference stopped; failure preserved at /private/tmp/oran-gpt-codex-eval/results/phase1/codex_v1/full/repeat2/l1/codex-gpt-6-luna-low.failures.jsonl
+  File "/private/tmp/oran-gpt-codex-eval/scripts/phase1_codex_evaluate.py", line 61, in main
+    reply=CodexModel(spec,trace).chat(p,budget)
+  File "/private/tmp/oran-gpt-codex-eval/src/oranllm/codex_cli.py", line 198, in chat
+    proc=subprocess.run(command,input=prompt,cwd=work,env=env,
+                        capture_output=True,text=True,timeout=self.timeout)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 2153, in _communicate
+    ready = selector.select(timeout)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/selectors.py", line 398, in select
+    fd_event_list = self._selector.poll(timeout)
+KeyboardInterrupt
