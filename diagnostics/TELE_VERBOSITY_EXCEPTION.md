@@ -44,3 +44,17 @@ answer is kept and returned as `returns/gpu-v4-tele-verb3/*_PARTIAL.tar.gz` (0 f
 Unblocking needs a further owner decision: either a reviewed release whose evidence rule does not rely on these
 log lines (e.g. nvidia-smi process-memory sampling), or one that keeps the template's single-message guard out of
 llama.cpp's probe so verbosity 4 can stay.
+
+## Proposed fix, awaiting Awiskar's approval (2026-10-12) — NOT run
+
+`worker_televerb3.py` now (rule `televerb3-smi-v1`) replaces the worker's log-line CUDA check with
+`nvidia-smi-process-vram-v1`: a background thread samples `nvidia-smi --query-compute-apps` every 2 s and records
+the VRAM and full command line of each llama-server process in `<model>.jsonl.gpu_samples.jsonl`. Every server
+launch of the model must have at least one positive-VRAM sample whose command line equals its `runtime.json`
+command (same port, model path, -ngl); the evidence (sample count, max VRAM, PIDs, GPU UUID, samples-file hash) goes
+into the receipt's `cuda_log_evidence`, and the receipt records `cuda_evidence_rule`. The -ngl consistency check and
+everything else are unchanged.
+
+A first smoke (llama3.2-1b-tele L2 ngl99) was started and stopped by the laptop owner before it finished; it is kept
+as `ngl99/l2/smoke_aborted_owner_stop_20261012` (no receipt). The earlier failed smokes are kept as
+`ngl*/l*/smoke_failed_verb3_logcheck`. **No Tele runs will start until Awiskar approves this evidence rule.**

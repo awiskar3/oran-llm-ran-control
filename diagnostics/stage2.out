@@ -23,3 +23,6 @@ KEPT llama-3.2-1b-tele-it-q4_k_m.gguf unfinished jobs: llama3.2-1b-tele
 /dev/sda3       146G  106G   33G  77% /
 === 2026-10-11T08:00:48+05:45 download tele-llama3-8b
 /dev/sda3       146G  115G   24G  84% /
+=== 2026-10-11T08:12:35+05:45 restarting queue
+Running as unit: oran-gpu-queue.service; invocation ID: f7d60bbaf5984967bac378bad3286387
+=== 2026-10-11T08:12:35+05:45 stage2 done
