@@ -55,3 +55,7 @@
 === 2026-10-13T23:43:23+05:45 tele-llama3-8b L1 ngl18 full
 === 2026-10-14T03:17:30+05:45 tele-llama3-8b L1 DONE
 /home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-tele-verb3/tele-llama3-8b_l1_ngl18.tar.gz 600 complete
+=== 2026-10-14T03:18:10+05:45 tele-llama3-8b L2 ngl18 smoke
+=== 2026-10-14T03:19:39+05:45 tele-llama3-8b L2 ngl18 full
+=== 2026-10-14T05:25:13+05:45 tele-llama3-8b L2 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-tele-verb3/tele-llama3-8b_l2_ngl18.tar.gz 240 complete
