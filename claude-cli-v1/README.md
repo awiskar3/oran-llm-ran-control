@@ -22,4 +22,6 @@ Phase 1 models. Nothing here is scored; L1 `correct` is only the frozen parser's
   `api_model`, `prompt_sha256`, `identity_sha256`), `<model>.jsonl.meta.json` (identity: dataset hash, prompt hash,
   parser source hashes, CLI version and flags, runner hash). `l*/smoke/` holds the 2-case smoke runs (not results).
   Runner: `diagnostics/phase1_claude_cli_evaluate.py`; queue: `diagnostics/run_claude_cli_phase1.sh`.
-- Errors (outage, usage limit) are retried and never written as answers; runs resume from the file.
+- Run as on main: one systemd user unit (`oran-claude-phase1`, Restart=on-failure, RestartSec=10min, sleep
+  inhibited), one question at a time. Errors (outage, usage limit) are retried for up to 6 h and never written as
+  answers; runs resume from the file.
