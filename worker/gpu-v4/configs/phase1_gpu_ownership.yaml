@@ -1,0 +1,28 @@
+# GPU laptop owns all primary L2 inference; Mac owns simulation and local controls.
+active: true
+models:
+  1:
+  - gemma3-12b
+  - phi4-14b
+  - tele-llama3-8b
+  - llama3-8b
+  2:
+  - llama3.2-1b
+  - llama3.2-1b-tele
+  - gemma2-2b
+  - gemma2-2b-oransight
+  - gemma2-2b-tele
+  - phi3.5-mini
+  - phi3.5-mini-oransight
+  - qwen3-4b
+  - qwen2.5-7b
+  - qwen2.5-7b-oransight
+  - llama3.1-8b
+  - llama3.1-8b-oransight
+  - qwen3-4b-thinking
+  - qwen3-8b
+  - gemma3-4b
+  - gemma3-12b
+  - phi4-14b
+  - tele-llama3-8b
+  - llama3-8b

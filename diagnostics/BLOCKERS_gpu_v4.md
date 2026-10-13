@@ -9,3 +9,4 @@
 | 2026-10-11 | llama3.2-1b-tele, gemma2-2b-tele | L2 | **Resolved by documented exception:** run with log verbosity 3 via `worker_televerb3.py` (see `TELE_VERBOSITY_EXCEPTION.md`), after the main queue. Pending repository-owner review. |
 | 2026-10-11 | tele-llama3-8b | L1, L2 | **Re-added by the laptop owner:** downloaded by stage 2, run via the verbosity-3 exception after the main queue (supersedes the earlier "not downloaded" line). |
 | 2026-10-11 | llama3.2-1b-tele, gemma2-2b-tele, tele-llama3-8b | L1/L2 | verbosity-3 exception fails the frozen CUDA evidence check (evidence lines need verbosity 4, which breaks the Tele template); see TELE_VERBOSITY_EXCEPTION.md |
+| 2026-10-13 | Tele models | L1/L2 | RESOLVED: repository owner delegated the evidence rule; Tele runs use nvidia-smi-process-vram-v1 (TELE_VERBOSITY_EXCEPTION.md) |

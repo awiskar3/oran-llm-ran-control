@@ -1,0 +1,41 @@
+{
+  "identity": {
+    "dataset_sha256": "6f47822621b8bbba437ad0178d351df97db6b1d98251bd2f2edc31b17a1e7030",
+    "prompt_sha256": "17ad7fad01c1b9edaacf6f726a139637e728fc616d5f51f4a4e504d564489da4",
+    "model": {
+      "family": "telecom",
+      "repo": "mradermacher/LLama-3-8B-Tele-it-GGUF",
+      "file": "LLama-3-8B-Tele-it.Q4_K_M.gguf",
+      "base": "llama3-8b",
+      "comparison_family": "exploratory-added-pair",
+      "chat_template_file": "configs/phase1_instruction_newline.jinja",
+      "key": "tele-llama3-8b"
+    },
+    "artifact_sha256": "b81d54d029ca96f9570a04851dab04254fdb3fcda9e5abfdb3a19d8d7419d029",
+    "parser": 2,
+    "max_tokens": 1024,
+    "context": 8192,
+    "temperature": 0,
+    "seed": 1234,
+    "serving": {
+      "remote": null,
+      "model_override": null,
+      "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+      "ngl": "14",
+      "threads": 6,
+      "chat_template_file_sha256": "5023c66c5d1d49c7135cf86121e7775cd3ff5de2bec61054c714caf2505ed932"
+    },
+    "sources": {
+      "src/oranllm/llm.py": "f32ee054530f5f648f31740f9828eca8732600a956b3f613b9b79404915c3f51",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f",
+      "sim/oran-kpm-scenario.cc": "fda4932f4631d643a4fc4e676dac755e34c8eac59fe70638ebcd1f30908f7f4b",
+      "src/level0_eval.py": "dc372e4f9798838594dadf7c7363ecebfeec6335711d60488d9015b9fa784323",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4"
+    }
+  },
+  "identity_sha256": "d05a09263b33a59fde721bf5cec0f2b7b983fc3eac06ea31708fe1c2a825923f",
+  "git_commit": "42bc214b691ebc2ccae28568c252ab35116496ba",
+  "host": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64"
+}

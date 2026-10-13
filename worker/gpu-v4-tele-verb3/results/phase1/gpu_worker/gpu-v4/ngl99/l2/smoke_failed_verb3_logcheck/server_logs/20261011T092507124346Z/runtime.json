@@ -1,0 +1,23 @@
+{
+  "model": "gemma2-2b-tele",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/AliMaatouk_Gemma-2-2B-Tele-it-Q4_K_M.gguf",
+    "--port",
+    "51851",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "--chat-template-file",
+    "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4-tele-verb3/configs/phase1_instruction_newline.jinja"
+  ],
+  "started_utc": "20261011T092507124346Z"
+}

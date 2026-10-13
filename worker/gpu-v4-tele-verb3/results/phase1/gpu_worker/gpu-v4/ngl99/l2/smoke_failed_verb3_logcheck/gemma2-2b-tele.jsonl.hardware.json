@@ -1,0 +1,23 @@
+{
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "ngl": 99,
+  "threads": 6,
+  "log_verbosity": 3,
+  "handoff_sha256": "d318d4c6fd9c15aa2a611ea954dffb4c3a18950450c1ea61bc6b79e32851e1f9",
+  "serving_exception": {
+    "rule": "televerb3-v1",
+    "note": "LLAMA_ARG_LOG_VERBOSITY=3 instead of the gpu-v4 worker default 4, via diagnostics/worker_televerb3.py: at 4, llama.cpp 7fe450e19 probe-renders the chat template at startup and the frozen Tele template raises, so the server cannot start. Frozen files unmodified; prompts, template, decoding, parser, NGL, threads and context unchanged; CUDA evidence still required. Approved by the laptop owner 2026-10-11, pending owner review."
+  },
+  "serving_overrides": {
+    "cache_ram_mib": 0,
+    "log_verbosity": 4
+  }
+}

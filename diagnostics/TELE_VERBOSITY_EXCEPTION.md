@@ -45,7 +45,7 @@ Unblocking needs a further owner decision: either a reviewed release whose evide
 log lines (e.g. nvidia-smi process-memory sampling), or one that keeps the template's single-message guard out of
 llama.cpp's probe so verbosity 4 can stay.
 
-## Proposed fix, awaiting Awiskar's approval (2026-10-12) — NOT run
+## New CUDA evidence rule for Tele runs (proposed 2026-10-12, in force 2026-10-13)
 
 `worker_televerb3.py` now (rule `televerb3-smi-v1`) replaces the worker's log-line CUDA check with
 `nvidia-smi-process-vram-v1`: a background thread samples `nvidia-smi --query-compute-apps` every 2 s and records
@@ -57,4 +57,11 @@ everything else are unchanged.
 
 A first smoke (llama3.2-1b-tele L2 ngl99) was started and stopped by the laptop owner before it finished; it is kept
 as `ngl99/l2/smoke_aborted_owner_stop_20261012` (no receipt). The earlier failed smokes are kept as
-`ngl*/l*/smoke_failed_verb3_logcheck`. **No Tele runs will start until Awiskar approves this evidence rule.**
+`ngl*/l*/smoke_failed_verb3_logcheck`.
+
+**Approval (2026-10-13).** Awiskar told the laptop owner to take charge and set the rule as needed: proof of GPU
+use does not have to come from the server log; any reliable proof is enough. The rule above is therefore in force for
+all Tele runs (llama3.2-1b-tele L2, gemma2-2b-tele L2, tele-llama3-8b L1+L2). Receipts carry
+`cuda_evidence_rule: nvidia-smi-process-vram-v1` and `serving_exception.rule: televerb3-smi-v1`; importers should
+accept them on that basis. Standard gpu-v4 runs keep the original log-line rule. The Tele runs restart with fresh
+smokes (all bundles under `returns/gpu-v4-tele-verb3/`).

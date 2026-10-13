@@ -1,0 +1,4 @@
+{%- if messages | length != 1 or messages[0]['role'] != 'user' -%}
+{{- raise_exception('The documented Tele interface requires one user instruction') -}}
+{%- endif -%}
+{{- bos_token + messages[0]['content'] + '\n' -}}

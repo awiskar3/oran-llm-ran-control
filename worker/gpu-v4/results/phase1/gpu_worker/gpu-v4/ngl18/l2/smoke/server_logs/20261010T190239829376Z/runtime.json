@@ -1,0 +1,21 @@
+{
+  "model": "llama3.1-8b",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "--port",
+    "52927",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "18"
+  ],
+  "started_utc": "20261010T190239829376Z"
+}

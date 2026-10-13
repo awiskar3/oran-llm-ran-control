@@ -1,0 +1,5 @@
+# Distributed primary inference. Mac owns all simulation scoring and controls.
+active: true
+models:
+  1: [gemma3-12b, phi4-14b, tele-llama3-8b, llama3-8b]
+  2: [gemma2-2b, gemma2-2b-oransight, gemma2-2b-tele, phi3.5-mini, phi3.5-mini-oransight, qwen3-4b, qwen3-4b-thinking]

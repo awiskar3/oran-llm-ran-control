@@ -11,7 +11,8 @@ nvidia-smi every 2 s for the llama-server process's VRAM; each server launch of 
 sample whose full command line (same port, model path, -ngl) equals its runtime.json command. Samples are kept in
 <model>.jsonl.gpu_samples.jsonl and hashed into the receipt (evidence_rule nvidia-smi-process-vram-v1).
 
-Approved by the laptop owner on 2026-10-11 pending the repository owner's review. Every frozen file is untouched
+Approved by the laptop owner on 2026-10-11; on 2026-10-13 the repository owner delegated the GPU-evidence rule
+to the laptop owner (any reliable proof of GPU use is acceptable, log lines not required). Every frozen file is untouched
 (the worker's own manifest check still runs). Only configure_server_environment(), bind_hardware() and
 cuda_evidence() are replaced. After the run, the receipt's log_verbosity is corrected to 3 and the exception
 recorded, and a <model>.jsonl.televerb3_note.json is written. Runs live in the separate snapshot
@@ -30,7 +31,8 @@ NOTE = ('LLAMA_ARG_LOG_VERBOSITY=3 instead of the gpu-v4 worker default 4, via d
         'server cannot start. Frozen files unmodified; prompts, template, decoding, parser, NGL, threads and context '
         'unchanged. At verbosity 3 the CUDA offload log lines are not printed, so GPU use is proven by nvidia-smi '
         'process-VRAM samples (every 2 s) matched to each launch by its full command line '
-        '(evidence_rule nvidia-smi-process-vram-v1). Approved by the laptop owner 2026-10-11, pending owner review.')
+        '(evidence_rule nvidia-smi-process-vram-v1). Approved by the laptop owner 2026-10-11; the repository owner delegated the evidence rule to the laptop owner '
+        'on 2026-10-13 (any reliable GPU proof is acceptable).')
 
 sys.path.insert(0, str(WORKER.parent))
 sys.argv[0] = str(WORKER)

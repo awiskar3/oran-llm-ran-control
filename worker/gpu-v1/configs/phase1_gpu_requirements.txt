@@ -1,0 +1,10 @@
+# Versions used on the originating Mac. Python 3.14 is the tested interpreter.
+numpy==2.5.3
+pandas==3.0.6
+scipy==1.18.1
+scikit-learn==1.9.1
+requests==2.34.2
+PyYAML==6.0.3
+psutil==7.2.2
+huggingface_hub==2.1.1
+pyflakes==4.0.2

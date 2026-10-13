@@ -1,0 +1,49 @@
+# Copy into a new local configuration and set exact accessible model IDs.
+# Null IDs deliberately fail validation; no current model/version is implied.
+# Select flagship and small tiers separately; repeat each API configuration
+# three times in distinct output directories when seeds are not supported.
+models:
+  api-openai-flagship:
+    family: proprietary
+    provider: openai
+    credential_env: OPENAI_API_KEY
+    model_id: null
+    supports_temperature: true
+    seed_supported: false
+    tier: API-not-hardware-comparable
+  api-openai-small:
+    family: proprietary
+    provider: openai
+    credential_env: OPENAI_API_KEY
+    model_id: null
+    supports_temperature: true
+    seed_supported: false
+    tier: API-not-hardware-comparable
+  api-anthropic-flagship:
+    family: proprietary
+    provider: anthropic
+    credential_env: ANTHROPIC_API_KEY
+    model_id: null
+    seed_supported: false
+    tier: API-not-hardware-comparable
+  api-anthropic-small:
+    family: proprietary
+    provider: anthropic
+    credential_env: ANTHROPIC_API_KEY
+    model_id: null
+    seed_supported: false
+    tier: API-not-hardware-comparable
+  api-google-flagship:
+    family: proprietary
+    provider: google
+    credential_env: GOOGLE_API_KEY
+    model_id: null
+    seed_supported: false
+    tier: API-not-hardware-comparable
+  api-google-small:
+    family: proprietary
+    provider: google
+    credential_env: GOOGLE_API_KEY
+    model_id: null
+    seed_supported: false
+    tier: API-not-hardware-comparable

@@ -1,0 +1,23 @@
+{
+  "model": "tele-llama3-8b",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/LLama-3-8B-Tele-it.Q4_K_M.gguf",
+    "--port",
+    "41357",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "10",
+    "--chat-template-file",
+    "/home/adhyadesh/Documents/oran-gpu-results/worker/gpu-v4-tele-verb3/configs/phase1_instruction_newline.jinja"
+  ],
+  "started_utc": "20261011T093123417551Z"
+}
