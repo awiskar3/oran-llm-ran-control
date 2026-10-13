@@ -1,0 +1,55 @@
+llama3.2-1b-tele: 0 complete; 240 remaining
+llama3.2-1b-tele: 25/240
+llama3.2-1b-tele: 50/240
+llama3.2-1b-tele: 75/240
+llama3.2-1b-tele: 100/240
+llama3.2-1b-tele: 125/240
+llama3.2-1b-tele: 150/240
+llama3.2-1b-tele: 175/240
+llama3.2-1b-tele: 200/240
+llama3.2-1b-tele: 225/240
+{
+  "created_utc": "2026-10-13T17:00:20.130752+00:00",
+  "handoff_sha256": "d318d4c6fd9c15aa2a611ea954dffb4c3a18950450c1ea61bc6b79e32851e1f9",
+  "model": "llama3.2-1b-tele",
+  "level": 2,
+  "n": 240,
+  "smoke": false,
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "result_sha256": "74169f23edb06c72800da37f579ef5634a804bf82bd8b8200a97fe9a175bca71",
+  "sidecar_sha256": "d77641e78a7dd6f3f65292432d0a4f5b60ffe8ea1fe10c35f924a40b1bfa4326",
+  "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "hardware_profile_sha256": "10e5ee6195c3a5ac75e723c0e2fd0e4f66da0162cbf94872c7f2a2a56e0a52f2",
+  "log_verbosity": 4,
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.942 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 99,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261013T162059461885Z/llama-server-llama3.2-1b-tele.log",
+      "sha256": "d9e9a9c7765f35ca3957828286fcca5095eb54a60f013b233f7444d7fc72bc43",
+      "runtime": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/server_logs/20261013T162059461885Z/runtime.json",
+      "runtime_sha256": "3b4f5587689d905e4795498a3e1a6c17bef2f55331f8f2a1366c18c05b247947",
+      "evidence_rule": "nvidia-smi-process-vram-v1",
+      "samples": 1150,
+      "max_process_vram_mib": 1160.0,
+      "pids": [
+        166194
+      ],
+      "gpu_uuid": "GPU-cf2ce120-8a14-c172-3e8f-c6f67db7af7e",
+      "samples_file": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/llama3.2-1b-tele.jsonl.gpu_samples.jsonl",
+      "samples_sha256": "784f8b485253f17084b1234154391dce48277dce77e1bc537b2fd12e40d6b0f1"
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}

@@ -20,3 +20,4 @@ One line per bundle; proposals/answers only, never scored here.
 | 2026-10-11T09:25Z | gpu-v4-tele-verb3 | L2 | gemma2-2b-tele | 99 | 0 | PARTIAL (no receipt) | `returns/gpu-v4-tele-verb3/gemma2-2b-tele_l2_ngl99_PARTIAL.tar.gz` |
 | 2026-10-11T09:33Z | gpu-v4-tele-verb3 | L1 | tele-llama3-8b | 8 | 0 | PARTIAL (no receipt) | `returns/gpu-v4-tele-verb3/tele-llama3-8b_l1_ngl8_PARTIAL.tar.gz` |
 | 2026-10-11T09:42Z | gpu-v4-tele-verb3 | L2 | tele-llama3-8b | 8 | 0 | PARTIAL (no receipt) | `returns/gpu-v4-tele-verb3/tele-llama3-8b_l2_ngl8_PARTIAL.tar.gz` |
+| 2026-10-13T17:00Z | gpu-v4-tele-verb3 | L2 | llama3.2-1b-tele | 99 | 240 | complete | `returns/gpu-v4-tele-verb3/llama3.2-1b-tele_l2_ngl99.tar.gz` |

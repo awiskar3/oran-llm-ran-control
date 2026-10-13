@@ -27,7 +27,7 @@ from phase1_evaluate import prompt, parse_reply, parse_answer, MAX_TOKENS_DIRECT
 from oranllm.stress import parse_multiple  # noqa: E402
 
 MODELS = {'claude-sonnet-5.5-cli': 'claude-sonnet-5-5', 'claude-opus-4.6-cli': 'claude-opus-4-6'}
-CLI = shutil.which('claude')
+CLI = os.environ.get('CLAUDE_CLI') or shutil.which('claude')
 FLAGS = ['--system-prompt', '', '--tools', '', '--disable-slash-commands', '--strict-mcp-config',
          '--setting-sources', '', '--no-session-persistence', '--settings', '{"alwaysThinkingEnabled": false}',
          '--output-format', 'json']
@@ -44,10 +44,12 @@ def env():
 
 
 def ask(model_id, text):
-    """One isolated CLI call. Errors (outage, usage limit) are retried, never recorded as answers."""
+    """One isolated CLI call. As on main: outages and usage limits are retried (30 s doubling to 15 min, for up
+    to LLM_RETRY_S, default 6 h), never recorded as answers; then the run stops (systemd restarts it later)."""
     if (Path.home() / '.claude/CLAUDE.md').exists():
         sys.exit('refusing: ~/.claude/CLAUDE.md would be loaded into every session')
-    wait = 60
+    deadline = time.time() + float(os.environ.get('LLM_RETRY_S', '21600'))
+    wait = 30
     while True:
         cwd = Path(tempfile.mkdtemp(prefix='claude-blank-'))
         try:
@@ -65,9 +67,11 @@ def ask(model_id, text):
             j = {'is_error': True, 'result': (p.stdout + p.stderr)[:300]}
         if not j.get('is_error'):
             return j, latency
+        if time.time() > deadline:
+            raise RuntimeError(f'claude CLI keeps failing: {j.get("result")}')
         print(f'[{model_id}] CLI error ({str(j.get("result"))[:200]}); retrying in {wait}s', flush=True)
         time.sleep(wait)
-        wait = min(wait * 2, 1800)
+        wait = min(wait * 2, 900)
 
 
 def main():
