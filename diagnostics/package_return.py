@@ -53,6 +53,9 @@ def main():
         extra = [OUTER / 'diagnostics' / n for n in
                  ('worker_televerb3.py', 'run_tele_after.sh', 'TELE_TEMPLATE_BLOCKER.md', 'TELE_VERBOSITY_EXCEPTION.md')]
         extra = [p for p in extra if p.exists()] + sorted((OUTER / 'diagnostics/tele_template_diag').glob('*.log'))
+    if release == 'gpu-v4-phi4mini':
+        extra = [OUTER / 'diagnostics' / n for n in ('worker_phi4mini.py', 'run_phi_after.sh', 'PHI4MINI_ADDITION.md')]
+        extra = [p for p in extra if p.exists()]
     rows = sum(1 for _ in open(run_dir / f'{model}.jsonl')) if (run_dir / f'{model}.jsonl').exists() else 0
     out = OUTER / 'returns' / release
     out.mkdir(parents=True, exist_ok=True)
