@@ -256,6 +256,40 @@ class GPUHandoffTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError,'does not bind'):
                     receipt_evidence(receipt,spec,identity,root)
 
+    def test_televerb3_process_vram_samples_are_hash_and_command_bound(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            launch=root/'results/phase1/gpu_worker/launch';launch.mkdir(parents=True)
+            command=['/opt/llama-server','-m','/models/tele.gguf','--port','8080',
+                     '-ngl','99','-c','8192','-t','6','-np','1']
+            runtime=launch/'runtime.json'
+            runtime.write_text(json.dumps({'model':'llama3.2-1b-tele','command':command}))
+            log=launch/'llama-server-llama3.2-1b-tele.log';log.write_text('verbosity 3\n')
+            samples=launch/'llama3.2-1b-tele.jsonl.gpu_samples.jsonl'
+            sample={'pid':1234,'used_mib':1024.0,'gpu_uuid':'GPU-test','command':command}
+            samples.write_text(json.dumps(sample)+'\n')
+            serving=dict(server_sha256='server-hash',ngl=99,threads=6)
+            exception={'rule':'televerb3-smi-v1','note':'documented reason'}
+            identity={'serving':serving,'serving_exception':exception}
+            evidence={'log':str(log.relative_to(root)),'sha256':file_hash(log),
+                      'runtime':str(runtime.relative_to(root)),'runtime_sha256':file_hash(runtime),
+                      'evidence_rule':'nvidia-smi-process-vram-v1','offloaded_layers':None,
+                      'samples_file':str(samples.relative_to(root)),'samples_sha256':file_hash(samples),
+                      'samples':1,'max_process_vram_mib':1024.0,'pids':[1234], 'gpu_uuid':'GPU-test'}
+            receipt={'smoke':False,'n':240,'level':2,'model':'llama3.2-1b-tele',
+                     'server_sha256':'server-hash','ngl':99,'threads':6,
+                     'server_version':'pinned build','worker_source_sha256':'worker-hash',
+                     'tier':'NVIDIA-CUDA-single-stream','hardware':{'gpus':['NVIDIA test GPU']},
+                     'log_verbosity':3,'cuda_evidence_rule':'nvidia-smi-process-vram-v1',
+                     'serving_exception':exception,'cuda_log_evidence':[evidence]}
+            spec={'gpu_models':{'2':['llama3.2-1b-tele']},'llama_cpp_commit_prefix':'pinned',
+                  'files_sha256':{'scripts/phase1_gpu_worker.py':'worker-hash'},
+                  'serving_overrides':{'log_verbosity':4}}
+            receipt_evidence(receipt,spec,identity,root)
+            samples.write_text(json.dumps({**sample,'command':command[:-1]+['2']})+'\n')
+            with self.assertRaisesRegex(ValueError,'hash'):
+                receipt_evidence(receipt,spec,identity,root)
+
     def test_supplied_cuda_log_regression(self):
         root=ROOT/'results/phase1/gpu_transfers/gpu-v1-partial-db254cbaf6a7'
         logs=list(root.glob('worker/gpu-v1/results/phase1/gpu_worker/gpu-v1/ngl16/l1/smoke/server_logs/*/llama-server-gemma3-12b.log'))

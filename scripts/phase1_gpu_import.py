@@ -18,6 +18,14 @@ def receipt_evidence(receipt, spec, identity, transfer):
         raise ValueError('Unassigned model in transfer')
     serving = identity['serving']
     expected_verbosity = spec.get('serving_overrides', {}).get('log_verbosity', 4)
+    tele_exception = receipt.get('serving_exception', {})
+    tele_rule = tele_exception.get('rule') == 'televerb3-smi-v1'
+    if tele_rule:
+        if (receipt['model'] not in {'llama3.2-1b-tele', 'gemma2-2b-tele', 'tele-llama3-8b'} or
+                receipt.get('cuda_evidence_rule') != 'nvidia-smi-process-vram-v1' or
+                receipt.get('log_verbosity') != 3):
+            raise ValueError('Unapproved or inconsistent Tele verbosity exception')
+        expected_verbosity = 3
     if (serving.get('remote') or serving.get('model_override') or
             serving.get('server_sha256') != receipt['server_sha256'] or
             str(serving.get('ngl')) != str(receipt['ngl']) or
@@ -52,6 +60,25 @@ def receipt_evidence(receipt, spec, identity, transfer):
                     process.get('process_memory_mib', 0) <= 0 or
                     entry.get('cuda_process_evidence') != process):
                 raise ValueError('NVIDIA process-memory evidence does not bind the live llama-server')
+        elif rule == 'nvidia-smi-process-vram-v1':
+            if (not tele_rule or receipt.get('log_verbosity') != 3 or
+                    entry.get('offloaded_layers') is not None):
+                raise ValueError('Process-VRAM evidence is allowed only for the documented Tele exception')
+            samples_path = (transfer / entry['samples_file']).resolve()
+            if (not samples_path.is_relative_to(transfer.resolve()) or
+                    file_hash(samples_path) != entry.get('samples_sha256')):
+                raise ValueError('GPU sample file hash/path mismatch')
+            samples = [json.loads(line) for line in samples_path.read_text().splitlines() if line.strip()]
+            matched = [sample for sample in samples
+                       if sample.get('command') == command and sample.get('used_mib', 0) > 0]
+            pids = sorted({sample.get('pid') for sample in matched})
+            uuids = sorted({sample.get('gpu_uuid') for sample in matched})
+            maximum = max((sample.get('used_mib', 0) for sample in matched), default=0)
+            if (not matched or len(matched) != entry.get('samples') or
+                    pids != entry.get('pids') or uuids != [entry.get('gpu_uuid')] or
+                    maximum != entry.get('max_process_vram_mib') or
+                    any(not isinstance(pid, int) or pid <= 0 for pid in pids)):
+                raise ValueError('GPU sample count, process, memory, or device differs from receipt')
         else:
             summary = cuda_log_summary(body)
             if summary['offloaded_layers'] != entry.get('offloaded_layers', 0):
@@ -77,6 +104,8 @@ def verify_hardware_profile(source, receipt, spec):
                   ngl=receipt['ngl'],threads=6,log_verbosity=receipt.get('log_verbosity',4),handoff_sha256=receipt['handoff_sha256'])
     if spec.get('serving_overrides'):
         expected['serving_overrides'] = spec['serving_overrides']
+    if receipt.get('serving_exception'):
+        expected['serving_exception'] = receipt['serving_exception']
     if file_hash(profile)!=receipt['hardware_profile_sha256'] or json.loads(profile.read_text())!=expected:
         raise ValueError('CUDA hardware profile does not bind this receipt')
     return profile
@@ -117,6 +146,15 @@ def main():
         receipt_evidence(receipt, spec, identity, args.transfer_root)
         workaround = None
         workaround_note = None
+        tele_note = None
+        if receipt.get('cuda_evidence_rule') == 'nvidia-smi-process-vram-v1':
+            tele_note = Path(str(source) + '.televerb3_note.json')
+            if (not tele_note.is_file() or json.loads(tele_note.read_text()) !=
+                    receipt.get('serving_exception')):
+                raise ValueError('Tele serving-exception note does not match the receipt')
+            workaround = args.transfer_root / 'diagnostics/worker_televerb3.py'
+            if not workaround.is_file():
+                raise ValueError('Missing Tele verbosity-3 evidence wrapper source')
         if any(e.get('evidence_rule') == 'cudafix-v1' for e in receipt['cuda_log_evidence']):
             workaround = args.transfer_root / 'diagnostics/worker_cudafix.py'
             workaround_note = Path(str(source) + '.cudafix_note.json')
@@ -124,15 +162,27 @@ def main():
                 raise ValueError('Return the exact independently reviewed CUDA wrapper and its note')
         hardware_profile=verify_hardware_profile(source,receipt,spec)
         archive = ROOT / 'results/phase1/gpu_imports' / args.version / f'ngl{receipt["ngl"]}' / f'l{level}' / model
+        transfer_provenance_path = args.transfer_root / 'source_provenance.json'
+        transfer_provenance = None
+        if transfer_provenance_path.is_file():
+            transfer_provenance = json.loads(transfer_provenance_path.read_text())
+            copy_once(transfer_provenance_path, archive / 'source_provenance.json')
         for path in (source, Path(str(source) + '.meta.json'), receipt_path):
             copy_once(path, archive / path.name)
         if hardware_profile is not None:
             copy_once(hardware_profile,archive/hardware_profile.name)
         if workaround is not None:
-            copy_once(workaround, archive / 'diagnostics/worker_cudafix.py')
-            copy_once(workaround_note, archive / workaround_note.name)
+            if workaround_note is not None:
+                copy_once(workaround, archive / 'diagnostics/worker_cudafix.py')
+                copy_once(workaround_note, archive / workaround_note.name)
+            else:
+                copy_once(workaround, archive / 'diagnostics/worker_televerb3.py')
+        if tele_note is not None:
+            copy_once(tele_note, archive / tele_note.name)
         for evidence in receipt['cuda_log_evidence']:
-            for key in ('log', 'runtime'):
+            for key in ('log', 'runtime', 'samples_file'):
+                if key not in evidence:
+                    continue
                 copy_once(args.transfer_root / evidence[key], archive / evidence[key])
         target = ROOT / f'results/phase1/l{level}_v2/{model}.jsonl'
         gpu_sidecar = Path(str(target) + '.gpu.json')
@@ -148,6 +198,8 @@ def main():
                            cache_namespace=os.environ['SIM_CACHE_DIR']) if level == 2 else None
             record = dict(worker_receipt=receipt, raw_archive=str(archive.relative_to(ROOT)), handoff_version=args.version,
                           simulation=scoring, source_git_commit=spec['source_git_commit'])
+            if transfer_provenance is not None:
+                record['transfer_provenance'] = transfer_provenance
             if gpu_sidecar.exists() and json.loads(gpu_sidecar.read_text()) != record:
                 raise ValueError('Scoring identity changed; refusing incompatible resume')
             gpu_sidecar.write_text(json.dumps(record, indent=2) + '\n')
