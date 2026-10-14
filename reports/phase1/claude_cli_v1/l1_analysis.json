@@ -1,0 +1,160 @@
+{
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "n": 600,
+  "references": {
+    "decision_tree": {
+      "accuracy": 0.9883333333333333,
+      "balanced_accuracy": 0.9883333333333333,
+      "macro_f1": 0.9882676322650532,
+      "kappa": 0.9854166666666667,
+      "top_label": 0.205,
+      "top_output_share": 0.205
+    },
+    "cell_count": {
+      "accuracy": 0.165,
+      "balanced_accuracy": 0.16499999999999998,
+      "macro_f1": 0.11204192848656443,
+      "kappa": -0.043749999999999956,
+      "top_label": 0.5033333333333333,
+      "top_output_share": 0.5033333333333333
+    },
+    "ue_count": {
+      "accuracy": 0.12833333333333333,
+      "balanced_accuracy": 0.12833333333333335,
+      "macro_f1": 0.12452639825625882,
+      "kappa": -0.08958333333333335,
+      "top_label": 0.28,
+      "top_output_share": 0.28
+    },
+    "count_joint": {
+      "accuracy": 0.115,
+      "balanced_accuracy": 0.11500000000000002,
+      "macro_f1": 0.10780670710980511,
+      "kappa": -0.10624999999999996,
+      "top_label": 0.3233333333333333,
+      "top_output_share": 0.3233333333333333
+    },
+    "traffic_only": {
+      "accuracy": 0.08833333333333333,
+      "balanced_accuracy": 0.08833333333333335,
+      "macro_f1": 0.07223153137062567,
+      "kappa": -0.13958333333333317,
+      "top_label": 0.44333333333333336,
+      "top_output_share": 0.44333333333333336
+    },
+    "count_and_traffic": {
+      "accuracy": 0.085,
+      "balanced_accuracy": 0.08499999999999999,
+      "macro_f1": 0.07059313893385337,
+      "kappa": -0.14375000000000004,
+      "top_label": 0.42833333333333334,
+      "top_output_share": 0.42833333333333334
+    }
+  },
+  "models": [
+    {
+      "model": "claude-opus-4.6-cli",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.8716666666666667,
+      "wilson_low": 0.8425204089809866,
+      "wilson_high": 0.8960838872450437,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 4.129693333333333,
+      "output_tokens": 5.401666666666666,
+      "tier": "API-not-hardware-comparable",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.8716666666666667,
+      "balanced_accuracy": 0.8716666666666667,
+      "macro_f1": 0.8764114013573966,
+      "kappa": 0.8395833333333333,
+      "top_label": 0.31166666666666665,
+      "top_output_share": 0.31166666666666665,
+      "balanced_accuracy_ci95": [
+        0.8466666666666667,
+        0.8949999999999999
+      ],
+      "macro_f1_ci95": [
+        0.8524853794961406,
+        0.899104303644671
+      ],
+      "headroom": 0.8520084566596194,
+      "headroom_ci95": [
+        0.8185654008438819,
+        0.8842105263157894
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "claude-sonnet-5.5-cli",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.9466666666666667,
+      "wilson_low": 0.9256788741411774,
+      "wilson_high": 0.9619711320856212,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 4.947195,
+      "output_tokens": 57.16833333333334,
+      "tier": "API-not-hardware-comparable",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.9466666666666667,
+      "balanced_accuracy": 0.9466666666666667,
+      "macro_f1": 0.9450367708143721,
+      "kappa": 0.9333333333333333,
+      "top_label": 0.21833333333333332,
+      "top_output_share": 0.21833333333333332,
+      "balanced_accuracy_ci95": [
+        0.93,
+        0.9616666666666667
+      ],
+      "macro_f1_ci95": [
+        0.9270780952281026,
+        0.9610590343148314
+      ],
+      "headroom": 0.9471458773784355,
+      "headroom_ci95": [
+        0.923728813559322,
+        0.9702127659574468
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    }
+  ],
+  "pairs": [],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "684d491cf350bf6638fdecffcb65ad2f0aba5992",
+    "code_worktree_dirty": true,
+    "result_inputs": {
+      "claude-opus-4.6-cli": {
+        "path": "results/phase1/claude_cli_v1/l1/claude-opus-4.6-cli.jsonl",
+        "records_sha256": "0dd36207795201f825fff9bc5f06dacb4d41c5c43af20b4d9adaf95d47ab46bf",
+        "identity_sha256": "fda57dacded3eed9f4db467c80b0f8f55192ef24a632609f2af7583c959df1bc"
+      },
+      "claude-sonnet-5.5-cli": {
+        "path": "results/phase1/claude_cli_v1/l1/claude-sonnet-5.5-cli.jsonl",
+        "records_sha256": "c647d526799a9f8ae540d378816dc31877a262e7eb23aeb174027d5a957563d1",
+        "identity_sha256": "e93c2c5ab8011a21718383200efaa314c4b057f8369f47bcfaa74da9afbe4a8f"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "source_branch": "phase1-gpu-results-adhyadesh",
+  "source_commit": "491268adc8ea44717d4e7483a6ae4b934395aed0",
+  "imported_utc": "2026-10-14T15:15:03.830686+00:00",
+  "results": [
+    {
+      "model": "claude-sonnet-5.5-cli",
+      "level": 1,
+      "n": 600,
+      "valid": 600,
+      "invalid": 0,
+      "over_budget": 103,
+      "source_result_sha256": "61921bbddd0c1f4c1ec5e378f2617f42fffebacd2f4e36595ae33cf392908913",
+      "imported_path": "results/phase1/claude_cli_v1/l1/claude-sonnet-5.5-cli.jsonl",
+      "simulated": false
+    },
+    {
+      "model": "claude-opus-4.6-cli",
+      "level": 1,
+      "n": 600,
+      "valid": 600,
+      "invalid": 0,
+      "over_budget": 0,
+      "source_result_sha256": "4b913c0ca65390cee079d59f95de34359293287d80b9681e9278d28ea8c22468",
+      "imported_path": "results/phase1/claude_cli_v1/l1/claude-opus-4.6-cli.jsonl",
+      "simulated": false
+    },
+    {
+      "model": "claude-sonnet-5.5-cli",
+      "level": 2,
+      "n": 240,
+      "valid": 234,
+      "invalid": 6,
+      "over_budget": 19,
+      "source_result_sha256": "bf659f19efcb8f67e433a2928ae82a7166cd1b7e05519d1dd939e7c2e46af08a",
+      "imported_path": "results/phase1/claude_cli_v1/l2/claude-sonnet-5.5-cli.jsonl",
+      "simulated": true
+    },
+    {
+      "model": "claude-opus-4.6-cli",
+      "level": 2,
+      "n": 240,
+      "valid": 236,
+      "invalid": 4,
+      "over_budget": 76,
+      "source_result_sha256": "b8257b7e1188815860ecaad07d3cf9e8e126e16684a83c6a6c1bb787aa11cd70",
+      "imported_path": "results/phase1/claude_cli_v1/l2/claude-opus-4.6-cli.jsonl",
+      "simulated": true
+    }
+  ]
+}

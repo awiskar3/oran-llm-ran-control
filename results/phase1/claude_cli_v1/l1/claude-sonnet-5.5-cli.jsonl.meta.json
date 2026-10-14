@@ -1,0 +1,70 @@
+{
+  "identity": {
+    "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+    "prompt_sha256": "05309327daa402a8d9b9346fafe4c544fcff1cfe027bad6fda06a2b61b65cc18",
+    "model": {
+      "provider": "anthropic",
+      "model_id": "claude-sonnet-5-5",
+      "route": "Claude Code CLI",
+      "cli_model_key": "claude-sonnet-5.5-cli",
+      "temperature_controlled": false,
+      "seed_controlled": false,
+      "max_tokens_enforced": false,
+      "thinking": "off requested"
+    },
+    "parser": 2,
+    "max_tokens": 128,
+    "context": 8192,
+    "temperature": "CLI default (uncontrolled)",
+    "seed": "uncontrolled",
+    "source_experiment": "claude-cli-v1",
+    "source_commit": "491268adc8ea44717d4e7483a6ae4b934395aed0",
+    "source_identity_sha256": "ac2e5a38aaf7740610dcc5aca5e4a99940e6fdb0d566300ed559f788e95c1b13",
+    "source_prompt_sha256": "05309327daa402a8d9b9346fafe4c544fcff1cfe027bad6fda06a2b61b65cc18"
+  },
+  "identity_sha256": "e93c2c5ab8011a21718383200efaa314c4b057f8369f47bcfaa74da9afbe4a8f",
+  "source_git_commit": "491268adc8ea44717d4e7483a6ae4b934395aed0",
+  "source_path": "l1/claude-sonnet-5.5-cli.jsonl",
+  "source_result_sha256": "61921bbddd0c1f4c1ec5e378f2617f42fffebacd2f4e36595ae33cf392908913",
+  "source_meta_sha256": "bf94b62759d6f404e53a2d7d05aab2382eddb19cf5f2d9e1d3581bd89f9f53f0",
+  "cli_identity": {
+    "release": "claude-cli-v1",
+    "level": 1,
+    "model": "claude-sonnet-5.5-cli",
+    "cli_model": "claude-sonnet-5-5",
+    "cli_version": "2.1.296 (Claude Code)",
+    "cli_flags": [
+      "--system-prompt",
+      "",
+      "--tools",
+      "",
+      "--disable-slash-commands",
+      "--strict-mcp-config",
+      "--setting-sources",
+      "",
+      "--no-session-persistence",
+      "--settings",
+      "{\"alwaysThinkingEnabled\": false}",
+      "--output-format",
+      "json"
+    ],
+    "dataset_sha256": "fac154d002bda2123c682099d2f16b0ffe07a6a04b1abee8b4a674bd01c6cb25",
+    "n": 600,
+    "prompt_sha256": "05309327daa402a8d9b9346fafe4c544fcff1cfe027bad6fda06a2b61b65cc18",
+    "prompt_variant": 0,
+    "parser": 2,
+    "max_tokens": 128,
+    "max_tokens_enforced": false,
+    "temperature": "CLI default (cannot be set)",
+    "thinking": "off requested",
+    "sources": {
+      "scripts/phase1_evaluate.py": "4b6c614379f3ad825e629c06d983b89f8feea3d643b8b1b1488c78019aae065e",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4",
+      "src/oranllm/stress.py": "ae6847e0632b9a99eb1abe96f9218d0441474d5d84752ae1b56cdbfa03f63d6b",
+      "src/oranllm/kpm.py": "49f50fe9ff6ac1e831d77df52250e0e0ea5b9160f84ae3ab6d7767fdb9667c0f"
+    },
+    "runner_sha256": "404514dab61b681f6bbfe3fe729a78378dc6045853073c74c43c29f1a7bc97e1",
+    "isolation": "fresh empty temp cwd outside repo per question; empty system prompt; no tools/skills/settings/MCP/session; env without repo paths; ~500 tokens of generic CLI harness context remain (as on main)"
+  }
+}

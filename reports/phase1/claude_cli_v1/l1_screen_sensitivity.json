@@ -1,0 +1,318 @@
+{
+  "source_dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "selection_source_sha256": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+  "n": 571,
+  "class_counts": {
+    "normal": 120,
+    "congestion": 120,
+    "coverage": 120,
+    "interference": 91,
+    "slice_imbalance": 120
+  },
+  "excluded": [
+    {
+      "id": "v2-interference-2-0-0-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-0-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-0-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-0-1-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-0-0-3",
+      "label": "interference",
+      "matching_screens": [
+        "normal",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-0-0",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-1-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-0-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-2-2-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-0-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-0-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-0-1",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-0-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-0-1-1-4",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-1-1-0-3",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    },
+    {
+      "id": "v2-interference-3-1-1-1-0",
+      "label": "interference",
+      "matching_screens": [
+        "congestion",
+        "interference"
+      ]
+    },
+    {
+      "id": "v2-interference-3-2-0-1-2",
+      "label": "interference",
+      "matching_screens": [
+        "interference",
+        "slice_imbalance"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model": "claude-opus-4.6-cli",
+      "n": 571,
+      "accuracy": 0.8844133099824869,
+      "balanced_accuracy": 0.8767216117216117,
+      "macro_f1": 0.8854266571014104,
+      "kappa": 0.8547381810472758,
+      "top_label": 0.30823117338003503,
+      "top_output_share": 0.30823117338003503,
+      "result_sha256": "4b913c0ca65390cee079d59f95de34359293287d80b9681e9278d28ea8c22468"
+    },
+    {
+      "model": "claude-sonnet-5.5-cli",
+      "n": 571,
+      "accuracy": 0.957968476357268,
+      "balanced_accuracy": 0.9499084249084249,
+      "macro_f1": 0.9531047422852131,
+      "kappa": 0.9472129240511693,
+      "top_label": 0.22591943957968477,
+      "top_output_share": 0.22591943957968477,
+      "result_sha256": "61921bbddd0c1f4c1ec5e378f2617f42fffebacd2f4e36595ae33cf392908913"
+    }
+  ],
+  "pairs": [
+    {
+      "ft": "llama3.2-1b-tele",
+      "base": "llama3.2-1b",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-oransight",
+      "base": "gemma2-2b",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-tele",
+      "base": "gemma2-2b",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    },
+    {
+      "ft": "phi3.5-mini-oransight",
+      "base": "phi3.5-mini",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    },
+    {
+      "ft": "qwen2.5-7b-oransight",
+      "base": "qwen2.5-7b",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    },
+    {
+      "ft": "llama3.1-8b-oransight",
+      "base": "llama3.1-8b",
+      "complete": false,
+      "p": 1,
+      "holm_sensitivity_family_p": 1.0
+    }
+  ],
+  "incomplete_models": [],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Exploratory post-hoc screen-based sensitivity, not a redefinition of gold labels or primary scoring. Excluded cases are selected without model answers. The resulting subset is class-imbalanced: balanced-accuracy differences use class weights; McNemar tests accuracy differences only. No alternate answers receive extra credit."
+}

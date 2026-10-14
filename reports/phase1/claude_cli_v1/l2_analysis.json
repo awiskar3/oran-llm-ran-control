@@ -1,0 +1,138 @@
+{
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "n": 240,
+  "references": {
+    "random_candidate": {
+      "success": 0.11911579459230877,
+      "ci95": [
+        0.10848918845270072,
+        0.1299134291026009
+      ]
+    },
+    "oracle_feasible_ceiling": 1.0,
+    "gain_reference_note": "Legacy gain uses the best metric value over all candidates, including harmful ones. Additional feasible-reference gain uses the best candidate without guard violations; model harm remains separately reported.",
+    "best_metric_differs_from_guard_feasible_n": 22
+  },
+  "models": [
+    {
+      "model": "claude-opus-4.6-cli",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.5875,
+      "wilson_low": 0.5243161227556644,
+      "wilson_high": 0.6479268415293469,
+      "invalid": 0.016666666666666666,
+      "cut_off": 0.0,
+      "inference_request_s": 38.15998333333334,
+      "output_tokens": 937.5125,
+      "tier": "API-not-hardware-comparable",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.723168479498312,
+      "met": 0.6375,
+      "robust": 0.5833333333333334,
+      "harmed": 0.13333333333333333,
+      "met_but_harmed": 0.05,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.6780742905756403,
+        0.766518448359473
+      ],
+      "feasible_reference_gain": 0.7270711819493845,
+      "feasible_reference_gain_ci95": [
+        0.6815352978131799,
+        0.770993606103549
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.723168479498312,
+      "finite_baseline_gain_ci95": [
+        0.6780742905756403,
+        0.766518448359473
+      ],
+      "headroom": 0.5317205173305537,
+      "headroom_ci95": [
+        0.4759833532859102,
+        0.5892510388054938
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "claude-sonnet-5.5-cli",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.7833333333333333,
+      "wilson_low": 0.7269676125097216,
+      "wilson_high": 0.8307715099369815,
+      "invalid": 0.025,
+      "cut_off": 0.0,
+      "inference_request_s": 8.870941666666669,
+      "output_tokens": 638.075,
+      "tier": "API-not-hardware-comparable",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.7983805878710662,
+      "met": 0.7916666666666666,
+      "robust": 0.7583333333333333,
+      "harmed": 0.0375,
+      "met_but_harmed": 0.008333333333333333,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.7576643144371085,
+        0.8379519051084819
+      ],
+      "feasible_reference_gain": 0.8035500640322086,
+      "feasible_reference_gain_ci95": [
+        0.7621486280781806,
+        0.8431172358803958
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.7983805878710662,
+      "finite_baseline_gain_ci95": [
+        0.7576643144371085,
+        0.8379519051084819
+      ],
+      "headroom": 0.7540350192039271,
+      "headroom_ci95": [
+        0.7083116621654677,
+        0.7975504423164551
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    }
+  ],
+  "pairs": [],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "684d491cf350bf6638fdecffcb65ad2f0aba5992",
+    "code_worktree_dirty": true,
+    "result_inputs": {
+      "claude-opus-4.6-cli": {
+        "path": "results/phase1/claude_cli_v1/l2/claude-opus-4.6-cli.jsonl",
+        "records_sha256": "1616517ebdf992ea97a1c43457e582f282a123aa92a503e7025456d0e428632b",
+        "identity_sha256": "eefd29f369e76cf99578517f7b705ae66ea26f4b7275a2f5689fab361605ff73"
+      },
+      "claude-sonnet-5.5-cli": {
+        "path": "results/phase1/claude_cli_v1/l2/claude-sonnet-5.5-cli.jsonl",
+        "records_sha256": "beff8291d7f04e1d0e9c8bd2426c21f5efdd95b2b72340dca01187de9b5ad54c",
+        "identity_sha256": "f5ddce3b23589c6f8b498dd758eaee4ebbb140eee173a9ca5f68968e6977ad76"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
+}

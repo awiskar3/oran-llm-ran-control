@@ -1,0 +1,70 @@
+{
+  "created_utc": "2026-10-14T14:05:54.936759+00:00",
+  "reason": "Preserved cache entries created by an interrupted supplemental Claude L2 scoring attempt that loaded the default cache before the Phase 1 cache environment was set. These entries are diagnostic only and are excluded from benchmark scoring.",
+  "files": [
+    {
+      "file": "0b19fe1414403d9c.json",
+      "sha256": "31f1e672d4560c0fae63c9cda8f1083f5cc99cfeea6b066c12f6fa5b71a1800d"
+    },
+    {
+      "file": "22df8773cdfeeab7.json",
+      "sha256": "ca357987099009719bc736140c2a0400f2ab99bcbda7cc451e3362b6c6adbd5e"
+    },
+    {
+      "file": "51e3cfaac9a6be23.json",
+      "sha256": "b06e7533e219e2cd82c65dd2a9afc10ef25cd3a6b0235432efb9a9d9394273c8"
+    },
+    {
+      "file": "5a7bb34a71f1bc68.json",
+      "sha256": "e61a71439de2da11fc98b222d406eef4d7b1de600b76c837ad16bba55bf34d0c"
+    },
+    {
+      "file": "67a90517bf86b8f8.json",
+      "sha256": "f0f907a5d880995d14e478e938635ad3c64c17d5b2ce383655392f4ddaa6a4c5"
+    },
+    {
+      "file": "6b7432793de1b47b.json",
+      "sha256": "8f81404237514501a4ce4531f92af77612423a0e4b2c2a8e1b94843c8ac60196"
+    },
+    {
+      "file": "759b58baa60cb1d9.json",
+      "sha256": "8ac81792f1f9e56370f12ee080b1a36863e04f884673049cc8a50c15541fbe21"
+    },
+    {
+      "file": "8ac9b5dddb8e6e64.json",
+      "sha256": "20b4a8c929bf1fa5351b5a6b1ace28934390bba6ee6eb475dc08c1a87f62228b"
+    },
+    {
+      "file": "adb8606a37ba4076.json",
+      "sha256": "158a0101a101ae6d191771330d3cb758995e93eb59be4a7602a52d1af55162c2"
+    },
+    {
+      "file": "c2e43a95489725cc.json",
+      "sha256": "35bba76ede539b1db580ac7de33b3f493a0148227755ec315f85b1166c942732"
+    },
+    {
+      "file": "c3f57411245cd319.json",
+      "sha256": "81b2e5b1e84e9c308ab0a279e1304e355d57a6830396443d94ff4c135dd8ad8f"
+    },
+    {
+      "file": "c632b6391ef45d31.json",
+      "sha256": "7a8bf4ba89ad47b8c5af3a3c06e255c06e0b1c2c68dd8562142355e669529d0f"
+    },
+    {
+      "file": "d62a251b18d66c7c.json",
+      "sha256": "3f663e8d4514b96690427b7b667b9253b157c1bfc27b1236d1046d9852de7b73"
+    },
+    {
+      "file": "f2eb5c8c0d66f968.json",
+      "sha256": "fb95dc3cdac2a8f2ea98a726dcbaf55d0c17a101ae369d2ff7175429816e7000"
+    },
+    {
+      "file": "f6198065a27555a4.json",
+      "sha256": "0d73753ca6c9550c93532d43417e55a2de09c70f55d9b7a7c5ec47745b4c134c"
+    },
+    {
+      "file": "f62365f085e089bc.json",
+      "sha256": "ef67a2bdb6fc5de11921eb3b1056c236457b4cb99ef7b6ba2268b254bdaafa4a"
+    }
+  ]
+}

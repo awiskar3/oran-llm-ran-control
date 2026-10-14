@@ -1,0 +1,6 @@
+truth,congestion,coverage,interference,normal,slice_imbalance
+congestion,88,0,0,0,32
+coverage,0,120,0,0,0
+interference,0,0,84,0,36
+normal,0,0,0,116,4
+slice_imbalance,5,0,0,0,115
