@@ -9,3 +9,7 @@
 === 2026-10-14T21:24:27+05:45 phi4-mini L1 ngl99 full
 === 2026-10-14T23:02:57+05:45 phi4-mini L1 DONE
 /home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-phi4mini/phi4-mini_l1_ngl99.tar.gz 600 complete
+=== 2026-10-14T23:03:05+05:45 phi4-mini L2 ngl99 smoke
+=== 2026-10-14T23:04:14+05:45 phi4-mini L2 ngl99 full
+=== 2026-10-15T00:00:56+05:45 phi4-mini L2 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4-phi4mini/phi4-mini_l2_ngl99.tar.gz 240 complete

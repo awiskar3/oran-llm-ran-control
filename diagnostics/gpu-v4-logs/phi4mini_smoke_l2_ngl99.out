@@ -1,0 +1,40 @@
+phi4-mini: 0 complete; 2 remaining
+{
+  "created_utc": "2026-10-14T17:19:14.379782+00:00",
+  "handoff_sha256": "0f91e0edc1c051d36c7001d1ea2c2a53238a1cbdf9fc9f090d16289b1e6fa984",
+  "model": "phi4-mini",
+  "level": 2,
+  "n": 2,
+  "smoke": true,
+  "dataset_sha256": "6f47822621b8bbba437ad0178d351df97db6b1d98251bd2f2edc31b17a1e7030",
+  "result_sha256": "7154ef6773672ebcb7fa8e7ad9e7953c236d00ecd2d91280ccae627118c510c2",
+  "sidecar_sha256": "e61e3fd7ea63e0f0d6ab7e21aca9a827fcd42e979f33081d8fe6af89d439311a",
+  "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "hardware_profile_sha256": "6375c23a409665e27e3e5e98f43d24db9dcfebbe930b245ff4fef2f2592780ae",
+  "log_verbosity": 4,
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.515 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 99,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/server_logs/20261014T171837136591Z/llama-server-phi4-mini.log",
+      "sha256": "8ac0cc88bb485665ec6d38d925ff20063fa30ce1c88ecdce27e0df4b5d8ae67b",
+      "runtime": "results/phase1/gpu_worker/gpu-v4/ngl99/l2/smoke/server_logs/20261014T171837136591Z/runtime.json",
+      "runtime_sha256": "eccf76e9bf0ff8cc6a7551cb51ddb8fba5acffd13c7b5dce0b3af90d678748c2",
+      "evidence_rule": "cuda-positive-offload-v2",
+      "offloaded_layers": 33,
+      "cuda_model_buffer_mib": 2368.57
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}
