@@ -1,0 +1,24 @@
+{
+  "remote": "https://github.com/awiskar3/oran-llm-ran-control.git",
+  "branch": "phase1-gpu-results-adhyadesh",
+  "commit": "baa2cc4a",
+  "release": "gpu-v4-tele-verb3",
+  "bundles": {
+    "llama3.2-1b-tele_l2_ngl99": {
+      "sha256": "9bbfd2be5787eb9e6b5242973556c6ef29e62caa13e3544d2d8f246242b0faf9",
+      "file_manifest_sha256": "490ce2c3eedbf30b382d881ef876e308f830bd559f4758793eac9ba9e6bec91a"
+    },
+    "gemma2-2b-tele_l2_ngl99": {
+      "sha256": "03ef277c3904938ce56202b8025f4d4d4b7aa7812e8bb57b3d5e5be8d4e858c0",
+      "file_manifest_sha256": "04d9b9084d42cde757504d01e83b028138764b31d0842d3abd6572cc9ef1e29d"
+    },
+    "tele-llama3-8b_l1_ngl18": {
+      "sha256": "d89e0849518204f952b1e174568297eacad764ae80388b969446a1186002bc9d",
+      "file_manifest_sha256": "564fa41862fe14608752e8df6bc989895083225c919900427dc7f04ea5deb4c4"
+    },
+    "tele-llama3-8b_l2_ngl18": {
+      "sha256": "cbb2d27265088ed1d4ca47d40f198b79866f4473a9d8cffef591c4575e63bebe",
+      "file_manifest_sha256": "3e8c249b802b53635434b9c2372688aea9752e3f69ea67f1e47e84a7dd5db09d"
+    }
+  }
+}

@@ -164,6 +164,80 @@
       "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
     },
     {
+      "model": "gemma3-4b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.2,
+      "wilson_low": 0.16994685272780047,
+      "wilson_high": 0.23387030726912594,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 4.513859999999999,
+      "output_tokens": 5.0,
+      "tier": "Apple-Metal-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.2,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06666666666666667,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "balanced_accuracy_ci95": [
+        0.2,
+        0.2
+      ],
+      "macro_f1_ci95": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "headroom": 0.0,
+      "headroom_ci95": [
+        2.972982157992051e-17,
+        3.036507417778206e-17
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3-8b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.30333333333333334,
+      "wilson_low": 0.26789686794334766,
+      "wilson_high": 0.3412721591657486,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 20.460135,
+      "output_tokens": 3.72,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.30333333333333334,
+      "balanced_accuracy": 0.30333333333333334,
+      "macro_f1": 0.21169071402145762,
+      "kappa": 0.12916666666666665,
+      "top_label": 0.86,
+      "top_output_share": 0.86,
+      "balanced_accuracy_ci95": [
+        0.2833333333333333,
+        0.32333333333333336
+      ],
+      "macro_f1_ci95": [
+        0.19554530126896796,
+        0.22721444946041272
+      ],
+      "headroom": 0.13107822410147993,
+      "headroom_ci95": [
+        0.105708245243129,
+        0.15665554302756962
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
       "model": "llama3.1-8b-oransight",
       "n": 600,
       "expected_n": 600,
@@ -569,6 +643,43 @@
       "floor": 0.2,
       "ceiling": 0.9883333333333333,
       "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 600,
+      "expected_n": 600,
+      "complete": true,
+      "success_or_accuracy": 0.19333333333333333,
+      "wilson_low": 0.16372509270881117,
+      "wilson_high": 0.22684355973249135,
+      "invalid": 0.013333333333333334,
+      "cut_off": 0.0,
+      "inference_request_s": 21.38444666666667,
+      "output_tokens": 14.995,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "accuracy": 0.19333333333333333,
+      "balanced_accuracy": 0.19333333333333333,
+      "macro_f1": 0.06628571428571428,
+      "kappa": -0.004983388704318914,
+      "top_label": 0.9666666666666667,
+      "top_output_share": 0.9666666666666667,
+      "balanced_accuracy_ci95": [
+        0.18666666666666668,
+        0.19833333333333333
+      ],
+      "macro_f1_ci95": [
+        0.06420454545454546,
+        0.06808510638297872
+      ],
+      "headroom": -0.008456659619450337,
+      "headroom_ci95": [
+        -0.01702127659574465,
+        -0.0021008403361344238
+      ],
+      "floor": 0.2,
+      "ceiling": 0.9883333333333333,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
     }
   ],
   "pairs": [
@@ -751,6 +862,36 @@
       "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
       "comparison_family": "primary-six",
       "holm_p": 1.0
+    },
+    {
+      "ft": "tele-llama3-8b",
+      "base": "llama3-8b",
+      "n": 600,
+      "complete": true,
+      "delta": -0.11,
+      "ft_only": 11,
+      "base_only": 77,
+      "p": 2.401553173434181e-13,
+      "paired_credible_ci95": [
+        -0.13971002009656106,
+        -0.0810435533575707
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.13166666666666665,
+        -0.09
+      ],
+      "observed_discordance": 0.14666666666666667,
+      "discordance_wilson_ci95": [
+        0.12060758458058377,
+        0.17722151497135175
+      ],
+      "mde_unadjusted": 0.043801998198418075,
+      "mde_six_pair": 0.05440692330578859,
+      "mde_six_pair_discordance_upper_sensitivity": 0.05980626473063553,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "exploratory-added-domain-pair",
+      "holm_p": 2.401553173434181e-13
     }
   ],
   "bootstrap_replicates": 10000,
@@ -758,7 +899,7 @@
   "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
   "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
   "analysis_provenance": {
-    "git_commit": "d41523bc9822810c712b9d61706e55bd8f625a0b",
+    "git_commit": "4f6dcd4128a71c5860b6853ec5e4199b379c1830",
     "code_worktree_dirty": false,
     "result_inputs": {
       "gemma2-2b-oransight": {
@@ -775,6 +916,16 @@
         "path": "results/phase1/l1_v2/gemma2-2b.jsonl",
         "records_sha256": "bbcfcff0765c06f4eb54015ebf5fb0d3315f73f843bbd2f925e796be73350b0b",
         "identity_sha256": "2165547dcee6f17b40106f663c0529f0bcfd7ab060d6fff6e91efa58f9eca32c"
+      },
+      "gemma3-4b": {
+        "path": "results/phase1/l1_v2/gemma3-4b.jsonl",
+        "records_sha256": "89f4107f521d67cdacba2fb53eb7326beb3d3826f75922f7717a264cad30d371",
+        "identity_sha256": "5f8e95cfa3cf092c11b1cd67ba0adf8f7d75eb08924a5819c0da7b8212e4467f"
+      },
+      "llama3-8b": {
+        "path": "results/phase1/l1_v2/llama3-8b.jsonl",
+        "records_sha256": "1702dff752511c5317b65ad19b02b7e19aeea7a74b0a1531f7fd72b7dd81f26c",
+        "identity_sha256": "c7607f3d6d0924b0e25a1817c9ba636bbc6813e6a0f48e14d68f5baa3e2aae4f"
       },
       "llama3.1-8b-oransight": {
         "path": "results/phase1/l1_v2/llama3.1-8b-oransight.jsonl",
@@ -830,10 +981,15 @@
         "path": "results/phase1/l1_v2/qwen3-8b.jsonl",
         "records_sha256": "66f8eac6b0a9a591a4723c1b54e0fbd1ed96f1a09507f3d5f3ff93feceb73e6a",
         "identity_sha256": "e7c3bef7316eb1c20ae72ba5a2425d8f27dbe16de7a840c91255e63c427c84c3"
+      },
+      "tele-llama3-8b": {
+        "path": "results/phase1/l1_v2/tele-llama3-8b.jsonl",
+        "records_sha256": "f700fdcc73aab41d66d8537081d832b086a73fed7ba15d05918efc66c560984d",
+        "identity_sha256": "78fbec48b133b3ba35422fa439a60d3de0b6b8828a454bb97418efd71b41ec77"
       }
     },
     "sources": {
-      "scripts/phase1_analyze.py": "3bdf37a5618e27ec1ead363685fe9cff8cec5c5377a84032aa8adc040542b020",
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
       "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
       "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
       "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",

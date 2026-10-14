@@ -278,6 +278,28 @@
       "result_sha256": "2a7c64bf89c900b70d7b7cdfd78f0e62c08ec048921639c7f0a57f36bdddb2db"
     },
     {
+      "model": "gemma3-4b",
+      "n": 571,
+      "accuracy": 0.21015761821366025,
+      "balanced_accuracy": 0.2,
+      "macro_f1": 0.06946454413892908,
+      "kappa": 0.0,
+      "top_label": 1.0,
+      "top_output_share": 1.0,
+      "result_sha256": "c2a15e95a3fe0d1d4aef47b02a61f451eb17ae27c6f5b3ba58df15ccf75b612e"
+    },
+    {
+      "model": "llama3-8b",
+      "n": 571,
+      "accuracy": 0.318739054290718,
+      "balanced_accuracy": 0.30333333333333334,
+      "macro_f1": 0.2149659204703298,
+      "kappa": 0.1374722838137472,
+      "top_label": 0.8528896672504378,
+      "top_output_share": 0.8528896672504378,
+      "result_sha256": "57b29d307aef51d22295cb16acd8ffd600ebade03ecd6c77521f5f7df60a6896"
+    },
+    {
       "model": "llama3.1-8b-oransight",
       "n": 571,
       "accuracy": 0.23992994746059546,
@@ -397,6 +419,17 @@
       "top_label": 0.9141856392294221,
       "top_output_share": 0.9141856392294221,
       "result_sha256": "8e6f5c41f1c799878c56605976f431f83ff4e62d26faefc3703a14b75c4bb9e0"
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 571,
+      "accuracy": 0.2031523642732049,
+      "balanced_accuracy": 0.19333333333333333,
+      "macro_f1": 0.06915052160953801,
+      "kappa": -0.005122233355643102,
+      "top_label": 0.9649737302977233,
+      "top_output_share": 0.9649737302977233,
+      "result_sha256": "3d2056bb20bd30452b51baff08fd16b7c70b2847d1d8bae45a78113188beab94"
     }
   ],
   "pairs": [

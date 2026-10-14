@@ -1,0 +1,4 @@
+{
+  "rule": "televerb3-smi-v1",
+  "note": "LLAMA_ARG_LOG_VERBOSITY=3 instead of the gpu-v4 worker default 4, via diagnostics/worker_televerb3.py: at 4, llama.cpp 7fe450e19 probe-renders the chat template at startup and the frozen Tele template raises, so the server cannot start. Frozen files unmodified; prompts, template, decoding, parser, NGL, threads and context unchanged. At verbosity 3 the CUDA offload log lines are not printed, so GPU use is proven by nvidia-smi process-VRAM samples (every 2 s) matched to each launch by its full command line (evidence_rule nvidia-smi-process-vram-v1). Approved by the laptop owner 2026-10-11; the repository owner delegated the evidence rule to the laptop owner on 2026-10-13 (any reliable GPU proof is acceptable)."
+}
