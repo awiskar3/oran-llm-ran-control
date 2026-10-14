@@ -46,10 +46,20 @@ def check_manifest(path=g['MANIFEST']):
     return spec
 
 
-import phase1_evaluate  # noqa: E402  (same module object the worker imports inside run())
-original_registry = phase1_evaluate.registry
-phase1_evaluate.registry = lambda provider_config=None: {**original_registry(provider_config), KEY: dict(ENTRY)}
+original_configure = g['configure_server_environment']
+
+
+def configure_server_environment(server, ngl):
+    # The frozen client reads LLAMA_SERVER at import time, so import (and extend the registry) only after the
+    # worker has set it; run() then imports the same module object.
+    original_configure(server, ngl)
+    import phase1_evaluate
+    original_registry = phase1_evaluate.registry
+    phase1_evaluate.registry = lambda provider_config=None: {**original_registry(provider_config), KEY: dict(ENTRY)}
+
+
 g['check_manifest'] = check_manifest
+g['configure_server_environment'] = configure_server_environment
 g['main']()
 
 level = args[args.index('--level') + 1]
