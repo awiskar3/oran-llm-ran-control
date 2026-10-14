@@ -1,0 +1,64 @@
+phi4-mini: 0 complete; 600 remaining
+phi4-mini: 25/600
+phi4-mini: 50/600
+phi4-mini: 75/600
+phi4-mini: 100/600
+phi4-mini: 125/600
+phi4-mini: 150/600
+phi4-mini: 175/600
+phi4-mini: 200/600
+phi4-mini: 225/600
+phi4-mini: 250/600
+phi4-mini: 275/600
+phi4-mini: 300/600
+phi4-mini: 325/600
+phi4-mini: 350/600
+phi4-mini: 375/600
+phi4-mini: 400/600
+phi4-mini: 425/600
+phi4-mini: 450/600
+phi4-mini: 475/600
+phi4-mini: 500/600
+phi4-mini: 525/600
+phi4-mini: 550/600
+phi4-mini: 575/600
+phi4-mini: 600/600
+{
+  "created_utc": "2026-10-14T17:17:55.904400+00:00",
+  "handoff_sha256": "0f91e0edc1c051d36c7001d1ea2c2a53238a1cbdf9fc9f090d16289b1e6fa984",
+  "model": "phi4-mini",
+  "level": 1,
+  "n": 600,
+  "smoke": false,
+  "dataset_sha256": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073",
+  "result_sha256": "090c6df197c0344891b26fd1046ac1a2380505d359fbac7c4a93265a3e3e756d",
+  "sidecar_sha256": "6848110d16a6a265a07c73c9d09dee9312b2806dd1bfa7c71555b904c39d8352",
+  "worker_source_sha256": "4d77286222621d9b844e24280010defe3ebaf45eaf695773c8c86c7f8f3faca4",
+  "hardware": {
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gpus": [
+      "NVIDIA GeForce GTX 1650, 4096, 595.91.07"
+    ],
+    "cpu_count": 12
+  },
+  "hardware_profile_sha256": "6375c23a409665e27e3e5e98f43d24db9dcfebbe930b245ff4fef2f2592780ae",
+  "log_verbosity": 4,
+  "server_sha256": "c21f495c7f3989569c2119747dcfff38afb65a8eff28fc5632e41b41d3096f97",
+  "server_version": "0.00.000.497 I srv  llama_server: initializing ...\nversion: 0.5.0-dev (build 1, commit 7fe450e19)\nbuilt with GNU 13.3.0 for Linux x86_64",
+  "ngl": 99,
+  "threads": 6,
+  "tier": "NVIDIA-CUDA-single-stream",
+  "cuda_log_evidence": [
+    {
+      "log": "results/phase1/gpu_worker/gpu-v4/ngl99/l1/server_logs/20261014T153944852602Z/llama-server-phi4-mini.log",
+      "sha256": "3e309f39ae08a0acd0389e0c350f0a8815b6ccdcd5ba7e0a23fa5741eb7e395e",
+      "runtime": "results/phase1/gpu_worker/gpu-v4/ngl99/l1/server_logs/20261014T153944852602Z/runtime.json",
+      "runtime_sha256": "04c39c7376dc7187bdd78da4547d66098482022562581a7ab1537694bae57cc8",
+      "evidence_rule": "cuda-positive-offload-v2",
+      "offloaded_layers": 33,
+      "cuda_model_buffer_mib": 2368.57
+    }
+  ],
+  "semantics": "Inference only; L2 success requires separate scoring on the pinned Mac simulator."
+}
