@@ -1,23 +1,30 @@
 # Phase 1 collaborator GPU handoff
 
-Status checked 2026-10-12. This is the live task list for the collaborator. Read it
-before starting work; older sections in previous versions of this file are
-superseded. Keep the Claude 200-case runs, all v1 artifacts, and Awiskar's
-separate GPT/Codex checkout out of this benchmark run.
+Status checked 2026-10-15 after importing the completed Tele GPU returns from
+`phase1-gpu-results-adhyadesh` commit `baa2cc4a`. This is the live task list for
+the collaborator. Read it before starting work; older sections in previous
+versions of this file are superseded. Keep Claude's historical 200-case runs,
+all v1 artifacts, and Awiskar's separate GPT/Codex checkout out of this run.
 
 ## Current completion state
 
 - L0: all 19 models × 450 cases completed.
-- Corrected L1: 16/19 primary model configurations completed on the 600-case
-  dataset. The six prespecified base/domain pairs are all available. Three
-  primary configurations remain: `gemma3-12b`, `phi4-14b`, and
-  `tele-llama3-8b`.
-- Corrected L2: 9/19 primary configurations completed and simulator-scored on
-  the Mac. Completed keys are `llama3.2-1b`, `gemma2-2b`,
-  `gemma2-2b-oransight`, `phi3.5-mini`, `qwen2.5-7b`,
-  `qwen2.5-7b-oransight`, `llama3.1-8b`, `llama3.1-8b-oransight`, and
-  `llama3-8b`. Ten remain. The 18 fixed-60 L2 robustness outputs (six conditions ×
-  three models) are now simulator-scored and validated; do not regenerate them.
+- Corrected L1: 17/19 primary model configurations are complete on the
+  600-case dataset. All six prespecified base/domain pairs are available. The
+  only missing primary configurations are `gemma3-12b` and `phi4-14b`.
+- Corrected L2: 12/19 primary configurations are complete, imported, and
+  simulator-scored on the Mac. The only missing primary configurations are
+  `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
+  `qwen3-4b`, `qwen3-4b-thinking`, and `qwen3-8b`.
+- Tele primary runs are complete and imported: `tele-llama3-8b` L1 and L2,
+  `gemma2-2b-tele` L2, and `llama3.2-1b-tele` L2. **Do not rerun or replace
+  these.** Their results and GPU evidence are preserved under
+  `results/phase1/gpu_imports/gpu-v4/` and summarized in
+  `reports/phase1/gpu_returns_20261015.md`.
+- `gemma3-4b` has a 120/600 L1 result only; it is not a complete primary L1
+  run. Preserve it and do not treat it as 600-case coverage.
+- The 18 fixed-60 L2 robustness outputs (six conditions × three models) are
+  simulator-scored and validated; do not regenerate them.
 - Every model completed all three L1 stress sets. L1 CPU/repeat/paraphrase controls
   and the L2 control inference/scoring work are already present.
 - The focused Tele release fixes the verbosity/template issue without changing
@@ -31,29 +38,24 @@ L2 pair analysis must be regenerated after all primary returns arrive.
 
 ## Exact remaining assignments
 
-Use **gpu-v5.2** only for the Tele template assignments:
+Use **gpu-v4** only for these remaining non-Tele primary assignments:
 
-- L1: `tele-llama3-8b` (600 tasks).
-- L2: `llama3.2-1b-tele`, `gemma2-2b-tele`, and `tele-llama3-8b` (240 tasks each).
+- L1: `gemma3-12b` and `phi4-14b` (600 tasks each).
+- L2: `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
+  `qwen3-4b`, `qwen3-4b-thinking`, and `qwen3-8b` (240 tasks each).
 
-Use **gpu-v4** for the remaining non-Tele assignments:
+An earlier Gemma3-12B L1 partial and Phi3.5-mini-ORANSight L2 partial were
+reported. Inspect their exact release, dataset, artifact hash, receipt, server
+binary, host profile, and NGL before deciding whether a safe resume is possible.
+If identity cannot be proven compatible with gpu-v4, preserve the partial and
+run a separate complete gpu-v4 task set. Never splice answers across releases
+or hardware profiles. Do not repeat any of the twelve completed L2 runs or the
+seventeen complete L1 runs.
 
-- L1: `gemma3-12b` and `phi4-14b` (600 each). A 17-row Gemma3-12B gpu-v1
-  partial was previously returned. If the exact original output still exists,
-  inspect its manifest, artifact hash, receipt, hardware profile and NGL before
-  resuming that same experiment. If it does not exist or is incompatible, keep
-  it recorded as partial and use a separate compatible gpu-v4 run; never splice
-  answers across versions or hardware profiles.
-- L2: `phi3.5-mini-oransight`, `qwen3-4b`, `qwen3-4b-thinking`, `qwen3-8b`,
-  `gemma3-4b`, `gemma3-12b`, and `phi4-14b` (240 each). An 11/240
-  Phi3.5-mini-ORANSight partial was previously reported. Resume it only when its
-  exact version/profile/artifact matches; otherwise preserve it and run a clean
-  compatible full task set.
-
-Do not rerun any completed primary. The nine completed L2 keys are listed
-above. In particular, `llama3-8b` L1 and L2 are already complete. Return each full model separately
-as soon as it finishes, so the Mac can validate and score it while remaining
-inference continues.
+Do not rerun any completed primary. The seven missing L2 keys above are the
+only L2 assignments remaining. In particular, `llama3-8b` L1 and L2 are
+already complete. Return each full model separately as soon as it finishes,
+so the Mac can validate and score it while remaining inference continues.
 
 The collaborator's previously reported machine was a GTX 1650 with 4 GB VRAM
 and limited free disk. Recheck actual hardware and available space. Large models
@@ -95,42 +97,13 @@ support and use its local `llama-server`. Native Windows is unsupported; use
 Linux or WSL2. Do not run `setup.sh` blindly. Do not use a remote server,
 Ollama, a different quantization, converted weights, or another model.
 
-## Run gpu-v5.2 Tele jobs
+## Completed Tele assignments — do not rerun
 
-Verbosity 3 is required for these Tele runs because verbosity 4 causes their
-frozen template startup probe to fail. The release captures the live
-`llama-server` PID and requires `nvidia-smi` to report positive device memory
-for that exact PID. Receipts identify this as process-memory evidence and do
-not claim an offloaded layer count. Do not use the old custom verbosity patch
-or add `--jinja`/template overrides.
-
-For `tele-llama3-8b`, use the known compatible `--ngl 18` on the GTX 1650 class
-machine. For the smaller Tele variants, first inspect VRAM and use a positive
-NGL that passes smoke. Keep the same server, NGL and hardware profile for that
-model's smoke and full run. Run one model at a time.
-
-Example commands (adjust only the local model/server paths and the documented
-NGL value):
-
-```bash
-.venv/bin/python scripts/phase1_gpu_worker.py --level 1 --model tele-llama3-8b \
-  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
-  --ngl 18 --log-verbosity 3 --smoke
-.venv/bin/python scripts/phase1_gpu_worker.py --level 1 --model tele-llama3-8b \
-  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
-  --ngl 18 --log-verbosity 3
-
-.venv/bin/python scripts/phase1_gpu_worker.py --level 2 --model llama3.2-1b-tele \
-  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
-  --ngl 99 --log-verbosity 3 --smoke
-.venv/bin/python scripts/phase1_gpu_worker.py --level 2 --model llama3.2-1b-tele \
-  --model-dir ~/llm/models --server ~/phase1-llama-cpp/build/bin/llama-server \
-  --ngl 99 --log-verbosity 3
-```
-
-Repeat the same smoke-then-full pattern for `gemma2-2b-tele` and
-`tele-llama3-8b` L2. If a smoke cannot establish positive process memory, stop
-that model and return the logs; it is not a completed GPU run.
+The Tele L1/L2 runs listed above are complete. Their verbosity-3 serving
+exception is documented and independently checked with process-specific
+`nvidia-smi` VRAM samples. Do not use old custom verbosity patches, add
+`--jinja`/template overrides, or replace these imported results. See
+`reports/phase1/gpu_returns_20261015.md` for the evidence and limitations.
 
 ## Run the gpu-v4 remaining models
 
