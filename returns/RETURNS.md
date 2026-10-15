@@ -26,3 +26,4 @@ One line per bundle; proposals/answers only, never scored here.
 | 2026-10-13T23:40Z | gpu-v4-tele-verb3 | L2 | tele-llama3-8b | 18 | 240 | complete | `returns/gpu-v4-tele-verb3/tele-llama3-8b_l2_ngl18.tar.gz` |
 | 2026-10-14T17:17Z | gpu-v4-phi4mini | L1 | phi4-mini | 99 | 600 | complete | `returns/gpu-v4-phi4mini/phi4-mini_l1_ngl99.tar.gz` |
 | 2026-10-14T18:15Z | gpu-v4-phi4mini | L2 | phi4-mini | 99 | 240 | complete | `returns/gpu-v4-phi4mini/phi4-mini_l2_ngl99.tar.gz` |
+| 2026-10-15T20:44Z | gpu-v4 | L1 | phi4-14b | 12 | 600 | complete | `returns/gpu-v4/phi4-14b_l1_ngl12.tar.gz` |
