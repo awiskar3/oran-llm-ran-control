@@ -52,6 +52,18 @@ run a separate complete gpu-v4 task set. Never splice answers across releases
 or hardware profiles. Do not repeat any of the twelve completed L2 runs or the
 seventeen complete L1 runs.
 
+### Suggested run order
+
+1. `phi3.5-mini-oransight` L2 first: this completes the one missing member of
+   the prespecified six-pair L2 domain/base comparison family.
+2. `gemma3-12b` and `phi4-14b` at both levels, if the measured hardware can run
+   them under the frozen context and serving requirements.
+3. The remaining exploratory L2 controls: `gemma3-4b`, `qwen3-4b`,
+   `qwen3-4b-thinking`, and `qwen3-8b`.
+
+This is a scheduling priority only. Keep every assigned configuration and its
+full task count; do not substitute or omit a run because it is slow or difficult.
+
 Do not rerun any completed primary. The seven missing L2 keys above are the
 only L2 assignments remaining. In particular, `llama3-8b` L1 and L2 are
 already complete. Return each full model separately as soon as it finishes,
