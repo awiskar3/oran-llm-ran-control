@@ -1,5 +1,5 @@
 {
-  "git_commit": "eab4f07fd284341cbc668742adb57fe90beecec7",
+  "git_commit": "18d31ff9241969a83b64c19c5ceecdb60cdb70ad",
   "source_sha256": "b97679c8b1b000162176cae4efda705b37109b3167344ba644fed50d9936b32b",
   "matplotlib_version": "3.11.2",
   "dataset_sha256": {
@@ -29,7 +29,7 @@
   },
   "figures": {
     "reports/phase1/l1_gpu_returns_20261016_phi4/figures/benchmark_pipeline.png": "187c8f4abc452723a14b083dcabf25b226723d0dc8124d9d79fa82aaa3f56df4",
-    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/benchmark_pipeline.svg": "604cefabbbd2a34465690b8bde4ff78902097dcc086f0bd575db867fa8e5b3f2",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/benchmark_pipeline.svg": "806cc43c98ead907770388670be3b57fb09bca398d5e2fa9cc495768ef72ac8d",
     "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_confusions.png": "96e4939d1ca3074bda5a948d8731f1d8363f6dec32aa4b8833678025a8d0f671",
     "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_domain_effect.png": "201201e1c8b6246f886a6fe65551b8820bfd93e71a62aa5209299400126dacf0",
     "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_failures.png": "1609febd627fb0c70e68f353758f854243a20c8fd92310a37cb183057cf7f29c",
