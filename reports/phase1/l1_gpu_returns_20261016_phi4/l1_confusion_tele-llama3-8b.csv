@@ -1,0 +1,6 @@
+truth,INVALID,congestion,coverage,slice_imbalance
+congestion,0,0,2,118
+coverage,5,0,0,115
+interference,1,1,1,117
+normal,1,0,5,114
+slice_imbalance,1,0,3,116

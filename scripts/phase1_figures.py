@@ -16,7 +16,7 @@ from matplotlib.patches import FancyBboxPatch
 from matplotlib.transforms import Bbox
 
 
-def label_points(ax,frame,xcolumn,ycolumn,fontsize=7):
+def label_points(ax,frame,xcolumn,ycolumn,fontsize=7,label_column='model'):
     """Place labels with leader lines without shifting measured observations."""
     ax.figure.canvas.draw();renderer=ax.figure.canvas.get_renderer();bounds=ax.get_window_extent(renderer)
     occupied=[text.get_window_extent(renderer) for text in ax.texts]
@@ -30,7 +30,7 @@ def label_points(ax,frame,xcolumn,ycolumn,fontsize=7):
         for distance in range(4,101,8):
             for dx,dy in ((4,distance),(4,-distance),(-4,distance),(-4,-distance),(20,distance),(-20,-distance)):
                 ha='left' if dx>0 else 'right'
-                temporary=ax.annotate(r['model'],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize)
+                temporary=ax.annotate(r[label_column],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize)
                 box=temporary.get_window_extent(renderer).expanded(1.02,1.15);temporary.remove()
                 if (bounds.contains(box.x0,box.y0) and bounds.contains(box.x1,box.y1) and
                     not any(box.overlaps(previous) for previous in occupied)):
@@ -40,7 +40,7 @@ def label_points(ax,frame,xcolumn,ycolumn,fontsize=7):
         if placement is None:
             placement=(4,4,'left',box)
         dx,dy,ha,box=placement;occupied.append(box)
-        ax.annotate(r['model'],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize,
+        ax.annotate(r[label_column],xy,xytext=(dx,dy),textcoords='offset points',ha=ha,fontsize=fontsize,
                     arrowprops=dict(arrowstyle='-',color='gray',lw=.45))
 
 
@@ -82,13 +82,25 @@ def main():
         img=ax.imshow(df[columns].to_numpy(dtype=float),vmin=0,vmax=1,cmap=cmap,aspect='auto')
         ax.set_xticks(range(len(columns)),columns,rotation=35,ha='right');ax.set_yticks(range(len(labels)),labels)
         fig.colorbar(img,ax=ax,label='Rate/share');fig.tight_layout();fig.savefig(out/f'l{level}_failures.png',dpi=180);plt.close(fig)
-        # Measured request latency only: deliberately not labeled E2E task latency.
+        # Request latency is descriptive and spans hardware tiers; do not imply
+        # that cross-tier timing is a controlled efficiency comparison.
         fig,ax=plt.subplots(figsize=(8,5))
-        ax.scatter(df.inference_request_s,df.headroom)
-        ax.set_xscale('log');ax.set_xlabel('Inference request seconds (Apple Metal; includes competing simulation load)')
-        ax.set_ylabel('Headroom');ax.set_title(f'L{level}: descriptive request-latency tradeoff; not isolated efficiency')
+        tier_column=df['tier'] if 'tier' in df else pd.Series(['unspecified']*len(df),index=df.index)
+        for tier,indices in tier_column.groupby(tier_column).groups.items():
+            group=df.loc[indices]
+            ax.scatter(group.inference_request_s,group.headroom,label=tier)
+        key=[]
+        for plot_id,row in enumerate(df.to_dict('records'),start=1):
+            key.append(dict(plot_id=plot_id,model=row['model'],tier=row.get('tier','unspecified'),
+                            inference_request_s=row['inference_request_s'],headroom=row['headroom']))
+        pd.DataFrame(key).to_csv(root/f'l{level}_request_tradeoff_key.csv',index=False)
+        plot_frame=df.copy();plot_frame['plot_id']=[f'{i:02d}' for i in range(1,len(df)+1)]
+        label_points(ax,plot_frame,'inference_request_s','headroom',label_column='plot_id')
+        ax.set_xscale('log');ax.set_xlabel('Inference request seconds (hardware tiers are not directly comparable)')
+        ax.set_ylabel('Headroom');ax.set_title(f'L{level}: descriptive request latency; not end-to-end task efficiency')
+        ax.legend(title='Serving tier',fontsize=7)
         ax.margins(x=.18,y=.12)
-        fig.tight_layout();label_points(ax,df,'inference_request_s','headroom')
+        fig.tight_layout()
         fig.savefig(out/f'l{level}_request_tradeoff.png',dpi=180);plt.close(fig)
         pairs=result['pairs']
         if pairs:

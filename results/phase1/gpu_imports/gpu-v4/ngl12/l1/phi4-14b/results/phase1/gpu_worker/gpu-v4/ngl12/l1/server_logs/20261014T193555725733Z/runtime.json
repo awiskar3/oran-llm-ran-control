@@ -1,0 +1,21 @@
+{
+  "model": "phi4-14b",
+  "command": [
+    "/home/adhyadesh/phase1-llama-cpp/build/bin/llama-server",
+    "-m",
+    "/home/adhyadesh/llm/models/phi-4-Q4_K_M.gguf",
+    "--port",
+    "35653",
+    "-c",
+    "8192",
+    "-t",
+    "6",
+    "--jinja",
+    "--no-webui",
+    "-np",
+    "1",
+    "-ngl",
+    "12"
+  ],
+  "started_utc": "20261014T193555725733Z"
+}

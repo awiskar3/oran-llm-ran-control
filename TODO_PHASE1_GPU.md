@@ -1,17 +1,18 @@
 # Phase 1 collaborator GPU handoff
 
-Status checked 2026-10-15 after importing the completed Tele GPU returns from
-`phase1-gpu-results-adhyadesh` commit `baa2cc4a`. This is the live task list for
-the collaborator. Read it before starting work; older sections in previous
-versions of this file are superseded. Keep Claude's historical 200-case runs,
-all v1 artifacts, and Awiskar's separate GPT/Codex checkout out of this run.
+Status checked 2026-10-16 after importing `phi4-14b` L1 from collaborator
+commit `88e5c1c5` (in addition to the Tele returns from `baa2cc4a`). This is the
+live task list for the collaborator. Read it before starting work; older
+sections in previous versions of this file are superseded. Keep Claude's
+historical 200-case runs, all v1 artifacts, and Awiskar's separate GPT/Codex
+checkout out of this run.
 
 ## Current completion state
 
 - L0: all 19 models × 450 cases completed.
-- Corrected L1: 17/19 primary model configurations are complete on the
+- Corrected L1: 18/19 primary model configurations are complete on the
   600-case dataset. All six prespecified base/domain pairs are available. The
-  only missing primary configurations are `gemma3-12b` and `phi4-14b`.
+  only missing primary configuration is `gemma3-12b`.
 - Corrected L2: 12/19 primary configurations are complete, imported, and
   simulator-scored on the Mac. The only missing primary configurations are
   `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
@@ -21,8 +22,11 @@ all v1 artifacts, and Awiskar's separate GPT/Codex checkout out of this run.
   these.** Their results and GPU evidence are preserved under
   `results/phase1/gpu_imports/gpu-v4/` and summarized in
   `reports/phase1/gpu_returns_20261015.md`.
-- `gemma3-4b` has a 120/600 L1 result only; it is not a complete primary L1
-  run. Preserve it and do not treat it as 600-case coverage.
+- `gemma3-4b` has a complete 600/600 L1 result on Apple Metal. A separate old
+  120-case GPU partial remains historical and is not used in the primary row.
+- `phi4-14b` L1 is now complete and validated (600/600) at NGL 12 on the GTX
+  1650 host. Its 48.33% accuracy, 48.33% balanced accuracy, and 0.4341 macro-F1
+  are in the versioned analysis `reports/phase1/l1_gpu_returns_20261016_phi4/`.
 - The 18 fixed-60 L2 robustness outputs (six conditions × three models) are
   simulator-scored and validated; do not regenerate them.
 - Every model completed all three L1 stress sets. L1 CPU/repeat/paraphrase controls
@@ -40,7 +44,7 @@ L2 pair analysis must be regenerated after all primary returns arrive.
 
 Use **gpu-v4** only for these remaining non-Tele primary assignments:
 
-- L1: `gemma3-12b` and `phi4-14b` (600 tasks each).
+- L1: `gemma3-12b` (600 tasks).
 - L2: `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
   `qwen3-4b`, `qwen3-4b-thinking`, and `qwen3-8b` (240 tasks each).
 
@@ -50,14 +54,14 @@ binary, host profile, and NGL before deciding whether a safe resume is possible.
 If identity cannot be proven compatible with gpu-v4, preserve the partial and
 run a separate complete gpu-v4 task set. Never splice answers across releases
 or hardware profiles. Do not repeat any of the twelve completed L2 runs or the
-seventeen complete L1 runs.
+eighteen complete L1 runs.
 
 ### Suggested run order
 
 1. `phi3.5-mini-oransight` L2 first: this completes the one missing member of
    the prespecified six-pair L2 domain/base comparison family.
-2. `gemma3-12b` and `phi4-14b` at both levels, if the measured hardware can run
-   them under the frozen context and serving requirements.
+2. `gemma3-12b` at both levels and `phi4-14b` L2, if the measured hardware can
+   run them under the frozen context and serving requirements.
 3. The remaining exploratory L2 controls: `gemma3-4b`, `qwen3-4b`,
    `qwen3-4b-thinking`, and `qwen3-8b`.
 
