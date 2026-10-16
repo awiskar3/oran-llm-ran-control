@@ -1,0 +1,40 @@
+{
+  "git_commit": "eab4f07fd284341cbc668742adb57fe90beecec7",
+  "source_sha256": "b97679c8b1b000162176cae4efda705b37109b3167344ba644fed50d9936b32b",
+  "matplotlib_version": "3.11.2",
+  "dataset_sha256": {
+    "1": "cdd0cd2238e9e92a2d57943d7b6e90ad8e56a3a9f4245f70a3f3af275b7c2073"
+  },
+  "inputs": {
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_analysis.json": "4e67078d3c6b35537bc060851c90094dc365a24ebcff4c7d18fa20e71c37edd8",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_gemma2-2b-oransight.csv": "734c220fb467a3d0e2bcee05e7d277f6f5101d696d68110e475615fbc4bdfb70",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_gemma2-2b-tele.csv": "ba3d23ad8c379cb373ad753999ea96a7d3e2314c54f9ea93a1809dfd89651854",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_gemma2-2b.csv": "73f728b5a72219c2351660828903a885e3ea9a4a71e5aede074c44ecec8897ba",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_gemma3-4b.csv": "026f4abcaa8dfead5ada2ad384e959393821e52d3717f76ba4ea38b45f9f9b90",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_llama3-8b.csv": "eb7ab372e9ada2900efc8406fffd1e14bf5bbbbfb3c82175ddbe769d790c6fa4",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_llama3.1-8b-oransight.csv": "d668464730fa3313b8d2f64f54e2fa6faf9ef5c8b3180097cbe9ef13621b61f1",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_llama3.1-8b.csv": "707660f2fd35deaad27d572cc84a4cb92df08d361462d29fffb934ee42a1d018",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_llama3.2-1b-tele.csv": "31c2797bb0175e4f0ae87981682f28883cfb3b85b6db301ae2b93bc62c4ba00d",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_llama3.2-1b.csv": "1f0d2de6f12974621c4758be3fd0e3e2267c2c8019b5835adb5d7f58dd5d9a3a",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_phi3.5-mini-oransight.csv": "2d10e0d9bfeb4c60000a3c15b968370941383279b4a7859b9038a7fa47478f01",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_phi3.5-mini.csv": "026f4abcaa8dfead5ada2ad384e959393821e52d3717f76ba4ea38b45f9f9b90",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_phi4-14b.csv": "016f787b781d4d467205189381b93e3b4ee51dd30663fb4fecef346cb71990eb",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_qwen2.5-7b-oransight.csv": "31c2797bb0175e4f0ae87981682f28883cfb3b85b6db301ae2b93bc62c4ba00d",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_qwen2.5-7b.csv": "03b5b4bee30aa07e55709e9c6425e9802a323d49a58786c7096a208c070835e0",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_qwen3-4b-thinking.csv": "88aa89d423d503fec4f80d54bf3f12257c9b6c24a396524106f5eae0655d5df2",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_qwen3-4b.csv": "026f4abcaa8dfead5ada2ad384e959393821e52d3717f76ba4ea38b45f9f9b90",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_qwen3-8b.csv": "0e7a2302792cc7b78de130923be800d90e8af3c3ce759e94cce02b8f8935603b",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_confusion_tele-llama3-8b.csv": "82221659dcbf72644e4c2c5c46e81a7e695e3ade9d7b294a277f36f255bb8d0a",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/l1_severity.csv": "509e576ebcaf8fc964b9a845ee4596d329f87145b2722e210193a4aef12a6cab"
+  },
+  "figures": {
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/benchmark_pipeline.png": "187c8f4abc452723a14b083dcabf25b226723d0dc8124d9d79fa82aaa3f56df4",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/benchmark_pipeline.svg": "604cefabbbd2a34465690b8bde4ff78902097dcc086f0bd575db867fa8e5b3f2",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_confusions.png": "96e4939d1ca3074bda5a948d8731f1d8363f6dec32aa4b8833678025a8d0f671",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_domain_effect.png": "201201e1c8b6246f886a6fe65551b8820bfd93e71a62aa5209299400126dacf0",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_failures.png": "1609febd627fb0c70e68f353758f854243a20c8fd92310a37cb183057cf7f29c",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_headroom.png": "0de102bb06f08fca4e100f6a293279b733e5728e0d9a664b5455f019f1bc6213",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_request_tradeoff.png": "0a77ccd74bdfc28f86353677e09f41d57b5792ff118354af6b49b354e8428fa8",
+    "reports/phase1/l1_gpu_returns_20261016_phi4/figures/l1_severity.png": "9aab5d2a78bd9bbcf156daaf6c35b4c834905e945e76f30c6dd1bc1f049afaf4"
+  }
+}
