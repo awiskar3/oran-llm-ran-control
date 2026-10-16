@@ -31,3 +31,6 @@ NGL 1 phi4-14b 12
 NGL 1 phi4-14b 12
 NGL 1 phi4-14b 12
 DONE v4 1 phi4-14b
+NGL 2 phi4-14b 10
+NGL 2 phi4-14b 10
+DONE v4 2 phi4-14b
