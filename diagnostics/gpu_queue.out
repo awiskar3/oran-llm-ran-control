@@ -61,3 +61,29 @@ Terminated
 === 2026-10-11T15:08:17+05:45 llama3-8b L2 ngl18 DONE
 /home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/llama3-8b_l2_ngl18.tar.gz 240 complete
 === 2026-10-11T15:08:32+05:45 queue finished
+=== 2026-10-15T00:01:05+05:45 queue start
+=== 2026-10-15T00:01:05+05:45 phi4-14b L1 ngl12 smoke
+=== 2026-10-15T00:12:02+05:45 stopped by the laptop owner for 1 h (laptop slow); phi4-14b L1 ngl12 smoke interrupted, resumes via oran-gpu-queue timer
+=== 2026-10-15T01:12:57+05:45 queue start
+=== 2026-10-15T01:12:57+05:45 phi4-14b L1 ngl12 smoke
+=== 2026-10-15T01:20:37+05:45 phi4-14b L1 ngl12 full
+=== 2026-10-15T08:34:31+05:45 paused by the laptop owner (laptop slow) at phi4-14b L1 455/600; resumes 22:00 via oran-gpu-queue timer
+Failed to inhibit: The operation inhibition has been requested for is already running
+=== 2026-10-15T22:53:28+05:45 timer start failed (systemd-inhibit: operation already running, laptop resuming from suspend); restarted manually
+=== 2026-10-15T22:53:53+05:45 queue start
+=== 2026-10-15T22:53:54+05:45 phi4-14b L1 ngl12 full
+=== 2026-10-15T23:01:58+05:45 paused again by the laptop owner at phi4-14b L1 455/600; resumes 2026-10-16 00:05 via oran-gpu-queue timer
+=== 2026-10-15T23:59:28+05:45 started early by the laptop owner
+=== 2026-10-15T23:59:28+05:45 queue start
+=== 2026-10-15T23:59:29+05:45 phi4-14b L1 ngl12 full
+=== 2026-10-16T02:29:54+05:45 phi4-14b L1 ngl12 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/phi4-14b_l1_ngl12.tar.gz 600 complete
+=== 2026-10-16T02:30:05+05:45 phi4-14b L2 ngl10 smoke
+=== 2026-10-16T02:36:04+05:45 phi4-14b L2 ngl10 full
+=== 2026-10-16T19:19:17+05:45 phi4-14b L2 stopped at 127/240 (laptop suspended 2026-10-16 07:55, before the planned 08:00 pause, then rebooted 09:18); rows verified intact; resume at ngl10 when the laptop owner says
+=== 2026-10-16T19:19:38+05:45 resumed by the laptop owner
+=== 2026-10-16T19:19:38+05:45 queue start
+=== 2026-10-16T19:19:39+05:45 phi4-14b L2 ngl10 full
+=== 2026-10-17T00:14:24+05:45 phi4-14b L2 ngl10 DONE
+/home/adhyadesh/Documents/oran-gpu-results/returns/gpu-v4/phi4-14b_l2_ngl10.tar.gz 240 complete
+=== 2026-10-17T00:14:40+05:45 queue finished

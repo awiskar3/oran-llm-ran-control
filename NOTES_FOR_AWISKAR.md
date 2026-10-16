@@ -1,4 +1,4 @@
-# Phase 1 collaborator returns: notes for Awiskar (2026-10-14)
+# Phase 1 collaborator returns: notes for Awiskar (updated 2026-10-17)
 
 Branch `phase1-gpu-results-adhyadesh`. All runs below are finished and pushed. Nothing here is scored: L1
 `correct` is the frozen parser's verdict, and L2 "valid" only means the proposal parses and stays within the knob
@@ -8,8 +8,9 @@ rules. **Please simulate every L2 file and evaluate L1/L2 as usual.**
 
 | Group | Where | Runs |
 |---|---|---|
-| Local GGUF models (gpu-v4, standard rules) | `returns/gpu-v4/*.tar.gz` (+ `.sha256`, `.files.sha256`) | L2: qwen2.5-7b, qwen2.5-7b-oransight, gemma2-2b, gemma2-2b-oransight, llama3.1-8b, llama3.1-8b-oransight, llama3-8b, phi3.5-mini, llama3.2-1b; L1: llama3-8b |
+| Local GGUF models (gpu-v4, standard rules) | `returns/gpu-v4/*.tar.gz` (+ `.sha256`, `.files.sha256`) | L2: qwen2.5-7b, qwen2.5-7b-oransight, gemma2-2b, gemma2-2b-oransight, llama3.1-8b, llama3.1-8b-oransight, llama3-8b, phi3.5-mini, llama3.2-1b, phi4-14b; L1: llama3-8b, phi4-14b |
 | Tele models (gpu-v4 + documented exception) | `returns/gpu-v4-tele-verb3/*.tar.gz` | L2: llama3.2-1b-tele, gemma2-2b-tele, tele-llama3-8b; L1: tele-llama3-8b |
+| phi4-mini (collaborator addition, not in the handoff) | `returns/gpu-v4-phi4mini/*.tar.gz` | L1 + L2: phi4-mini |
 | Claude via Claude Code CLI | `claude-cli-v1/l1/`, `claude-cli-v1/l2/` (see its README) | L1 + L2: claude-sonnet-5.5-cli, claude-opus-4.6-cli |
 | Partial (not completed evaluations) | `returns/gpu-v1/gemma3-12b_l1_ngl16_PARTIAL.*`, `returns/gpu-v4/phi3.5-mini-oransight_l2_ngl16_PARTIAL.*` | gemma3-12b L1 17/600; phi3.5-mini-oransight L2 11/240 |
 
@@ -23,6 +24,8 @@ manifest, server logs/runtime.json, every smoke attempt (failed ones included) a
 | llama3.1-8b / -oransight | — | 172 / 71 |
 | llama3-8b / tele-llama3-8b | 182 / 116 | 142 / 151 |
 | phi3.5-mini | — | 165 |
+| phi4-14b (ngl12 L1, ngl10 L2) | 290 | 118 |
+| phi4-mini (ngl99) | 118 | 45 |
 | llama3.2-1b / -tele | — | 0 / 0 (see flag 1) |
 | claude-sonnet-5.5-cli | 568 | 234 |
 | claude-opus-4.6-cli | 523 | 236 |
@@ -42,7 +45,12 @@ manifest, server logs/runtime.json, every smoke attempt (failed ones included) a
    seed, max_tokens (over-budget replies kept and flagged), and ~500 hidden thinking tokens on L2. Report apart
    from the local models. Old 200-case Claude results on main stay separate.
 3. **Scope cut by the laptop owner for time** (`diagnostics/SCOPE_CUT_20261010.md`): qwen3-4b, qwen3-4b-thinking,
-   qwen3-8b, gemma3-4b, gemma3-12b, phi4-14b were not run (gemma3-12b L1 kept as a 17/600 partial).
+   qwen3-8b, gemma3-4b, gemma3-12b were not run (gemma3-12b L1 kept as a 17/600 partial). phi4-14b was later run
+   after all (L1 + L2, standard gpu-v4 worker and rules).
+4. **phi4-mini added** (Phi-4-mini-instruct, unpaired general reference, not in the gpu-v4 handoff):
+   `diagnostics/worker_phi4mini.py` adds one in-memory spec/registry entry (bartowski GGUF, pinned revision and
+   sha256) and otherwise runs the unmodified frozen worker on a fresh snapshot (`worker/gpu-v4-phi4mini`, manifest
+   check passes). Details: `diagnostics/PHI4MINI_ADDITION.md`. Accept or drop it as you see fit.
 
 ## Data-quality flags (genuine model behaviour, not run errors)
 
@@ -60,6 +68,14 @@ manifest, server logs/runtime.json, every smoke attempt (failed ones included) a
 5. **Most common invalid reason overall:** total bandwidth over 120 MHz. qwen2.5-7b also picks
    `bandwidthBand2` = 70 MHz, which is not an allowed value (18 tasks);
    phi3.5-mini gives `cellPowerOffsets` outside [-20, 0] dB (45) or 110 MHz for `bandwidthBand2` (14).
+
+6. **phi4-14b L1: 290/600 (48%), 0/120 on interference** (normal 106, coverage 73, slice_imbalance 80,
+   congestion 31). L2: 118/240 valid; 98 invalid answers give positive `cellPowerOffsets` (e.g. `[0, 3]`, outside
+   [-20, 0] dB), 19 exceed 120 MHz total bandwidth. All 240 replies parse as JSON; none hit the token cap.
+7. **phi4-mini L2: 45/240 valid.** Most invalid replies give lists for scalar knobs (e.g. a list such as
+   `[40, 40, 40]` for a bandwidth, numerology or `totalTxPower`), which the frozen parser cannot read. Same prompt and parser as everyone.
+8. **phi4-14b runs were interrupted** (L1: two pauses by the laptop owner; L2: a suspend and a reboot). Each
+   resumed at the same NGL from the next unanswered task; no answer was repeated or changed (log: `diagnostics/gpu_queue.out`).
 
 ## Simulator / dataset realism (for the limitations section; nothing was changed)
 
