@@ -1,0 +1,22 @@
+{
+  "git_commit": "c1140f45319be4aac05056d76a1ae8ff3aab4223",
+  "source_sha256": "b97679c8b1b000162176cae4efda705b37109b3167344ba644fed50d9936b32b",
+  "matplotlib_version": "3.11.2",
+  "dataset_sha256": {
+    "2": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c"
+  },
+  "inputs": {
+    "reports/phase1/l2_gpu_returns_20261017_phi4/l2_analysis.json": "946e4071755130bfe9772887b0d440decabb61902bc3ee49660cec0a086ee1b8",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/l2_strata.csv": "e6b2cbb25db68549dbb202fbee1ce656dfdbdafab4f6cc2548355df2ff6ff08d"
+  },
+  "figures": {
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/benchmark_pipeline.png": "187c8f4abc452723a14b083dcabf25b226723d0dc8124d9d79fa82aaa3f56df4",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/benchmark_pipeline.svg": "52a541428018470bacf87a1d4958b34abb592214b94381bc69fe92331adafe9a",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_domain_effect.png": "4410a276f5b5023b6398d79d3e09fc75e6954e9e1e48cef3c43c12c38f3d9c0f",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_failures.png": "c476e7091780683c25c6290649abac9865f1493f83505b855b4df114bf8bbe8e",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_headroom.png": "183e43bb8236003a08d0c5d0086c857caef2233bc61a23acbd50326273ceb1f4",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_request_tradeoff.png": "7468a2e22ac102721807480e5853fcd0f2a502e280af517e8f257d5e7f2b8ed2",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_robustness.png": "0c0ab8bb40209c2df418efb223d7a7173bc94fd48da16c17a2424cce51f93ccd",
+    "reports/phase1/l2_gpu_returns_20261017_phi4/figures/l2_strata.png": "ab2d1e36788a0b09ee818dd4dd51478abbe1720daf3ec859851faec7e5152c30"
+  }
+}

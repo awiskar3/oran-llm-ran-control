@@ -1,0 +1,14 @@
+{
+  "source_branch": "phase1-gpu-results-adhyadesh",
+  "transfer_commit": "f53026cfa257a09ca895bd7fd94b961f6d46d768",
+  "result_commit": "92d5c5b8",
+  "handoff_version": "gpu-v4",
+  "model": "phi4-14b",
+  "level": 2,
+  "ngl": 10,
+  "archive": "phi4-14b_l2_ngl10.tar.gz",
+  "archive_sha256": "86e56cb8375f7fc74434d228dc5f0b5c54f611999bce800cdaaa261cd70e0602",
+  "internal_manifest": "phi4-14b_l2_ngl10.files.sha256",
+  "frozen_handoff_manifest_sha256": "c8aac97a96eb6a106e91d36aca1c9a57b6fa48703fd44e0166110391335dc480",
+  "imported_and_simulator_scored": "2026-10-17"
+}

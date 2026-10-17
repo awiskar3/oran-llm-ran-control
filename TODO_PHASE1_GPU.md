@@ -1,7 +1,8 @@
 # Phase 1 collaborator GPU handoff
 
-Status checked 2026-10-16 after importing `phi4-14b` L1 from collaborator
-commit `88e5c1c5` (in addition to the Tele returns from `baa2cc4a`). This is the
+Status checked 2026-10-17 after importing `phi4-14b` L2 from collaborator
+commit `f53026cf` (in addition to its L1 return and the Tele returns from
+`baa2cc4a`). This is the
 live task list for the collaborator. Read it before starting work; older
 sections in previous versions of this file are superseded. Keep Claude's
 historical 200-case runs, all v1 artifacts, and Awiskar's separate GPT/Codex
@@ -13,10 +14,10 @@ checkout out of this run.
 - Corrected L1: 18/19 primary model configurations are complete on the
   600-case dataset. All six prespecified base/domain pairs are available. The
   only missing primary configuration is `gemma3-12b`.
-- Corrected L2: 12/19 primary configurations are complete, imported, and
+- Corrected L2: 13/19 primary configurations are complete, imported, and
   simulator-scored on the Mac. The only missing primary configurations are
-  `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
-  `qwen3-4b`, `qwen3-4b-thinking`, and `qwen3-8b`.
+  `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `qwen3-4b`,
+  `qwen3-4b-thinking`, and `qwen3-8b`.
 - Tele primary runs are complete and imported: `tele-llama3-8b` L1 and L2,
   `gemma2-2b-tele` L2, and `llama3.2-1b-tele` L2. **Do not rerun or replace
   these.** Their results and GPU evidence are preserved under
@@ -27,6 +28,11 @@ checkout out of this run.
 - `phi4-14b` L1 is now complete and validated (600/600) at NGL 12 on the GTX
   1650 host. Its 48.33% accuracy, 48.33% balanced accuracy, and 0.4341 macro-F1
   are in the versioned analysis `reports/phase1/l1_gpu_returns_20261016_phi4/`.
+- `phi4-14b` L2 is now complete and validated (240/240) at NGL 10 on the GTX
+  1650 host. It produced 24 successful tasks (10.0%; Wilson 95% CI 6.8–14.4%),
+  118 valid proposals, and 122 invalid proposals, with no simulator errors.
+  Analysis: `reports/phase1/l2_gpu_returns_20261017_phi4/`; return and score
+  provenance: `reports/phase1/gpu_return_phi4_l2_20261017.md`.
 - The 18 fixed-60 L2 robustness outputs (six conditions × three models) are
   simulator-scored and validated; do not regenerate them.
 - Every model completed all three L1 stress sets. L1 CPU/repeat/paraphrase controls
@@ -45,8 +51,9 @@ L2 pair analysis must be regenerated after all primary returns arrive.
 Use **gpu-v4** only for these remaining non-Tele primary assignments:
 
 - L1: `gemma3-12b` (600 tasks).
-- L2: `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `phi4-14b`,
-  `qwen3-4b`, `qwen3-4b-thinking`, and `qwen3-8b` (240 tasks each).
+- L2: `gemma3-4b`, `gemma3-12b`, `phi3.5-mini-oransight`, `qwen3-4b`,
+  `qwen3-4b-thinking`, and `qwen3-8b` (240 tasks each). `phi4-14b` L2 is
+  complete; do not rerun it.
 
 An earlier Gemma3-12B L1 partial and Phi3.5-mini-ORANSight L2 partial were
 reported. Inspect their exact release, dataset, artifact hash, receipt, server
@@ -60,15 +67,15 @@ eighteen complete L1 runs.
 
 1. `phi3.5-mini-oransight` L2 first: this completes the one missing member of
    the prespecified six-pair L2 domain/base comparison family.
-2. `gemma3-12b` at both levels and `phi4-14b` L2, if the measured hardware can
-   run them under the frozen context and serving requirements.
+2. `gemma3-12b` at both levels, if the measured hardware can run them under
+   the frozen context and serving requirements.
 3. The remaining exploratory L2 controls: `gemma3-4b`, `qwen3-4b`,
    `qwen3-4b-thinking`, and `qwen3-8b`.
 
 This is a scheduling priority only. Keep every assigned configuration and its
 full task count; do not substitute or omit a run because it is slow or difficult.
 
-Do not rerun any completed primary. The seven missing L2 keys above are the
+Do not rerun any completed primary. The six missing L2 keys above are the
 only L2 assignments remaining. In particular, `llama3-8b` L1 and L2 are
 already complete. Return each full model separately as soon as it finishes,
 so the Mac can validate and score it while remaining inference continues.

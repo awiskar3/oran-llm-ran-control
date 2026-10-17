@@ -1,0 +1,965 @@
+{
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "n": 240,
+  "references": {
+    "random_candidate": {
+      "success": 0.11911579459230877,
+      "ci95": [
+        0.10848918845270072,
+        0.1299134291026009
+      ]
+    },
+    "oracle_feasible_ceiling": 1.0,
+    "gain_reference_note": "Legacy gain uses the best metric value over all candidates, including harmful ones. Additional feasible-reference gain uses the best candidate without guard violations; model harm remains separately reported.",
+    "best_metric_differs_from_guard_feasible_n": 22
+  },
+  "models": [
+    {
+      "model": "gemma2-2b-oransight",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.2375,
+      "wilson_low": 0.1880618432234884,
+      "wilson_high": 0.29520926392147784,
+      "invalid": 0.12083333333333333,
+      "cut_off": 0.0,
+      "inference_request_s": 10.607733333333332,
+      "output_tokens": 69.15416666666667,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.34965969833890814,
+      "met": 0.24166666666666667,
+      "robust": 0.2125,
+      "harmed": 0.0625,
+      "met_but_harmed": 0.004166666666666667,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.3102737458226034,
+        0.38909548455570847
+      ],
+      "feasible_reference_gain": 0.3519837321188551,
+      "feasible_reference_gain_ci95": [
+        0.3123101755259526,
+        0.39152609585497017
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.34965969833890814,
+      "finite_baseline_gain_ci95": [
+        0.3102737458226034,
+        0.38909548455570847
+      ],
+      "headroom": 0.13439247142920516,
+      "headroom_ci95": [
+        0.08968041801177203,
+        0.18017351757678676
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "gemma2-2b-tele",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.3,
+      "wilson_low": 0.24554559424634675,
+      "wilson_high": 0.36075620167362743,
+      "invalid": 0.0,
+      "cut_off": 0.0,
+      "inference_request_s": 12.928895833333334,
+      "output_tokens": 195.6875,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.5124473255869078,
+      "met": 0.3125,
+      "robust": 0.2916666666666667,
+      "harmed": 0.0875,
+      "met_but_harmed": 0.0125,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.4669056413568264,
+        0.5556132472551484
+      ],
+      "feasible_reference_gain": 0.5155376867538144,
+      "feasible_reference_gain_ci95": [
+        0.46991803880512656,
+        0.5589455294566593
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.5124473255869078,
+      "finite_baseline_gain_ci95": [
+        0.4669056413568264,
+        0.5556132472551484
+      ],
+      "headroom": 0.2053439081973031,
+      "headroom_ci95": [
+        0.1533714383962961,
+        0.2583972935479916
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "gemma2-2b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.25833333333333336,
+      "wilson_low": 0.20706787759769643,
+      "wilson_high": 0.3172134591389391,
+      "invalid": 0.15,
+      "cut_off": 0.0,
+      "inference_request_s": 11.490529166666667,
+      "output_tokens": 30.754166666666666,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.2979789421257387,
+      "met": 0.26666666666666666,
+      "robust": 0.2375,
+      "harmed": 0.058333333333333334,
+      "met_but_harmed": 0.008333333333333333,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.2579875963671929,
+        0.3374783458221147
+      ],
+      "feasible_reference_gain": 0.30100369647446307,
+      "feasible_reference_gain_ci95": [
+        0.2608110108523538,
+        0.3410736163141086
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.2979789421257387,
+      "finite_baseline_gain_ci95": [
+        0.2579875963671929,
+        0.3374783458221147
+      ],
+      "headroom": 0.15804295035190452,
+      "headroom_ci95": [
+        0.11333224184721949,
+        0.20319615191567397
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3-8b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.15416666666666667,
+      "wilson_low": 0.11396358955150779,
+      "wilson_high": 0.2052665992267811,
+      "invalid": 0.4083333333333333,
+      "cut_off": 0.0,
+      "inference_request_s": 51.19059166666666,
+      "output_tokens": 295.9916666666667,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.22574868856882105,
+      "met": 0.18333333333333332,
+      "robust": 0.15,
+      "harmed": 0.16666666666666666,
+      "met_but_harmed": 0.029166666666666667,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.1726145756974264,
+        0.27840430608764594
+      ],
+      "feasible_reference_gain": 0.22755085425571037,
+      "feasible_reference_gain_ci95": [
+        0.17392001296104576,
+        0.28051678504740185
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.22574868856882105,
+      "finite_baseline_gain_ci95": [
+        0.1726145756974264,
+        0.27840430608764594
+      ],
+      "headroom": 0.039790555738407916,
+      "headroom_ci95": [
+        -0.0031033294445236602,
+        0.0850124830484095
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.1-8b-oransight",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.029166666666666667,
+      "wilson_low": 0.014198549663490418,
+      "wilson_high": 0.05897026156478236,
+      "invalid": 0.7041666666666667,
+      "cut_off": 0.0,
+      "inference_request_s": 54.76321666666667,
+      "output_tokens": 338.3208333333333,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.11998904375706951,
+      "met": 0.06666666666666667,
+      "robust": 0.029166666666666667,
+      "harmed": 0.08333333333333333,
+      "met_but_harmed": 0.0375,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.08970595771291356,
+        0.15177376127817477
+      ],
+      "feasible_reference_gain": 0.12145896613902109,
+      "feasible_reference_gain_ci95": [
+        0.09064104316734978,
+        0.15363027222367057
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.11998904375706951,
+      "finite_baseline_gain_ci95": [
+        0.08970595771291356,
+        0.15177376127817477
+      ],
+      "headroom": -0.10211231779778798,
+      "headroom_ci95": [
+        -0.12817671859330818,
+        -0.07378107669926977
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.1-8b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.175,
+      "wilson_low": 0.13215385632212678,
+      "wilson_high": 0.2280865620478314,
+      "invalid": 0.2833333333333333,
+      "cut_off": 0.0,
+      "inference_request_s": 48.5966375,
+      "output_tokens": 264.425,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.36392233643028515,
+      "met": 0.24583333333333332,
+      "robust": 0.1375,
+      "harmed": 0.225,
+      "met_but_harmed": 0.07083333333333333,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.30754752485192377,
+        0.4167544501382518
+      ],
+      "feasible_reference_gain": 0.3663872538504929,
+      "feasible_reference_gain_ci95": [
+        0.3099839288579228,
+        0.4191451219677034
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.36392233643028515,
+      "finite_baseline_gain_ci95": [
+        0.30754752485192377,
+        0.4167544501382518
+      ],
+      "headroom": 0.0634410346611072,
+      "headroom_ci95": [
+        0.016534930349247082,
+        0.11208320356590032
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.2-1b-tele",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.015754489799935698,
+      "invalid": 1.0,
+      "cut_off": 0.3125,
+      "inference_request_s": 9.801829166666666,
+      "output_tokens": 403.84583333333336,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.0,
+      "met": 0.0,
+      "robust": 0.0,
+      "harmed": 0.0,
+      "met_but_harmed": 0.0,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "feasible_reference_gain": 0.0,
+      "feasible_reference_gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.0,
+      "finite_baseline_gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "headroom": -0.13522298828956703,
+      "headroom_ci95": [
+        -0.1493109231297662,
+        -0.12169138842699653
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "llama3.2-1b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.0,
+      "wilson_low": 0.0,
+      "wilson_high": 0.015754489799935698,
+      "invalid": 1.0,
+      "cut_off": 0.49583333333333335,
+      "inference_request_s": 9.07085,
+      "output_tokens": 657.9333333333333,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.0,
+      "met": 0.0,
+      "robust": 0.0,
+      "harmed": 0.0,
+      "met_but_harmed": 0.0,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "feasible_reference_gain": 0.0,
+      "feasible_reference_gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.0,
+      "finite_baseline_gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "headroom": -0.13522298828956703,
+      "headroom_ci95": [
+        -0.1493109231297662,
+        -0.12169138842699653
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "phi3.5-mini",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.19166666666666668,
+      "wilson_low": 0.14688108931324653,
+      "wilson_high": 0.24616751273004717,
+      "invalid": 0.3125,
+      "cut_off": 0.0,
+      "inference_request_s": 51.87489166666667,
+      "output_tokens": 414.48333333333335,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.1974368580633463,
+      "met": 0.20833333333333334,
+      "robust": 0.175,
+      "harmed": 0.1875,
+      "met_but_harmed": 0.016666666666666666,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.1367303750064954,
+        0.25352768850756946
+      ],
+      "feasible_reference_gain": 0.1979608776825562,
+      "feasible_reference_gain_ci95": [
+        0.13701519191799652,
+        0.2541718272433755
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.1974368580633463,
+      "finite_baseline_gain_ci95": [
+        0.1367303750064954,
+        0.25352768850756946
+      ],
+      "headroom": 0.08236141779926669,
+      "headroom_ci95": [
+        0.03394946498400175,
+        0.13296255371584892
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "phi4-14b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.1,
+      "wilson_low": 0.06812304903363427,
+      "wilson_high": 0.14448054280631428,
+      "invalid": 0.5083333333333333,
+      "cut_off": 0.0,
+      "inference_request_s": 151.36094583333335,
+      "output_tokens": 458.82916666666665,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.16546485088047985,
+      "met": 0.10833333333333334,
+      "robust": 0.09166666666666666,
+      "harmed": 0.10416666666666667,
+      "met_but_harmed": 0.008333333333333333,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.12133777799032523,
+        0.21164574641097936
+      ],
+      "feasible_reference_gain": 0.16629320961328098,
+      "feasible_reference_gain_ci95": [
+        0.12209728289327622,
+        0.2124829256219175
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.16546485088047985,
+      "finite_baseline_gain_ci95": [
+        0.12133777799032523,
+        0.21164574641097936
+      ],
+      "headroom": -0.0217006894606103,
+      "headroom_ci95": [
+        -0.06243981250253534,
+        0.021080883521141524
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen2.5-7b-oransight",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.20416666666666666,
+      "wilson_low": 0.15801838219359604,
+      "wilson_high": 0.2596363576046992,
+      "invalid": 0.1,
+      "cut_off": 0.0,
+      "inference_request_s": 31.350487499999996,
+      "output_tokens": 65.28333333333333,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.33920322474003584,
+      "met": 0.225,
+      "robust": 0.19583333333333333,
+      "harmed": 0.11666666666666667,
+      "met_but_harmed": 0.020833333333333332,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.2931451489792199,
+        0.3870647633407918
+      ],
+      "feasible_reference_gain": 0.34132675224231096,
+      "feasible_reference_gain_ci95": [
+        0.2950881542725202,
+        0.38953915648689613
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.33920322474003584,
+      "finite_baseline_gain_ci95": [
+        0.2931451489792199,
+        0.3870647633407918
+      ],
+      "headroom": 0.09655170515288626,
+      "headroom_ci95": [
+        0.04715796208794791,
+        0.14929836743317162
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "qwen2.5-7b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.4,
+      "wilson_low": 0.34006480281631607,
+      "wilson_high": 0.463086095143671,
+      "invalid": 0.1125,
+      "cut_off": 0.0,
+      "inference_request_s": 30.591516666666667,
+      "output_tokens": 55.35,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.5726232587624049,
+      "met": 0.42916666666666664,
+      "robust": 0.36666666666666664,
+      "harmed": 0.10833333333333334,
+      "met_but_harmed": 0.029166666666666667,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.5196898445358307,
+        0.6230317584608199
+      ],
+      "feasible_reference_gain": 0.5767883986203761,
+      "feasible_reference_gain_ci95": [
+        0.5230827545854715,
+        0.6280384856954829
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.5726232587624049,
+      "finite_baseline_gain_ci95": [
+        0.5196898445358307,
+        0.6230317584608199
+      ],
+      "headroom": 0.31886620702625984,
+      "headroom_ci95": [
+        0.25471775407202196,
+        0.3844779040049024
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    },
+    {
+      "model": "tele-llama3-8b",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.125,
+      "wilson_low": 0.0889788148889117,
+      "wilson_high": 0.17283705246104006,
+      "invalid": 0.37083333333333335,
+      "cut_off": 0.0,
+      "inference_request_s": 31.346508333333336,
+      "output_tokens": 78.65416666666667,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.1537234776281423,
+      "met": 0.14166666666666666,
+      "robust": 0.11666666666666667,
+      "harmed": 0.10833333333333334,
+      "met_but_harmed": 0.016666666666666666,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.10506133838444491,
+        0.2023653706079554
+      ],
+      "feasible_reference_gain": 0.15378999914610145,
+      "feasible_reference_gain_ci95": [
+        0.10495971825448276,
+        0.20263140132046503
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.1537234776281423,
+      "finite_baseline_gain_ci95": [
+        0.10506133838444491,
+        0.2023653706079554
+      ],
+      "headroom": 0.00667988524662887,
+      "headroom_ci95": [
+        -0.0334084136718701,
+        0.04934157626283192
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    }
+  ],
+  "pairs": [
+    {
+      "ft": "llama3.2-1b-tele",
+      "base": "llama3.2-1b",
+      "n": 240,
+      "complete": true,
+      "delta": 0.0,
+      "ft_only": 0,
+      "base_only": 0,
+      "p": 1.0,
+      "paired_credible_ci95": [
+        -0.009118400669546615,
+        0.008974909116423239
+      ],
+      "stratified_bootstrap_ci95": [
+        0.0,
+        0.0
+      ],
+      "observed_discordance": 0.0,
+      "discordance_wilson_ci95": [
+        0.0,
+        0.015754489799935698
+      ],
+      "mde_unadjusted": null,
+      "mde_six_pair": null,
+      "mde_six_pair_discordance_upper_sensitivity": 0.02819425559488553,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation only; zero observed discordance makes the plug-in estimate degenerate, not proof of zero detectable effect. Upper sensitivity uses the Wilson upper discordance, not an effect bound.",
+      "comparison_family": "primary-six",
+      "gain_delta": 0.0,
+      "gain_difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "feasible_reference_gain_delta": 0.0,
+      "feasible_reference_gain_difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": 0.0,
+      "finite_baseline_gain_difference_ci95": [
+        0.0,
+        0.0
+      ],
+      "holm_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-oransight",
+      "base": "gemma2-2b",
+      "n": 240,
+      "complete": true,
+      "delta": -0.020833333333333332,
+      "ft_only": 26,
+      "base_only": 31,
+      "p": 0.5966417603730826,
+      "paired_credible_ci95": [
+        -0.0821013534527976,
+        0.040564717729070825
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.07083333333333333,
+        0.029166666666666667
+      ],
+      "observed_discordance": 0.2375,
+      "discordance_wilson_ci95": [
+        0.1880618432234884,
+        0.29520926392147784
+      ],
+      "mde_unadjusted": 0.08813126897106166,
+      "mde_six_pair": 0.10946877742950888,
+      "mde_six_pair_discordance_upper_sensitivity": 0.1220459723470834,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "gain_delta": 0.051680756213169365,
+      "gain_difference_ci95": [
+        0.006547149510007434,
+        0.09672672182319038
+      ],
+      "feasible_reference_gain_delta": 0.050980035644391984,
+      "feasible_reference_gain_difference_ci95": [
+        0.00589732963292429,
+        0.09613944220413966
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": 0.051680756213169365,
+      "finite_baseline_gain_difference_ci95": [
+        0.006547149510007434,
+        0.09672672182319038
+      ],
+      "holm_p": 1.0
+    },
+    {
+      "ft": "gemma2-2b-tele",
+      "base": "gemma2-2b",
+      "n": 240,
+      "complete": true,
+      "delta": 0.041666666666666664,
+      "ft_only": 43,
+      "base_only": 33,
+      "p": 0.3018724904870077,
+      "paired_credible_ci95": [
+        -0.028918870654037383,
+        0.11189211391311275
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.016666666666666666,
+        0.1
+      ],
+      "observed_discordance": 0.31666666666666665,
+      "discordance_wilson_ci95": [
+        0.2610961243156806,
+        0.3780138552776291
+      ],
+      "mde_unadjusted": 0.10176522372893153,
+      "mde_six_pair": 0.1264036562335724,
+      "mde_six_pair_discordance_upper_sensitivity": 0.13810592784533204,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "gain_delta": 0.21446838346116898,
+      "gain_difference_ci95": [
+        0.16503188682719241,
+        0.2634854425920775
+      ],
+      "feasible_reference_gain_delta": 0.21453399027935127,
+      "feasible_reference_gain_difference_ci95": [
+        0.16487062604829442,
+        0.26382553315452983
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": 0.21446838346116898,
+      "finite_baseline_gain_difference_ci95": [
+        0.16503188682719241,
+        0.2634854425920775
+      ],
+      "holm_p": 1.0
+    },
+    {
+      "ft": "qwen2.5-7b-oransight",
+      "base": "qwen2.5-7b",
+      "n": 240,
+      "complete": true,
+      "delta": -0.19583333333333333,
+      "ft_only": 21,
+      "base_only": 68,
+      "p": 5.986670828041249e-07,
+      "paired_credible_ci95": [
+        -0.2668029255390205,
+        -0.12155566299442572
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.2625,
+        -0.12916666666666668
+      ],
+      "observed_discordance": 0.37083333333333335,
+      "discordance_wilson_ci95": [
+        0.31220598410488537,
+        0.4335305924267646
+      ],
+      "mde_unadjusted": 0.11012542536469344,
+      "mde_six_pair": 0.1367879507389827,
+      "mde_six_pair_discordance_upper_sensitivity": 0.14790005498344602,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "gain_delta": -0.2334200340223689,
+      "gain_difference_ci95": [
+        -0.29389800631830626,
+        -0.16988782092310198
+      ],
+      "feasible_reference_gain_delta": -0.23546164637806496,
+      "feasible_reference_gain_difference_ci95": [
+        -0.29604279988021637,
+        -0.17164725917698598
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": -0.2334200340223689,
+      "finite_baseline_gain_difference_ci95": [
+        -0.29389800631830626,
+        -0.16988782092310198
+      ],
+      "holm_p": 2.9933354140206245e-06
+    },
+    {
+      "ft": "llama3.1-8b-oransight",
+      "base": "llama3.1-8b",
+      "n": 240,
+      "complete": true,
+      "delta": -0.14583333333333334,
+      "ft_only": 6,
+      "base_only": 41,
+      "p": 1.7716986633331544e-07,
+      "paired_credible_ci95": [
+        -0.1993978528322724,
+        -0.0932769480484596
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.19583333333333333,
+        -0.09583333333333334
+      ],
+      "observed_discordance": 0.19583333333333333,
+      "discordance_wilson_ci95": [
+        0.15058512211863603,
+        0.2506655258429915
+      ],
+      "mde_unadjusted": 0.08002791912071554,
+      "mde_six_pair": 0.09940352123204899,
+      "mde_six_pair_discordance_upper_sensitivity": 0.11246199038217165,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "primary-six",
+      "gain_delta": -0.24393329267321562,
+      "gain_difference_ci95": [
+        -0.3003139794685736,
+        -0.18607039731759814
+      ],
+      "feasible_reference_gain_delta": -0.24492828771147182,
+      "feasible_reference_gain_difference_ci95": [
+        -0.3012988409327994,
+        -0.18714662369105173
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": -0.24393329267321562,
+      "finite_baseline_gain_difference_ci95": [
+        -0.3003139794685736,
+        -0.18607039731759814
+      ],
+      "holm_p": 1.0630191979998926e-06
+    },
+    {
+      "ft": "tele-llama3-8b",
+      "base": "llama3-8b",
+      "n": 240,
+      "complete": true,
+      "delta": -0.029166666666666667,
+      "ft_only": 23,
+      "base_only": 30,
+      "p": 0.4101027163746913,
+      "paired_credible_ci95": [
+        -0.08800471404345223,
+        0.0297645080116551
+      ],
+      "stratified_bootstrap_ci95": [
+        -0.07916666666666666,
+        0.020833333333333332
+      ],
+      "observed_discordance": 0.22083333333333333,
+      "discordance_wilson_ci95": [
+        0.17298057525782595,
+        0.2774823482138048
+      ],
+      "mde_unadjusted": 0.08498270105019305,
+      "mde_six_pair": 0.10555790805277915,
+      "mde_six_pair_discordance_upper_sensitivity": 0.11832489871370701,
+      "mde_exceeds_assumed_discordance": false,
+      "mde_note": "Planning approximation conditional on observed discordance; not an equivalence bound.",
+      "comparison_family": "exploratory-added-domain-pair",
+      "gain_delta": -0.07202521094067871,
+      "gain_difference_ci95": [
+        -0.12643892989065653,
+        -0.017230674724008126
+      ],
+      "feasible_reference_gain_delta": -0.07376085510960895,
+      "feasible_reference_gain_difference_ci95": [
+        -0.12857481338992421,
+        -0.01874793650456379
+      ],
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain_delta": -0.07202521094067871,
+      "finite_baseline_gain_difference_ci95": [
+        -0.12643892989065653,
+        -0.017230674724008126
+      ],
+      "holm_p": 0.4101027163746913
+    }
+  ],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "c1140f45319be4aac05056d76a1ae8ff3aab4223",
+    "code_worktree_dirty": false,
+    "result_inputs": {
+      "gemma2-2b-oransight": {
+        "path": "results/phase1/l2_v2/gemma2-2b-oransight.jsonl",
+        "records_sha256": "20cd218e1439f07e3713484ecaed29c86967de75d9507fab02698ec7ceafe1e4",
+        "identity_sha256": "609ab28d171143515d5ac11f9100f15f6f15b383423874816272162026cdefe9"
+      },
+      "gemma2-2b-tele": {
+        "path": "results/phase1/l2_v2/gemma2-2b-tele.jsonl",
+        "records_sha256": "8f0a20f784688dff538ea42b36ca40749fe511c3b3c08808cf5a98946bf1cbfd",
+        "identity_sha256": "c041191a35ecf1358f73d2e8afdfc407c867f3a001c7d19a5853ea6f67175be8"
+      },
+      "gemma2-2b": {
+        "path": "results/phase1/l2_v2/gemma2-2b.jsonl",
+        "records_sha256": "44ce550cd1496ee94b3c6eecc0460741453c9a1906ffa18a4f54cb70c6afbeba",
+        "identity_sha256": "2b9d36254a0a21d3f8f4ddf2397dbe53c840235f8712fea61d70c1a84bad3a73"
+      },
+      "llama3-8b": {
+        "path": "results/phase1/l2_v2/llama3-8b.jsonl",
+        "records_sha256": "34f2f76d68dac5eb6e862a9cc87d6893d1a5c5af4306fd30779105b7b98af651",
+        "identity_sha256": "779ae588992bae34bc37ef156219b6d517deec7629359f474284c76ca79e4a3b"
+      },
+      "llama3.1-8b-oransight": {
+        "path": "results/phase1/l2_v2/llama3.1-8b-oransight.jsonl",
+        "records_sha256": "d6ca5ab022e68b2c51dcdf9eed0332eee7a1d41b8d0ba8fbb37ad42067d8ea6b",
+        "identity_sha256": "0510787fc1d678fac104bfb8a361871c0fd2c01431e6a0d311d7428fbd9b08a8"
+      },
+      "llama3.1-8b": {
+        "path": "results/phase1/l2_v2/llama3.1-8b.jsonl",
+        "records_sha256": "bba3bd13c3c0f0b39f8c1b3cfec83aa192baed1d4522724a18b21898ac6b1392",
+        "identity_sha256": "072e7ae3d4ede2318126a6269a8e2c769bdf6d88a0a3239cd90f6fa47b882bbc"
+      },
+      "llama3.2-1b-tele": {
+        "path": "results/phase1/l2_v2/llama3.2-1b-tele.jsonl",
+        "records_sha256": "35f60a265e02863ed837698ea2970aec76c3fc6f13de672f83c9d8b4903f2d35",
+        "identity_sha256": "fc607b25d46a81a836fc99eeb9a8de3fa46233a27fdd0d591aaa0e29c747d2c6"
+      },
+      "llama3.2-1b": {
+        "path": "results/phase1/l2_v2/llama3.2-1b.jsonl",
+        "records_sha256": "516b3bcc1c38f5975ef93b0d5ee037b894690f82bca9ae9de44f0c0faf91dfdf",
+        "identity_sha256": "a55bf50b3a14beac1af99499ae863c50e6f567bb59ef27da15ffc0056caf5b7a"
+      },
+      "phi3.5-mini": {
+        "path": "results/phase1/l2_v2/phi3.5-mini.jsonl",
+        "records_sha256": "712df0369df19a09fe383c185db484eab289e9bbc8c220ffc48f76775c2c047a",
+        "identity_sha256": "10d4f41b4af608da5ca8027f5dfc51db3731ac98c45af0ed4b2244114722784a"
+      },
+      "phi4-14b": {
+        "path": "results/phase1/l2_v2/phi4-14b.jsonl",
+        "records_sha256": "c2cdd5324860068c312c12c77d74b1672449be8f8c321b156066873a25d76fc5",
+        "identity_sha256": "ff731c65535bce8f2f4e60039251f53c616b7487dc142c037f0d87021e27a8fd"
+      },
+      "qwen2.5-7b-oransight": {
+        "path": "results/phase1/l2_v2/qwen2.5-7b-oransight.jsonl",
+        "records_sha256": "b8240f9ac92ee8af406d9318e4fd9b2823fea648e571f7f0959fb1a8e39f0c05",
+        "identity_sha256": "1b76149eb05b137cabd5b3d29356254f54d4b1b9599515186eabe81073efc601"
+      },
+      "qwen2.5-7b": {
+        "path": "results/phase1/l2_v2/qwen2.5-7b.jsonl",
+        "records_sha256": "54f10a5385b9be46a76d6f2a8b59d5a4b5d3a8e73fa0d57eed576682f59cdc31",
+        "identity_sha256": "0a34dba65f84435426e95aa695db7ed8f6e8a51bc3696228d7e8837a1578f4c4"
+      },
+      "tele-llama3-8b": {
+        "path": "results/phase1/l2_v2/tele-llama3-8b.jsonl",
+        "records_sha256": "87443fbf822e18bca4579719e41f7e1a3dd1462f5c796dee4867555a74336dc8",
+        "identity_sha256": "3fd461c4934d106842589588db44a8bb5a9cbabf23ca88b0d0a916b1b065c7f2"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "2a9194a6687f996648156d33027e4b2ab11bf6cbd37d098be3557d51f2cee95d",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
+}
