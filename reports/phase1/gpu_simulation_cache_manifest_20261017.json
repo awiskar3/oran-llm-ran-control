@@ -1,0 +1,1189 @@
+{
+  "generated_for": "validated 2026-10-17 L2 GPU returns",
+  "dataset_path": "data/phase1/l2_v2.jsonl",
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "simulator_build_record": "reports/phase1/simulator_build.json",
+  "simulator_build_record_sha256": "294b1f358d323054cff51be3c38b313f2be3989bf00b37f62846c99f542b3ee8",
+  "simulation_source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+  "simulator_binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected",
+  "run_summaries": [
+    {
+      "model": "phi4-14b",
+      "result_path": "results/phase1/l2_v2/phi4-14b.jsonl",
+      "result_sha256": "a66ec49788bc1a491b3f828c0372efe69de7afd64dbd8e2ec39891c6127ad077",
+      "n": 240,
+      "n_valid": 118,
+      "n_invalid": 122,
+      "n_success": 24,
+      "archive_sha256": null,
+      "simulation": {
+        "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+        "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+        "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
+      },
+      "unique_cache_keys": 118
+    },
+    {
+      "model": "phi4-mini",
+      "result_path": "results/phase1/exploratory/phi4-mini/l2/phi4-mini.jsonl",
+      "result_sha256": "8bfd4f3739eb22d5d448a55627e4d67ec20d571550adf68469fe05119877483e",
+      "n": 240,
+      "n_valid": 45,
+      "n_invalid": 195,
+      "n_success": 28,
+      "archive_sha256": "a05d243535a201f55c9e46586fa3239b97c76e4592c403b941434b202803cd9a",
+      "simulation": {
+        "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+        "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+        "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
+      },
+      "unique_cache_keys": 45
+    }
+  ],
+  "cache_record_count": 163,
+  "unique_cache_key_count": 163,
+  "records": [
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-1",
+      "cache_key": "5e06e7e236cb1eb1",
+      "cache_sha256": "e89a9450841ccb0848ab7a5ff4cdc1c94d5f9ca6eeb96786eb654efd1af26843",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-2",
+      "cache_key": "bdc524853b61c94b",
+      "cache_sha256": "2467808458336567d4a727922ce1f23ad771c2e17e65b3b56d94b8e49f33c03c",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-3",
+      "cache_key": "420c50273febd060",
+      "cache_sha256": "6235f50f5b889da7ca5f45093bc75091cde5be29346bd27eceb901cdf4b23795",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-4",
+      "cache_key": "568bb131728741bc",
+      "cache_sha256": "6e5e6d6e9d44a90ef0b4b443f88cd60749606c29048c3f75168ee6cecdc4472a",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-5",
+      "cache_key": "bdf4ccaab334adbd",
+      "cache_sha256": "430ee090cc44dbeeb7f84ebde9b876b708a7e6636ffd595b9fdf45e0ac5053c4",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-6",
+      "cache_key": "1f9fb2677199cb4d",
+      "cache_sha256": "3c15ed635a13ea58822f159c5ceebef0c888c04adea83bb15332a486d620dbb6",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-7",
+      "cache_key": "c3e8188cfda686f1",
+      "cache_sha256": "b235a6a553d8d295390d52b950f4e0ade7ef868c1bfa67f484c189b915b0ee80",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-8",
+      "cache_key": "d21215f746f3e0ce",
+      "cache_sha256": "52473c838eb495b6d98854651d874cbcd86c236a69c451a600d0e66f7e1ca8ca",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-9",
+      "cache_key": "3b7c0e220fdb4ee4",
+      "cache_sha256": "8fbf28ff20b231e3b3d9288a649ede3c2d92d518811fc6969c957563a84be3d6",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-10",
+      "cache_key": "64a3009251e7d06e",
+      "cache_sha256": "13ac16fe7b0163e4c803f0ef05b0a4f6d251610e3afff148de17949297f22ce8",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-11",
+      "cache_key": "e599bff99d212340",
+      "cache_sha256": "d47aebe17e21107ef0c3a905c5b017764f49c6942e7021bf99766e784a319bf0",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-12",
+      "cache_key": "b10e2080d0454bea",
+      "cache_sha256": "d9ec3be076fb656c126a3dc061cb6e9f949e6b59d732dd43edaa31eb387f964b",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-13",
+      "cache_key": "b4268d09ce184ff4",
+      "cache_sha256": "b1f3df2383063aec3acf4c9e85ddfee2e0672e314743fc2e171960c0f2334825",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-14",
+      "cache_key": "7970d9df689a3913",
+      "cache_sha256": "8d2e196b2cd46556f2aa6168fa66018c85dea07704182d0ced23d910c3066bb8",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-16",
+      "cache_key": "ffe58c02967aaa12",
+      "cache_sha256": "1a1c7da46452f55981badc05d028364ea3f7ffa19ae400fa8faa066575070775",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-17",
+      "cache_key": "7174fa25c2a7ecf5",
+      "cache_sha256": "71c3086ab2be18611f0ec651cdcdc0c56cd8243650fbd3c11002be0b15801c75",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-18",
+      "cache_key": "9dcc009457e0d377",
+      "cache_sha256": "fc0a5eafd7e4154d9b82ad2c479dd24efebff80cb5a1cff84e87cd649ab9eda9",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-19",
+      "cache_key": "fe4172b3e2108dde",
+      "cache_sha256": "c741e8c1e6f322deaaf9f71c8b94b9f392bc9d012eaeba4ce52bce62660b62a6",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-20",
+      "cache_key": "6a19fca4c1a12724",
+      "cache_sha256": "1ab34f88708bded2b5f34180e4c04a4c792feeea459caaeb316bc5edb435c48d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-21",
+      "cache_key": "93ccae3ba129f722",
+      "cache_sha256": "cadaccef7f730fe9eae6e4a26d9a58ca9c856d2bf72e666a3f1299491ef4dbcc",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-22",
+      "cache_key": "315083761d1f61ec",
+      "cache_sha256": "786c6e3f37ba95dc10447554f95e98bf1a6a396a0260db5eab5c6f0094944b08",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-23",
+      "cache_key": "988e6cb5b2c7a4a2",
+      "cache_sha256": "77ebdabb84ff197df09c83fefda01274bc12dd31ef22962f16183f8505627c4d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-24",
+      "cache_key": "67eaf746ac23eef0",
+      "cache_sha256": "6fcf6a58be28c35400d0d243c95ca91e12df87a8caa569d923e7ec61d57503a4",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-25",
+      "cache_key": "f7a3bc67f61f086d",
+      "cache_sha256": "cb826352d2628b01e58fbb025375eee6d5939a412047b1b9821d32107c83d72d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-27",
+      "cache_key": "e0e51d0e4dede173",
+      "cache_sha256": "a9dcd450548897351e30798cdf9fb10de65069c7363655c3b848c318c9991a30",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-28",
+      "cache_key": "35bdb7e53d80848b",
+      "cache_sha256": "9a7d720a0e695fba9169d588d81e0074254cec42dcdbf4e89b3b7b70442a0feb",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-29",
+      "cache_key": "5a0e0fdc56a0876b",
+      "cache_sha256": "60b9b4eec8f9a39d5c6264ffa18c207baa8d205e1cc46625136efea969caf2ff",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-30",
+      "cache_key": "097312af3612802a",
+      "cache_sha256": "acdec133b5c67e19af3a32749fb3d5c2f074a54ef9d2c99cf422fc5a993ad721",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-31",
+      "cache_key": "e2b5b7d558bacc65",
+      "cache_sha256": "c828ed16f8f01104d31bcfce4b41fb97e543bce8d3234d93fcc45bca71f27471",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-33",
+      "cache_key": "d028e5965de866e5",
+      "cache_sha256": "2ca3adcca8862524b7eccaa70096f75523e6dd5eeaf23c1150ad4a6d134b8f0d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-34",
+      "cache_key": "ba4fe3c4824870fe",
+      "cache_sha256": "f1e07ff33565961265cd2ec86678448f5de0c9a7dd84701d7922f4498b0e52ee",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-36",
+      "cache_key": "ec34783884df7303",
+      "cache_sha256": "ef1ce5b9b1a61c3a017eee8e9d7347bdbe37939f00705f24f665c9569c3f61c2",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-37",
+      "cache_key": "0b16403d5a700919",
+      "cache_sha256": "3ff20bafe153909e6940703e9b7564d5d2287851589280e13bf95dd37ada1620",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-38",
+      "cache_key": "d3d698c9057fec84",
+      "cache_sha256": "b7f8afb5c0d1d0ae1fc83d291a09405e9ba5a4cf95edab4c762ae009f2029e20",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-39",
+      "cache_key": "247e111a39f2db18",
+      "cache_sha256": "f5243abc8cbbe654664c37206357921b9e45f0554b3b29b4ba282cbb5a367589",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-40",
+      "cache_key": "7647e08bf9110469",
+      "cache_sha256": "714e898aa5ec7dbf9297156627c9baad355afa133ee407c76c755bf39e2f4ecf",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-41",
+      "cache_key": "ab4a83e981fa7f13",
+      "cache_sha256": "c19e62764efde74796df1004a2b46880b6d120055234d89b19562dfede49cfa6",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-42",
+      "cache_key": "53731fc97e71e4fc",
+      "cache_sha256": "7f024023a27b3d1682b39edf805f35c1a7d47ffa5abfc6af8e9a7bb0d1f49254",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-44",
+      "cache_key": "5c0d1db6711f6cbf",
+      "cache_sha256": "98ebb6716923e3c1b627841577ba3a6992e50ecec80e93c7122e974ea2356eff",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-45",
+      "cache_key": "8f2cf5d00e7c6fc4",
+      "cache_sha256": "ee474cbfe0c2119e8540c4aca0e232574c53dc3f072ba005ec28b51288e2ad15",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-46",
+      "cache_key": "2f2abfa9a25e2f7e",
+      "cache_sha256": "0a5ad4e8cce81e0c71be688124ba107a475864c807d6abcb68bc9bb1f59aa7c1",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-47",
+      "cache_key": "fa77523f63d2332e",
+      "cache_sha256": "059c597bbfbd175ec5799f12b82a7d2eb116e1e7aa84636e3f80335d8ba9ecd0",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-48",
+      "cache_key": "27c6650c4ef3fc69",
+      "cache_sha256": "99e8eedae211951d342b57ea340c72996cfa45e2b11c451874e1bd5518510ecf",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-49",
+      "cache_key": "843ddb387cee85bb",
+      "cache_sha256": "5bf58d9739bffc66fa1dfae2536e6c5219bcc435b2f66b5e10c15d3c72af2784",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-50",
+      "cache_key": "9763e2d9bc2c9193",
+      "cache_sha256": "024e1510504098931328a018384fced50be150f1d051b0a3743b4e067116eb99",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-51",
+      "cache_key": "9fc712fe50c675c0",
+      "cache_sha256": "18fedae4ca5a42eefe3652e8ea93446f7490b001daec3809ab8bb864b269816f",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-54",
+      "cache_key": "2c04bc757ec632b3",
+      "cache_sha256": "336f234b0c0795b2752e99cb0bc304eb1d87c739f509d815accbb68501fd3d1f",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-55",
+      "cache_key": "3a3620f32e3d4461",
+      "cache_sha256": "1d19ce5270201f6967ba9bd4c138ae322d0f3e43dfad3686d8f4e68f200e60c4",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-56",
+      "cache_key": "24e721ff1e0ce942",
+      "cache_sha256": "0e62ed288db4f616bfc18a8762f3eef8f277dd733ea709afd75f79806c9c4916",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-57",
+      "cache_key": "4eb687cfa07a198f",
+      "cache_sha256": "627a2f0a6dbb49a298ac6c275976302712a516a89f76057565aa5ac8b525fec7",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-58",
+      "cache_key": "2995189648dbe1ce",
+      "cache_sha256": "ac671abe0dbd36b78d681a540545f62cdfee95bb6cd53287a4ccad04f442069d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-59",
+      "cache_key": "1d1daa52e1e42554",
+      "cache_sha256": "006ff0798902585bae16dbbc1327787f60a58a4a16b60ce46127b071637f6fe3",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-congestion-60",
+      "cache_key": "81ba692834c4e2da",
+      "cache_sha256": "3be67455d9ca3bdf020ce415b7f68c9d1d7ac050f3ea13f5df6501ddb9bdbf27",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-6",
+      "cache_key": "9b270f0d3d97ec39",
+      "cache_sha256": "9dd75c1cfe64642ec896cf94ac787e2bfb3ec7264f4434938571c9704afd4637",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-7",
+      "cache_key": "1bd84e27d6d5d5ae",
+      "cache_sha256": "e4fcf12b982af38b68c63116a8ed14f2ad7fbd4cd3898f1250d5c6083405e543",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-9",
+      "cache_key": "5248e33b074d868d",
+      "cache_sha256": "f0eb3ae81b64169b2d13228bdd76bce904c6f92e7204bba6ce91a807e9950bfc",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-17",
+      "cache_key": "5e26ce4c5bfa12ea",
+      "cache_sha256": "9519e2f9ae0668b43f7fd5a6936ef8b0b5e751b9ba38b88d753c0cd126729867",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-22",
+      "cache_key": "7bfc856c3522be99",
+      "cache_sha256": "649614b1d723f8f0b986c51480564b68fe7555374fcad3ca0dc167461ef050ca",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-27",
+      "cache_key": "2a13ab3f93e30161",
+      "cache_sha256": "8f84c798c804a04e5aaf40ab35dbccd01ab700c881732c863881c1c65a80a07b",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-32",
+      "cache_key": "50d9070c3f7d8392",
+      "cache_sha256": "43c0463b6ffd6d5602c32c1f03145ba6332ec81a86c205a79b49ecb3d2d686a3",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-36",
+      "cache_key": "0455a416f67eae3a",
+      "cache_sha256": "13bef4bd99fb53bea1da41c9c64b04570cb1115ada80552cde4616dbd863a021",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-42",
+      "cache_key": "2a89158ad130a304",
+      "cache_sha256": "d41012a87078a75da6fefdf5eb2654fea3a1f4d5b64ed02d57f61f7d91efcac7",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-44",
+      "cache_key": "2aca3a3c92fcad77",
+      "cache_sha256": "5fe72e9ff6b9d5a55f76ee7ffb1fbe213adc8a97b600eb06276734cdf4876165",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-53",
+      "cache_key": "d3b19dfbacf9144b",
+      "cache_sha256": "4d93be8a5e12a2edb6d177897aa0c1ef2d30c24cf8182825ba5648a844c0012b",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-coverage-57",
+      "cache_key": "6825c9e76ee66cde",
+      "cache_sha256": "e86c4f1a7faa1b3dce49d1f060402310df8fafeb68c75520467b1e9a1d5067b0",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-23",
+      "cache_key": "1225bb177ea365b9",
+      "cache_sha256": "6b532449a96525c7da400b51af0cfc86bf0cf9fe82b309b05db30644455b284d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-34",
+      "cache_key": "d4a890370135d378",
+      "cache_sha256": "9c5254fa19b4f26cdb2f9a47a10f6ce11f557f57e1748b22068ce0e2c34b0a84",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-38",
+      "cache_key": "a918433d2ab726a3",
+      "cache_sha256": "9df7549fbc618aba84eddb14b22ee9e1b2e904fadef3a8ce1e46ece02e253809",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-42",
+      "cache_key": "011c1c17deb1aead",
+      "cache_sha256": "b65e3de1001f160bf9c095d22091a7975a85822258950482b3335bc2b99e10d1",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-50",
+      "cache_key": "62e9914bd47b071a",
+      "cache_sha256": "ae737fa24aeb5fa7294c70c76c963cd2d9c4567ac29833b4cea1723c0bc6d14c",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-53",
+      "cache_key": "daaa714d2fa6bc93",
+      "cache_sha256": "861ba5cb4e7ac8e588427aa652c3169addae856c7301e8d7cc1e9d947cf5ca23",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-55",
+      "cache_key": "96ea8c6fec948bc5",
+      "cache_sha256": "c2b9ae8e71ab634ac93160a57852c0dd4e663294e733ae4e478b2ff47ca7827c",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-57",
+      "cache_key": "453ba7ef67082f87",
+      "cache_sha256": "d54ade0a9c4f7c8bfcae937bbc96388dcb46512a679429cabd868cdb9eac1d79",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-63",
+      "cache_key": "4f4b57c5eb465036",
+      "cache_sha256": "b0822ad5fe3e6e032e49feb829572c2538d1a8ffc54460775816375022e1669c",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-67",
+      "cache_key": "9289c77dcae4c17e",
+      "cache_sha256": "6506ef327a3fb18428045da27c50a542c03bad620d0951fe16ec1304863066bd",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-75",
+      "cache_key": "01efe1760aab422c",
+      "cache_sha256": "92461130cc4cf869f3bfd5eafb731962798a2dcc0b687243e60b4495ec5ed003",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-interference-78",
+      "cache_key": "d2ff85b283908ce9",
+      "cache_sha256": "784582ba2c956271b1fa89ea52b676fc56fafe237fbc70a02819416a3d811dd8",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-1",
+      "cache_key": "d0549e8b522be3d3",
+      "cache_sha256": "07344bbf1e33a53d15331890fcbbb9a1e6f4796e5546183b8a328d0554556499",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-3",
+      "cache_key": "8636d05177d13ab8",
+      "cache_sha256": "1e8cd5d389636c1ae304d957fa00198b9dc930addd4cc5f7bc5ff993c59089e1",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-4",
+      "cache_key": "230b24d302572c4c",
+      "cache_sha256": "70655e56f3e15f017319dde979ddd9f935edd6e2cecf13460966c166e4935dbc",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-5",
+      "cache_key": "391a5f7248016513",
+      "cache_sha256": "fc5a28ec6c429d40b52fdb38c334ccae6d2ff4393d0c5e1e7bb52cae65730983",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-6",
+      "cache_key": "9b0d92b1d4a92558",
+      "cache_sha256": "d7c24e6b38cb210860378a440dcbcb84ba651e21f9fee923bffe74b07cf047cf",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-8",
+      "cache_key": "f89cb71d1d2aed0e",
+      "cache_sha256": "d07789fd80b9bf3adb8d0b6aca3b4e9ffbc79fe2936380d71f6b8572f749dcec",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-9",
+      "cache_key": "07b00b0cced87c59",
+      "cache_sha256": "70395396325072cfa66b6d7b7d29e128fe26443a6384f0320057ae08dc7d21f7",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-10",
+      "cache_key": "df96a813337a8157",
+      "cache_sha256": "04d8b1969eb00ace7dbb9a7d6c66c045fdf95475a6ac66a43b37cc47532074a2",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-11",
+      "cache_key": "f8ac43713292de38",
+      "cache_sha256": "5fadf0d1fe4f2e8fb2195fc354abf9fd08be58d6c008389dce9ed69f29609e71",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-14",
+      "cache_key": "98c4aa4faf232d3f",
+      "cache_sha256": "51ebbb08ab8bc6d70c6d5f59faa446eac0ccac1159bf7819a602b65063b3d169",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-16",
+      "cache_key": "47cc7394943566e1",
+      "cache_sha256": "dd71c225648dae238f97c65048cd14d55fc3fe93d53015844206442071147c7b",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-17",
+      "cache_key": "8636745d3efdd804",
+      "cache_sha256": "6c43582285372d36ac157516b8bee7f5338536b6985661f958e43f6312bfc557",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-19",
+      "cache_key": "5bf0acc5092675be",
+      "cache_sha256": "3858c894ee02d81d223210a3cb2e7570feaf148084cc10dffc6d00c4877bac3b",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-20",
+      "cache_key": "b0343e6333b2234f",
+      "cache_sha256": "a09ba429727a58b7b310dee62da80205fb58e7f155b09ada6c2419b74a9f1171",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-21",
+      "cache_key": "07df4c231bf116fd",
+      "cache_sha256": "3c5c4e4cb321eefc413ef8a4f300bbcdfe29867049752182b59dee83753adf09",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-22",
+      "cache_key": "d094c371b73b10f6",
+      "cache_sha256": "1d85170a3b45d0d05bcde424d39bfc57d2ff9d016844d979bea3e11e797392de",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-24",
+      "cache_key": "ec51244250caa074",
+      "cache_sha256": "7795ce0d0cb5d38b8727d78e8c4f1d7864e31f0bd2d8edf71cd820b8fb798ce6",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-25",
+      "cache_key": "a8885ac362c39e50",
+      "cache_sha256": "7c6b14c22fb737b0b11aa0ed7ce3d4555b4e8fb71a748bbf3d05b0314f0136f7",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-26",
+      "cache_key": "60cc079d9d054be2",
+      "cache_sha256": "e93a9f796a18a41cef22dc6250fdfc564f4c0276f8709bfb734e8a22e393d7e8",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-27",
+      "cache_key": "84d9e24e51d87970",
+      "cache_sha256": "1c27740ac5808e9bf6e9dd9af382999045e10f0d616f654404c52c3d473f20af",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-29",
+      "cache_key": "38bb0aa5c239dd05",
+      "cache_sha256": "323ec8483b6e1a0f1139d9c10fdf6e9259ee11ea858e7693fa7209d7fff00df4",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-30",
+      "cache_key": "f7861bd5bff02a43",
+      "cache_sha256": "d33e1c1d70af3770b3bb14eacff7332515ec94f3fe7c365a0fd33cfb9402f740",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-31",
+      "cache_key": "4cd2a1576877f0ec",
+      "cache_sha256": "44f6ba55b6fc0e951fd239063e4c533a87c5b5dba10a5d8b991261c58efef117",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-33",
+      "cache_key": "635b219465083033",
+      "cache_sha256": "823694843b7dcb4c7399ac5179b99be1dac1f599b61ed157101bab62dd90e1be",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-34",
+      "cache_key": "a05c60628a7c5e09",
+      "cache_sha256": "d829c296fd683575fcfd14dd6facf23c952ef827b8dca8543160c9d4a5f16231",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-35",
+      "cache_key": "5b0229ce81d2a905",
+      "cache_sha256": "f2dbe119b669119f9cfca1ccb5c20c9822d52e319858b7f6c947dabb48a63249",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-37",
+      "cache_key": "31c00d0dcc56145c",
+      "cache_sha256": "583244dc7fdca58bfb8ce7c1926baa3418b3db2212afc3f7ae10558cda756634",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-38",
+      "cache_key": "854682f9ac1ea088",
+      "cache_sha256": "971cea5ac43fd874248fd42c329b5db62ad1bcb9b8d7cf2527c5f526e41886b9",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-39",
+      "cache_key": "019b2ae5b197d4be",
+      "cache_sha256": "98818f1a1dc90ea87c51f829c8e880434a4ceb7360c21cb6322df24629627369",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-42",
+      "cache_key": "ea754623af4b7ade",
+      "cache_sha256": "19d5fabc4321b9537f97fca6c9f1f4c70a8a1c9f2d7d9fe585218bd78e05812f",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-43",
+      "cache_key": "e11ac44c50d3858a",
+      "cache_sha256": "d3fd2b95e2777ec77b8d9c1fda8b3240eabd3ca483fbd3624ee3d82d8949d97f",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-44",
+      "cache_key": "5d0308825558d6dc",
+      "cache_sha256": "4d766b0f3ca1c8860430f3aa485056e4eac82fec9b70a1db41e653efad04ec30",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-45",
+      "cache_key": "b0d33642753f8d7c",
+      "cache_sha256": "03567e82e6adae49bfad8d11c0e005502e244e268146ca767e73714de0e6a1ba",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-46",
+      "cache_key": "5347d76b5505d96a",
+      "cache_sha256": "82d081cb71fde3cd2d6a74a896dc9c94de0068604588fdcd7f7285474157594b",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-47",
+      "cache_key": "3ea6d666d97ae0aa",
+      "cache_sha256": "c9bbf4615068308532b96afcaf96a6ced879b8c11d71f43c3174b9d574b4247a",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-48",
+      "cache_key": "f6a146b7b5587f2f",
+      "cache_sha256": "b85543a1e15436ed91855cfd90d156f3adf65d53bd37d072ee7d262893fbc343",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-49",
+      "cache_key": "46f85a19850bcc4a",
+      "cache_sha256": "47c65dd6e188da771e87431e4b257a78dbafeb5871937ce26cc512bfc2b1b095",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-51",
+      "cache_key": "4abccda87b4b38cc",
+      "cache_sha256": "e174f00c12be99cfc4ac1eb5ec74a42542b13dbc77f1ce7f1407172265e20f9d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-52",
+      "cache_key": "7097e6eb8ed73e96",
+      "cache_sha256": "78cd6b5ca6315c2c683421a7a694df991ec08c4c7bad97d38839587b3595396a",
+      "success": true
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-53",
+      "cache_key": "a819ca13de90f986",
+      "cache_sha256": "f9a8fcd8bb306e98ce7aa7ebbbff0cadb9499f716df54d8c482238e200fed17d",
+      "success": false
+    },
+    {
+      "model": "phi4-14b",
+      "task_id": "v2-slice_imbalance-59",
+      "cache_key": "d858903ee2e0d913",
+      "cache_sha256": "fa972b4ee1ccd0c2eec8e4d06af6dffa1e9b8a7ca3e177baabd595241c7edd61",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-2",
+      "cache_key": "88660d98c4e6ebb9",
+      "cache_sha256": "1fe52693918bb5476fee34b55529ca475067023d0e2557352e8204267dbb2e35",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-11",
+      "cache_key": "c4937cb4854ff734",
+      "cache_sha256": "21d53e79def07f8174a242d49d7db5378f247cef6f141dad808cc00d6d9840ce",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-15",
+      "cache_key": "b6278c992dce1a02",
+      "cache_sha256": "96450f0bde4ea4f78afd9aac9fc8a4d2b0c59c1c5b6daa4020c05a3b6781b7e8",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-19",
+      "cache_key": "92d3c8acbb0c6822",
+      "cache_sha256": "67512a3c5c233f018dc6fdffe11e5f9ad635593b38fd3ef3b1e23e0dcf937374",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-22",
+      "cache_key": "82745f5c4f7a33d3",
+      "cache_sha256": "d35c1178329cd02caf21c0bfdc3596e356a6b0d57e151b0af30f41ac8eb50ac9",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-25",
+      "cache_key": "bf403b7af97a01e6",
+      "cache_sha256": "ffc775c40ede2af8c9f2ab755e9c37ff833e2dd69560184894b26fce79c1faf3",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-31",
+      "cache_key": "902b913660d29c56",
+      "cache_sha256": "574e2d6f835c48fed728f0d05acd8d51388f5dd210ccb10d45f51ebe295deca7",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-34",
+      "cache_key": "6ff399156d1dd641",
+      "cache_sha256": "b6c905c364bc6e129dd0e31979ab031b90da115c82ff2c0cf515fe37cb3c667e",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-38",
+      "cache_key": "23174f8032010173",
+      "cache_sha256": "617f8ae84bed79f54daee096fdf8eeeb18872511e36a41f740d377e5c4519547",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-41",
+      "cache_key": "3b8d05322b6a77a7",
+      "cache_sha256": "27a4b87387c23e88b5de0cbf6ec023b8eb453c50638da31827e463892c307b1e",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-42",
+      "cache_key": "5da50c23f6348788",
+      "cache_sha256": "387096038f3a2ca85cf7a21f2080e1cdd9aa3fb6d58c9925e30a72f1d5ded753",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-43",
+      "cache_key": "d54e7086e0eafdff",
+      "cache_sha256": "abf4b06a380de3d030869c5bfd8442b4772b652595779015a83d74ef81da60d9",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-congestion-49",
+      "cache_key": "5666e862e292c957",
+      "cache_sha256": "af2ff620912955181690c1669c0c2af82b917e271a71665ce348dcf1688532bb",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-2",
+      "cache_key": "daf2af11bcadfaa7",
+      "cache_sha256": "42802444f485ed524177d985bd68bc4792ddae901184455d93386fad0aff0555",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-4",
+      "cache_key": "9cfbdaca66fe7325",
+      "cache_sha256": "1abfb4a620f5391c2edd883df1d376952953e6f9a207da427f9382a2c21ac7e0",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-12",
+      "cache_key": "765c9d927d6c5c09",
+      "cache_sha256": "ccd23e4d1fd907f8301a1f9486e6a785133006608abe295db1fb0dc7761b12a3",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-24",
+      "cache_key": "af0547035eab20ab",
+      "cache_sha256": "20fc267e94cb298a3b2a5c6a060058d404b9abfa6dc52e7a4ff6bb0e6004b384",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-31",
+      "cache_key": "b2a75dde3478ff4d",
+      "cache_sha256": "c32aaeea557605a62129e0300ee4c17433f8489d6d779bc6f4392d77f5fa4f04",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-42",
+      "cache_key": "802ff3ad4ce73fdd",
+      "cache_sha256": "9bf4942e95ae19e2ef76ade75af760c6b5829beced8eb964102ac5da0d20b4c8",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-43",
+      "cache_key": "f779e13bd3262b39",
+      "cache_sha256": "7d03c9291b5c6b4be8567e4756b5bc2888e0f2e8b3776307d47ac7a8810d2204",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-coverage-44",
+      "cache_key": "911565746cdb0dc0",
+      "cache_sha256": "284b54ee0c55a307b257dfd171867e25db947819a1de25b46674cf6cceb058ae",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-21",
+      "cache_key": "b88eb3ffbfbb3b5a",
+      "cache_sha256": "1d2988d2334341a036809183fb044e4723b0e32da8523b339b54cee5e4b67302",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-35",
+      "cache_key": "6ca647015ede2f53",
+      "cache_sha256": "048aa747d30dc5b2c253a209912ade9fa42bf78733227f6d80cbd63d65dc3615",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-55",
+      "cache_key": "2f546ea400816729",
+      "cache_sha256": "d700db531d283d5be4f79300f3acc32649a585430555029bf79a355d3b95f05b",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-60",
+      "cache_key": "074878c1b27df585",
+      "cache_sha256": "55476cb223b80b96ba723946b618f59e3d38e93c3501a56013a55c9cd083ba15",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-65",
+      "cache_key": "0eb7f85a5c36c4b1",
+      "cache_sha256": "681b001bd23955a9455694616074849badf3cf0f5b680f4f29ded748fae7f653",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-interference-80",
+      "cache_key": "3adfae3b3b4c17ed",
+      "cache_sha256": "fbc72e3f7523223842d17bf394ae8b5b4ff27577ac71d478093de41520727bf3",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-2",
+      "cache_key": "e89ecf70bf12a5d6",
+      "cache_sha256": "187c80dcf4941699d5b8b18aa6c4277863ba968a652483a48182bc15050b3abb",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-3",
+      "cache_key": "e37966855d006b17",
+      "cache_sha256": "c45b918d7460b35d3163fedc67e8abc2ab8f0fbce047823d8e96e0e2bcdbd3fc",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-4",
+      "cache_key": "f57e947d4f96e021",
+      "cache_sha256": "e0ee2f2bc3f4ee93719ce3f3f08071c68ab4e94406ab72c63c9bbeaba33040c1",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-6",
+      "cache_key": "0b4a95a8da4a5024",
+      "cache_sha256": "f63be64e835e5a831f92bd15ed5d9fd58485cb8e794dac98bc45cdd834dd7842",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-11",
+      "cache_key": "2a27d360311c5de3",
+      "cache_sha256": "07f0aca1ede0c0bfb54d9e6e65abe1f8b68abd96cf5b383446066e773b489c51",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-14",
+      "cache_key": "a8f4c75936d6a243",
+      "cache_sha256": "9be189fab3e1f0903230ac570d7ea57e26a51d03e39290b7b36adc901da612d9",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-15",
+      "cache_key": "6f03717b5a25d09f",
+      "cache_sha256": "e7b489b3b48606ee8df503b4f76d22ee11bf5711a6b2f4c40748c2b1d0c9600d",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-18",
+      "cache_key": "6e794affee695150",
+      "cache_sha256": "e91ae202dbd9b89e0d87e4fa439c9b5bb302656f053bd679e1e7f06ba3f81a32",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-20",
+      "cache_key": "abdd0292ccfa3b3c",
+      "cache_sha256": "15f44f8d4fd726f32045ec83d30f719fa4b139e5db62588a106a24ed2acf1ab0",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-24",
+      "cache_key": "3161f5e99fc53cb8",
+      "cache_sha256": "8d337bf4b1a9d896a71efe32f73f9a16d53374a0733c0667cd140de23933fd90",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-27",
+      "cache_key": "5d397b7c729d40b4",
+      "cache_sha256": "1994cbe9a0bf97fdccd377bc26ac70ea1ca8899262a366772c507c04850945ef",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-31",
+      "cache_key": "f325f9f523e52af4",
+      "cache_sha256": "8e044cacdffc6d671b185e96ac5038b3194e65bce731613673edcd1d15fda851",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-33",
+      "cache_key": "735cc62f5db6d17b",
+      "cache_sha256": "c83a6a8e012cebdc2bd47420e24b54592466ca0ff0326c1a6ea3f6351167d330",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-37",
+      "cache_key": "547e81fa175380eb",
+      "cache_sha256": "f3e9d41f415c6dfa55af074680370cfb1b391bde9e17e5678277644464520a5f",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-43",
+      "cache_key": "dbf8bc90eb1a09b7",
+      "cache_sha256": "7d69254b8d2b615f53b34123933f56870b120b5a842a599399164c0490d6cb4d",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-50",
+      "cache_key": "0a12a7374f89c003",
+      "cache_sha256": "f0519a7ed22697fa8a385913ff421f3e9b353c9e0a32417541e8d8f4238fa525",
+      "success": true
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-52",
+      "cache_key": "37fb2e02dacaad84",
+      "cache_sha256": "8fad55d7f7bc7800024e986f2ae487954781dd9e510b3d1be7e8898d06ef5f9f",
+      "success": false
+    },
+    {
+      "model": "phi4-mini",
+      "task_id": "v2-slice_imbalance-56",
+      "cache_key": "f2f89df56df50e9b",
+      "cache_sha256": "eb903bc97ef11cb719b110eec36d5dfa4c3a98c523f777b7e69a00c3df9d654c",
+      "success": false
+    }
+  ]
+}

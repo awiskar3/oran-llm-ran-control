@@ -16,6 +16,8 @@ collaborator's GTX 1650 host. It resumed after documented suspend/reboot
 interruptions without changing the experiment identity. All valid proposals
 were scored with the pinned Phase 1 ns-3 simulator; there were no simulator
 errors. The remaining invalid answers stay counted as failures.
+The exact hashes for all 118 cached simulations from this run are indexed
+with task IDs in `reports/phase1/gpu_simulation_cache_manifest_20261017.json`.
 
 | Measure | Result |
 |---|---:|
@@ -37,8 +39,9 @@ from this single general-model result.
 
 The same collaborator update contains complete `phi4-mini` L1/L2 bundles. The
 collaborator's own note identifies these as an added general-model reference,
-not a member of the frozen `gpu-v4` assignment. The model has no O-RAN/telecom
-fine-tune and is not part of a prespecified pair. Those bundles were inspected
-but not added to the primary result table or scored: doing so would require a
-separate, explicitly identified exploratory model protocol. The primary
-assignment manifest and existing results remain unchanged.
+not a member of the frozen `gpu-v4` assignment. It has no O-RAN/telecom
+fine-tune and is not part of a prespecified pair. It was validated and scored
+in a separate exploratory analysis; it remains excluded from the primary
+result table and paired tests. See
+`reports/phase1/phi4mini_exploratory_20261017.md`. The primary assignment
+manifest remains unchanged.

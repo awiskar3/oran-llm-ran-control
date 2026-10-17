@@ -19,41 +19,41 @@
       "n": 240,
       "expected_n": 240,
       "complete": true,
-      "success_or_accuracy": 0.0375,
-      "wilson_low": 0.01985191740505037,
-      "wilson_high": 0.06972098565989014,
+      "success_or_accuracy": 0.11666666666666667,
+      "wilson_low": 0.08196205521476754,
+      "wilson_high": 0.16344972029851648,
       "invalid": 0.8125,
       "cut_off": 0.0,
       "inference_request_s": 14.138479166666666,
       "output_tokens": 87.02083333333333,
       "tier": "NVIDIA-CUDA-single-stream",
       "timing_semantics": "request latency; excludes L2 simulation",
-      "gain": 0.0831269099319037,
-      "met": 0.0375,
-      "robust": 0.03333333333333333,
-      "harmed": 0.016666666666666666,
+      "gain": 0.12801275739469203,
+      "met": 0.11666666666666667,
+      "robust": 0.10416666666666667,
+      "harmed": 0.004166666666666667,
       "met_but_harmed": 0.0,
       "copies_example": 0.0,
       "gain_ci95": [
-        0.05262118076646691,
-        0.11509943651836502
+        0.08902097837319468,
+        0.1683419906608792
       ],
-      "feasible_reference_gain": 0.08331528520398948,
+      "feasible_reference_gain": 0.12853152797560038,
       "feasible_reference_gain_ci95": [
-        0.0527817337797722,
-        0.11526186075269328
+        0.08944948431258394,
+        0.1689172689773572
       ],
       "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
       "finite_baseline_gain_n": 240,
-      "finite_baseline_gain": 0.0831269099319037,
+      "finite_baseline_gain": 0.12801275739469203,
       "finite_baseline_gain_ci95": [
-        0.05262118076646691,
-        0.11509943651836502
+        0.08902097837319468,
+        0.1683419906608792
       ],
-      "headroom": -0.09265212622870826,
+      "headroom": -0.0027803063224508535,
       "headroom_ci95": [
-        -0.12087739253826076,
-        -0.0629272693230297
+        -0.047741500439283775,
+        0.04284249164791961
       ],
       "floor": 0.11911579459230877,
       "ceiling": 1.0,
@@ -66,12 +66,12 @@
   "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
   "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
   "analysis_provenance": {
-    "git_commit": "bcca2ff270439b0483b111c5e5482e01db6633f4",
+    "git_commit": "fac114022fd134a010c0c87c10429935c24eac60",
     "code_worktree_dirty": true,
     "result_inputs": {
       "phi4-mini": {
         "path": "results/phase1/exploratory/phi4-mini/l2/phi4-mini.jsonl",
-        "records_sha256": "16b28407711d324d00474101188c49237698621e85de0adb414db58a3d32a982",
+        "records_sha256": "e74a0b7ade217fa59e09d815180fe0338c9d4b18fdd0b45504eccea4292ab208",
         "identity_sha256": "641d7c2cd092414d95cabc9efde57b1837386586bf8e3b4fc4a0ecbc1c49fa93"
       }
     },

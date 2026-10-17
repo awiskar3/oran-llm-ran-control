@@ -49,7 +49,7 @@
   "raw_archive": "results/phase1/gpu_imports/gpu-v4-phi4mini/ngl99/l2/phi4-mini",
   "source_result_sha256": "49eccb339a503d7731101088f53db7d65bee247951089865077d5eb47f3eb6ea",
   "simulation": {
-    "binary_sha256": "ebd6d659c373de86b0008f3e41d6389fd34318f93e267bb363a16789b22fc7e1",
+    "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
     "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
     "cache_namespace": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/data/phase1/sim_cache_corrected"
   }

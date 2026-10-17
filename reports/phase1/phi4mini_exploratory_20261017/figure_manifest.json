@@ -1,5 +1,5 @@
 {
-  "git_commit": "bcca2ff270439b0483b111c5e5482e01db6633f4",
+  "git_commit": "fac114022fd134a010c0c87c10429935c24eac60",
   "source_sha256": "b97679c8b1b000162176cae4efda705b37109b3167344ba644fed50d9936b32b",
   "matplotlib_version": "3.11.2",
   "dataset_sha256": {
@@ -10,21 +10,21 @@
     "reports/phase1/phi4mini_exploratory_20261017/l1_analysis.json": "4d14b1896011f4b53062862c1cc1658d15e0e13b9081054bc48a6af804e02178",
     "reports/phase1/phi4mini_exploratory_20261017/l1_confusion_phi4-mini.csv": "80460e38bdf4b78e71d3e1fc6f23ac0f46c186e44bf41c96bfe2aa66235ba967",
     "reports/phase1/phi4mini_exploratory_20261017/l1_severity.csv": "d2acd101e5f5d3cd5519a668636ec5c27b86ada42c4c4eb45e051821a5e54839",
-    "reports/phase1/phi4mini_exploratory_20261017/l2_analysis.json": "d8cfe1dccc4bcd1aaac34e5bab55dfae637a9ab03efd09a368f53f7868cea713",
-    "reports/phase1/phi4mini_exploratory_20261017/l2_strata.csv": "d927d43b1377d234e76446d8b7a1c8f700487ba3b377c2f87253d0a26aa52524"
+    "reports/phase1/phi4mini_exploratory_20261017/l2_analysis.json": "1bc3f0f31bf182cc1c34250544fed199c119b4b15d822fcda56cde50ba4d6747",
+    "reports/phase1/phi4mini_exploratory_20261017/l2_strata.csv": "0ae2eccf483217fbc588565535391b63c95965513f3a28bbef93ab1b625fc85f"
   },
   "figures": {
     "reports/phase1/phi4mini_exploratory_20261017/figures/benchmark_pipeline.png": "187c8f4abc452723a14b083dcabf25b226723d0dc8124d9d79fa82aaa3f56df4",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/benchmark_pipeline.svg": "32a7f0e4d8575db8e588c9b547811f34c170376a57e5450da54f1c684b9b7f99",
+    "reports/phase1/phi4mini_exploratory_20261017/figures/benchmark_pipeline.svg": "1b8188982ad11f560adb76c2068d057870a705e48fd4ee99108fe18d3fc4a467",
     "reports/phase1/phi4mini_exploratory_20261017/figures/l1_confusions.png": "429d51e682d4f6e20c8a21726757b3d86c3b44cd81bc984f96b3ba8269ed17c5",
     "reports/phase1/phi4mini_exploratory_20261017/figures/l1_failures.png": "b080eb866895b63fb02fc6f77e5f22e877786fb06bc5e4f5eee97bbc63cc0a2b",
     "reports/phase1/phi4mini_exploratory_20261017/figures/l1_headroom.png": "45b083ef5fb3ea1c10372d92e06f0be27e22cbea0c7cfc46cacaea702b843767",
     "reports/phase1/phi4mini_exploratory_20261017/figures/l1_request_tradeoff.png": "df0581db04fd1c05936b14e295ac52e20a23a0e61d1cd9754a553caeaae4a54d",
     "reports/phase1/phi4mini_exploratory_20261017/figures/l1_severity.png": "f88093309613de80df83d070e2c0f82b7ac8cc0b4b27df08b31e2f1bfb3cb51a",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_failures.png": "fff4850ebc73c0662b03abfe9bb7cbbbf8a414c01690012f0dc39c6ac7a2751d",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_headroom.png": "ad411ad4072a2767d0087cf1a0d0fd73531ff014bff3858ddc74ec2c8eb6e9e0",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_request_tradeoff.png": "385f027baf1a77d392c697555cb83af07d430751b11543f2d16689cf8090a98d",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_robustness.png": "18c573a7dc6316b70831d16298ce8beca6111ea837d597a843cbc774e8aecb52",
-    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_strata.png": "0e3e1eb8cea22d155d8d500cda42c98d08645667a1ff2b293d6bdb4b8ba0fd77"
+    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_failures.png": "ac55905764ac30fa21927697c23bf9c551715b04a2ac5700aea40e57283e2e7d",
+    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_headroom.png": "c62e8a3caed93f74ead660838d24ee06f9095e7846445ababb3b8ae23528aded",
+    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_request_tradeoff.png": "1c270d11ca2c54e5274f67eaea179e5804f15c89d6670371bd6031daba4c8c9a",
+    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_robustness.png": "a2af4ce7496c4b74f6eef4192733b11e3e6278b511758937429fe8f41fc37aa3",
+    "reports/phase1/phi4mini_exploratory_20261017/figures/l2_strata.png": "06401ee916af0b251fb6d90025f3447d9b2f1674dd321bf26109450608904aca"
   }
 }

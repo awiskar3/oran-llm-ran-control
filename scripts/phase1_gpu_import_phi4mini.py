@@ -56,6 +56,23 @@ def main():
     parser.add_argument('--archive-sha256', required=True)
     args = parser.parse_args()
     os.chdir(ROOT)
+    simulator = None
+    simulator_identity = None
+    if args.level == 2:
+        os.environ.update(PHASE1_SIM='1', NS3_DIR=str(ROOT/'.phase1_runtime/ns-3-dev'),
+            SIM_SOURCE=str(ROOT/'sim/oran-kpm-scenario-v2.cc'),
+            SIM_CACHE_DIR=str(ROOT/'data/phase1/sim_cache_corrected'))
+        from oranllm import sim as simulator
+        # phase1_postprocess imports phase1_evaluate (and therefore sim) during
+        # receipt validation, so bind the pinned runtime before calling verify.
+        simulator.NS3_DIR = os.environ['NS3_DIR']
+        simulator.CACHE_DIR = os.environ['SIM_CACHE_DIR']
+        build = json.loads((ROOT/'reports/phase1/simulator_build.json').read_text())
+        if (file_hash(simulator.binary()) != build['binary_sha256'] or
+                file_hash(os.environ['SIM_SOURCE']) != build['source_sha256']):
+            raise ValueError('Pinned Phase 1 simulator binary/source does not match its build record')
+        simulator_identity = dict(binary_sha256=file_hash(simulator.binary()),
+            source_sha256=file_hash(os.environ['SIM_SOURCE']), cache_namespace=simulator.CACHE_DIR)
     archive_dir = ROOT/'results/phase1/gpu_imports/gpu-v4-phi4mini/transfers/f53026cf'
     archive_name = f'phi4-mini_l{args.level}_ngl99.tar.gz'
     verify_archive(archive_dir/archive_name,
@@ -112,20 +129,23 @@ def main():
     from phase1_postprocess import verify_preserved_inference
     verify_preserved_inference(rows, load(target))
     if args.level == 2:
-        os.environ.update(PHASE1_SIM='1', NS3_DIR=str(ROOT/'.phase1_runtime/ns-3-dev'),
-            SIM_SOURCE=str(ROOT/'sim/oran-kpm-scenario-v2.cc'),
-            SIM_CACHE_DIR=str(ROOT/'data/phase1/sim_cache_corrected'))
         from phase1_evaluate import simulate_complete
         from phase1_postprocess import verify_answers
-        from oranllm import sim
         with experiment_lock(target):
+            old_simulator_identity = provenance.get('simulation')
+            if old_simulator_identity and old_simulator_identity != simulator_identity:
+                current = load(target)
+                score_keys = ('value','met','success','robust','gain','n_changed','summary','harm','sim_error')
+                for row in current:
+                    for key in score_keys:
+                        row.pop(key, None)
+                target.write_text(''.join(json.dumps(row)+'\n' for row in current))
             simulate_complete(target, items, args.workers)
             verify_answers(target, items, 2)
             scored = load(target)
             if any('success' not in row or row.get('sim_error') for row in scored):
                 raise ValueError('Exploratory L2 scoring is incomplete or has simulator errors')
-            provenance['simulation'] = dict(binary_sha256=file_hash(sim.binary()),
-                source_sha256=file_hash(os.environ['SIM_SOURCE']), cache_namespace=os.environ['SIM_CACHE_DIR'])
+            provenance['simulation'] = simulator_identity
             sidecar.write_text(json.dumps(provenance, indent=2)+'\n')
     print(f'IMPORTED_EXPLORATORY {args.level} {KEY} n={len(rows)}', flush=True)
 
