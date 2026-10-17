@@ -1,0 +1,2 @@
+plot_id,model,tier,inference_request_s,headroom
+1,phi4-mini,NVIDIA-CUDA-single-stream,9.802163333333334,-0.004228329809725186

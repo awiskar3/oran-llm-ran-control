@@ -1,0 +1,9 @@
+model,stratum,n,rate,ci_low,ci_high
+phi4-mini,"('congestion', 'embb_delivery')",30,0.0,0.0,0.11351709139047801
+phi4-mini,"('congestion', 'urllc_delay')",30,0.0,0.0,0.11351709139047801
+phi4-mini,"('coverage', 'embb_delivery')",30,0.16666666666666666,0.07336434240351682,0.3356470518568018
+phi4-mini,"('coverage', 'sinr_coverage')",30,0.0,0.0,0.11351709139047801
+phi4-mini,"('interference', 'sinr_coverage')",43,0.046511627906976744,0.01284899031731969,0.15455775923863058
+phi4-mini,"('interference', 'urllc_delay')",17,0.0,0.0,0.18432366037156456
+phi4-mini,"('slice_imbalance', 'embb_delivery')",26,0.07692307692307693,0.021354639183375553,0.24141947480515055
+phi4-mini,"('slice_imbalance', 'urllc_delay')",34,0.0,0.0,0.10151790621961015

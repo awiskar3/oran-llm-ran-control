@@ -33,6 +33,10 @@ checkout out of this run.
   118 valid proposals, and 122 invalid proposals, with no simulator errors.
   Analysis: `reports/phase1/l2_gpu_returns_20261017_phi4/`; return and score
   provenance: `reports/phase1/gpu_return_phi4_l2_20261017.md`.
+- Collaborator-added `phi4-mini` L1/L2 are validated, imported, and L2-scored
+  as a separate exploratory unpaired general-model control. They do not count
+  toward the frozen 19 primary configurations or any base/domain pair. Do not
+  rerun; see `reports/phase1/phi4mini_exploratory_20261017.md`.
 - The 18 fixed-60 L2 robustness outputs (six conditions × three models) are
   simulator-scored and validated; do not regenerate them.
 - Every model completed all three L1 stress sets. L1 CPU/repeat/paraphrase controls

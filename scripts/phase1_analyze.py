@@ -110,7 +110,8 @@ def analyze(level, data, directory, out, additional=None):
                  cut_off=float(np.mean([r['finish_reason']=='length' for r in rs])) if all(r.get('finish_reason') is not None for r in rs) else None,
                  inference_request_s=float(np.mean([r['latency_s'] for r in rs])),
                  output_tokens=float(np.mean([r['completion_tokens'] for r in rs])) if all(r.get('completion_tokens') is not None for r in rs) else None,
-                 tier='NVIDIA-CUDA-single-stream' if Path(str(path)+'.gpu.json').exists() else
+                 tier='NVIDIA-CUDA-single-stream' if any(Path(str(path)+suffix).exists()
+                      for suffix in ('.gpu.json','.exploratory.json')) else
                       'API-not-hardware-comparable' if identity['identity']['model'].get('provider') else
                       'Apple-Metal-single-stream' if int(identity['identity']['serving']['ngl'])>0 else 'Apple-CPU-single-stream',
                  timing_semantics='request latency; excludes L2 simulation')

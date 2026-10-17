@@ -1,0 +1,9 @@
+# Phase 1 L1
+
+| model     |   n |   expected_n | complete   |   success_or_accuracy |   wilson_low |   wilson_high |   invalid |   cut_off |   inference_request_s |   output_tokens | tier                      | timing_semantics                        |   accuracy |   balanced_accuracy |   macro_f1 |       kappa |   top_label |   top_output_share | balanced_accuracy_ci95     | macro_f1_ci95                              |    headroom | headroom_ci95                                  |   floor |   ceiling | headroom_interval_method                                                       |
+|:----------|----:|-------------:|:-----------|----------------------:|-------------:|--------------:|----------:|----------:|----------------------:|----------------:|:--------------------------|:----------------------------------------|-----------:|--------------------:|-----------:|------------:|------------:|-------------------:|:---------------------------|:-------------------------------------------|------------:|:-----------------------------------------------|--------:|----------:|:-------------------------------------------------------------------------------|
+| phi4-mini | 600 |          600 | True       |              0.196667 |     0.166834 |      0.230359 |         0 |         0 |               9.80216 |            4.95 | NVIDIA-CUDA-single-stream | request latency; excludes L2 simulation |   0.196667 |            0.196667 |  0.0669504 | -0.00416667 |       0.975 |              0.975 | (0.19166666666666668, 0.2) | (0.06534090909090909, 0.06818181818181818) | -0.00422833 | (-0.010593220338983021, 3.017166606200001e-17) |     0.2 |  0.988333 | joint within-stratum empirical bootstrap; fixed observed reference predictions |
+
+
+
+Non-significance is not equivalence. MDE is a planning approximation.

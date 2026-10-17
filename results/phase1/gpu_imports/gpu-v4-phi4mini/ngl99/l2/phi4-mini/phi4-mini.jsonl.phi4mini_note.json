@@ -1,0 +1,3 @@
+{
+  "note": "phi4-mini is not part of the gpu-v4 handoff; added by the laptop owner on 2026-10-14 via diagnostics/worker_phi4mini.py (in-memory spec + registry entry only; frozen files unmodified). GGUF bartowski/microsoft_Phi-4-mini-instruct-GGUF@7ff82c2aaa4dde30121698a973765f39be5288c0 microsoft_Phi-4-mini-instruct-Q4_K_M.gguf sha256 01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2, native chat template. Unpaired general reference (no O-RAN/telecom fine-tune). All serving and evaluation rules unchanged."
+}

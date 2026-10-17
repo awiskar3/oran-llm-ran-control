@@ -959,9 +959,11 @@ class HeadroomBoundaryTests(unittest.TestCase):
             identity=dict(dataset_sha256=digest(items),prompt_sha256='fixture',parser='l0-v1',max_tokens=8,
                 context=2048,temperature=0,seed=1234,model={'key':'fixture'},serving={'ngl':'99'})
             Path(str(path)+'.meta.json').write_text(json.dumps(dict(identity=identity,identity_sha256=digest(identity))))
+            Path(str(path)+'.exploratory.json').write_text('{"kind":"separate exploratory CUDA return"}\n')
             analyze(0,data,results,out)
             row=json.loads((out/'l0_analysis.json').read_text())['models'][0]
             self.assertEqual(row['headroom_interval_method'],'transformed Wilson')
+            self.assertEqual(row['tier'],'NVIDIA-CUDA-single-stream')
             self.assertAlmostEqual(row['headroom_ci95'][0],-1/3)
             self.assertGreater(row['headroom_ci95'][1],row['headroom_ci95'][0])
 

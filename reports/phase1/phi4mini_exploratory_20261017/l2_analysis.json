@@ -1,0 +1,88 @@
+{
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "n": 240,
+  "references": {
+    "random_candidate": {
+      "success": 0.11911579459230877,
+      "ci95": [
+        0.10848918845270072,
+        0.1299134291026009
+      ]
+    },
+    "oracle_feasible_ceiling": 1.0,
+    "gain_reference_note": "Legacy gain uses the best metric value over all candidates, including harmful ones. Additional feasible-reference gain uses the best candidate without guard violations; model harm remains separately reported.",
+    "best_metric_differs_from_guard_feasible_n": 22
+  },
+  "models": [
+    {
+      "model": "phi4-mini",
+      "n": 240,
+      "expected_n": 240,
+      "complete": true,
+      "success_or_accuracy": 0.0375,
+      "wilson_low": 0.01985191740505037,
+      "wilson_high": 0.06972098565989014,
+      "invalid": 0.8125,
+      "cut_off": 0.0,
+      "inference_request_s": 14.138479166666666,
+      "output_tokens": 87.02083333333333,
+      "tier": "NVIDIA-CUDA-single-stream",
+      "timing_semantics": "request latency; excludes L2 simulation",
+      "gain": 0.0831269099319037,
+      "met": 0.0375,
+      "robust": 0.03333333333333333,
+      "harmed": 0.016666666666666666,
+      "met_but_harmed": 0.0,
+      "copies_example": 0.0,
+      "gain_ci95": [
+        0.05262118076646691,
+        0.11509943651836502
+      ],
+      "feasible_reference_gain": 0.08331528520398948,
+      "feasible_reference_gain_ci95": [
+        0.0527817337797722,
+        0.11526186075269328
+      ],
+      "gain_semantics": "Legacy capped metric utility with unguarded metric-best reference; infinite-baseline tasks use binary recovery. Feasible-reference gain changes the denominator only; model harm is separately reported.",
+      "finite_baseline_gain_n": 240,
+      "finite_baseline_gain": 0.0831269099319037,
+      "finite_baseline_gain_ci95": [
+        0.05262118076646691,
+        0.11509943651836502
+      ],
+      "headroom": -0.09265212622870826,
+      "headroom_ci95": [
+        -0.12087739253826076,
+        -0.0629272693230297
+      ],
+      "floor": 0.11911579459230877,
+      "ceiling": 1.0,
+      "headroom_interval_method": "joint within-stratum empirical bootstrap; fixed observed reference predictions"
+    }
+  ],
+  "pairs": [],
+  "bootstrap_replicates": 10000,
+  "seed": 1234,
+  "interpretation": "Non-significance is not equivalence. MDE is a planning approximation.",
+  "paired_interval": "Jeffreys Dirichlet posterior equal-tail 95% credible interval",
+  "analysis_provenance": {
+    "git_commit": "bcca2ff270439b0483b111c5e5482e01db6633f4",
+    "code_worktree_dirty": true,
+    "result_inputs": {
+      "phi4-mini": {
+        "path": "results/phase1/exploratory/phi4-mini/l2/phi4-mini.jsonl",
+        "records_sha256": "16b28407711d324d00474101188c49237698621e85de0adb414db58a3d32a982",
+        "identity_sha256": "641d7c2cd092414d95cabc9efde57b1837386586bf8e3b4fc4a0ecbc1c49fa93"
+      }
+    },
+    "sources": {
+      "scripts/phase1_analyze.py": "d24b1ecbf06e364a0ff319754c37b0993c36ad310ff7e8ec94294f53b503aba1",
+      "src/oranllm/stats.py": "1dfa1b7a443bccb50d2118ef8b752a45049bcd9774fe0ed8cec5dd60347d9c4c",
+      "src/oranllm/phase1_metrics.py": "a8d9fb92239ac2c25960fec48457c1fcd094ed2466dc93b5e1f9dd2e1bf78422",
+      "src/level1_eval.py": "5bdf94c1f872d78d69c1d2e27587042ab537d0b4f433d10b07bbc5c137b371c4",
+      "scripts/phase1_screen_sensitivity.py": "290a0c5f77868ab4d5fb12ad9b5751b443189b32762c22a0356bce5501790d34",
+      "configs/models.yaml": "ee3b8e37006d5bb022bdd6e2fb84b0632d66ce8b0210a1d6d2d2c5287f0cd7d4",
+      "configs/phase1_controls.yaml": "2642fab2d77d554f119a83f35fffa1dab34bacd29c878b056d223a14b28ad0fa"
+    }
+  }
+}

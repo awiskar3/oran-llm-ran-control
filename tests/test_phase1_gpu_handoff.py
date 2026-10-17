@@ -1,4 +1,5 @@
 import json
+import hashlib
 import os
 import sys
 import tempfile
@@ -15,11 +16,37 @@ import phase1_publish_milestone as publication
 import phase1_execute as execution
 from phase1_publish_l2 import complete_membership
 from phase1_gpu_import import copy_once, receipt_evidence
+from phase1_gpu_import_phi4mini import extended_spec, verify_archive
 from phase1_postprocess import verify_preserved_inference
 from oranllm.provenance import digest,file_hash,experiment_lock
 
 
 class GPUHandoffTests(unittest.TestCase):
+    def test_exploratory_archive_validator_checks_outer_and_inner_hashes(self):
+        import tarfile
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);source=root/'payload.txt';source.write_text('fixture')
+            archive=root/'bundle.tar.gz'
+            with tarfile.open(archive,'w:gz') as bundle:
+                bundle.add(source,arcname='worker/payload.txt')
+            internal=root/'bundle.files.sha256'
+            internal.write_text(hashlib.sha256(b'fixture').hexdigest()+'  worker/payload.txt\n')
+            from oranllm.provenance import file_hash
+            verify_archive(archive,internal,file_hash(archive))
+            internal.write_text('0'*64+'  worker/payload.txt\n')
+            with self.assertRaisesRegex(ValueError,'internal file hash'):
+                verify_archive(archive,internal,file_hash(archive))
+
+    def test_phi4mini_extension_is_explicit_unpaired_and_does_not_mutate_base(self):
+        base=dict(gpu_models={'1':['base'],'2':['base']},models=[dict(model='base')],
+                  llama_cpp_commit_prefix='pinned')
+        result=extended_spec(base)
+        self.assertEqual(base['gpu_models'],{'1':['base'],'2':['base']})
+        self.assertEqual(result['gpu_models']['1'],['base','phi4-mini'])
+        row=next(model for model in result['models'] if model['model']=='phi4-mini')
+        self.assertEqual(row['configuration']['family'],'general')
+        self.assertIn('Unpaired general reference',row['collaborator_addition'])
+
     def test_delegated_wait_does_not_validate_active_import(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);path=root/'results/phase1/l2_v2/model.jsonl'
