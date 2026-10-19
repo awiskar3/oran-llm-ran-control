@@ -1,0 +1,11 @@
+{
+  "observed_utc": "2026-10-19T17:46:10Z",
+  "service_retry_time": null,
+  "retry_time_note": "CLI reported 'exceeded retry limit, last status: 429 Too Many Requests'; no service retry time was supplied.",
+  "model": "codex-gpt-6-luna-low",
+  "id": "v2-normal-3-2-0-0-0",
+  "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-luna-low/v2-normal-3-2-0-0-0-20261019T174610618860Z",
+  "confirmed_http_429": true,
+  "answers_verified_after_resume": 2083,
+  "runner_halt_marker": "HALTED.json"
+}

@@ -85,3 +85,11 @@ Traceback (most recent call last):
   File "/private/tmp/oran-gpt-codex-eval-resume/scripts/phase1_codex_evaluate.py", line 57, in main
     raise RuntimeError('shared halt marker present; completed rows preserved')
 RuntimeError: shared halt marker present; completed rows preserved
+codex-gpt-6-astra-low L1: 326/600 complete
+Traceback (most recent call last):
+  File "/private/tmp/oran-gpt-codex-eval-resume/scripts/phase1_codex_evaluate.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/private/tmp/oran-gpt-codex-eval-resume/scripts/phase1_codex_evaluate.py", line 57, in main
+    raise RuntimeError('shared halt marker present; completed rows preserved')
+RuntimeError: shared halt marker present; completed rows preserved
