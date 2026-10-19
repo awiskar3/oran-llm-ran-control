@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-19T10:29:00.660262+00:00",
+  "generated_utc": "2026-10-19T16:44:22.254725+00:00",
   "classification": "Codex-harness supplemental",
   "complete": false,
   "halted": true,
@@ -8,23 +8,23 @@
       "repeat": "repeat1",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 538,
+      "completed": 542,
       "expected": 600,
       "complete": false,
-      "output_tokens": 5691,
+      "output_tokens": 5723,
       "reasoning_tokens": 2416,
-      "mean_latency_s": 3.699468587114057,
-      "trace_verified": 538,
-      "correct": 521,
-      "accuracy": 0.9684014869888475,
+      "mean_latency_s": 3.7060894980628003,
+      "trace_verified": 542,
+      "correct": 525,
+      "accuracy": 0.9686346863468634,
       "predictions": {
         "normal": 121,
         "congestion": 120,
         "coverage": 120,
         "interference": 103,
-        "slice_imbalance": 74
+        "slice_imbalance": 78
       },
-      "macro_f1": 0.9596810634676031
+      "macro_f1": 0.9610663448528844
     },
     {
       "repeat": "repeat1",
@@ -78,19 +78,19 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 322,
+      "completed": 326,
       "expected": 600,
       "complete": false,
-      "output_tokens": 1749,
+      "output_tokens": 1769,
       "reasoning_tokens": 17,
-      "mean_latency_s": 3.6206046709294073,
-      "trace_verified": 322,
-      "correct": 322,
+      "mean_latency_s": 3.6305683680922165,
+      "trace_verified": 326,
+      "correct": 326,
       "accuracy": 1.0,
       "predictions": {
         "normal": 120,
         "congestion": 120,
-        "coverage": 82
+        "coverage": 86
       },
       "macro_f1": 0.6
     },
@@ -98,17 +98,17 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-luna-low",
-      "completed": 94,
+      "completed": 97,
       "expected": 600,
       "complete": false,
-      "output_tokens": 470,
+      "output_tokens": 485,
       "reasoning_tokens": 0,
-      "mean_latency_s": 3.2495455045037547,
-      "trace_verified": 94,
-      "correct": 94,
+      "mean_latency_s": 3.2788799081595386,
+      "trace_verified": 97,
+      "correct": 97,
       "accuracy": 1.0,
       "predictions": {
-        "normal": 94
+        "normal": 97
       },
       "macro_f1": 0.2
     },
@@ -116,13 +116,13 @@
       "repeat": "repeat2",
       "level": "l2",
       "model": "codex-gpt-6-astra-low",
-      "completed": 23,
+      "completed": 26,
       "expected": 240,
       "complete": false,
-      "output_tokens": 2387,
-      "reasoning_tokens": 1742,
-      "mean_latency_s": 7.714672146699108,
-      "trace_verified": 23,
+      "output_tokens": 2709,
+      "reasoning_tokens": 1973,
+      "mean_latency_s": 7.68432438138944,
+      "trace_verified": 26,
       "scoring": "unscored proposals; Mac pinned ns-3 scoring required"
     }
   ],
@@ -618,6 +618,47 @@
         ],
         "forbidden_events": []
       }
+    },
+    {
+      "id": "v2-normal-3-1-1-1-2",
+      "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.0252622498665005,
+      "started_utc": "2026-10-19T16:43:58.251898+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-luna-low/v2-normal-3-1-1-1-2-20261019T164358226908Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "exceeded retry limit, last status: 429 Too Many Requests"
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "exceeded retry limit, last status: 429 Too Many Requests"
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
     }
   ],
   "l1_repeat_stability": [
@@ -627,7 +668,7 @@
         1,
         2
       ],
-      "paired_cases": 322,
+      "paired_cases": 326,
       "parsed_flip_rate": 0.0
     },
     {
@@ -654,7 +695,7 @@
         1,
         2
       ],
-      "paired_cases": 94,
+      "paired_cases": 97,
       "parsed_flip_rate": 0.0
     },
     {

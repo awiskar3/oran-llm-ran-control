@@ -1,11 +1,11 @@
 {
-  "answers_verified": 2057,
-  "unique_fresh_threads": 2057,
+  "answers_verified": 2071,
+  "unique_fresh_threads": 2071,
   "complete": false,
   "coverage": [
     {
       "path": "results/phase1/codex_v1/full/repeat1/l1/codex-gpt-6-astra-low.jsonl",
-      "completed": 538,
+      "completed": 542,
       "expected": 600
     },
     {
@@ -25,20 +25,20 @@
     },
     {
       "path": "results/phase1/codex_v1/full/repeat2/l1/codex-gpt-6-astra-low.jsonl",
-      "completed": 322,
+      "completed": 326,
       "expected": 600
     },
     {
       "path": "results/phase1/codex_v1/full/repeat2/l1/codex-gpt-6-luna-low.jsonl",
-      "completed": 94,
+      "completed": 97,
       "expected": 600
     },
     {
       "path": "results/phase1/codex_v1/full/repeat2/l2/codex-gpt-6-astra-low.jsonl",
-      "completed": 23,
+      "completed": 26,
       "expected": 240
     }
   ],
-  "trace_file_count": 14399,
-  "trace_hashes_sha256": "a39a2f180aa2a6da524e1180f34be43c0b598c5388dc1cb649885e8c822858b4"
+  "trace_file_count": 14497,
+  "trace_hashes_sha256": "1a41d0ac8b58ba85d81fbc718fcf78e2b9db10e1a38179fb924a2e1d9099d977"
 }

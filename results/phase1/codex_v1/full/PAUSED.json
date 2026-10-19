@@ -1,16 +1,16 @@
 {
   "state": "halted_on_usage_limit",
   "paused_utc": "2026-10-12T05:46:00Z",
-  "resumed_utc": "2026-10-19T10:27:00Z",
-  "latest_checkpoint_utc": "2026-10-19T10:29:06Z",
-  "answers_verified": 2057,
+  "last_resumed_utc": "2026-10-19T16:43:00Z",
+  "latest_checkpoint_utc": "2026-10-19T16:44:22Z",
+  "answers_verified": 2071,
   "answers_expected": 5040,
-  "remaining": 2983,
+  "remaining": 2969,
   "audit_complete_for_saved_answers": true,
   "audit_report": "audit.json",
   "summary_report": "summary.json",
   "runner_halt_marker": "HALTED.json",
   "resume_command": "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 4",
-  "latest_failure": "QUOTA_STOP_20261019T1028Z.json",
-  "resume_note": "HTTP 429 usage limit at 2026-10-19T10:28Z; service supplied no retry time. Do not retry until the account limit clears. Then inspect the failure trace, remove HALTED.json deliberately, and run the command above. Existing compatible answer files are resumable; no answers were reused across identities."
+  "latest_failure": "QUOTA_STOP_20261019T1643Z.json",
+  "resume_note": "Repeated HTTP 429 usage limit at 2026-10-19T16:43Z; service supplied no retry time. Do not retry until the account limit clears. Then inspect the failure trace, remove HALTED.json deliberately, and run the command above. Existing compatible answer files are resumable; no answers were reused across identities."
 }
