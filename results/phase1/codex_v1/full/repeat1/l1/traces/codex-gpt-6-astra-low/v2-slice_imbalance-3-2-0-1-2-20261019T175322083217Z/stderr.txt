@@ -1,0 +1,2 @@
+WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir "/private/tmp/codex-case-xqk2nyim" (codex_home: AbsolutePathBuf("/private/tmp/codex-case-xqk2nyim/codex"))
+2026-10-19T17:54:07.200427Z  WARN codex_analytics::client: failed to send events request: error sending request for url (https://chatgpt.com/backend-api/codex/analytics-events/events)

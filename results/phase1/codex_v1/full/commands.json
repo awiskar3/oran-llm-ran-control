@@ -1,5 +1,5 @@
 {
-  "streams": 4,
+  "streams": 1,
   "commands": [
     [
       "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python",

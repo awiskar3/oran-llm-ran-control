@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-19T17:46:42.912677+00:00",
+  "generated_utc": "2026-10-20T20:57:26.308091+00:00",
   "classification": "Codex-harness supplemental",
   "complete": false,
   "halted": true,
@@ -8,23 +8,23 @@
       "repeat": "repeat1",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 545,
+      "completed": 600,
       "expected": 600,
-      "complete": false,
-      "output_tokens": 5747,
+      "complete": true,
+      "output_tokens": 6187,
       "reasoning_tokens": 2416,
-      "mean_latency_s": 3.7218229739136413,
-      "trace_verified": 545,
-      "correct": 528,
-      "accuracy": 0.9688073394495413,
+      "mean_latency_s": 3.719175401792551,
+      "trace_verified": 600,
+      "correct": 583,
+      "accuracy": 0.9716666666666667,
       "predictions": {
         "normal": 121,
         "congestion": 120,
         "coverage": 120,
         "interference": 103,
-        "slice_imbalance": 81
+        "slice_imbalance": 136
       },
-      "macro_f1": 0.9620056794908493
+      "macro_f1": 0.9714234877100274
     },
     {
       "repeat": "repeat1",
@@ -78,21 +78,23 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 329,
+      "completed": 586,
       "expected": 600,
       "complete": false,
-      "output_tokens": 1784,
-      "reasoning_tokens": 17,
-      "mean_latency_s": 3.6525165662307457,
-      "trace_verified": 329,
-      "correct": 329,
-      "accuracy": 1.0,
+      "output_tokens": 6064,
+      "reasoning_tokens": 2400,
+      "mean_latency_s": 3.7628634847160636,
+      "trace_verified": 586,
+      "correct": 571,
+      "accuracy": 0.9744027303754266,
       "predictions": {
         "normal": 120,
-        "congestion": 120,
-        "coverage": 89
+        "congestion": 121,
+        "coverage": 120,
+        "interference": 105,
+        "slice_imbalance": 120
       },
-      "macro_f1": 0.6
+      "macro_f1": 0.9734474106170211
     },
     {
       "repeat": "repeat2",
@@ -538,6 +540,47 @@
       }
     },
     {
+      "id": "v2-slice_imbalance-3-2-0-1-1",
+      "identity_sha256": "ef009be7b2fd4eb54b2d902828af720abd1e0f66cd0ccefac9a5d044f973c1a9",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.3288969579152763,
+      "started_utc": "2026-10-19T18:12:50.905779+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-astra",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-astra-low/v2-slice_imbalance-3-2-0-1-1-20261019T181250885521Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 20th, 2026 3:28 AM."
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "You\u2019ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/codex/settings/usage to purchase more credits or try again at Oct 20th, 2026 3:28 AM."
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
+    },
+    {
       "id": "v2-normal-2-0-0-1-0",
       "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
       "text": "",
@@ -709,8 +752,8 @@
         1,
         2
       ],
-      "paired_cases": 329,
-      "parsed_flip_rate": 0.0
+      "paired_cases": 586,
+      "parsed_flip_rate": 0.010238907849829351
     },
     {
       "model": "codex-gpt-6-astra-low",
