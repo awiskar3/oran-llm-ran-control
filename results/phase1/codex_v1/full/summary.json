@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-20T20:57:26.308091+00:00",
+  "generated_utc": "2026-10-20T21:01:18.871376+00:00",
   "classification": "Codex-harness supplemental",
   "complete": false,
   "halted": true,
@@ -78,39 +78,39 @@
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-astra-low",
-      "completed": 586,
+      "completed": 600,
       "expected": 600,
-      "complete": false,
-      "output_tokens": 6064,
+      "complete": true,
+      "output_tokens": 6176,
       "reasoning_tokens": 2400,
-      "mean_latency_s": 3.7628634847160636,
-      "trace_verified": 586,
-      "correct": 571,
-      "accuracy": 0.9744027303754266,
+      "mean_latency_s": 3.77925749882299,
+      "trace_verified": 600,
+      "correct": 585,
+      "accuracy": 0.975,
       "predictions": {
         "normal": 120,
         "congestion": 121,
         "coverage": 120,
         "interference": 105,
-        "slice_imbalance": 120
+        "slice_imbalance": 134
       },
-      "macro_f1": 0.9734474106170211
+      "macro_f1": 0.9748131691007504
     },
     {
       "repeat": "repeat2",
       "level": "l1",
       "model": "codex-gpt-6-luna-low",
-      "completed": 100,
+      "completed": 110,
       "expected": 600,
       "complete": false,
-      "output_tokens": 500,
+      "output_tokens": 550,
       "reasoning_tokens": 0,
-      "mean_latency_s": 3.3238027125725056,
-      "trace_verified": 100,
-      "correct": 100,
+      "mean_latency_s": 3.2870228220253592,
+      "trace_verified": 110,
+      "correct": 110,
       "accuracy": 1.0,
       "predictions": {
-        "normal": 100
+        "normal": 110
       },
       "macro_f1": 0.2
     },
@@ -743,6 +743,47 @@
         ],
         "forbidden_events": []
       }
+    },
+    {
+      "id": "v2-normal-3-2-1-0-0",
+      "identity_sha256": "9230ade8981abbdd5f13ccb4a8fb154e58f73b1c3591ea5d0198f388313d29cb",
+      "text": "",
+      "usage": null,
+      "latency_s": 1.263865667162463,
+      "started_utc": "2026-10-20T20:59:34.907748+00:00",
+      "finish_reason": null,
+      "configured_model_id": "gpt-6-luna",
+      "reasoning_effort": "low",
+      "trace": "results/phase1/codex_v1/full/repeat2/l1/traces/codex-gpt-6-luna-low/v2-normal-3-2-1-0-0-20261020T205934897787Z",
+      "cli_version": "codex-cli 0.160.1",
+      "protocol": "Codex-harness supplemental",
+      "enforced_output_token_cap": null,
+      "requested_max_tokens": 128,
+      "returned_model_id": null,
+      "backend_status": null,
+      "backend_usage": null,
+      "incomplete_details": null,
+      "backend_error": null,
+      "error": {
+        "exit_code": 1,
+        "transport_errors": [],
+        "http_statuses": [
+          429
+        ],
+        "events": [
+          {
+            "type": "error",
+            "message": "exceeded retry limit, last status: 429 Too Many Requests"
+          },
+          {
+            "type": "turn.failed",
+            "error": {
+              "message": "exceeded retry limit, last status: 429 Too Many Requests"
+            }
+          }
+        ],
+        "forbidden_events": []
+      }
     }
   ],
   "l1_repeat_stability": [
@@ -752,8 +793,8 @@
         1,
         2
       ],
-      "paired_cases": 586,
-      "parsed_flip_rate": 0.010238907849829351
+      "paired_cases": 600,
+      "parsed_flip_rate": 0.01
     },
     {
       "model": "codex-gpt-6-astra-low",
@@ -779,7 +820,7 @@
         1,
         2
       ],
-      "paired_cases": 100,
+      "paired_cases": 110,
       "parsed_flip_rate": 0.0
     },
     {

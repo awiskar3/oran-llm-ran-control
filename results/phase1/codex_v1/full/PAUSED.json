@@ -1,16 +1,18 @@
 {
-  "state": "resume_ready_after_usage_reset",
+  "state": "waiting_for_usage_reset",
   "paused_utc": "2026-10-12T05:46:00Z",
-  "last_resumed_utc": "2026-10-21T20:57:00Z",
-  "latest_checkpoint_utc": "2026-10-20T20:57:29Z",
-  "answers_verified": 2395,
+  "last_resumed_utc": "2026-10-20T20:57:00Z",
+  "latest_checkpoint_utc": "2026-10-20T21:01:45Z",
+  "answers_verified": 2419,
   "answers_expected": 5040,
-  "remaining": 2645,
+  "remaining": 2621,
   "audit_complete_for_saved_answers": true,
   "audit_report": "audit.json",
   "summary_report": "summary.json",
   "runner_halt_marker": "HALTED.json",
   "resume_command": "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 1",
-  "latest_failure": "QUOTA_STOP_20261019T1812Z.json",
-  "resume_note": "The saved HTTP 429 included a reset time of Oct 20, 2026 03:28 Asia/Kathmandu, which has passed. Audit verified all 2,395 saved answers. Resume with one stream to reduce request bursts; stop again on any quota/auth error."
+  "latest_failure": "QUOTA_STOP_20261020T2059Z.json",
+  "resume_after_local": "2026-10-21T07:45:00+05:45",
+  "observed_usage_reset_local": "2026-10-21T07:42:00+05:45",
+  "resume_note": "The resumed run completed 24 more rows, then Codex CLI returned HTTP 429 for GPT-6 Luna. The CLI /status panel showed 5-hour usage reset at 07:42 Asia/Kathmandu on Oct 21, 2026. Resume once after 07:45 local with one stream; stop again on any quota/auth error."
 }
