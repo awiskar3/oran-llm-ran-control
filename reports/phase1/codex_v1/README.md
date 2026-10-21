@@ -1,5 +1,43 @@
 # Codex-harness supplemental evaluation v1
 
+## Current primary comparison scope
+
+The final GPT comparison requested for this study is **repeat 1 only**: GPT-6
+Astra and GPT-6 Luna, 600 L1 cases and 240 L2 tasks each (1,680 rows total).
+This is reduced from the historical three-repeat design because of time and
+Codex capacity/quota constraints. It has weaker replication than the other
+Phase 1 model evaluations and does not measure between-repeat variability.
+Repeat2/3 partial rows, traces, quota records, and the persistent halt marker are
+preserved and excluded from the primary comparison. Do not run the all-stream
+command below for this scoped study.
+
+Use `scripts/phase1_codex_repeat1_report.py` to audit only the primary repeat-1
+files and regenerate the focused comparison outputs. L2 rows are proposals;
+report simulator success only from the isolated pinned-ns-3 scoring output. The
+original three-repeat commands and protocol description below remain historical
+reproduction context, not authorization to continue repeats 2/3.
+
+The current isolated scoring pass uses the exact binary and source hashes in
+`reports/phase1/simulator_build.json`; it writes to
+`results/phase1/codex_v1/full/ns3_scored_repeat1/` and leaves inference JSONL
+files untouched. For a fresh reproducible scoring copy (choose a new output
+directory that does not already exist), copy only the two repeat-1 L2 JSONL and
+`.meta.json` files there, then run:
+
+```sh
+PHASE1_SIM=1 \
+NS3_DIR=/path/to/verified/phase1/.phase1_runtime/ns-3-dev \
+SIM_SOURCE="$PWD/sim/oran-kpm-scenario-v2.cc" \
+SIM_CACHE_DIR=/path/to/private/ns3-cache \
+.venv/bin/python src/level2_eval.py \
+  --data data/phase1/l2_v2.jsonl --out-dir /path/to/new/scoring-copy \
+  --models codex-gpt-6-astra-low,codex-gpt-6-luna-low \
+  --phase simulate --workers 4
+
+PYTHONPATH=src .venv/bin/python scripts/phase1_codex_repeat1_report.py \
+  --ns3-scored-dir /path/to/new/scoring-copy
+```
+
 This independent checkout starts at published `phase1-benchmark` commit
 `e982733eb5293ab92becb0fa31ea9048d2c9a966`. Its `gpt-codex-eval` branch is local.
 The original Mac checkout, main, historical outputs and GPU archives are untouched.

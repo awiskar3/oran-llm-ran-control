@@ -16,5 +16,34 @@
   "observed_usage_reset_local": "2026-10-21T07:42:00+05:45",
   "observed_status_before_resume": "At 2026-10-21 09:35 Asia/Kathmandu, Codex CLI /status with GPT-6 Luna low showed 100% 5-hour usage remaining (reset 14:35 local) and 99% weekly remaining.",
   "provider_error_detail": "Backend response was rate_limit_error / turn_rate_limit_exceeded: Codex is at capacity, please try again later. This is a capacity rate limit, not an identified usage-quota or authentication error.",
-  "resume_note": "The one-stream resume completed 9 additional answer rows, then Codex CLI returned HTTP 429 for GPT-6 Luna at 09:46 Asia/Kathmandu, despite the prior 100% remaining status. No retry-after was supplied. Stopped immediately and preserved all answers/traces. Wait for Codex capacity to recover before a deliberate resume."
+  "resume_note": "The one-stream resume completed 9 additional answer rows, then Codex CLI returned HTTP 429 for GPT-6 Luna at 09:46 Asia/Kathmandu, despite the prior 100% remaining status. No retry-after was supplied. Stopped immediately and preserved all answers/traces. Wait for Codex capacity to recover before a deliberate resume.",
+  "primary_comparison_scope": {
+    "state": "repeat1_inference_complete_scoring_in_progress",
+    "reduced_from_repeats": 3,
+    "included_repeats": [
+      "repeat1"
+    ],
+    "excluded_repeats": [
+      "repeat2",
+      "repeat3"
+    ],
+    "expected_answers": 1680,
+    "verified_answers": 1680,
+    "remaining_answers": 0,
+    "per_model": {
+      "gpt-6-astra": {
+        "l1": 600,
+        "l2": 240
+      },
+      "gpt-6-luna": {
+        "l1": 600,
+        "l2": 240
+      }
+    },
+    "scope_audit": "repeat1_comparison_audit.json",
+    "scope_summary": "repeat1_comparison_summary.json",
+    "ns3_scoring_directory": "ns3_scored_repeat1",
+    "resume_command": null,
+    "note": "No further model inference is required for the reduced comparison. Historical full-suite counts and HALTED/quota records above remain unchanged."
+  }
 }

@@ -1,5 +1,27 @@
 # GPT evaluation handoff
 
+## Completed Codex-harness supplemental comparison (2026-10-21)
+
+The GPT comparison was deliberately reduced from the original three-repeat plan
+to one repeat per model because of time and Codex capacity/quota constraints.
+The primary comparison is exactly GPT-6 Astra repeat 1 (600 L1 answers + 240 L2
+proposals) and GPT-6 Luna repeat 1 (600 + 240), 1,680 rows total. Repeat2/3
+partial results and quota/halt artifacts are retained but excluded. This has
+weaker replication than the other Phase 1 model evaluations and cannot estimate
+between-repeat variability.
+
+The focused, trace-level audit is reproducible with
+`PYTHONPATH=src <python> scripts/phase1_codex_repeat1_report.py`. Its outputs are
+`results/phase1/codex_v1/full/repeat1_comparison_audit.json` and
+`repeat1_comparison_summary.{json,md}`. L1 metrics and L2 proposal validity are
+reported there. L2 proposals must be simulated using the pinned Phase 1 ns-3
+build before success or gain is reported; see the isolated
+`ns3_scored_repeat1` results when available. Do not restart the historical
+three-repeat runner to reproduce this reduced comparison.
+
+The rest of this handoff is the original API-evaluation plan and is retained for
+historical context; it is superseded for the completed Codex comparison above.
+
 GPT models can be added as proprietary controls; Phase 1 section 3.1 explicitly
 calls for a flagship and a small/fast tier each from OpenAI, Anthropic and Google.
 The central matched domain/base comparison stays unchanged.
