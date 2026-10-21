@@ -10,14 +10,17 @@ partial results and quota/halt artifacts are retained but excluded. This has
 weaker replication than the other Phase 1 model evaluations and cannot estimate
 between-repeat variability.
 
-The focused, trace-level audit is reproducible with
-`PYTHONPATH=src <python> scripts/phase1_codex_repeat1_report.py`. Its outputs are
+The focused, trace-level audit and comparison summary are reproducible with
+`PYTHONPATH=src <python> scripts/phase1_codex_repeat1_report.py --ns3-scored-dir results/phase1/codex_v1/full/ns3_scored_repeat1`. Its outputs are
 `results/phase1/codex_v1/full/repeat1_comparison_audit.json` and
 `repeat1_comparison_summary.{json,md}`. L1 metrics and L2 proposal validity are
-reported there. L2 proposals must be simulated using the pinned Phase 1 ns-3
-build before success or gain is reported; see the isolated
-`ns3_scored_repeat1` results when available. Do not restart the historical
-three-repeat runner to reproduce this reduced comparison.
+reported there. The proposals were scored in an isolated copy using the pinned
+Phase 1 ns-3 build. Astra has 195/240 successful simulations (mean gain 0.856);
+Luna has 111/240 (mean gain 0.611), with zero simulator errors. Full metrics and
+build hashes are in the scoped summary and
+`results/phase1/codex_v1/full/ns3_scored_repeat1/ns3_scoring_provenance.json`.
+Do not restart the historical three-repeat runner to reproduce this reduced
+comparison.
 
 The rest of this handoff is the original API-evaluation plan and is retained for
 historical context; it is superseded for the completed Codex comparison above.

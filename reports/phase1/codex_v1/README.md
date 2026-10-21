@@ -17,10 +17,12 @@ report simulator success only from the isolated pinned-ns-3 scoring output. The
 original three-repeat commands and protocol description below remain historical
 reproduction context, not authorization to continue repeats 2/3.
 
-The current isolated scoring pass uses the exact binary and source hashes in
+The completed isolated scoring pass used the exact binary and source hashes in
 `reports/phase1/simulator_build.json`; it writes to
 `results/phase1/codex_v1/full/ns3_scored_repeat1/` and leaves inference JSONL
-files untouched. For a fresh reproducible scoring copy (choose a new output
+files untouched. The completed pass used eight parallel workers; worker count
+changes throughput only, while each task retains its fixed simulator seed and
+configuration. For a fresh reproducible scoring copy (choose a new output
 directory that does not already exist), copy only the two repeat-1 L2 JSONL and
 `.meta.json` files there, then run:
 
@@ -32,7 +34,13 @@ SIM_CACHE_DIR=/path/to/private/ns3-cache \
 .venv/bin/python src/level2_eval.py \
   --data data/phase1/l2_v2.jsonl --out-dir /path/to/new/scoring-copy \
   --models codex-gpt-6-astra-low,codex-gpt-6-luna-low \
-  --phase simulate --workers 4
+  --phase simulate --workers 8
+
+.venv/bin/python scripts/phase1_codex_ns3_provenance.py \
+  --out-dir /path/to/new/scoring-copy \
+  --binary "$NS3_DIR/build/scratch/ns3.48-oran-kpm-scenario-default" \
+  --source sim/oran-kpm-scenario-v2.cc --cache-dir /path/to/private/ns3-cache \
+  --workers 8
 
 PYTHONPATH=src .venv/bin/python scripts/phase1_codex_repeat1_report.py \
   --ns3-scored-dir /path/to/new/scoring-copy

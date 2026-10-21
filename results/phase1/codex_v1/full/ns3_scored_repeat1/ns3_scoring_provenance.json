@@ -1,0 +1,61 @@
+{
+  "created_utc": "2026-10-21T05:08:28.487189+00:00",
+  "scope": "Codex GPT repeat1 L2 only; repeat2/repeat3 excluded",
+  "dataset": "data/phase1/l2_v2.jsonl",
+  "dataset_sha256": "29e5a4c81eaa0ee39194019ebab96a1a1a4770a4c01490514c7465a9bffae68c",
+  "simulator_build_manifest": "reports/phase1/simulator_build.json",
+  "simulator_build_manifest_sha256": "294b1f358d323054cff51be3c38b313f2be3989bf00b37f62846c99f542b3ee8",
+  "simulator_build": {
+    "git_commit": "d6f00e74499bd327c11b023dfd333d517a927143",
+    "upstream_versions": {
+      ".": "d2add90b452d600cfb4859baed8e9ea633519447",
+      "contrib/nr": "cedceadda17392c90587fb9400eb9b1f8c236713"
+    },
+    "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+    "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "sdk": "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+    "build_configuration": "nr,flow-monitor; default asserts on; 4 workers"
+  },
+  "binary_path": "/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/.phase1_runtime/ns-3-dev/build/scratch/ns3.48-oran-kpm-scenario-default",
+  "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+  "source_path": "/private/tmp/oran-gpt-codex-eval-resume/sim/oran-kpm-scenario-v2.cc",
+  "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+  "scorer_sources": {
+    "src/level2_eval.py": "9285ba0b1c2b7b189c2c8af130464c67d1b2f5926414ae42f4997792d88db4f4",
+    "src/oranllm/sim.py": "c2b7e9d8b07630938b3353a78c958c69dad73a206ffb77c6a94eb1d1cb2b4ceb",
+    "sim/oran-kpm-scenario-v2.cc": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773"
+  },
+  "execution": {
+    "phase": "simulate",
+    "workers": 8,
+    "cache_dir": "/private/tmp/codex-gpt-repeat1-ns3-cache",
+    "cache_entries_at_recording": 434,
+    "command": "PHASE1_SIM=1 NS3_DIR=/Users/awiskarpokhrel/projects/oran-llm-ran-control-phase1/.phase1_runtime/ns-3-dev SIM_SOURCE=/private/tmp/oran-gpt-codex-eval-resume/sim/oran-kpm-scenario-v2.cc SIM_CACHE_DIR=/private/tmp/codex-gpt-repeat1-ns3-cache /Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python src/level2_eval.py --data data/phase1/l2_v2.jsonl --out-dir results/phase1/codex_v1/full/ns3_scored_repeat1 --models codex-gpt-6-astra-low,codex-gpt-6-luna-low --phase simulate --workers 8"
+  },
+  "model_runs": {
+    "codex-gpt-6-astra-low": {
+      "source_path": "results/phase1/codex_v1/full/repeat1/l2/codex-gpt-6-astra-low.jsonl",
+      "source_sha256": "fb1a031ce030b21c8651fe64e9207a030bb044cdc32e35d9a0779fb662818d5f",
+      "scored_path": "results/phase1/codex_v1/full/ns3_scored_repeat1/codex-gpt-6-astra-low.jsonl",
+      "scored_sha256": "9ba5e3791042f38ad6d7f8b92caf83f41e4736481bf7b3c3a861dc17102b1e35",
+      "answers_and_proposals_preserved": true,
+      "rows": 240,
+      "valid_proposals": 237,
+      "invalid_proposals": 3,
+      "sim_errors": 0
+    },
+    "codex-gpt-6-luna-low": {
+      "source_path": "results/phase1/codex_v1/full/repeat1/l2/codex-gpt-6-luna-low.jsonl",
+      "source_sha256": "8722d6a9bb992de2b8a0041b0d4680061c1ff6b30cc8df1260d16f0b7905f693",
+      "scored_path": "results/phase1/codex_v1/full/ns3_scored_repeat1/codex-gpt-6-luna-low.jsonl",
+      "scored_sha256": "2eb724e326042b935f15811e5d422dd73c0db4039e8e8dbe8c45cb578a85e369",
+      "answers_and_proposals_preserved": true,
+      "rows": 240,
+      "valid_proposals": 217,
+      "invalid_proposals": 23,
+      "sim_errors": 0
+    }
+  },
+  "limitations": "L2 proposals are scored by the pinned simulator; simulator outcomes are distinct from proposal validity and model-generated claims."
+}

@@ -18,7 +18,7 @@
   "provider_error_detail": "Backend response was rate_limit_error / turn_rate_limit_exceeded: Codex is at capacity, please try again later. This is a capacity rate limit, not an identified usage-quota or authentication error.",
   "resume_note": "The one-stream resume completed 9 additional answer rows, then Codex CLI returned HTTP 429 for GPT-6 Luna at 09:46 Asia/Kathmandu, despite the prior 100% remaining status. No retry-after was supplied. Stopped immediately and preserved all answers/traces. Wait for Codex capacity to recover before a deliberate resume.",
   "primary_comparison_scope": {
-    "state": "repeat1_inference_complete_scoring_in_progress",
+    "state": "repeat1_complete_with_ns3_scoring",
     "reduced_from_repeats": 3,
     "included_repeats": [
       "repeat1"
@@ -44,6 +44,27 @@
     "scope_summary": "repeat1_comparison_summary.json",
     "ns3_scoring_directory": "ns3_scored_repeat1",
     "resume_command": null,
-    "note": "No further model inference is required for the reduced comparison. Historical full-suite counts and HALTED/quota records above remain unchanged."
+    "note": "No further model inference is required. Historical full-suite counts and HALTED/quota records above remain unchanged.",
+    "l2_simulation": {
+      "pinned_ns3": "complete",
+      "sim_errors": 0,
+      "gpt-6-astra": {
+        "rows": 240,
+        "valid_proposals": 237,
+        "successes": 195,
+        "intent_met": 197,
+        "robust_successes": 186,
+        "mean_gain": 0.8557162332397911
+      },
+      "gpt-6-luna": {
+        "rows": 240,
+        "valid_proposals": 217,
+        "successes": 111,
+        "intent_met": 123,
+        "robust_successes": 108,
+        "mean_gain": 0.6105477773083879
+      },
+      "provenance": "ns3_scored_repeat1/ns3_scoring_provenance.json"
+    }
   }
 }

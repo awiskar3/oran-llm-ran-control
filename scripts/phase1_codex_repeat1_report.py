@@ -19,6 +19,7 @@ from phase1_evaluate import (  # noqa: E402
 )
 from oranllm.codex_cli import CONFIG, CodexModel, backend_metadata, bind_codex, validate_request  # noqa: E402
 from oranllm.provenance import digest, file_hash  # noqa: E402
+from oranllm.stats import wilson  # noqa: E402
 
 
 MODELS = ('codex-gpt-6-astra-low', 'codex-gpt-6-luna-low')
@@ -206,6 +207,10 @@ def main():
     scoring = None
     if args.ns3_scored_dir:
         scored_dir = Path(args.ns3_scored_dir).resolve()
+        provenance_path = scored_dir / 'ns3_scoring_provenance.json'
+        if not provenance_path.is_file():
+            raise ValueError('Pinned ns-3 provenance file is required before including L2 simulation scores')
+        provenance = json.loads(provenance_path.read_text())
         scored_runs = {}
         for model_key in MODELS:
             scored_path = scored_dir / f'{model_key}.jsonl'
@@ -218,13 +223,19 @@ def main():
                 raise ValueError(f'Scoring copy has incomplete or foreign task IDs: {scored_path}')
             if any('success' not in row or 'gain' not in row for row in scored_rows):
                 raise ValueError(f'Unscored row remains in pinned ns-3 result: {scored_path}')
+            recorded = provenance['model_runs'][model_key]
+            if file_hash(scored_path) != recorded['scored_sha256'] or recorded['rows'] != 240:
+                raise ValueError(f'Scored result does not match pinned ns-3 provenance: {scored_path}')
             valid = [row for row in scored_rows if row['valid']]
+            successes = sum(bool(row['success']) for row in scored_rows)
+            ci_low, ci_high = wilson(successes, len(scored_rows))
             scored_runs[model_key] = {
                 'rows': len(scored_rows),
                 'valid_proposals': len(valid),
                 'invalid_proposals': len(scored_rows) - len(valid),
-                'successful_tasks': sum(bool(row['success']) for row in scored_rows),
-                'success_rate': sum(bool(row['success']) for row in scored_rows) / len(scored_rows),
+                'successful_tasks': successes,
+                'success_rate': successes / len(scored_rows),
+                'success_wilson_95': [ci_low, ci_high],
                 'intent_met': sum(bool(row['met']) for row in scored_rows),
                 'robust_successes': sum(bool(row['robust']) for row in scored_rows),
                 'mean_gain': sum(float(row['gain']) for row in scored_rows) / len(scored_rows),
@@ -234,6 +245,9 @@ def main():
         scoring = {
             'method': 'isolated scoring copy; pinned Phase 1 ns-3 binary; see ns3_scoring_provenance.json',
             'directory': str(scored_dir.relative_to(ROOT)),
+            'provenance_file': str(provenance_path.relative_to(ROOT)),
+            'binary_sha256': provenance['binary_sha256'],
+            'source_sha256': provenance['source_sha256'],
             'runs': scored_runs,
         }
         for detail in summary_runs:
@@ -273,15 +287,17 @@ def main():
         score_text = 'Pending; proposals are not successes'
         if scoring:
             simm = l2['l2_simulation_metrics']
-            score_text = f"{simm['successful_tasks']}/{simm['rows']} ({simm['success_rate']:.3f}); gain {simm['mean_gain']:.3f}"
+            lo, hi = simm['success_wilson_95']
+            score_text = f"{simm['successful_tasks']}/{simm['rows']} ({simm['success_rate']:.3f}, 95% Wilson [{lo:.3f}, {hi:.3f}]); gain {simm['mean_gain']:.3f}"
         lines.append(f"| {l1['model_id']} | {l1['completed']}/{l1['expected']} | {metrics['accuracy']:.4f} | {metrics['macro_f1']:.4f} | {l2['completed']}/{l2['expected']} | {l2['l2_proposals_valid']}/{l2['expected']} | {score_text} |")
     lines += [
         '',
         'Codex CLI 0.160.1; exact configured IDs gpt-6-astra and gpt-6-luna; low reasoning effort. Temperature, seed, and enforced output-token caps are unsupported. Requested budgets are metadata only. Classification remains Codex-harness supplemental.',
         '',
         'L2 consists of configuration proposals. Simulation success/gain, when present, come only from the separate pinned ns-3 scoring copy and are not properties of the proposal file itself.',
+        (f"Pinned ns-3 binary SHA-256: `{scoring['binary_sha256']}`; source SHA-256: `{scoring['source_sha256']}`. Provenance: `{scoring['provenance_file']}`." if scoring else 'Pinned simulator binary/source verification is recorded in the scoring provenance file when the pass completes.'),
         '',
-        'Reproduce the focused audit/summary with `PYTHONPATH=src <python> scripts/phase1_codex_repeat1_report.py`. The original `summary.md`/`summary.json` remain the historical full-suite partial summary.',
+        'Reproduce the focused audit/summary with `PYTHONPATH=src <python> scripts/phase1_codex_repeat1_report.py --ns3-scored-dir results/phase1/codex_v1/full/ns3_scored_repeat1`. The original `summary.md`/`summary.json` remain the historical full-suite partial summary.',
         '',
     ]
     (out / 'repeat1_comparison_summary.md').write_text('\n'.join(lines))

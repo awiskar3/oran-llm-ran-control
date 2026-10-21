@@ -107,7 +107,23 @@
       "answer_sha256": "fb1a031ce030b21c8651fe64e9207a030bb044cdc32e35d9a0779fb662818d5f",
       "l2_proposals_valid": 237,
       "l2_proposals_invalid": 3,
-      "l2_scoring": "pending; proposal parsing/validity only, no ns-3 success claimed"
+      "l2_scoring": "pinned ns-3 scoring complete; proposals remain distinct from simulation successes",
+      "l2_simulation_metrics": {
+        "rows": 240,
+        "valid_proposals": 237,
+        "invalid_proposals": 3,
+        "successful_tasks": 195,
+        "success_rate": 0.8125,
+        "success_wilson_95": [
+          0.7583391679533968,
+          0.8568142759216433
+        ],
+        "intent_met": 197,
+        "robust_successes": 186,
+        "mean_gain": 0.8557162332397911,
+        "sim_errors": 0,
+        "scored_answer_sha256": "9ba5e3791042f38ad6d7f8b92caf83f41e4736481bf7b3c3a861dc17102b1e35"
+      }
     },
     {
       "repeat": "repeat1",
@@ -130,7 +146,23 @@
       "answer_sha256": "8722d6a9bb992de2b8a0041b0d4680061c1ff6b30cc8df1260d16f0b7905f693",
       "l2_proposals_valid": 217,
       "l2_proposals_invalid": 23,
-      "l2_scoring": "pending; proposal parsing/validity only, no ns-3 success claimed"
+      "l2_scoring": "pinned ns-3 scoring complete; proposals remain distinct from simulation successes",
+      "l2_simulation_metrics": {
+        "rows": 240,
+        "valid_proposals": 217,
+        "invalid_proposals": 23,
+        "successful_tasks": 111,
+        "success_rate": 0.4625,
+        "success_wilson_95": [
+          0.4005063165740798,
+          0.5256752701609153
+        ],
+        "intent_met": 123,
+        "robust_successes": 108,
+        "mean_gain": 0.6105477773083879,
+        "sim_errors": 0,
+        "scored_answer_sha256": "2eb724e326042b935f15811e5d422dd73c0db4039e8e8dbe8c45cb578a85e369"
+      }
     }
   ],
   "protocol_limitations": {
@@ -142,6 +174,46 @@
     "finish_reason": "CLI turn event; backend finish status retained when returned",
     "efficiency": "remote service wall-clock, not hardware-comparable"
   },
-  "l2_scoring": "pending; the pinned ns-3 simulator was verified and scoring is in progress in an isolated directory",
+  "l2_scoring": {
+    "method": "isolated scoring copy; pinned Phase 1 ns-3 binary; see ns3_scoring_provenance.json",
+    "directory": "results/phase1/codex_v1/full/ns3_scored_repeat1",
+    "provenance_file": "results/phase1/codex_v1/full/ns3_scored_repeat1/ns3_scoring_provenance.json",
+    "binary_sha256": "f09f6dc30ff3b0b6488363eb27c7ccbeadb33e591bffdc68b597152d77a57dd6",
+    "source_sha256": "321469e4a428fd32a14600cd00819aee43856926c0a918739ad0f62cc7568773",
+    "runs": {
+      "codex-gpt-6-astra-low": {
+        "rows": 240,
+        "valid_proposals": 237,
+        "invalid_proposals": 3,
+        "successful_tasks": 195,
+        "success_rate": 0.8125,
+        "success_wilson_95": [
+          0.7583391679533968,
+          0.8568142759216433
+        ],
+        "intent_met": 197,
+        "robust_successes": 186,
+        "mean_gain": 0.8557162332397911,
+        "sim_errors": 0,
+        "scored_answer_sha256": "9ba5e3791042f38ad6d7f8b92caf83f41e4736481bf7b3c3a861dc17102b1e35"
+      },
+      "codex-gpt-6-luna-low": {
+        "rows": 240,
+        "valid_proposals": 217,
+        "invalid_proposals": 23,
+        "successful_tasks": 111,
+        "success_rate": 0.4625,
+        "success_wilson_95": [
+          0.4005063165740798,
+          0.5256752701609153
+        ],
+        "intent_met": 123,
+        "robust_successes": 108,
+        "mean_gain": 0.6105477773083879,
+        "sim_errors": 0,
+        "scored_answer_sha256": "2eb724e326042b935f15811e5d422dd73c0db4039e8e8dbe8c45cb578a85e369"
+      }
+    }
+  },
   "historical_context": "The original three-repeat plan and full-suite partial outputs are retained unchanged. Repeat2/repeat3 are excluded from this comparison."
 }
