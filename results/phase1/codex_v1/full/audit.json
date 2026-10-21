@@ -1,6 +1,6 @@
 {
-  "answers_verified": 2428,
-  "unique_fresh_threads": 2428,
+  "answers_verified": 2437,
+  "unique_fresh_threads": 2437,
   "complete": false,
   "coverage": [
     {
@@ -30,7 +30,7 @@
     },
     {
       "path": "results/phase1/codex_v1/full/repeat2/l1/codex-gpt-6-luna-low.jsonl",
-      "completed": 119,
+      "completed": 128,
       "expected": 600
     },
     {
@@ -39,6 +39,6 @@
       "expected": 240
     }
   ],
-  "trace_file_count": 16996,
-  "trace_hashes_sha256": "01ba0be4f34df0afcbca9fe360e80bb842d183ed1a0ec4e7ef1ac3593e3324aa"
+  "trace_file_count": 17059,
+  "trace_hashes_sha256": "c688748a10efe1bb397b54599119b7f9e942558fc1d6440f40022596482e3070"
 }

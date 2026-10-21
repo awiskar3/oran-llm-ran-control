@@ -1,18 +1,19 @@
 {
   "state": "halted_after_quota_error",
   "paused_utc": "2026-10-12T05:46:00Z",
-  "last_resumed_utc": "2026-10-21T03:50:00Z",
-  "latest_checkpoint_utc": "2026-10-21T03:51:19Z",
-  "answers_verified": 2428,
+  "last_resumed_utc": "2026-10-21T04:00:00Z",
+  "latest_checkpoint_utc": "2026-10-21T04:02:06Z",
+  "answers_verified": 2437,
   "answers_expected": 5040,
-  "remaining": 2612,
+  "remaining": 2603,
   "audit_complete_for_saved_answers": true,
   "audit_report": "audit.json",
   "summary_report": "summary.json",
   "runner_halt_marker": "HALTED.json",
   "resume_command": "/Users/awiskarpokhrel/projects/oran-llm-ran-control/.venv/bin/python scripts/phase1_codex_run.py --out-dir results/phase1/codex_v1/full --streams 1",
-  "latest_failure": "QUOTA_STOP_20261021T0351Z.json",
+  "latest_failure": "QUOTA_STOP_20261021T0401Z.json",
   "resume_after_local": "2026-10-21T07:45:00+05:45",
   "observed_usage_reset_local": "2026-10-21T07:42:00+05:45",
-  "resume_note": "After the observed 07:42 Asia/Kathmandu usage reset, a one-stream resume completed 9 additional answer rows, then Codex CLI again returned HTTP 429 for GPT-6 Luna at 09:21 Asia/Kathmandu. No retry-after was supplied. Stopped immediately and preserved all answers/traces. Do not retry until a new provider reset or account-side quota change is established."
+  "observed_status_before_resume": "At 2026-10-21 09:35 Asia/Kathmandu, Codex CLI /status with GPT-6 Luna low showed 100% 5-hour usage remaining (reset 14:35 local) and 99% weekly remaining.",
+  "resume_note": "The one-stream resume completed 9 additional answer rows, then Codex CLI returned HTTP 429 for GPT-6 Luna at 09:46 Asia/Kathmandu, despite the prior 100% remaining status. No retry-after was supplied. Stopped immediately and preserved all answers/traces. Do not retry until Codex usage/status indicates a meaningful quota window or account-side quota change is established."
 }
