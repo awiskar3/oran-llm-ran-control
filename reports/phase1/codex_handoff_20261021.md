@@ -53,7 +53,8 @@ further model requests were needed for this reduced scope.
 The completed GPT branch reports passing 6 Codex adapter tests, 68 Phase 1
 tests, 16 parser tests, Python compilation and `git diff --check`. Its final
 results, summaries and README are pushed on `gpt-codex-eval` at the commit above.
-The `phase1-benchmark` branch remains at
+This handoff note is on `phase1-benchmark` at
+`5d6524010ba3de278fc13a10b306bdba528f2af2`, directly after
 `18f429f28b17291a16479b121e652abbe4921a20`; neither branch was merged into
 `main`, and no GPU archive was changed by this GPT handoff.
 
