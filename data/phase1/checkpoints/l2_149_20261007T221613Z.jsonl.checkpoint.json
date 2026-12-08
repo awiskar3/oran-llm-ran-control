@@ -1,9 +1,0 @@
-{
-  "n": 149,
-  "expected_n": 240,
-  "complete": false,
-  "dataset_sha256": "cf9db2d4f07f2a3068fab3e2e38177f3f579e97f06aa8733d97f27666b367973",
-  "cache_snapshot": "reports/phase1/cache_snapshots/20261007T221613Z.json",
-  "cache_snapshot_sha256": "90b2af5df39c8deea0a7190f9b892e828d38698a8a8ca8cc12c27b7fc8a8c16e",
-  "note": "Versioned accepted prefix with independently recomputed baseline/noise/candidate evidence. Not a complete 240-task benchmark."
-}
