@@ -1,2 +1,0 @@
-phi4-14b ngl=12: OK http 200, 101s, vram 3382 MiB, usage {'completion_tokens': 124, 'prompt_tokens': 2780, 'total_tokens': 2904, 'prompt_tokens_details': {'cached_tokens': 0}}
-CHOSEN phi4-14b 12

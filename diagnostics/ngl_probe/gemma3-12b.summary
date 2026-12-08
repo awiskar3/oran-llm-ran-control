@@ -1,6 +1,0 @@
-gemma3-12b ngl=22: FAIL server exited during load
-gemma3-12b ngl=19: FAIL ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
-gemma3-12b ngl=16: OK http 200, 76s, vram 3324 MiB, usage {'completion_tokens': 5, 'prompt_tokens': 3509, 'total_tokens': 3514, 'prompt_tokens_details': {'cached_tokens': 0}}
-CHOSEN gemma3-12b 16
-
-[exited with code 1]
