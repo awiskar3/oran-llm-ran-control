@@ -1,0 +1,6 @@
+{
+  "ref": "phase1-benchmark",
+  "summary": "reports/phase1/l2_models.csv",
+  "note": "Raw JSONL is the inference/parser artifact; final L2 success requires the separate simulator-scoring outputs.",
+  "models": 12
+}
